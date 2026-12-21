@@ -773,7 +773,7 @@ function render(){
  const m=$('#main');m.innerHTML=`<div class="view">${c?course(c):route==='cohort'?cohort():hub()}</div>`;
  const sl=c?Math.min(S.sel[c.id]??0,c.mods.length+c.ex.length):0;
  if(c&&sl===c.mods.length)LABS[c.id]($('#labroot'),()=>labDone(c));
- if(c&&sl>c.mods.length){const k=sl-c.mods.length-1;if(MD)EX[c.id+'-'+k]($('#exroot'),()=>exDone(c,k));else $('#exroot').textContent='Market data did not load. Reload the page to try again.'}
+ if(c&&sl>c.mods.length){const k=sl-c.mods.length-1;if(MD||c.ex[k].il)EX[c.id+'-'+k]($('#exroot'),()=>exDone(c,k));else $('#exroot').textContent='Market data did not load: the file market-data.js is missing or could not be read. It must sit next to index.html with exactly that name.'}
  requestAnimationFrame(()=>requestAnimationFrame(()=>{$$('[data-w]').forEach(e=>e.style.width=e.dataset.w+'%');$$('[data-off]').forEach(e=>e.style.strokeDashoffset=e.dataset.off)}));
  chrome();
 }
