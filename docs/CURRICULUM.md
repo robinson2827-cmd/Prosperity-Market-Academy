@@ -1,6 +1,6 @@
 # Curriculum
 
-Four courses. Each has 3 modules (a read and a 3-question quiz), 1 interactive lab and 2 chart exercises on real data. Total: 12 modules, 36 quiz questions, 4 labs and 8 chart exercises.
+Four courses. Each has 3 modules (a read and a 3-question quiz), 1 interactive lab and 2 or 3 chart exercises. Total: 12 modules, 36 quiz questions, 4 labs and 9 chart exercises.
 
 ## Course 1 · Foundations: How markets work
 
@@ -15,6 +15,7 @@ Four courses. Each has 3 modules (a read and a 3-question quiz), 1 interactive l
 - **Lab: Supply and demand.** Shift the demand and supply curves, or use the presets (drought, viral product, new technology). *Goal: price above $9 with 50 or more units traded.*
 - **Chart 1: Spot the trend.** Three Apple windows (Q3 2015, summer 2016, Q4 2016): call uptrend, downtrend or sideways. *Goal: 2 of 3 correct.*
 - **Chart 2: Volume tells the story.** Apple, Jan to Mar 2016: click the biggest volume spike, the session after earnings.
+- **Chart 3: Label the chart.** Rebuilt from the original educator worksheet (Genially). An illustrative chart with an uptrend, a downtrend and a new uptrend has 6 numbered blanks; tap or drag words from a colour-coded bank (Higher High, Higher Low, Lower High, Lower Low, Downtrend, Uptrend). Correct labels lock in, wrong ones return to the bank. *Goal: all 6 correct.*
 
 ## Course 2 · Macro: Money, rates and inflation
 
@@ -67,4 +68,4 @@ Four courses. Each has 3 modules (a read and a 3-question quiz), 1 interactive l
 | Finish a lab | 150 |
 | Finish a chart exercise | 100 |
 | Daily challenge, correct | 25 |
-| **Maximum from courses** | **3,200** (12 × 150 + 4 × 150 + 8 × 100), exactly the "Market fluent" threshold |
+| **Maximum from courses** | **3,300** (12 × 150 + 4 × 150 + 9 × 100) |

@@ -7,6 +7,7 @@ Where Ticker Academy goes from the clickable prototype in this repo. Phases are 
 - [x] Four courses, 12 modules and 36 quiz questions with explanations
 - [x] Four interactive labs: supply and demand, compounding, analyst desk, portfolio simulator
 - [x] Eight chart exercises on real Apple and S&P 500 data
+- [x] "Label the chart" trend-structure worksheet, rebuilt from the original Genially course
 - [x] XP, five levels, streaks, ten badges, daily challenge
 - [x] Pilot cohort leaderboard and completion view (sample data)
 - [x] Light and dark themes, reduced motion, keyboard and touch support

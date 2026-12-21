@@ -16,7 +16,7 @@ The model is a habit-forming learning app in the spirit of Duolingo or Khan Acad
 
 ## Learning design
 
-Every course follows the same shape: **3 modules, then 1 interactive lab, then 2 chart exercises on real data.**
+Every course follows the same shape: **3 modules, then 1 interactive lab, then chart exercises** (2 on real data per course, plus the "Label the chart" worksheet in Course 1).
 
 | Step | Format | Reward |
 | --- | --- | --- |
