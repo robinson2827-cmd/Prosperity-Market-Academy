@@ -89,7 +89,7 @@ Courses 2 and 3 and the bonus course are fully described in the catalog and mark
 | Phase | Scope | Status |
 | --- | --- | --- |
 | 1 Academy foundation | Audit; curriculum architecture; course and module navigation; dashboard; progress tracking; reusable module template; dictionary | **Done** |
-| 2 Course 1 completion | Fill modules 1 to 12 lesson by lesson; candlestick builder; inflation and growth simulators; account explorer; capstone plan builder; first animated videos | **In progress** (round 1 done) |
+| 2 Course 1 completion | Fill modules 1 to 12 lesson by lesson; candlestick builder; inflation and growth simulators; account explorer; capstone plan builder; first animated videos | **In progress** (rounds 1 and 2 done) |
 | 3 Course 2 | ORB course and the chart-replay simulator (one candle at a time, no future candles) | Later |
 | 4 Course 3 | Supply and demand, multi-timeframe charts, volume profile | Later |
 | 5 Bonus and simulators | Investing and trading simulators, prop-firm rule calculator, readiness plans | Later |
@@ -104,13 +104,19 @@ Courses 2 and 3 and the bonus course are fully described in the catalog and mark
 - Each module's plan now marks which blueprint lessons and activities are covered, so the remaining work is visible in the app.
 - Dictionary grows to 113 terms.
 
+### Phase 2, round 2 (done)
+
+- Module 3 (Explore the different financial markets): 4 lessons covering all 12 instrument types, from stocks, bonds and cash to funds, REITs, commodities, forex, crypto, futures and options. Activities: Market comparison dashboard (sortable, swings shown with filled dots rather than colour), Sort by risk (arrow buttons, keyboard friendly), and Choose for the goal.
+- Module 4 (Investment and retirement accounts): 3 lessons covering accounts versus investments, custodial accounts, IRAs, HSAs, 401(k) and 403(b) plans, matching, vesting, rollovers and pensions. Activities: Match the account, Employer match calculator, Traditional or Roth?, and Read a retirement statement (a clearly fictional sample).
+- Contribution limits are not quoted, because they change each year; lessons point to the IRS for current figures.
+- Dictionary grows to 125 terms.
+
 ### Next rounds for Phase 2, in order
 
-1. Modules 3 and 4: instrument comparison and the retirement-account explorer, with employer-match calculator.
-2. Module 2 remaining lessons (bull and bear markets, participants, market cap and liquidity) and Module 5 remaining lessons (tickers, ETFs, expense ratios, fund overlap).
-3. Modules 6, 8, 9, 10 and 11 remaining lessons and activities.
-4. Module 12: capstone plan builder with a downloadable workbook.
-5. Animated videos: scripted and produced per module. None are shown until they exist.
+1. Module 2 remaining lessons (bull and bear markets, participants, market cap and liquidity) and Module 5 remaining lessons (tickers, ETFs, expense ratios, fund overlap).
+2. Modules 6, 8, 9, 10 and 11 remaining lessons and activities.
+3. Module 12: capstone plan builder with a downloadable workbook.
+4. Animated videos: scripted and produced per module. None are shown until they exist.
 
 ## 4. Guardrails kept in every phase
 
