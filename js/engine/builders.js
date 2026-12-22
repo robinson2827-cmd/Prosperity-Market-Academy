@@ -216,3 +216,113 @@ statement(el,done){
   {q:'4. Which statement is correct?',o:['The S&P 500 index fund is the account','The retirement plan is the account; the index fund is an investment inside it','The cash fund is the employer\u2019s money','The statement shows guaranteed returns'],a:1,why:'The plan is the container; the funds are what is inside it.'}],done,'Statement read. Three habits: check for uninvested cash, know your vesting, and look at the fees.');
 }
 });
+
+/* ---------- round 3: Course 1 modules 2 and 5 ---------- */
+Object.assign(LABS,{
+participants(el,done){
+ const R=['Buys and sells for themselves, often in small amounts','Manages a huge pool of other people\u2019s money','Always offers to buy and sell, and earns the spread','Carries your orders to the market and holds your account','Sells new shares to raise money for the business','Writes and enforces rules so markets stay fair'];
+ const P=[['Retail investor',0],['Pension fund',1],['Market maker',2],['Broker',3],['Company holding an IPO',4],['Regulator, such as the SEC',5]];
+ const opts=k=>{const o=[k,(k+1)%6,(k+3)%6,(k+4)%6].sort((a,b)=>(a*7+k)%5-(b*7+k)%5);return{o:o.map(x=>R[x]),a:o.indexOf(k)}};
+ picks(el,P.map(([w,k])=>{const x=opts(k);return{who:w,q:'What role does it play?',o:x.o,a:x.a,why:R[k]+'.'}}),done,'All six matched. A single trade can involve a retail investor, a broker, a market maker and an institution, all under rules set by a regulator.');
+},
+marketplace(el,done){
+ const B0=[[49.95,200],[49.90,300],[49.80,400],[49.60,500]],A0=[[50.05,200],[50.10,300],[50.20,400],[50.35,500]];
+ let bids,asks,mine,sh,cash,side='buy',type='market';const T={};
+ const reset=()=>{bids=B0.map(x=>[...x,0]);asks=A0.map(x=>[...x,0]);mine=0;sh=600;cash=50000;draw();$('#mkw').textContent='Book reset.'};
+ const c2=v=>'$'+v.toFixed(2);
+ el.innerHTML=`<div class="lab"><div><div class="book"><div><small>Bids: buyers waiting</small><ol id="mkB"></ol></div><div><small>Asks: sellers waiting</small><ol id="mkA"></ol></div></div>
+  <p class="note" id="mkS"></p><p class="why" id="mkw" aria-live="polite"></p></div>
+  <div class="ctl"><div><div class="seg" role="group" aria-label="Side"><button data-side="buy">Buy</button><button data-side="sell">Sell</button></div><div class="seg" role="group" aria-label="Order type"><button data-type="market">Market</button><button data-type="limit">Limit</button></div></div>
+  <label for="mkq">Shares<input id="mkq" type="number" min="1" step="100" value="100" class="num"></label><label for="mkp" id="mkpl">Limit price ($)<input id="mkp" type="number" min="1" step="0.05" value="49.85" class="num"></label>
+  <div class="presets"><button id="mkgo">Place order</button><button id="mkr">Reset book</button></div>
+  <ul class="checks"><li id="mt0">Buy shares right away with a market order</li><li id="mt1">Place a limit buy that waits in the book</li><li id="mt2">Sell 500 or more shares at market and see the average price</li></ul></div></div>
+  <p class="note">A made-up company and a made-up book, for practice only. Real order books change many times a second.</p>`;
+ function draw(){const row=(x,cls)=>`<li class="${x[2]?'me':''}"><b>${c2(x[0])}</b> \u00d7 ${x[1]}${x[2]?' <small>(your order)</small>':''}</li>`;
+  $('#mkB').innerHTML=bids.map(x=>row(x)).join('')||'<li>No buyers left</li>';$('#mkA').innerHTML=asks.map(x=>row(x)).join('')||'<li>No sellers left</li>';
+  $('#mkS').textContent=`You hold ${sh} shares and ${money(cash)} of practice cash.${bids[0]&&asks[0]?` Spread: ${c2(asks[0][0]-bids[0][0])}.`:''}`;
+  $$('[data-side]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.side===side));$$('[data-type]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.type===type));$('#mkpl').hidden=type!=='limit'}
+ /* your own resting orders are skipped: a trader cannot trade with themselves */
+ const fill=(book,q,lim,buy)=>{let got=0,cost=0,k=0;while(q>0&&k<book.length){const x=book[k];if(x[2]){k++;continue}if(lim!=null&&(buy?x[0]>lim:x[0]<lim))break;const t=Math.min(q,x[1]);got+=t;cost+=t*x[0];q-=t;x[1]-=t;if(!x[1])book.splice(k,1)}return{got,cost,left:q}};
+ el.querySelector('.ctl').addEventListener('click',e=>{const b=e.target.closest('[data-side],[data-type]');if(!b)return;if(b.dataset.side)side=b.dataset.side;if(b.dataset.type)type=b.dataset.type;draw()});
+ $('#mkr').onclick=reset;
+ $('#mkgo').onclick=()=>{const q=Math.floor(+$('#mkq').value),p=Math.round(+$('#mkp').value*100)/100,w=$('#mkw');
+  if(!(q>0)){w.textContent='Enter a number of shares.';return}if(type==='limit'&&!(p>0)){w.textContent='Enter a limit price.';return}
+  if(side==='sell'&&q>sh){w.textContent=`You only hold ${sh} shares. Selling shares you do not own (short selling) is covered later, in Course 2.`;return}
+  const bestB=bids.find(x=>!x[2])?.[0],bestA=asks.find(x=>!x[2])?.[0],lim=type==='limit'?p:null;
+  if(side==='buy'&&(lim??(bestA||0)*1.02)*q>cash+1e-9){w.textContent=`Not enough practice cash for that order. You have ${money(cash)}.`;return}
+  const r=fill(side==='buy'?asks:bids,q,lim,side==='buy');
+  if(side==='buy'){sh+=r.got;cash-=r.cost}else{sh-=r.got;cash+=r.cost}
+  let msg='';if(r.got){const avg=r.cost/r.got;msg=`${side==='buy'?'Bought':'Sold'} ${r.got} shares at an average of ${c2(avg)}.`;
+   if(type==='market'&&side==='buy'){T[0]=1;msg+=` A market order takes the best ask, ${c2(bestA)}, so you paid the spread.`}
+   if(type==='market'&&side==='sell'&&r.got>=500&&avg<bestB-1e-9){T[2]=1;msg+=` The best bid was ${c2(bestB)}, but your order was bigger than the buyers waiting there, so it filled at lower and lower prices. That gap is called slippage, and it is worse in quiet, illiquid stocks.`}
+   else if(type==='market'&&side==='sell')msg+=r.got<500?' Try a bigger market sell, 500 shares or more, to see what happens.':''}
+  if(r.left){if(type==='limit'){const bk=side==='buy'?bids:asks;bk.push([p,r.left,1]);bk.sort((a,b)=>side==='buy'?b[0]-a[0]:a[0]-b[0]);mine++;
+    msg+=` ${r.left} shares now wait in the book at ${c2(p)}. A limit order controls the price, but it only fills if someone ${side==='buy'?'sells':'buys'} at that price or better.`;if(side==='buy'&&r.got===0)T[1]=1}
+   else msg+=` ${r.left} shares could not fill: the book ran out.`}
+  if(side==='buy'&&type==='limit'&&r.got&&!r.left)msg+=` Your limit was at or above the best ask, so it filled straight away, just like a market order.`;
+  w.textContent=msg.trim();[0,1,2].forEach(k=>{if(T[k])$('#mt'+k).className='y'});draw();if(T[0]&&T[1]&&T[2])done()};
+ reset();$('#mkw').textContent='Choose Buy or Sell, Market or Limit, then place an order.';
+},
+quote(el,done){
+ el.innerHTML=`<article class="stmt qt" aria-label="Sample stock quote page"><header><b>Example Outfitters, Inc.</b><span>EXO \u00b7 New York Stock Exchange \u00b7 Consumer discretionary</span></header>
+  <div class="qp"><b>$48.20</b><span>\u25BC \u2212$0.65 (\u22121.33%) today</span></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Measure</th><th>Value</th></tr></thead><tbody>
+  <tr><td>Day\u2019s range</td><td>$47.90 to $49.10</td></tr><tr><td>52-week range</td><td>$38.15 to $55.40</td></tr><tr><td>Market cap</td><td>$12.4 billion</td></tr><tr><td>P/E ratio</td><td>18.6</td></tr>
+  <tr><td>Dividend (yearly)</td><td>$1.44 (yield 3.0%)</td></tr><tr><td>Volume today</td><td>6.8 million shares</td></tr><tr><td>Average volume</td><td>2.1 million shares</td></tr></tbody></table></div></article>
+  <p class="note">A made-up company and made-up numbers, for practice only.</p><div id="qtq"></div>`;
+ picks($('#qtq'),[
+  {q:'1. What is the ticker symbol?',o:['Example Outfitters','EXO','New York Stock Exchange','$48.20'],a:1,why:'EXO is the short code used to trade it.'},
+  {q:'2. What did the share price do today?',o:['Rose $0.65','Fell $0.65','Stayed the same','Fell 48.20%'],a:1,why:'The down arrow and minus sign show a fall of $0.65, or 1.33%.',hint:'Look at the sign and the arrow next to the price.'},
+  {q:'3. By market cap, how would most investors size this company?',o:['Small-cap','Large-cap','No way to tell','Mid-cap'],a:1,why:'$12.4 billion is over the common $10 billion line for large-cap.'},
+  {q:'4. How does today\u2019s volume compare with normal?',o:['About three times the average, so something may have happened','Lower than normal','Exactly normal','Volume is not shown'],a:0,why:'6.8 million is roughly 3.2 times the 2.1 million average. Look for news before reacting.'},
+  {q:'5. What does the 3.0% dividend yield mean?',o:['The yearly dividend is about 3% of the share price','The price will rise 3% this year','The company keeps 3% of profits','You pay a 3% fee'],a:0,why:'$1.44 \u00f7 $48.20 \u2248 3.0%. It is not a promise of future dividends.'}],done,'Quote page read. Ticker, price change, size, volume and dividend: five things worth checking on any investment.');
+},
+fees(el,done){
+ el.innerHTML=`<div class="lab"><div><svg class="ch2" id="fe" role="img" aria-label="Value of the investment in each fund over time"></svg><div class="big"><div><small>Low-fee fund</small><b id="feA"></b></div><div><small>High-fee fund</small><b id="feB"></b></div><div><small>Cost of the higher fee</small><b id="feD"></b></div></div><p class="note" id="feN"></p></div>
+  <div class="ctl">${slider('fa','Amount invested',1000,100000,1000,5000)}${slider('fy','Years',1,40,1,10)}${slider('f1','Low fee (expense ratio)',0,2,.05,.05)}${slider('f2','High fee (expense ratio)',0,2,.05,1)}<ul class="checks"><li id="fk">$10,000 for 30 years at 0.05% and 1%</li></ul></div></div><p class="note">Illustrative: 6% growth a year before fees. Real returns vary and can be negative; fees are charged whatever happens.</p>`;
+ const svg=$('#fe'),ins=['fa','fy','f1','f2'].map(i=>$('#'+i));
+ const draw=user=>{if(!svg.isConnected)return;const[a,n,x,y]=ins.map(i=>+i.value),gA=1.06*(1-x/100),gB=1.06*(1-y/100);
+  $('#fav').textContent=money(a);$('#fyv').textContent=n;$('#f1v').textContent=x.toFixed(2)+'%';$('#f2v').textContent=y.toFixed(2)+'%';
+  const A=[],B=[];for(let k=0;k<=n;k++){A.push([k,a*gA**k]);B.push([k,a*gB**k])}const t=axis(Math.max(A[n][1],B[n][1])*1.05),xt=[];for(let k=0;k<=n;k+=n>20?10:n>8?5:1)xt.push(k);
+  plot(svg,{x:[0,n],y:[0,t.top],xt,yt:t.t,fx:v=>v,fy:kfmt,xl:'Years',yl:'Value',lines:[{p:B,c:'red',label:'High fee',dy:18},{p:A,c:'ink',label:'Low fee'}]});
+  $('#feA').textContent=money(A[n][1]);$('#feB').textContent=money(B[n][1]);$('#feD').textContent=money(Math.abs(A[n][1]-B[n][1]));
+  $('#feN').textContent=`First-year fee: ${money(a*1.06*x/100)} in the low-fee fund, ${money(a*1.06*y/100)} in the high-fee fund.`;
+  const ok=a===10000&&n===30&&Math.abs(x-.05)<1e-9&&Math.abs(y-1)<1e-9;$('#fk').className=ok?'y':'';
+  if(ok){$('#feN').textContent+=` Over 30 years the 1% fee costs ${money(A[n][1]-B[n][1])}: about ${Math.round((1-B[n][1]/A[n][1])*100)}% of what you would otherwise have.`;if(user)done()}};
+ ins.forEach(i=>i.oninput=()=>draw(true));new ResizeObserver(()=>draw(false)).observe(svg);
+},
+overlap(el,done){
+ const F=[['Fund A: Big Company Index',[['Orbit Software',7],['Helio Chips',6],['Cloudline',5],['Northstar Bank',3],['Greenleaf Foods',3],['Atlas Energy',2],['Brightwave Health',2],['Summit Retail',2]]],
+  ['Fund B: Tech Leaders',[['Orbit Software',18],['Helio Chips',15],['Cloudline',12],['Pixel Forge',8],['Datapath',7],['Quanta Devices',6],['Streamly',5],['Netgrid',4]]],
+  ['Fund C: International Developed',[['Kestrel Motors (Japan)',3],['Alpenbank (Switzerland)',2],['Maple Rail (Canada)',2],['Nordic Pharma (Denmark)',2],['Thames Energy (UK)',2],['Rhine Chemicals (Germany)',2],['Coral Telecom (Australia)',1.5],['Seine Luxury (France)',1.5]]]];
+ const shared=new Set(F[0][1].map(x=>x[0]).filter(n=>F[1][1].some(y=>y[0]===n)));
+ el.innerHTML=`<div class="funds">${F.map(f=>`<div><b>${f[0]}</b><small>Top 8 holdings, % of fund</small><ol>${f[1].map(h=>`<li>${shared.has(h[0])?'\u2605 ':''}${h[0]} <span>${h[1]}%</span></li>`).join('')}</ol></div>`).join('')}</div>
+  <p class="note">\u2605 = held in the top 8 of both Fund A and Fund B. Made-up funds and companies.</p><div id="ovq"></div>`;
+ picks($('#ovq'),[
+  {q:'1. Which two funds overlap the most?',o:['A and C','B and C','A and B','None of them overlap'],a:2,why:'Fund A and Fund B share three of their biggest holdings.'},
+  {q:'2. How much of Fund B is in the three starred companies?',o:['18%','45%','100%','7%'],a:1,why:'18% + 15% + 12% = 45% of Fund B is in companies Fund A already holds.',hint:'Add up Fund B\u2019s percentages for the starred companies.'},
+  {q:'3. You already own Fund A. Which second fund adds the most diversification?',o:['Fund B','Fund C','Another copy of Fund A','None: one fund is always enough'],a:1,why:'Fund C holds different companies in different countries, so it does not repeat what Fund A owns.'}],done,'Overlap spotted. Two funds with different names can still be a bet on the same handful of companies.');
+},
+'mini-index'(el,done){
+ const Co=[['Orbit Software',400],['Northstar Bank',250],['Greenleaf Foods',200],['Atlas Energy',100],['Summit Retail',50]],tot=Co.reduce((a,c)=>a+c[1],0);
+ el.innerHTML=`<div class="lab"><div><div class="scroll"><table class="stack"><thead><tr><th>Company</th><th>Market cap</th><th>Your weight</th></tr></thead><tbody>${Co.map((c,i)=>`<tr><td>${c[0]}</td><td>$${c[1]} billion</td><td id="miw${i}"></td></tr>`).join('')}</tbody></table></div>
+  <div class="big"><div><small>Total weight</small><b id="miT"></b></div><div><small>All five companies</small><b>$${tot.toLocaleString('en-US')} billion</b></div></div><p class="note">Market-cap weight = a company\u2019s market cap \u00f7 the total of all five.</p><p class="why" id="miW" aria-live="polite"></p></div>
+  <div class="ctl">${Co.map((c,i)=>slider('mi'+i,c[0],0,60,1,20)).join('')}<ul class="checks"><li id="mik">Every weight within 1 point, total 100%</li></ul></div></div>`;
+ const ins=Co.map((_,i)=>$('#mi'+i));
+ const draw=user=>{const w=ins.map(x=>+x.value),s=w.reduce((a,b)=>a+b,0);w.forEach((v,i)=>{$('#mi'+i+'v').textContent=v+'%';$('#miw'+i).textContent=v+'%'});$('#miT').textContent=s+'%';
+  const ok=Math.abs(s-100)<=1&&w.every((v,i)=>Math.abs(v-Co[i][1]/tot*100)<=1);$('#mik').className=ok?'y':'';
+  $('#miW').textContent=ok?`Cap-weighted. If ${Co[0][0]} fell 20%, your fund would fall about ${(w[0]*.2).toFixed(0)}%; in an equal-weight fund, where each company is 20%, it would fall 4%. The biggest companies move cap-weighted indexes the most.`:s!==100?`Your weights add up to ${s}%. A fund\u2019s weights must total 100%.`:'Totals 100%, but some weights do not match market cap yet.';
+  if(ok&&user)done()};
+ ins.forEach(x=>x.oninput=()=>draw(true));draw(false);
+}
+});
+Object.assign(EX,{
+'inv2-bb'(el,done){
+ const S=MD.spx,[i0,i1]=span(S.d,'2007-01-03','2013-06-28'),at=d=>S.d.findIndex(x=>x>=d);
+ const W=[['A','2007-10-09','2009-03-09'],['B','2009-03-09','2011-04-29'],['C','2011-04-29','2012-05-31'],['D','2012-06-01','2013-06-28']].map(([n,a,b])=>{const i=at(a),j=at(b),ch=S.c[j]/S.c[i]-1,lo=Math.min(...S.c.slice(i,j+1));return{n,i,j,ch,lo,k:ch>=.2?0:ch<=-.2?1:2}});
+ const L=['Bull market','Bear market','Sideways'];
+ el.innerHTML=`<div class="xc"></div><div id="bbq"></div>${note(SRC+' Labels use the 20% rule of thumb, measured from the start to the end of each window.')}`;
+ pchart(el.querySelector('.xc'),{label:'S&P 500 daily closes, 2007 to mid-2013, with four shaded windows A to D',d:S.d,line:S.c,name:'S&P 500',fmt:idx,i0,i1,shade:W.map(w=>[w.i,w.j,w.n]),hint:'Hover the chart, or focus it and use the arrow keys, to read the index on any day.'});
+ picks($('#bbq'),W.map(w=>({who:`Window ${w.n}.`,q:`${fd(S.d[w.i])} to ${fd(S.d[w.j])}`,o:L,a:w.k,why:`${L[w.k]}: from ${idx(S.c[w.i])} to ${idx(S.c[w.j])}, ${pct(w.ch)}.${w.n==='C'?` Inside this window the index fell to ${idx(w.lo)}, about ${pct(w.lo/S.c[w.i]-1)}: a sharp correction, just short of a bear market.`:''}`,hint:'Compare the level at the start and the end of the shaded window. Is the change bigger than 20% either way?'})),done,'All four labelled. Notice that the biggest bull market here started at the moment the news felt worst, in March 2009.');
+}
+});

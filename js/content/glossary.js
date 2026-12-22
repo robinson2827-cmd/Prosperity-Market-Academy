@@ -172,3 +172,32 @@ Object.assign(SIMPLE,{
  'inv4-iras':'Every account asks: pay tax now, or pay tax later? Traditional: no tax now, tax later. Roth: tax now, no tax later. If you think your tax rate will go up, paying now is usually better.',
  'inv4-work':'Your job may offer a retirement plan. If you save some of your pay, your employer may add extra money: that is the match. Some of that extra money only becomes yours after you have worked there a while.'
 });
+
+/* Phase 2 round 3 additions */
+GLOSSARY.push(
+ {t:'IPO',a:['initial public offering'],d:'Initial public offering: when a company sells shares to the public for the first time, to raise money.'},
+ {t:'Retail investor',a:['retail investors'],d:'An individual person investing their own money, usually in small amounts.'},
+ {t:'Institutional investor',a:['institutional investors','institutions'],d:'An organisation, such as a pension fund, insurer or mutual fund, that invests large pools of other people\u2019s money.'},
+ {t:'Market maker',a:['market makers'],d:'A firm that constantly offers to buy and sell, so trades can happen quickly. It earns the spread.'},
+ {t:'SEC',a:['Securities and Exchange Commission'],d:'The Securities and Exchange Commission: the US regulator that writes and enforces rules for investment markets.'},
+ {t:'Correction',d:'A fall of roughly 10% to 20% from a recent high. Smaller than a bear market.'},
+ {t:'Large-cap',a:['small-cap','mid-cap'],d:'A way of sizing companies by market cap. Large-cap is often over $10 billion; small-cap is often under $2 billion.'},
+ {t:'Slippage',d:'When an order fills at a worse price than expected, often because the order was bigger than the buyers or sellers waiting at the best price.'},
+ {t:'Order book',d:'The live list of buy orders (bids) and sell orders (asks) waiting at each price.'},
+ {t:'Fractional share',a:['fractional shares'],d:'A piece of one share, such as 0.2 of a share, bought with a dollar amount instead of a whole number of shares.'},
+ {t:'Dividend yield',d:'The yearly dividend divided by the share price. A $2 dividend on a $50 share is a 4% yield.'},
+ {t:'Growth company',a:['growth companies','growth stock'],d:'A company expected to grow sales and profits quickly. It usually reinvests profits instead of paying large dividends.'},
+ {t:'Value company',a:['value companies','value stock'],d:'An established company whose shares look cheap compared with what it earns.'},
+ {t:'Sector',a:['sectors'],d:'A group of companies that do similar things, such as technology, health care or energy.'},
+ {t:'Holdings',d:'The list of investments a fund owns, and how much of the fund each one makes up.'},
+ {t:'Overlap',d:'When two funds own many of the same investments, so owning both adds less diversification than it seems.'}
+);
+GLOSSARY.forEach(g=>g.id=g.id||g.t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));
+Object.assign(SIMPLE,{
+ 'inv2-why':'Markets let people with spare money help businesses that need money, and let people sell their investments to someone else. Lots of players take part: regular people, giant funds, firms that always buy and sell, brokers, companies and the referees who make the rules.',
+ 'inv2-bull':'A bull market is a long climb. A bear market is a long fall of 20% or more. Both feel like they will last forever. Neither does.',
+ 'inv2-cap':'To know how big a company is, multiply its share price by how many shares there are. A pricey share does not mean a big company. Liquidity means how easy it is to buy or sell without pushing the price around.',
+ 'inv5-tickers':'Every stock has a short nickname, like AAPL for Apple. Use it so you buy the right thing. You can even buy a slice of one share. Stocks trade on weekdays from 9:30 to 4:00 New York time.',
+ 'inv5-kinds':'Growth companies are racing to get bigger. Value companies are steady and look cheap. Some companies share profits with you as dividends. And companies are sorted into groups, like tech or health, that behave differently.',
+ 'inv5-funds':'Look inside a fund before you buy: what does it own, and how much does it charge each year? Two funds with different names can own the same companies, so you might own the same thing twice.'
+});
