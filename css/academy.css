@@ -269,3 +269,14 @@ svg.pc:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radi
 .cpbl i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--slab);color:#fff;display:grid;place-items:center;font-size:13px;flex:none}
 .cpbl.filled{border-style:solid;border-color:var(--ink)}.cpbl.ok{border-style:solid;border-color:var(--ink);background:var(--panel)}.cpbl.ok span::after{content:"  \2713"}
 .plist li.cv{list-style:"\2713  "}.plist li.cv small{font-weight:600}
+.picks{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.picks li{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 14px}.picks li.ok{border-color:var(--ink);background:var(--panel)}
+.picks li>span{display:block;margin:2px 0 8px}.picks .fb{display:block;margin-top:6px}.picks .fb:empty{display:none}
+.cmp td,.cmp th{font-size:14px;vertical-align:top}.dots{letter-spacing:1px;color:var(--ink);white-space:nowrap}
+.sortb{all:unset;cursor:pointer;font-weight:600;text-decoration:underline}.sortb:focus-visible{outline:3px solid var(--red)}
+.srk{list-style:none;padding:0;display:grid;gap:8px;max-width:560px}.srk li{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 10px}
+.srk .mv{display:flex;gap:6px}.srk .mv button{min-width:44px;min-height:44px;border-radius:8px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font-size:18px;font-weight:700}.srk .mv button:disabled{opacity:.3}
+.mbar{display:flex;height:22px;background:var(--panel);border-radius:8px;overflow:hidden;margin:12px 0}.mbar i{display:block;height:100%;transition:width .3s}.mbar i:first-child{background:var(--ink)}.mbar i:last-child{background:repeating-linear-gradient(45deg,var(--red) 0 6px,#f08a84 6px 12px)}
+.rt{display:grid;gap:16px}.rt>div{background:var(--panel);border-radius:12px;padding:12px 14px}.rt b{display:block;font:800 24px "Inter Tight",sans-serif}.rt span{font-size:14px;color:var(--mute)}
+.rtb{height:18px;background:var(--card);border-radius:8px;overflow:hidden;margin:6px 0}.rtb i{display:block;height:100%;background:var(--ink);transition:width .3s}.rt>div:last-child .rtb i{background:var(--red)}
+.stmt{border:2px solid var(--ink);border-radius:12px;padding:14px;display:grid;gap:12px;background:var(--card)}.stmt header{display:flex;flex-direction:column;gap:2px}.stmt header b{font:700 18px "Inter Tight",sans-serif}.stmt header span{font-size:14px;color:var(--mute)}

@@ -146,3 +146,29 @@ Object.assign(SIMPLE,{
  'inv7-candles':'Each candle is one day of a story. The fat part shows where the day started and ended. The thin lines show how high and how low it went. Hollow means it ended higher than it started; solid red means it ended lower.',
  'inv7-timeframes':'Zoom out, and five daily candles squash into one weekly candle. Zoom out more, and you see the whole year. Volume bars at the bottom show how busy each day was. And a sudden drop might just be a split, where one share became two smaller shares.'
 });
+
+/* Phase 2 round 2 additions */
+GLOSSARY.push(
+ {t:'Cash equivalent',a:['cash equivalents'],d:'Very safe, easy-to-reach places for money, such as savings accounts, money market funds and Treasury bills.'},
+ {t:'Treasury bill',a:['Treasury bills'],d:'A short-term loan to the US government, repaid within a year.'},
+ {t:'Money market fund',a:['money market funds'],d:'A fund that holds very short, very safe loans. Its value barely moves, and it pays a small amount of interest.'},
+ {t:'Underlying asset',a:['underlying'],d:'The thing whose price a derivative contract is based on, such as a stock, an index, oil or a currency.'},
+ {t:'Brokerage account',a:['taxable brokerage account','taxable account'],d:'An investment account with no special tax benefits. You can withdraw at any time, and you pay tax on dividends and gains.'},
+ {t:'Tax-advantaged account',a:['tax-advantaged'],d:'An account, such as an IRA, 401(k) or HSA, that gives tax benefits in return for rules on how and when you can withdraw.'},
+ {t:'Custodial account',a:['custodial accounts'],d:'An account an adult opens and manages for someone under 18. The money belongs to the young person.'},
+ {t:'Settlement fund',d:'Where cash sits inside an investment account before it is invested. Money can wait here for years if no one chooses investments.'},
+ {t:'HSA',a:['health savings account'],d:'Health savings account: a tax-advantaged account for people with certain high-deductible health plans, used for medical costs.'},
+ {t:'Pension',d:'A retirement income an employer promises to pay each month, usually based on your salary and years of work.'},
+ {t:'Rollover',d:'Moving retirement savings from an old plan into a new plan or an IRA, without cashing out.'},
+ {t:'Early withdrawal penalty',d:'An extra charge, on top of tax, for taking money out of a retirement account too early, generally before age 59\u00bd.'}
+);
+GLOSSARY.forEach(g=>g.id=g.id||g.t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));
+Object.assign(SIMPLE,{
+ 'inv3-own':'You can do three things with money. Buy a piece of a business (a stock): it can grow a lot or shrink a lot. Lend it to someone (a bond): they pay you interest and give it back later. Or park it somewhere safe (cash): steady, but slow.',
+ 'inv3-funds':'A fund is a basket with many investments inside. Buy one share and you own a tiny bit of everything in the basket. An index fund just copies a list, like the S&P 500, and charges a small fee. A REIT is a basket of buildings that pays you part of the rent.',
+ 'inv3-other':'Gold, oil and wheat are raw materials. Currencies are money from different countries. Crypto is digital money on the internet. None of them pays you anything while you wait, and their prices can jump around a lot.',
+ 'inv3-deriv':'A derivative is a deal about something else\u2019s price. Futures are promises to buy or sell later. Options are the choice to buy or sell later. A small amount of money controls a big deal, so you can win or lose fast.',
+ 'inv4-accounts':'An account is a box. Investments are what you put in the box. Putting money in the box does not invest it: you still have to choose what to buy. If you are under 18, an adult opens a special box for you.',
+ 'inv4-iras':'Every account asks: pay tax now, or pay tax later? Traditional: no tax now, tax later. Roth: tax now, no tax later. If you think your tax rate will go up, paying now is usually better.',
+ 'inv4-work':'Your job may offer a retirement plan. If you save some of your pay, your employer may add extra money: that is the match. Some of that extra money only becomes yours after you have worked there a while.'
+});

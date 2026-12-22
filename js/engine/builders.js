@@ -107,3 +107,112 @@ Object.assign(EX,{
  show();
 }
 });
+
+/* ---------- round 2: Course 1 modules 3 and 4 ---------- */
+/* picks(): cards that each ask one question with a few choices. Right answers lock; wrong ones explain and allow a retry. */
+function picks(host,items,done,end){
+ const ok={};
+ host.innerHTML=`<ul class="picks">${items.map((x,i)=>`<li id="pk${i}">${x.who?`<b>${x.who}</b> `:''}<span>${x.q}</span><div class="choice" role="group" aria-label="${(x.who||'Question '+(i+1)).replace(/"/g,'')}">${x.o.map((o,k)=>`<button class="opt" data-i="${i}" data-k="${k}">${o}</button>`).join('')}</div><small class="fb" aria-live="polite"></small></li>`).join('')}</ul><p class="why" id="pkw" hidden></p>`;
+ host.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const i=+b.dataset.i,x=items[i],li=host.querySelector('#pk'+i),fb=li.querySelector('.fb');if(ok[i])return;
+  const k=+b.dataset.k;if(k===x.a){ok[i]=1;li.classList.add('ok');li.querySelectorAll('.opt').forEach((z,j)=>{z.disabled=true;if(j===k)z.classList.add('right')});fb.textContent='\u2713 '+x.why}
+  else{b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),900);fb.textContent='Not the best fit. '+(x.hint||'Think about what this person needs most.')}
+  if(Object.keys(ok).length===items.length){const w=host.querySelector('#pkw');w.hidden=false;w.textContent=end;done()}});
+}
+const INST=[
+ ['Savings and cash equivalents','A deposit, or a very short loan to a bank or government','Interest',1,'Yes, usually the same day','No'],
+ ['Government bonds','A loan to a government','Interest (coupons)',2,'Yes','No'],
+ ['Corporate bonds','A loan to a company','Interest (coupons)',2,'Yes','No'],
+ ['Index fund','Small slices of many companies','Price growth and dividends',3,'Yes','No'],
+ ['REIT','A slice of a property company','Rent paid out, and price changes',3,'Yes','No'],
+ ['Single company stock','Part of one company','Price growth and dividends',4,'Yes, in market hours','No'],
+ ['Commodities','Raw materials, usually through a fund','Price changes only',4,'Yes, through a fund','Only with borrowing'],
+ ['Foreign exchange','One currency against another','Price changes only',4,'Yes','Yes, with leverage'],
+ ['Cryptocurrency','A digital asset on a blockchain','Price changes only',5,'Usually, all day every day; platforms can fail','Only with borrowing'],
+ ['Futures','A contract on an underlying asset','Price changes, magnified by leverage',5,'Yes, in trading sessions','Yes'],
+ ['Options','A right to buy or sell at a set price','Price changes; many expire worthless',5,'Yes, in market hours','Buyers can lose 100%; some sellers can lose more']];
+const SW=['','Very low','Low','Medium','High','Very high'];
+Object.assign(LABS,{
+compare(el,done){
+ let sk=null;
+ el.innerHTML=`<div class="scroll"><table class="stack cmp"><thead><tr><th>Instrument</th><th>What you own</th><th>How it can earn</th><th><button class="sortb" data-s="3" aria-label="Sort by typical swings">Typical swings \u2195</button></th><th>Easy to sell?</th><th>Can you lose more than you put in?</th></tr></thead><tbody id="cmpT"></tbody></table></div>
+  <p class="note">Typical swings describe how much prices usually move, from very low to very high, shown with filled dots so colour is not needed. Real results vary, and any investment can lose money.</p><h3>Match the description</h3><div id="cmpQ"></div>`;
+ const rows=()=>{const r=INST.map((x,i)=>[x,i]);if(sk)r.sort((a,b)=>sk*(a[0][3]-b[0][3])||a[1]-b[1]);$('#cmpT').innerHTML=r.map(([x])=>`<tr><td><b>${x[0]}</b></td><td>${x[1]}</td><td>${x[2]}</td><td><span class="dots" aria-label="${SW[x[3]]}">${'\u25CF'.repeat(x[3])}${'\u25CB'.repeat(5-x[3])}</span> ${SW[x[3]]}</td><td>${x[4]}</td><td>${x[5]}</td></tr>`).join('')};
+ el.querySelector('.sortb').onclick=()=>{sk=sk===1?-1:1;rows()};rows();
+ picks($('#cmpQ'),[
+  {q:'A loan to a government that pays regular interest.',o:['Single company stock','Government bonds','Futures','Cryptocurrency'],a:1,why:'Government bonds: you lend, they pay coupons.',hint:'Look for "a loan to a government" in the table.'},
+  {q:'Tiny slices of many companies, aiming to match an index at low cost.',o:['Index fund','Single company stock','REIT','Options'],a:0,why:'Index fund: a basket that copies an index.'},
+  {q:'Pays out most of its rental income to shareholders.',o:['Commodities','Savings and cash equivalents','REIT','Foreign exchange'],a:2,why:'REIT: it owns property and passes on the rent.'},
+  {q:'Earns nothing while you hold it, trades all day every day, and can swing very sharply.',o:['Corporate bonds','Cryptocurrency','Index fund','Savings and cash equivalents'],a:1,why:'Cryptocurrency: price changes are its only return, and they can be large.'},
+  {q:'A small deposit controls a large contract, so losses can be bigger than the deposit.',o:['REIT','Government bonds','Futures','Index fund'],a:2,why:'Futures: leverage magnifies every move.'},
+  {q:'Steadiest day to day and easiest to reach, but can fall behind inflation.',o:['Savings and cash equivalents','Options','Single company stock','Commodities'],a:0,why:'Cash equivalents: very low swings, low growth.'}],done,'All six matched. Notice the pattern: the more an investment can swing, the more it can grow and the more it can lose.');
+},
+'sort-risk'(el,done){
+ const C=[['Savings account',0,'Steady in dollars and easy to reach.'],['Government bond fund',1,'A basket of loans to a government: small, slower swings.'],['Broad index fund',2,'Hundreds of companies: it swings, but no single company can sink it.'],['Single company stock',3,'Everything rides on one business.'],['Cryptocurrency',4,'Price is its only return, and it can halve in weeks.'],['Options',4,'Many options expire worthless.']];
+ let ord=[3,0,5,2,4,1];
+ const draw=()=>{$('#srk').innerHTML=ord.map((c,p)=>`<li><span class="mn">${p+1}</span><b>${C[c][0]}</b><span class="mv"><button data-p="${p}" data-d="-1" aria-label="Move ${C[c][0]} up"${p?'':' disabled'}>\u2191</button><button data-p="${p}" data-d="1" aria-label="Move ${C[c][0]} down"${p<ord.length-1?'':' disabled'}>\u2193</button></span></li>`).join('')};
+ el.innerHTML=`<p class="k">Least risky at the top, most risky at the bottom.</p><ol class="srk" id="srk"></ol><div class="presets"><button id="srkc">Check my order</button></div><p class="why" id="srkw" aria-live="polite"></p>`;draw();
+ $('#srk').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;const p=+b.dataset.p,q=p+ +b.dataset.d;[ord[p],ord[q]]=[ord[q],ord[p]];draw();$('#srk').querySelectorAll('button')[q*2+(+b.dataset.d>0?1:0)]?.focus();$('#srkw').textContent=''});
+ $('#srkc').onclick=()=>{const w=$('#srkw'),bad=ord.findIndex((c,p)=>C[c][1]!==Math.min(p,4));
+  if(bad<0){w.textContent='A sensible order. '+ord.map(c=>`${C[c][0]}: ${C[c][2]}`).join(' ')+' Crypto and options are both very high risk, so either can come last.';done()}
+  else w.textContent=`Not yet. Look again at position ${bad+1}: is ${C[ord[bad]][0].toLowerCase()} really ${bad<3?'that safe':'that risky'} compared with the cards around it?`};
+},
+goals3(el,done){
+ picks(el,[
+  {who:'Ana, 19.',q:'Building a $2,000 emergency fund she might need any week.',o:['Single company stock','Savings account','Cryptocurrency','Futures'],a:1,why:'Money needed at short notice belongs somewhere steady and easy to reach.',hint:'She may need it any week. What will not drop right before she needs it?'},
+  {who:'Ben, 25.',q:'Saving for retirement in 40 years. Wants low costs and lots of diversification.',o:['Options','Gold','Broad index fund','One company\u2019s stock'],a:2,why:'A low-cost index fund spreads money across many companies, and 40 years gives time to ride out falls.'},
+  {who:'Chloe, 58.',q:'Retiring in 5 years. Wants steadier value and regular interest.',o:['Government bond fund','Cryptocurrency','Futures','Single company stock'],a:0,why:'Bonds usually swing less than stocks and pay interest.',hint:'She has only 5 years and wants interest. Which one is a loan that pays coupons?'},
+  {who:'Dev, 30.',q:'Wants some exposure to property and rental income without buying a building.',o:['Foreign exchange','REIT','Savings account','Options'],a:1,why:'A REIT owns property and pays out most of its rent.'}],done,'Four good fits. The same investment can be right for one goal and wrong for another: time horizon and purpose come first.');
+},
+'acct-match'(el,done){
+ picks(el,[
+  {who:'Maya, 16.',q:'Wants to invest her birthday money, with her mom\u2019s help.',o:['401(k)','Custodial account','HSA','Futures account'],a:1,why:'A custodial account lets an adult manage investments for a minor.',hint:'She is under 18. Who has to open the account?'},
+  {who:'Jordan, 28.',q:'Works at a company that offers a retirement plan with an employer match.',o:['Checking account','HSA','401(k) at work','Custodial account'],a:2,why:'The workplace 401(k) comes with free matching money.'},
+  {who:'Priya, 24.',q:'Part-time job, low tax rate now, expects to earn much more later. Wants her own retirement account.',o:['Roth IRA','Traditional IRA','Custodial account','Taxable brokerage account'],a:0,why:'Paying tax now at a low rate and withdrawing tax-free later tends to suit someone who expects higher income.',hint:'Her tax rate is low now and will be higher later. When would she rather pay the tax?'},
+  {who:'Luis, 33.',q:'Has a high-deductible health plan and wants to save for medical costs with tax benefits.',o:['HSA','401(k)','Custodial account','Roth IRA'],a:0,why:'An HSA is built for exactly this.'},
+  {who:'Tasha, 35.',q:'Already saves enough for retirement. Wants to invest for a house deposit in 6 years and be able to withdraw any time.',o:['Traditional IRA','HSA','Taxable brokerage account','401(k)'],a:2,why:'A taxable account has no withdrawal rules, which suits a non-retirement goal.',hint:'Retirement accounts have withdrawal rules. Which account has none?'}],done,'All five matched. The right account depends on age, job, health plan, tax rate and when the money is needed.');
+},
+'match-calc'(el,done){
+ const F={a:{n:'50% of what you put in, up to 6% of pay',full:6,m:p=>.5*Math.min(p,6)},b:{n:'100% up to 3% of pay, then 50% of the next 2%',full:5,m:p=>Math.min(p,3)+.5*Math.max(0,Math.min(p,5)-3)}};
+ let f='a';const seen={};
+ el.innerHTML=`<div class="lab"><div><div class="seg" role="group" aria-label="Match formula"><button data-f="a" aria-pressed="true">Formula A</button><button data-f="b" aria-pressed="false">Formula B</button></div><p id="mcF" class="k"></p>
+  <div class="big"><div><small>You put in each year</small><b id="mcY"></b></div><div><small>Employer adds</small><b id="mcE"></b></div><div><small>Match left unclaimed</small><b id="mcU"></b></div><div><small>After 30 years at 6%</small><b id="mcG"></b></div></div>
+  <div class="mbar" aria-hidden="true"><i id="mcb1"></i><i id="mcb2"></i></div><p class="note" id="mcN"></p></div>
+  <div class="ctl">${slider('ms','Salary',20000,120000,1000,40000)}${slider('mp','Your contribution',0,15,1,2)}<ul class="checks"><li id="mk0">Formula A: full match at the lowest rate</li><li id="mk1">Formula B: full match at the lowest rate</li></ul></div></div><p class="note">Illustrative: real plans vary, contributions have yearly limits, and growth is never guaranteed.</p>`;
+ const ins=[$('#ms'),$('#mp')];
+ const draw=user=>{const s=+ins[0].value,p=+ins[1].value,x=F[f],e=s*x.m(p)/100,y=s*p/100,full=s*x.m(15)/100,fv=v=>v*((1.06**30-1)/.06);
+  $('#msv').textContent=money(s);$('#mpv').textContent=p+'%';$('#mcF').textContent=x.n;$$('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));
+  $('#mcY').textContent=money(y);$('#mcE').textContent=money(e);$('#mcU').textContent=money(full-e);$('#mcG').textContent=kfmt(fv(y+e));
+  const tot=Math.max(1,y+full);$('#mcb1').style.width=y/tot*100+'%';$('#mcb2').style.width=e/tot*100+'%';
+  $('#mcN').textContent=full-e>0?`Raise your rate to ${x.full}% to collect the full ${money(full)} match. Unclaimed match is part of your pay you never receive.`:p>x.full?`Full match collected. Anything above ${x.full}% is your own extra saving, which still helps, but earns no more match.`:`Full match collected at ${x.full}%.`;
+  if(user&&p===x.full){seen[f]=1;$('#mk'+(f==='a'?0:1)).className='y'}if(user&&seen.a&&seen.b)done()};
+ ins.forEach(i=>i.oninput=()=>draw(true));
+ el.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){f=b.dataset.f;draw(true)}});draw(false);
+},
+'roth-trad'(el,done){
+ const G=1.06**30;const seen={};
+ el.innerHTML=`<div class="lab"><div><div class="rt"><div><small>Traditional</small><div class="rtb"><i id="rtT"></i></div><b id="rtTv"></b><span id="rtTs"></span></div><div><small>Roth</small><div class="rtb"><i id="rtR"></i></div><b id="rtRv"></b><span id="rtRs"></span></div></div><p class="why" id="rtW" aria-live="polite"></p></div>
+  <div class="ctl">${slider('rn','Your tax rate today',0,40,1,12)}${slider('rl','Your tax rate in retirement',0,40,1,22)}<ul class="checks"><li id="rk0">A setting where Roth is ahead</li><li id="rk1">A setting where traditional is ahead</li></ul></div></div>
+  <p class="note">Simplified: ignores contribution limits, state taxes and the rules on deductions. It shows the core idea only.</p>`;
+ const ins=[$('#rn'),$('#rl')];
+ const draw=user=>{const n=+ins[0].value/100,l=+ins[1].value/100,T=1000*G*(1-l),R=1000*(1-n)*G,mx=1000*G;
+  $('#rnv').textContent=Math.round(n*100)+'%';$('#rlv').textContent=Math.round(l*100)+'%';
+  $('#rtT').style.width=T/mx*100+'%';$('#rtR').style.width=R/mx*100+'%';$('#rtTv').textContent=money(T)+' to spend';$('#rtRv').textContent=money(R)+' to spend';
+  $('#rtTs').textContent=`$1,000 goes in untaxed, grows to ${money(mx)}, then ${Math.round(l*100)}% tax is paid on the way out.`;
+  $('#rtRs').textContent=`${Math.round(n*100)}% tax is paid first, so ${money(1000*(1-n))} goes in and grows tax-free.`;
+  $('#rtW').textContent=Math.abs(R-T)<.5?'Equal tax rates give exactly the same result. The only question is when you pay.':R>T?`Roth is ahead by ${money(R-T)}: paying ${Math.round(n*100)}% now beats paying ${Math.round(l*100)}% later.`:`Traditional is ahead by ${money(T-R)}: paying ${Math.round(l*100)}% later beats paying ${Math.round(n*100)}% now.`;
+  if(user){if(R-T>=.5){seen.r=1;$('#rk0').className='y'}if(T-R>=.5){seen.t=1;$('#rk1').className='y'}if(seen.r&&seen.t)done()}};
+ ins.forEach(i=>i.oninput=()=>draw(true));draw(false);
+},
+statement(el,done){
+ el.innerHTML=`<article class="stmt" aria-label="Sample retirement statement"><header><b>Sample Retirement Plan</b><span>Quarterly statement \u00b7 October 1 to December 31</span><span>Prepared for: Alex (fictional worker)</span></header>
+  <div class="scroll"><table class="stack"><thead><tr><th>Account summary</th><th>Amount</th></tr></thead><tbody><tr><td>Beginning balance</td><td>$18,400</td></tr><tr><td>Your contributions</td><td>$1,500</td></tr><tr><td>Employer contributions</td><td>$750</td></tr><tr><td>Investment gain or loss</td><td>+$520</td></tr><tr><td><b>Ending balance</b></td><td><b>$21,170</b></td></tr></tbody></table></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Your investments</th><th>Value</th><th>Share</th><th>Yearly fee</th></tr></thead><tbody><tr><td>Target-date 2060 fund</td><td>$9,870</td><td>47%</td><td>0.12%</td></tr><tr><td>S&amp;P 500 index fund</td><td>$7,100</td><td>34%</td><td>0.04%</td></tr><tr><td>Cash settlement fund (not invested)</td><td>$4,200</td><td>20%</td><td>none</td></tr></tbody></table></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Vesting</th><th>Balance</th><th>Vested</th></tr></thead><tbody><tr><td>Your money</td><td>$15,170</td><td>100%</td></tr><tr><td>Employer money</td><td>$6,000</td><td>60%</td></tr></tbody></table></div></article>
+  <p class="note">A made-up statement for practice. It does not belong to any real plan or person.</p><div id="stq"></div>`;
+ picks($('#stq'),[
+  {q:'1. How much money is sitting uninvested?',o:['$21,170','$4,200','$750','$0'],a:1,why:'$4,200 is in the cash settlement fund. Alex should choose investments for it.',hint:'Look in the investments table for money marked "not invested".'},
+  {q:'2. If Alex left this job today, how much of the $6,000 employer money would Alex keep?',o:['$6,000','$0','$3,600','$2,400'],a:2,why:'60% vested: 0.6 \u00d7 $6,000 = $3,600.',hint:'Multiply the employer balance by the vested percentage.'},
+  {q:'3. What added the most to the balance this quarter?',o:['Alex\u2019s own contributions','Employer contributions','Investment gains','Fees'],a:0,why:'$1,500 from Alex, compared with $750 from the employer and $520 of gains. Early on, saving matters more than returns.'},
+  {q:'4. Which statement is correct?',o:['The S&P 500 index fund is the account','The retirement plan is the account; the index fund is an investment inside it','The cash fund is the employer\u2019s money','The statement shows guaranteed returns'],a:1,why:'The plan is the container; the funds are what is inside it.'}],done,'Statement read. Three habits: check for uninvested cash, know your vesting, and look at the fees.');
+}
+});
