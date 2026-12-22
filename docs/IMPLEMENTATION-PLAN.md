@@ -89,19 +89,28 @@ Courses 2 and 3 and the bonus course are fully described in the catalog and mark
 | Phase | Scope | Status |
 | --- | --- | --- |
 | 1 Academy foundation | Audit; curriculum architecture; course and module navigation; dashboard; progress tracking; reusable module template; dictionary | **Done** |
-| 2 Course 1 completion | Fill modules 1 to 12 lesson by lesson; candlestick builder; inflation and growth simulators; account explorer; capstone plan builder; first animated videos | Next |
+| 2 Course 1 completion | Fill modules 1 to 12 lesson by lesson; candlestick builder; inflation and growth simulators; account explorer; capstone plan builder; first animated videos | **In progress** (round 1 done) |
 | 3 Course 2 | ORB course and the chart-replay simulator (one candle at a time, no future candles) | Later |
 | 4 Course 3 | Supply and demand, multi-timeframe charts, volume profile | Later |
 | 5 Bonus and simulators | Investing and trading simulators, prop-firm rule calculator, readiness plans | Later |
 | 6 Polish | Accessibility review, performance, teacher tools, certificates | Later |
 
-### Next steps for Phase 2, in order
+### Phase 2, round 1 (done)
 
-1. Hollow and filled candle bodies in `pchart()` and the worksheet, so bullish and bearish never depend on colour alone.
-2. Course 1 Module 7 (Reading financial charts): candlestick-parts drag and drop with keyboard alternative, build-a-candle from OHLC values.
-3. Course 1 Module 1: remaining lessons (income versus wealth, assets and liabilities, emergency savings) and the inflation simulator.
-4. Course 1 Modules 3 and 4: instrument comparison and the retirement-account explorer.
-5. Course 1 Module 12: capstone plan builder with downloadable workbook.
+- Candles no longer rely on colour: bullish bodies are hollow with a dark outline, bearish bodies are solid red, in every chart and in the Label the chart worksheet.
+- Keyboard control for every chart exercise: arrow keys move a cursor (Shift for bigger steps), Up and Down set a price where one is asked for, Enter chooses. The reading is announced to screen readers.
+- Module 1 is complete for lessons: new lessons on income, wealth, assets and liabilities; saving, investing and emergency funds; and time, risk and why nothing is guaranteed. New activities: Sort assets and liabilities, and the Inflation simulator.
+- Module 7 is complete for lessons: new lessons on chart axes and types; open, high, low and close; and volume, timeframes and adjusted prices. New activities: Label a candlestick (tap or keyboard, no drag needed), Build a candle from OHLC values, and Switch timeframes on real Apple data.
+- Each module's plan now marks which blueprint lessons and activities are covered, so the remaining work is visible in the app.
+- Dictionary grows to 113 terms.
+
+### Next rounds for Phase 2, in order
+
+1. Modules 3 and 4: instrument comparison and the retirement-account explorer, with employer-match calculator.
+2. Module 2 remaining lessons (bull and bear markets, participants, market cap and liquidity) and Module 5 remaining lessons (tickers, ETFs, expense ratios, fund overlap).
+3. Modules 6, 8, 9, 10 and 11 remaining lessons and activities.
+4. Module 12: capstone plan builder with a downloadable workbook.
+5. Animated videos: scripted and produced per module. None are shown until they exist.
 
 ## 4. Guardrails kept in every phase
 
