@@ -89,7 +89,7 @@ Courses 2 and 3 and the bonus course are fully described in the catalog and mark
 | Phase | Scope | Status |
 | --- | --- | --- |
 | 1 Academy foundation | Audit; curriculum architecture; course and module navigation; dashboard; progress tracking; reusable module template; dictionary | **Done** |
-| 2 Course 1 completion | Fill modules 1 to 12 lesson by lesson; candlestick builder; inflation and growth simulators; account explorer; capstone plan builder; first animated videos | **In progress** (rounds 1 and 2 done) |
+| 2 Course 1 completion | Fill modules 1 to 12 lesson by lesson; candlestick builder; inflation and growth simulators; account explorer; capstone plan builder; first animated videos | **In progress** (rounds 1 to 3 done) |
 | 3 Course 2 | ORB course and the chart-replay simulator (one candle at a time, no future candles) | Later |
 | 4 Course 3 | Supply and demand, multi-timeframe charts, volume profile | Later |
 | 5 Bonus and simulators | Investing and trading simulators, prop-firm rule calculator, readiness plans | Later |
@@ -111,12 +111,18 @@ Courses 2 and 3 and the bonus course are fully described in the catalog and mark
 - Contribution limits are not quoted, because they change each year; lessons point to the IRS for current figures.
 - Dictionary grows to 125 terms.
 
+### Phase 2, round 3 (done)
+
+- Module 2 (How financial markets work): 3 new lessons on why markets exist and who takes part, bull and bear markets, and market cap and liquidity. Activities: Who does what? (participants and roles), Marketplace order book (market and limit orders, a resting order, and slippage on a large sell), and Bull, bear or sideways? on real S&P 500 data, 2007 to 2013.
+- Module 5 (Understanding stocks and funds): 3 new lessons on tickers, fractional shares and exchanges; growth, value, dividends and sectors; and fund holdings, fees and overlap. Activities: Read a stock page, Fund fee calculator, Spot the overlap, and Build a mini index fund.
+- All companies, funds and quote pages in these activities are made up and labelled as such.
+- Dictionary grows to 141 terms.
+
 ### Next rounds for Phase 2, in order
 
-1. Module 2 remaining lessons (bull and bear markets, participants, market cap and liquidity) and Module 5 remaining lessons (tickers, ETFs, expense ratios, fund overlap).
-2. Modules 6, 8, 9, 10 and 11 remaining lessons and activities.
-3. Module 12: capstone plan builder with a downloadable workbook.
-4. Animated videos: scripted and produced per module. None are shown until they exist.
+1. Modules 6, 8, 9, 10 and 11 remaining lessons and activities.
+2. Module 12: capstone plan builder with a downloadable workbook.
+3. Animated videos: scripted and produced per module. None are shown until they exist.
 
 ## 4. Guardrails kept in every phase
 
