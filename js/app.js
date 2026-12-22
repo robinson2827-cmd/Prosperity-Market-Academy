@@ -37,6 +37,7 @@ function streak(){const d=new Set(S.days);let o=d.has(today())?0:-1,n=0;while(d.
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 
 /* ---------- module structure and progress ---------- */
+const left=m=>m.lessons.length-m.covL.length+m.acts.length-m.covA.length+m.vids.length;
 const isBuilt=m=>m.built.lessons.length+m.built.labs.length+m.built.ex.length>0;
 const mqs=m=>m.built.lessons.flatMap(id=>LESSONS[id].quiz.map((q,qi)=>({...q,lid:id,qi})));
 function steps(m){
@@ -153,7 +154,7 @@ function stepBody(m,st,i,all){
   return `<p class="k">Module ${m.n} · ${m.c.name}</p><h2>${m.t}</h2><aside class="eq"><small>Essential question</small><b>${m.eq}</b></aside>
    ${m.why?`<p>${m.why}</p>`:''}
    ${m.obj?`<h3>By the end you will be able to</h3><ul class="goals">${m.obj.map(o=>`<li>${o}</li>`).join('')}</ul>`:''}
-   ${isBuilt(m)?`<h3>Ready in this module now</h3><ul class="goals">${all.slice(1,-1).map(s=>`<li>${s.t} <small>${s.s}</small></li>`).join('')}</ul><p class="note">More lessons for this module are planned; see the last step for the full list.</p>`
+   ${isBuilt(m)?`<h3>Ready in this module now</h3><ul class="goals">${all.slice(1,-1).map(s=>`<li>${s.t} <small>${s.s}</small></li>`).join('')}</ul>${left(m)?`<p class="note">${left(m)} more lessons, activities and videos for this module are planned; see the last step for the list.</p>`:''}`
     :`<div class="planned"><b>This module is planned and not built yet.</b> You can read what it will cover in the next step. Start with a module marked "Ready to learn" in the meantime.</div>`}`}
  if(st.k==='lesson'){const l=LESSONS[st.id],best=S.mods[st.id],used=new Set();
   return `<p class="k">Learn it · ${l.min} min read${best!=null?` · best score ${best}/3`:''}</p><h2>${l.t}</h2>${l.body.map(p=>`<p>${linkTerms(p,used)}</p>`).join('')}
@@ -171,13 +172,14 @@ function stepBody(m,st,i,all){
    <label for="note" class="k">Your reflection</label><textarea id="note" rows="7" placeholder="Start writing...">${esc(S.notes[m.id]||'')}</textarea>
    <p class="note" id="notest">${(S.notes[m.id]||'').trim().length>=40?'Saved. You can keep editing.':'Write at least a few sentences (40 characters) to complete this step. It saves as you type.'}</p>`;
  /* summary */
- const covered=new Set(m.built.lessons.map(id=>LESSONS[id].t)),voc=new Set();
+ const voc=new Set();
  m.built.lessons.forEach(id=>LESSONS[id].body.forEach(p=>termsIn(p).forEach(t=>voc.add(t))));
- const planned=`<h3>Planned lessons</h3><ul class="plist">${m.lessons.map(t=>`<li>${t}</li>`).join('')}</ul><h3>Planned activities</h3><ul class="plist">${m.acts.map(t=>`<li>${t}</li>`).join('')}</ul>${m.vids.length?`<h3>Planned animated videos</h3><ul class="plist">${m.vids.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}`;
+ const li=(arr,cov)=>arr.map(t=>cov.includes(t)?`<li class="cv">${t} <small>covered</small></li>`:`<li>${t}</li>`).join('');
+ const planned=`<h3>Lessons</h3><ul class="plist">${li(m.lessons,m.covL)}</ul><h3>Activities</h3><ul class="plist">${li(m.acts,m.covA)}</ul>${m.vids.length?`<h3>Planned animated videos</h3><ul class="plist">${li(m.vids,[])}</ul>`:''}`;
  if(!isBuilt(m))return `<p class="k">Planned module</p><h2>What this module will cover</h2><aside class="eq"><small>Essential question</small><b>${m.eq}</b></aside>${planned}<p class="note">None of this module is built yet. Each lesson will include an explanation, a visual demonstration, a guided activity and a chance to try it yourself.</p>`;
  return `<p class="k">Summary</p><h2>What you learned</h2><ul class="goals">${m.built.lessons.map(id=>`<li><b>${LESSONS[id].t}:</b> ${LESSONS[id].so}</li>`).join('')}${m.built.ex.length&&!m.built.lessons.length?'<li>You practised reading real and illustrative charts. Patterns describe what happened; they never guarantee what comes next.</li>':''}</ul>
   ${voc.size?`<h3>Vocabulary review</h3><div class="voc">${[...voc].map(id=>`<button class="term" data-act="term" data-term="${id}">${gloss(id).t}</button>`).join('')}</div>`:''}
-  <details class="later"><summary>Still being built in this module</summary>${planned}<p class="note">Lessons already covered above: ${[...covered].join(', ')||'none yet'}.</p></details>`;
+  ${left(m)?`<details class="later"><summary>The full module plan: ${left(m)} items still being built</summary>${planned}<p class="note">Items marked “covered” are taught by the lessons and activities in this module now.</p></details>`:''}`;
 }
 
 function modulePage(m){

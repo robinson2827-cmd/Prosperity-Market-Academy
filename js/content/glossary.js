@@ -124,3 +124,25 @@ const SIMPLE={
  'risk-1':'Do not put all your eggs in one basket. If you own many different things, one bad egg cannot spoil the whole meal. It will not stop everything falling in a crash, but it protects you from one company sinking you.',
  'risk-2':'When prices drop, your brain screams \u201cget out!\u201d That feeling often shows up at the worst time. Setting simple rules ahead of time, such as investing the same amount every month, means your plan makes the decision, not your mood.'
 };
+
+/* Phase 2 additions */
+GLOSSARY.push(
+ {t:'Income',d:'Money coming in, such as pay from a job, over a period of time.'},
+ {t:'Net worth',d:'Everything you own minus everything you owe. It can be negative, for example when student loans are bigger than savings.'},
+ {t:'Emergency fund',d:'Savings set aside for surprises, usually enough to cover a few months of essential costs such as rent, food and bills.'},
+ {t:'Timeframe',a:['timeframes'],d:'How much time each candle or bar on a chart covers: one minute, one day, one week and so on.'},
+ {t:'Line chart',d:'A chart that joins one price per period, usually the closing price, into a single line.'},
+ {t:'Bar chart',d:'A price chart that shows the open, high, low and close of each period as a vertical bar with small ticks.'},
+ {t:'Doji',d:'A candle where the open and close are almost equal, so it has almost no body. Neither buyers nor sellers won the period.'},
+ {t:'Stock split',a:['split','splits'],d:'When a company turns each share into several cheaper shares. The total value you own does not change.'},
+ {t:'Adjusted price',a:['adjusted prices'],d:'Historical prices rescaled so that splits and dividends do not show up as false jumps or crashes on a chart.'}
+);
+GLOSSARY.forEach(g=>g.id=g.id||g.t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));
+Object.assign(SIMPLE,{
+ 'inv1-wealth':'Income is the money that comes in each month. Wealth is what you have left and have built up. Make a list of what you own and a list of what you owe. Take the second away from the first: that number is your net worth.',
+ 'inv1-saving':'Savings are like a sturdy piggy bank: safe, ready, but slow. Investing is like planting a tree: it can grow a lot, but some years it loses leaves. Keep money for surprises in the piggy bank first. Only plant money you will not need for a long time.',
+ 'inv1-risk':'Things that can grow a lot can also shrink a lot. Giving your money many years helps, but nothing is promised. If someone says you are guaranteed to get rich, walk away.',
+ 'inv7-axes':'Time goes along the bottom, left to right. Price goes up the side. Higher means more expensive. Before you look at the shape, read the labels: what is it, and how much time does each mark cover?',
+ 'inv7-candles':'Each candle is one day of a story. The fat part shows where the day started and ended. The thin lines show how high and how low it went. Hollow means it ended higher than it started; solid red means it ended lower.',
+ 'inv7-timeframes':'Zoom out, and five daily candles squash into one weekly candle. Zoom out more, and you see the whole year. Volume bars at the bottom show how busy each day was. And a sudden drop might just be a split, where one share became two smaller shares.'
+});
