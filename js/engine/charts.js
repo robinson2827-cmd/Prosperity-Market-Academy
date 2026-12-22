@@ -25,7 +25,7 @@ const stepOf=r=>{const p=10**Math.floor(Math.log10(r));return[1,2,2.5,5,10].find
 const maOf=(c,n)=>c.map((_,i)=>i<n-1?null:c.slice(i-n+1,i+1).reduce((a,b)=>a+b,0)/n);
 
 function pchart(el,o){
- el.innerHTML=`<div class="rd">${o.hint||'Hover the chart to read each point.'}</div><svg class="pc" role="img" aria-label="${o.label}"></svg>`;
+ el.innerHTML=`<div class="rd" aria-live="polite">${o.hint||'Hover the chart to read each point.'}</div><svg class="pc" role="application" aria-label="${o.label}. Use the left and right arrow keys to move through the chart${o.pick?', and Enter to choose':''}."></svg>`;
  const svg=el.querySelector('svg'),rd=el.querySelector('.rd');let sc=null;
  const y2of=i=>o.y2&&o.y2.y[i]!=null?` · ${o.y2.name} ${o.y2.y[i].toFixed(2)}%`:'';
  function read(i){const d=fd(o.d[i]);return o.line?`${d} · ${o.name} ${o.fmt(o.line[i])}${y2of(i)}`:`${d} · Open ${o.fmt(o.o[i])} · High ${o.fmt(o.h[i])} · Low ${o.fmt(o.l[i])} · Close ${o.fmt(o.c[i])}${o.v?` · ${o.v[i]}M shares`:''}`}
@@ -43,7 +43,7 @@ function pchart(el,o){
   let g='';
   let yt=[];if(o.log){for(let e=Math.floor(Math.log10(lo));e<=Math.ceil(Math.log10(hi));e++)[1,2,5].forEach(k=>{const v=k*10**e;if(v>=lo&&v<=hi)yt.push(v)})}else{const s=stepOf((hi-lo)/5);for(let v=Math.ceil(lo/s)*s;v<=hi;v+=s)yt.push(v)}
   yt.forEach(v=>g+=`<line class="grid" x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}"/><text class="tk" x="${L-6}" y="${Y(v)+4}" text-anchor="end">${o.fmt(v,true)}</text>`);
-  const nx=Math.max(2,Math.floor(pw/(W<480?80:105)));let prevT='';for(let k=0;k<nx;k++){const i=Math.round(i0+(k+.5)*n/nx),d=o.d[i],t=o.years?d.slice(0,4):n<140?MON.at(d.slice(5,7)-1)+' '+(+d.slice(8,10)):MON.at(d.slice(5,7)-1)+' \u2019'+d.slice(2,4);if(t===prevT)continue;prevT=t;g+=`<text class="tk" x="${X(i)}" y="${T+ph+(vh?vh+12:0)+20}" text-anchor="middle">${t}</text>`}
+  const nx=Math.max(2,Math.floor(pw/(W<480?80:105)));let prevT='';for(let k=0;k<nx;k++){const i=Math.round(i0+(k+.5)*n/nx),d=o.d[i],t=o.years?d.slice(0,4):n<140&&d.length>7?MON.at(d.slice(5,7)-1)+' '+(+d.slice(8,10)):MON.at(d.slice(5,7)-1)+' \u2019'+d.slice(2,4);if(t===prevT)continue;prevT=t;g+=`<text class="tk" x="${X(i)}" y="${T+ph+(vh?vh+12:0)+20}" text-anchor="middle">${t}</text>`}
   (o.shade||[]).forEach(s=>g+=`<rect class="shade" x="${X(s[0])-pw/n/2}" y="${T}" width="${X(s[1])-X(s[0])+pw/n}" height="${ph}"/>${s[2]?`<text class="ll mut" x="${X(s[0])+6}" y="${T+16}">${s[2]}</text>`:''}`);
   (o.band||[]).forEach(b=>g+=`<rect class="band2" x="${L}" y="${Y(b.v1)}" width="${pw}" height="${Math.max(2,Y(b.v0)-Y(b.v1))}"/>`);
   if(o.y2){const ys=o.y2.y.slice(i0,i1+1).filter(v=>v!=null),a=0,b=Math.ceil(Math.max(...ys)/4)*4,Y2=v=>T+(1-(v-a)/(b-a))*ph;
@@ -58,12 +58,24 @@ function pchart(el,o){
   (o.marks||[]).forEach(m=>{const x=X(m.i),y=Y(m.v),right=x<L+pw*.6;g+=`<circle class="mk" cx="${x}" cy="${y}" r="6"/>${m.label?`<text class="ll ink" x="${x+(right?10:-10)}" y="${y+(m.dy||-10)}" text-anchor="${right?'start':'end'}">${m.label}</text>`:''}`});
   if(vh){const vy=T+ph+12,mv=Math.max(...o.v.slice(i0,i1+1)),bw=Math.max(1,pw/n*.62);g+=`<text class="tk" x="${L-6}" y="${vy+12}" text-anchor="end">Vol</text>`;for(let i=i0;i<=i1;i++){const hh=o.v[i]/mv*vh;g+=`<rect class="${o.vhl===i?'vbh':'vb'}" x="${X(i)-bw/2}" y="${vy+vh-hh}" width="${bw}" height="${hh}"/>`}}
   g+=`<g class="xh" visibility="hidden"><line id="xv" y1="${T}" y2="${T+ph+(vh?vh+12:0)}"/><line id="xhz" x1="${L}" x2="${W-R}"/></g>`;
-  svg.innerHTML=g;sc={L,R,T,ph,pw,n,i0,i1,X,IV,W,vh};
+  svg.innerHTML=g;sc={L,R,T,ph,pw,n,i0,i1,X,Y,IV,W,vh};if(kb.i!=null)kshow();
  }
  const at=e=>{if(!sc)return null;const r=svg.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(x<sc.L||x>sc.W-sc.R||y<sc.T||y>sc.T+sc.ph+(sc.vh?sc.vh+12:0))return null;const i=Math.min(sc.i1,Math.max(sc.i0,Math.round((x-sc.L)/sc.pw*sc.n-.5+sc.i0)));return{i,x,y,v:sc.IV(Math.min(y,sc.T+sc.ph))}};
  svg.addEventListener('pointermove',e=>{const p=at(e),xh=svg.querySelector('.xh');if(!xh)return;if(!p){xh.setAttribute('visibility','hidden');return}xh.setAttribute('visibility','visible');const xv=svg.querySelector('#xv'),hz=svg.querySelector('#xhz');xv.setAttribute('x1',sc.X(p.i));xv.setAttribute('x2',sc.X(p.i));hz.setAttribute('y1',Math.min(p.y,sc.T+sc.ph));hz.setAttribute('y2',Math.min(p.y,sc.T+sc.ph));rd.textContent=read(p.i)+(o.pick&&o.cursor?` · cursor ${o.fmt(p.v)}`:'')});
  svg.addEventListener('pointerleave',()=>{svg.querySelector('.xh')?.setAttribute('visibility','hidden')});
  svg.addEventListener('click',e=>{const p=at(e);if(p&&o.pick)o.pick(p.i,p.v)});
+ /* keyboard: arrows move a cursor (Shift for bigger steps), Up and Down set a price where a price is asked for, Enter or Space selects */
+ const kb={i:null,v:null};svg.tabIndex=0;
+ const kval=i=>o.line?o.line[i]:o.c[i];
+ function kshow(){const xh=svg.querySelector('.xh');if(!xh||!sc)return;kb.i=Math.min(sc.i1,Math.max(sc.i0,kb.i));if(kb.v==null)kb.v=kval(kb.i);xh.setAttribute('visibility','visible');
+  const xv=svg.querySelector('#xv'),hz=svg.querySelector('#xhz'),y=o.cursor?sc.Y(kb.v):sc.Y(kval(kb.i));xv.setAttribute('x1',sc.X(kb.i));xv.setAttribute('x2',sc.X(kb.i));hz.setAttribute('y1',y);hz.setAttribute('y2',y);
+  rd.textContent=read(kb.i)+(o.pick&&o.cursor?` · cursor ${o.fmt(kb.v)}`:'')+(o.pick?' · Enter to choose':'')}
+ svg.addEventListener('keydown',e=>{if(!sc)return;const big=e.shiftKey?10:1,k=e.key;
+  if(k==='ArrowLeft'||k==='ArrowRight'){kb.i=(kb.i??sc.i0)+(k==='ArrowRight'?big:-big);if(!o.cursor)kb.v=null;kshow();e.preventDefault()}
+  else if(o.cursor&&(k==='ArrowUp'||k==='ArrowDown')){kb.i=kb.i??sc.i0;const st=(sc.IV(sc.T)-sc.IV(sc.T+sc.ph))/100*big;kb.v=(kb.v??kval(kb.i))+(k==='ArrowUp'?st:-st);kshow();e.preventDefault()}
+  else if((k==='Enter'||k===' ')&&o.pick&&kb.i!=null){o.pick(kb.i,o.cursor?kb.v:kval(kb.i));e.preventDefault()}});
+ svg.addEventListener('focus',()=>{if(kb.i==null&&sc){kb.i=sc.i0;kshow()}});
+ svg.addEventListener('pointerdown',()=>{kb.i=null;kb.v=null});
  const ro=new ResizeObserver(draw);ro.observe(svg);
  return{draw,o,rd};
 }

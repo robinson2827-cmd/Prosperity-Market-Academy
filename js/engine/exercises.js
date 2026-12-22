@@ -5,7 +5,7 @@ const EX={
  const why={Uptrend:'Higher highs and higher lows: each dip was bought at a higher price than the last.',Downtrend:'Lower highs and lower lows: every rally ran out of buyers sooner than the one before.',Sideways:'Price bounced between a floor and a ceiling with no lasting direction, so the dashed fit line is almost flat.'};
  const round=()=>{const[i0,i1]=span(A.d,...R[k]),c=A.c,chg=c[i1]/c[i0]-1,ans=Math.abs(chg)<.05?'Sideways':chg>0?'Uptrend':'Downtrend';
   el.innerHTML=`<p class="k">Round ${k+1} of 3 · Apple (AAPL), ${fd(A.d[i0])} to ${fd(A.d[i1])}</p><div class="xc"></div><div class="choice">${['Uptrend','Downtrend','Sideways'].map(t=>`<button class="opt">${t}</button>`).join('')}</div><p class="why" hidden></p><div class="qres" id="xres"></div>${note(SRC)}`;
-  const ch=pchart(el.querySelector('.xc'),{label:'Apple daily candlestick chart',d:A.d,o:A.o,h:A.h,l:A.l,c:A.c,i0,i1,fmt:usd,hint:'Hover to read each candle. Dark candles closed up, red candles closed down.'});
+  const ch=pchart(el.querySelector('.xc'),{label:'Apple daily candlestick chart',d:A.d,o:A.o,h:A.h,l:A.l,c:A.c,i0,i1,fmt:usd,hint:'Hover to read each candle. Hollow candles closed up; solid red candles closed down.'});
   el.querySelectorAll('.choice .opt').forEach(b=>b.onclick=()=>{const ok=b.textContent===ans;if(ok)score++;el.querySelectorAll('.choice .opt').forEach(x=>{x.disabled=true;if(x.textContent===ans)x.classList.add('right')});if(!ok)b.classList.add('wrong');
    const n=i1-i0+1,xs=[...Array(n).keys()],ys=c.slice(i0,i1+1),mx=(n-1)/2,my=ys.reduce((a,b)=>a+b)/n,sl=xs.reduce((a,x)=>a+(x-mx)*(ys[x]-my),0)/xs.reduce((a,x)=>a+(x-mx)**2,0);
    ch.o.over=[{y:c.map((_,i)=>i<i0||i>i1?null:my+sl*(i-i0-mx)),cls:'fit',label:`${pct(chg)} over the window`,lc:'red'}];ch.draw();
@@ -110,7 +110,7 @@ const EX={
   <rect width="345" height="440" fill="#dcfce7"/><rect x="345" width="295" height="440" fill="#ffe0e3"/><rect x="640" width="285" height="440" fill="#dbeafe"/><line x1="925" x2="925" y1="0" y2="440" stroke="#1a1033" stroke-width="2"/>`;
  for(let v=1120;v<=1300;v+=20)g+=`<line x1="925" x2="933" y1="${Y(v)}" y2="${Y(v)}" stroke="#1a1033" stroke-width="2"/><text x="938" y="${Y(v)+4}">${v.toLocaleString('en-US')}</text>`;
  for(let i=0;i<160;i++){const o=i?cl[i-1]:cl[0]-3,c=cl[i];let h=Math.max(o,c)+r()*3,l=Math.min(o,c)-r()*3;if(pin[i])pin[i][0]==='h'?h=pin[i][1]:l=pin[i][1];const up=c>=o,col=up?'#16a34a':'#dc2626',x=X(i);
-  g+=`<line x1="${x}" x2="${x}" y1="${Y(h)}" y2="${Y(l)}" stroke="${col}" stroke-width="1.2"/><rect x="${x-1.8}" y="${Y(Math.max(o,c))}" width="3.6" height="${Math.max(1,Y(Math.min(o,c))-Y(Math.max(o,c)))}" fill="${col}"/>`}
+  g+=`<line x1="${x}" x2="${x}" y1="${Y(h)}" y2="${Y(l)}" stroke="${col}" stroke-width="1.2"/><rect x="${x-1.8}" y="${Y(Math.max(o,c))}" width="3.6" height="${Math.max(1,Y(Math.min(o,c))-Y(Math.max(o,c)))}" fill="${up?'#fff':col}" stroke="${col}" stroke-width="1"/>`}
  [[14,409,300,152,6],[420,135,625,370,7],[655,392,890,175,6]].forEach(([a,b,c,d,m])=>g+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${m===7?'#dc2626':'#16a34a'}" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#lcm${m})"/>`);
  [[48,1290,0],[26,1186,1],[69,1250,2],[112,1134,3]].forEach(([i,v,k])=>g+=`<circle cx="${X(i)}" cy="${Y(v)}" r="11" fill="none" stroke="${SL[k].c}" stroke-width="3"/>`);
  SL.forEach((s,k)=>g+=`<line x1="${s.f[0]}" y1="${s.f[1]}" x2="${s.to[0]}" y2="${s.to[1]}" stroke="${s.c}" stroke-width="3" marker-end="url(#lcm${k})"/>`);
