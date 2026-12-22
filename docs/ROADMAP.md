@@ -13,6 +13,10 @@ Where Ticker Academy goes from the clickable prototype in this repo. Phases are 
 - [x] Light and dark themes, reduced motion, keyboard and touch support
 - [x] Progress saved in the browser
 
+## Academy foundation (done)
+
+The full Financial Markets Academy blueprint (3 courses plus a bonus course, 42 modules) now sets the direction. Its Phase 1 is complete: the code is split into content and engine files, every course and module is in the catalog, and there is a module template, mastery checks, reflections, a student dashboard and a financial dictionary. The detailed build order for the blueprint is in [IMPLEMENTATION-PLAN.md](IMPLEMENTATION-PLAN.md); the phases below still describe the pilot and launch path around it.
+
 ## Phase 1: Pilot readiness (next 4 to 6 weeks)
 
 Goal: run a real cohort of 25 to 50 learners and measure completion.

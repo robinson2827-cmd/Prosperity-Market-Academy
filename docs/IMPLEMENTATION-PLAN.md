@@ -1,0 +1,113 @@
+# Implementation plan: Financial Markets Academy blueprint
+
+This plan follows the blueprint's own rule: inspect the existing repository first, keep what works, and build in phases. Do not build all 42 modules at once.
+
+## 1. Audit of the existing repository (before Phase 1)
+
+| Area | What was there |
+| --- | --- |
+| Framework | None. A static site with no build step: one `index.html` of about 98 KB holding the styles, content, chart engine and game logic. |
+| Dependencies | None at runtime apart from Google Fonts. `market-data.js` supplies real historical prices as `window.MD`. |
+| Routing | Hash routes: `#hub`, `#markets`, `#money`, `#reading`, `#risk`, `#cohort`. |
+| State | `localStorage` key `ticker-academy-v1`: XP, lesson scores, labs, chart exercises, badges, streak days, daily challenge. |
+| Content | 4 short courses with 12 lessons in all. Each lesson has a 3-question check. |
+| Activities | 4 interactive labs (supply and demand, compounding, analyst desk, portfolio) and 9 chart exercises (8 on real Apple and S&P 500 prices, plus the "Label the chart" worksheet). |
+| Gamification | XP, 5 levels, streaks, badges, daily challenge, sample cohort board ranked by learning XP. |
+| Branding | "Ticker Academy": steel panels, black slab, signal red `#e8251a`, Inter and Inter Tight. |
+| Accessibility | Keyboard focus styles, reduced-motion support, tap alternative to drag and drop in the worksheet. |
+
+### Reusable components identified
+
+- `plot()`, `pchart()`: SVG chart engines with hover, picking, overlays, moving averages and log scale.
+- `LABS` and `EX`: self-contained activities with a common `(element, done)` signature.
+- Quiz renderer with per-answer explanations.
+- Toast, burst, medal and progress ring.
+
+### Gaps against the blueprint
+
+- Everything in one file, with content mixed into presentation.
+- No course or module structure matching the blueprint (3 courses plus bonus, 42 modules).
+- No student dashboard, dictionary, mastery check, reflection or "Explain it more simply".
+- No essential questions or learning objectives.
+- No animated videos.
+- Candlesticks use red and green fills. The chart exercises add labels and tooltips, but hollow and filled bodies should be added so colour is never the only cue.
+
+## 2. Architecture (Phase 1, done)
+
+```
+index.html                 page shell: header, footer, dictionary panel, script order
+css/academy.css            all styles (existing brand kept, Phase 1 additions at the end)
+market-data.js             real historical prices (unchanged)
+js/engine/core.js          DOM helpers, dates, money formats, toasts, burst, medal, ring
+js/engine/charts.js        plot(), pchart() and chart helpers
+js/engine/labs.js          interactive labs, keyed by lab id
+js/engine/exercises.js     chart exercises, keyed by exercise id
+js/content/lessons.js      lesson text and checks, lab and exercise descriptions
+js/content/glossary.js     financial dictionary and "Explain it more simply" text
+js/content/catalog.js      every course and module: essential question, objectives,
+                           planned lessons, activities and videos, and what is built
+js/app.js                  state, progress, gamification, routing and views
+```
+
+Content is data. Adding a lesson to a module means adding it to `lessons.js` and listing its id in that module's `built` entry in `catalog.js`. No view code changes.
+
+Lesson, lab and exercise ids are unchanged from the prototype, so learners' saved progress carries over. Old links (`#markets`, `#money`, `#reading`, `#risk`, `#hub`) redirect to the matching new module.
+
+### Module template
+
+Every module page is built from the same steps, in this order, showing only what exists:
+
+1. **Start here**: essential question, why it matters, objectives, what is ready now.
+2. **Learn it**: each lesson, with dictionary terms linked and an "Explain it more simply" toggle, and a 3-question check.
+3. **Build it**: interactive labs.
+4. **Find it**: chart exercises, labelled "real market data" or "illustrative chart".
+5. **Show it**: mastery check pooling every lesson question in the module. 80% to pass; each wrong answer explains why and links back to its lesson.
+6. **Reflect**: written reflection, saved in the browser.
+7. **Summary and vocabulary**: takeaways, vocabulary review, and the honest list of lessons, activities and videos still to be built.
+
+A module with nothing built shows only its essential question and planned syllabus, marked **Planned**.
+
+### Where existing content now lives (Course 1)
+
+| Module | Ready now |
+| --- | --- |
+| 1 Money, wealth and financial independence | Compounding and time; Inflation and real returns; Compounding lab; 2 real-chart exercises |
+| 2 How financial markets work | Prices are signals; Supply and demand; How an exchange matches orders; Supply and demand lab |
+| 5 Understanding stocks and funds | Indices and what "the market" means |
+| 6 Fundamental analysis | The three statements; Margins and P/E; Analyst lab |
+| 7 Reading financial charts | Volume chart exercise |
+| 8 Technical analysis for investors | Spot the trend; Label the chart; support, resistance and moving-average exercises; trendline exercise |
+| 9 Economic and market analysis | Interest rates lesson |
+| 10 Building an investment portfolio | Risk and time horizon; Diversification; Portfolio lab |
+| 11 Managing and monitoring investments | Behavioural biases lesson; drawdown exercise |
+| 3, 4, 12 | Planned |
+
+Courses 2 and 3 and the bonus course are fully described in the catalog and marked Planned.
+
+## 3. Phase plan
+
+| Phase | Scope | Status |
+| --- | --- | --- |
+| 1 Academy foundation | Audit; curriculum architecture; course and module navigation; dashboard; progress tracking; reusable module template; dictionary | **Done** |
+| 2 Course 1 completion | Fill modules 1 to 12 lesson by lesson; candlestick builder; inflation and growth simulators; account explorer; capstone plan builder; first animated videos | Next |
+| 3 Course 2 | ORB course and the chart-replay simulator (one candle at a time, no future candles) | Later |
+| 4 Course 3 | Supply and demand, multi-timeframe charts, volume profile | Later |
+| 5 Bonus and simulators | Investing and trading simulators, prop-firm rule calculator, readiness plans | Later |
+| 6 Polish | Accessibility review, performance, teacher tools, certificates | Later |
+
+### Next steps for Phase 2, in order
+
+1. Hollow and filled candle bodies in `pchart()` and the worksheet, so bullish and bearish never depend on colour alone.
+2. Course 1 Module 7 (Reading financial charts): candlestick-parts drag and drop with keyboard alternative, build-a-candle from OHLC values.
+3. Course 1 Module 1: remaining lessons (income versus wealth, assets and liabilities, emergency savings) and the inflation simulator.
+4. Course 1 Modules 3 and 4: instrument comparison and the retirement-account explorer.
+5. Course 1 Module 12: capstone plan builder with downloadable workbook.
+
+## 4. Guardrails kept in every phase
+
+- Never promise or imply profit. No profit leaderboards; the cohort board ranks learning XP only.
+- Badges reward learning, mastery, reflection and consistency, never risk-taking.
+- Synthetic and historical data are always labelled.
+- No API keys in the browser, no brokerage logins, no live transactions. All practice is simulated, including for minors.
+- Unfinished parts are labelled "Planned". No empty video placeholders presented as videos.
+- Plain language aimed at a 6th to 8th grade reading level, with a dictionary link for every technical term.
