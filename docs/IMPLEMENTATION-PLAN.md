@@ -89,7 +89,7 @@ Courses 2 and 3 and the bonus course are fully described in the catalog and mark
 | Phase | Scope | Status |
 | --- | --- | --- |
 | 1 Academy foundation | Audit; curriculum architecture; course and module navigation; dashboard; progress tracking; reusable module template; dictionary | **Done** |
-| 2 Course 1 completion | Fill modules 1 to 12 lesson by lesson; candlestick builder; inflation and growth simulators; account explorer; capstone plan builder; first animated videos | **In progress** (rounds 1 to 3 done) |
+| 2 Course 1 completion | Fill modules 1 to 12 lesson by lesson; candlestick builder; inflation and growth simulators; account explorer; capstone plan builder; first animated videos | **In progress** (rounds 1 to 4 done) |
 | 3 Course 2 | ORB course and the chart-replay simulator (one candle at a time, no future candles) | Later |
 | 4 Course 3 | Supply and demand, multi-timeframe charts, volume profile | Later |
 | 5 Bonus and simulators | Investing and trading simulators, prop-firm rule calculator, readiness plans | Later |
@@ -118,9 +118,16 @@ Courses 2 and 3 and the bonus course are fully described in the catalog and mark
 - All companies, funds and quote pages in these activities are made up and labelled as such.
 - Dictionary grows to 141 terms.
 
+### Phase 2, round 4 (done)
+
+- Module 6 (Fundamental analysis): 3 new lessons on business models and competitive advantages, debt and earnings reports, and basic valuation. Activities: Build an income statement, Compare two companies (including strengths and weaknesses), and a Company research report that saves in the browser and downloads as a text file.
+- Module 8 (Technical analysis for investors): 4 lessons on trends and pullbacks, support, resistance and volume, moving averages, and bigger timeframes and the limits of chart reading. New activity: Zoom out, then describe, on real S&P 500 data, which teaches areas of interest without predicting.
+- Module 9 (Economic and market analysis): 3 new lessons on GDP, CPI and jobs; economic cycles, sector rotation and earnings seasons; and sentiment, calendars and surprises. Activities: The economic cycle (animated, and still when reduced motion is on), Headlines and possible effects, and Read an economic calendar.
+- Dictionary grows to 163 terms.
+
 ### Next rounds for Phase 2, in order
 
-1. Modules 6, 8, 9, 10 and 11 remaining lessons and activities.
+1. Modules 10 and 11 remaining lessons and activities (portfolio building, rebalancing, fees over time, a simulated downturn).
 2. Module 12: capstone plan builder with a downloadable workbook.
 3. Animated videos: scripted and produced per module. None are shown until they exist.
 
