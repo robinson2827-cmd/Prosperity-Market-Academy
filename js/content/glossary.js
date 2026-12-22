@@ -201,3 +201,42 @@ Object.assign(SIMPLE,{
  'inv5-kinds':'Growth companies are racing to get bigger. Value companies are steady and look cheap. Some companies share profits with you as dividends. And companies are sorted into groups, like tech or health, that behave differently.',
  'inv5-funds':'Look inside a fund before you buy: what does it own, and how much does it charge each year? Two funds with different names can own the same companies, so you might own the same thing twice.'
 });
+
+/* Phase 2 round 4 additions */
+GLOSSARY.push(
+ {t:'Business model',d:'The way a company turns what it does into money: selling products, subscriptions, fees, advertising and so on.'},
+ {t:'Competitive advantage',a:['moat'],d:'Something that makes it hard for rivals to take a company\u2019s customers or profits, such as a strong brand or lower costs.'},
+ {t:'Network effect',d:'When a product becomes more useful the more people use it, like a messaging app.'},
+ {t:'Switching costs',d:'The time, money or hassle of moving from one product or service to a rival, which keeps customers from leaving.'},
+ {t:'Earnings report',a:['earnings reports'],d:'A company\u2019s quarterly announcement of its revenue, profit and earnings per share.'},
+ {t:'Guidance',d:'What a company\u2019s managers say they expect for the coming months, such as sales or profit forecasts.'},
+ {t:'Interest coverage',d:'Operating profit divided by yearly interest: how many times a company could pay its interest bill.'},
+ {t:'Earnings yield',d:'Earnings per share divided by share price: the P/E ratio flipped over. A P/E of 20 is a 5% earnings yield.'},
+ {t:'Margin of safety',d:'Paying a price well below your estimate of what something is worth, to leave room for being wrong.'},
+ {t:'Pullback',a:['pullbacks'],d:'A short fall in price inside a larger trend, before the trend continues.'},
+ {t:'Area of interest',a:['areas of interest'],d:'A price area where the market reacted before, worth watching. It describes the past and is not a prediction.'},
+ {t:'Lagging signal',a:['lagging signals','lagging'],d:'A signal that appears after a move has already started, because it is based on past prices.'},
+ {t:'GDP',a:['gross domestic product'],d:'Gross domestic product: the total value of everything an economy produces.'},
+ {t:'CPI',a:['Consumer Price Index'],d:'Consumer Price Index: a measure of how the prices of everyday goods and services change, used to track inflation.'},
+ {t:'Unemployment rate',d:'The share of people who want a job but cannot find one.'},
+ {t:'Jobs report',d:'A monthly government report on how many jobs were added or lost, and the unemployment rate.'},
+ {t:'Recession',a:['recessions'],d:'A significant, lasting fall in economic activity, with falling output and rising unemployment.'},
+ {t:'Economic cycle',a:['economic cycles'],d:'The repeating pattern of expansion, peak, contraction and trough that economies go through.'},
+ {t:'Sector rotation',d:'Investors moving money between sectors as the economic cycle changes.'},
+ {t:'Earnings season',d:'The few weeks after each quarter ends when most public companies report their results.'},
+ {t:'Market sentiment',a:['sentiment'],d:'The overall mood of investors, from fearful to greedy.'},
+ {t:'Economic calendar',d:'A schedule of upcoming economic data releases and central bank decisions, with forecasts and actual results.'}
+);
+GLOSSARY.forEach(g=>g.id=g.id||g.t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));
+Object.assign(SIMPLE,{
+ 'inv6-model':'First ask: who pays this company, and for what? Then ask: why can\u2019t a rival just steal those customers? That reason is its moat. Moats can dry up, so keep checking.',
+ 'inv6-debt':'Borrowing is fine until a company can\u2019t pay the interest. Check whether profits cover interest many times over. And remember, a good report only lifts the price if it beats what people expected.',
+ 'inv6-value':'P/E tells you how many dollars you pay for each $1 of yearly profit. Compare it with similar companies. Then only pay a price that leaves room for you being wrong.',
+ 'inv8-trend':'An uptrend is a staircase going up: each step higher than the last. A downtrend is a staircase going down. Small steps back are normal. A step that fails to reach the last high is an early warning.',
+ 'inv8-levels':'Support is a floor where price has bounced before. Resistance is a ceiling where it has stopped before. Floors and ceilings can break, so treat them as places to watch, not promises.',
+ 'inv8-ma':'A moving average is the average price of the last 50 or 200 days. It smooths out the bumps. Because it looks backwards, it always reacts after price has moved.',
+ 'inv8-limits':'Look at the long-term chart first, then zoom in. Patterns look obvious afterwards but are hard to spot as they happen. Use charts to describe, not to predict.',
+ 'inv9-data':'GDP is how much stuff the country makes. CPI is how fast prices go up. The jobs report is how many people found work. Investors watch all three.',
+ 'inv9-cycle':'The economy goes up and down like a wave: growing, getting too hot, shrinking, then bottoming out. Different companies do better at different parts of the wave.',
+ 'inv9-expect':'Markets care about surprises. If everyone already expected the news, the price may hardly move. If the news is a surprise, it can move a lot, sometimes in an odd direction.'
+});

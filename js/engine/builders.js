@@ -326,3 +326,94 @@ Object.assign(EX,{
  picks($('#bbq'),W.map(w=>({who:`Window ${w.n}.`,q:`${fd(S.d[w.i])} to ${fd(S.d[w.j])}`,o:L,a:w.k,why:`${L[w.k]}: from ${idx(S.c[w.i])} to ${idx(S.c[w.j])}, ${pct(w.ch)}.${w.n==='C'?` Inside this window the index fell to ${idx(w.lo)}, about ${pct(w.lo/S.c[w.i]-1)}: a sharp correction, just short of a bear market.`:''}`,hint:'Compare the level at the start and the end of the shaded window. Is the change bigger than 20% either way?'})),done,'All four labelled. Notice that the biggest bull market here started at the moment the news felt worst, in March 2009.');
 }
 });
+
+/* ---------- round 4: Course 1 modules 6, 8 and 9 ---------- */
+const PH=['Expansion','Peak','Contraction','Trough'];
+Object.assign(LABS,{
+'income-build'(el,done){
+ const L=[['Gross profit','Revenue minus cost of goods sold',1080000],['Operating profit','Gross profit minus operating expenses',440000],['Profit before tax','Operating profit minus interest',400000],['Net profit','Profit before tax minus taxes',300000]];
+ el.innerHTML=`<article class="stmt"><header><b>Crumb &amp; Co. bakeries (made up)</b><span>Last year</span></header><div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Amount</th></tr></thead><tbody>
+  <tr><td>Revenue (all sales)</td><td>$2,400,000</td></tr><tr><td>Cost of goods sold (flour, butter, bakers\u2019 wages)</td><td>$1,320,000</td></tr><tr><td>Operating expenses (rent, marketing, managers)</td><td>$640,000</td></tr><tr><td>Interest on loans</td><td>$40,000</td></tr><tr><td>Taxes</td><td>$100,000</td></tr></tbody></table></div></article>
+  <h3>Your income statement</h3><div class="ibl">${L.map((l,i)=>`<label for="ib${i}"><b>${l[0]}</b><small>${l[1]}</small><input id="ib${i}" class="num" inputmode="numeric" placeholder="$"></label><small class="fb" id="ibf${i}" aria-live="polite"></small>`).join('')}</div>
+  <div class="presets"><button id="ibc">Check my statement</button></div><p class="why" id="ibw" aria-live="polite"></p>`;
+ $('#ibc').onclick=()=>{let ok=0;L.forEach((l,i)=>{const v=+($('#ib'+i).value||'').replace(/[$,\s]/g,''),f=$('#ibf'+i);if(v===l[2]){ok++;f.textContent='\u2713 '+money(l[2])}else f.textContent=$('#ib'+i).value?`Not yet. ${l[1]}.`:''});
+  const w=$('#ibw');if(ok===L.length){w.textContent='All four lines correct. Margins: gross 45%, operating 18.3%, net 12.5%. So of every $1 of bread sold, Crumb & Co. keeps 12.5 cents as profit.';done()}else w.textContent=`${ok} of 4 correct. Work down the statement: each line starts from the one above it.`};
+},
+'compare-co'(el,done){
+ el.innerHTML=`<div class="scroll"><table class="stack"><thead><tr><th>Measure</th><th>Peak Gear</th><th>Trailhead Supply</th></tr></thead><tbody>
+  <tr><td>Revenue</td><td>$800 million</td><td>$500 million</td></tr><tr><td>Revenue growth last year</td><td>4%</td><td>18%</td></tr><tr><td>Operating profit</td><td>$120 million</td><td>$30 million</td></tr><tr><td>Operating margin</td><td>15%</td><td>6%</td></tr>
+  <tr><td>Debt</td><td>$200 million</td><td>$450 million</td></tr><tr><td>Yearly interest</td><td>$10 million</td><td>$25 million</td></tr><tr><td>P/E ratio</td><td>14</td><td>40</td></tr></tbody></table></div><p class="note">Two made-up outdoor-gear companies.</p><div id="ccq"></div>`;
+ const SWQ=['Strength','Weakness','Could be either'];
+ picks($('#ccq'),[
+  {q:'1. Which company keeps more profit from each dollar of sales?',o:['Peak Gear','Trailhead Supply','They are the same'],a:0,why:'Peak Gear\u2019s 15% operating margin beats Trailhead\u2019s 6%.'},
+  {q:'2. Which company is growing faster?',o:['Peak Gear','Trailhead Supply','They are the same'],a:1,why:'Trailhead grew revenue 18%, against 4%.'},
+  {q:'3. Which company\u2019s debt looks riskier?',o:['Peak Gear','Trailhead Supply','Neither'],a:1,why:'Trailhead\u2019s $30 million of profit covers its $25 million of interest only 1.2 times; Peak Gear covers its interest 12 times.',hint:'Divide each company\u2019s operating profit by its yearly interest.'},
+  {who:'Strength or weakness?',q:'Trailhead\u2019s interest is covered only 1.2 times.',o:SWQ,a:1,why:'A small fall in profit could leave it unable to pay its interest.'},
+  {who:'Strength or weakness?',q:'Peak Gear\u2019s operating margin is 15%.',o:SWQ,a:0,why:'Healthy margins give a cushion in hard times.'},
+  {who:'Strength or weakness?',q:'Trailhead\u2019s P/E of 40 shows investors expect a lot of growth.',o:SWQ,a:2,why:'High expectations show confidence, but if growth slows the price has further to fall.'}],done,'Comparison done. The faster-growing company is not automatically the better investment: it is also the more fragile one here.');
+},
+report(el,done){
+ const F=[['Company, ticker and how it makes money','Who pays this company, for what, and how often?'],['Competitive advantage','Brand, network effect, switching costs, cost advantage, patents, or none?'],['Financial health','Is revenue growing? Are margins healthy? How much debt does it have?'],['Valuation','What is its P/E, and how does that compare with similar companies?'],['Main risks','What could go wrong for this business?'],['Conclusion and open questions','What do you think, and what would you want to find out before deciding anything?']];
+ S.reports=S.reports||{};const R=S.reports;
+ el.innerHTML=`<p class="note">Tip: company websites publish annual reports, and many free finance sites show revenue, margins, debt and P/E. Use only public information.</p>${F.map((f,i)=>`<label class="k" for="rp${i}">${i+1}. ${f[0]}</label><small>${f[1]}</small><textarea id="rp${i}" rows="3">${esc(R[i]||'')}</textarea>`).join('')}
+  <ul class="checks"><li id="rpk">All 6 sections written (a sentence or two each)</li></ul><div class="presets"><button id="rpd">Download my report</button></div><p class="note" id="rps" aria-live="polite"></p>`;
+ const full=()=>F.every((_,i)=>(R[i]||'').trim().length>=20);let tm;
+ F.forEach((_,i)=>$('#rp'+i).addEventListener('input',e=>{R[i]=e.target.value;clearTimeout(tm);tm=setTimeout(()=>{save();$('#rps').textContent='Saved in this browser.';$('#rpk').className=full()?'y':'';if(full())done()},400)}));
+ $('#rpk').className=full()?'y':'';
+ $('#rpd').onclick=()=>{const t='Company research report\n\n'+F.map((f,i)=>`${i+1}. ${f[0]}\n${(R[i]||'').trim()||'(not written yet)'}\n`).join('\n')+'\nWritten in Ticker Academy for practice. Not financial advice.\n';
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download='research-report.txt';document.body.appendChild(a);a.click();a.remove();$('#rps').textContent='Downloaded as research-report.txt.'};
+},
+cycle(el,done){
+ const I=[['Jobs and spending grow steadily.','Low but starting to rise.','Consumer discretionary (cars, travel, gadgets), industrials and technology often do well.'],['Growth is strong; hiring is hard because few people are looking for work.','Inflation is rising, and the central bank raises rates to cool things down.','Energy and materials often do well; investors start to get cautious.'],['Spending slows, companies cut jobs, unemployment rises.','Inflation eases; the central bank may start cutting rates.','Consumer staples, health care and utilities often hold up better.'],['Things stop getting worse. The first new hiring appears.','Rates are low to encourage borrowing.','Shares often start recovering before the economy feels better.']];
+ const X=[140,260,410,560],Y=[150,60,150,240];let p=0,tm=null;
+ el.innerHTML=`<div class="cyc"><svg viewBox="0 0 680 300" role="img" aria-label="An economic cycle drawn as a wave, with a marker at the current phase">
+  <path d="M20 240 C 130 240, 150 60, 260 60 C 370 60, 450 240, 560 240 C 610 240, 640 200, 670 160" class="cw"/>${PH.map((n,i)=>`<text x="${X[i]+(i===0?-20:i===2?20:0)}" y="${Y[i]+(i===1?-18:i===3?34:5)}" text-anchor="${i===0?'end':i===2?'start':'middle'}" class="cl">${n}</text>`).join('')}<g id="cyd"><circle r="12" class="cdot"/></g></svg>
+  <div><div class="seg" role="group" aria-label="Phase">${PH.map((n,i)=>`<button data-ph="${i}">${n}</button>`).join('')}</div><button class="btn ghost sm" id="cyp">Play the cycle</button><dl class="cyi" id="cyi" aria-live="polite"></dl></div></div><div id="cyq"></div>`;
+ const show=()=>{$('#cyd').setAttribute('style',`transform:translate(${X[p]}px,${Y[p]}px)`);$$('[data-ph]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.ph===p));
+  $('#cyi').innerHTML=`<dt>${PH[p]}</dt><dd><b>Jobs and spending:</b> ${I[p][0]}</dd><dd><b>Inflation and rates:</b> ${I[p][1]}</dd><dd><b>Sectors:</b> ${I[p][2]}</dd>`};
+ el.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('[data-ph]');if(b){clearInterval(tm);p=+b.dataset.ph;show()}});
+ $('#cyp').onclick=()=>{clearInterval(tm);p=0;show();let k=0;tm=setInterval(()=>{if(!el.isConnected||++k>3){clearInterval(tm);return}p=k;show()},RM?1200:2200)};show();
+ picks($('#cyq'),[
+  {q:'Companies are hiring as fast as they can, inflation is climbing, and the central bank is raising rates.',o:PH,a:1,why:'Peak: strong growth that is starting to overheat.'},
+  {q:'Factories cut shifts, unemployment rises and shoppers cut back.',o:PH,a:2,why:'Contraction: the economy is shrinking.'},
+  {q:'Things have stopped getting worse. Rates are low and the first new jobs appear.',o:PH,a:3,why:'Trough: the low point, before recovery.'},
+  {q:'Steady growth, more hiring, and people start buying cars and holidays again.',o:PH,a:0,why:'Expansion: the economy is growing.'}],done,'All four phases identified. Real cycles are messier: phases can be short or long, and they are only clear afterwards.');
+},
+headlines(el,done){
+ picks(el,[
+  {who:'Headline:',q:'\u201cCentral bank raises interest rates by half a point\u201d',o:['Borrowing gets more expensive, and existing bond prices tend to fall','Airlines face higher fuel costs','Every share price must rise','Shops will sell more'],a:0,why:'Higher rates raise the cost of loans and make older, lower-paying bonds less attractive.'},
+  {who:'Headline:',q:'\u201cOil prices jump 30% after a supply cut\u201d',o:['Savings accounts pay less','Airlines and delivery companies face higher fuel costs','Interest rates must fall','Nothing changes for any business'],a:1,why:'Fuel is one of the biggest costs for airlines and delivery firms.'},
+  {who:'Headline:',q:'\u201cUnemployment falls to its lowest level in decades\u201d',o:['Every company goes bankrupt','More people earning means more spending, though rising wages may add to inflation','Bond prices always double','Shares must crash'],a:1,why:'A strong jobs market supports spending, but can also push up prices.'},
+  {who:'Headline:',q:'\u201cRetail sales fall for a third month in a row\u201d',o:['Shops and consumer discretionary companies may sell less','Oil prices must rise','The central bank must raise rates','Utilities go out of business'],a:0,why:'Weak spending hits companies that sell things people can put off buying.'},
+  {who:'Headline:',q:'\u201cRegulators approve a new drug after successful trials\u201d',o:['All health companies fall','The drug maker\u2019s shares may rise, if approval was not already expected','Interest rates rise','The S&P 500 doubles'],a:1,why:'Good news moves a price most when it is a surprise.'},
+  {who:'Headline:',q:'\u201cGovernment announces large spending on roads and bridges\u201d',o:['Construction and materials companies may get more orders','Tech companies must fall','Savings rates go to zero','Nothing happens to any company'],a:0,why:'New projects mean orders for builders and suppliers.'}],done,'All six matched. Notice the careful words: "may" and "tend to". Headlines suggest possible effects; they never guarantee them.');
+},
+calendar(el,done){
+ el.innerHTML=`<article class="stmt" aria-label="Practice economic calendar"><header><b>Economic calendar: practice week (made up)</b><span>Times are US Eastern Time</span></header><div class="scroll"><table class="stack"><thead><tr><th>Day</th><th>Release</th><th>Previous</th><th>Forecast</th><th>Actual</th></tr></thead><tbody>
+  <tr><td>Tue 8:30 a.m.</td><td>Consumer Price Index, yearly change</td><td>3.0%</td><td>3.1%</td><td>3.2%</td></tr><tr><td>Wed 2:00 p.m.</td><td>Central bank interest rate decision</td><td>4.50%</td><td>4.50%</td><td>4.50%</td></tr>
+  <tr><td>Thu 8:30 a.m.</td><td>Weekly jobless claims</td><td>220,000</td><td>225,000</td><td>224,000</td></tr><tr><td>Fri 8:30 a.m.</td><td>Jobs report: new jobs added</td><td>180,000</td><td>170,000</td><td>95,000</td></tr><tr><td>Fri 8:30 a.m.</td><td>Unemployment rate</td><td>4.0%</td><td>4.0%</td><td>4.3%</td></tr></tbody></table></div></article><div id="caq"></div>`;
+ picks($('#caq'),[
+  {q:'1. Which release was the biggest surprise compared with its forecast?',o:['Consumer Price Index','Interest rate decision','Weekly jobless claims','Jobs report'],a:3,why:'95,000 new jobs against a forecast of 170,000: far weaker than expected.',hint:'Compare each actual figure with its forecast, not with the previous one.'},
+  {q:'2. The rate decision matched the forecast exactly. What is the usual effect?',o:['A small reaction, because it was already expected','A huge rally','A crash','Markets close for the day'],a:0,why:'When news matches expectations, it is often already reflected in prices.'},
+  {q:'3. After the weak jobs report, shares rose. What is a sensible explanation?',o:['Investors expected the central bank to cut rates sooner','Weak jobs are always good for shares','The report was ignored','Someone made a mistake'],a:0,why:'Lower rates can help share prices, so weak data can sometimes lift them.'},
+  {q:'4. Which statement about reactions to Friday\u2019s jobs report is most accurate?',o:['Stocks must fall','Stocks, bonds and the dollar can react differently, and the first move may reverse','Nothing will change','Every market falls by the same amount'],a:1,why:'One event can move different markets in different directions, and early reactions are often unreliable.'}],done,'Calendar read. Forecast versus actual is what moves markets, and the first reaction is not always the lasting one.');
+}
+});
+Object.assign(EX,{
+'inv8-zoom'(el,done){
+ const M=MD.spx,[i0,i1]=span(M.d,'2007-01-03','2013-06-28');
+ const agg=key=>{const o={d:[],o:[],h:[],l:[],c:[]};let g=null;for(let i=i0;i<=i1;i++){const k=key(M.d[i]),v=M.c[i];if(k!==g){g=k;o.d.push(k);o.o.push(i>i0?M.c[i-1]:v);o.h.push(v);o.l.push(v);o.c.push(v)}else{const j=o.d.length-1;o.h[j]=Math.max(o.h[j],v);o.l[j]=Math.min(o.l[j],v);o.c[j]=v}}return o};
+ const wk=d=>{const t=new Date(d+'T12:00:00Z');t.setUTCDate(t.getUTCDate()-((t.getUTCDay()+6)%7));return t.toISOString().slice(0,10)};
+ const T={daily:null,weekly:agg(wk),monthly:agg(d=>d.slice(0,7))};let tf='daily';
+ const HL=[{v:1365,cls:'mut',label:'1,340 to 1,365'},{v:1340,cls:'mut'}];
+ el.innerHTML=`<div class="seg" role="group" aria-label="Timeframe">${Object.keys(T).map(k=>`<button data-tf="${k}">${k[0].toUpperCase()+k.slice(1)}</button>`).join('')}</div><div class="xc"></div><div id="zq"></div>${note(SRC+' Weekly and monthly candles are built from daily closing prices, so their highs and lows use closes. The dotted lines mark 1,340 and 1,365.')}`;
+ const show=()=>{$$('[data-tf]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tf===tf));const t=T[tf];
+  pchart(el.querySelector('.xc'),tf==='daily'?{label:'S&P 500 daily closes, 2007 to mid-2013',d:M.d,line:M.c,name:'S&P 500',fmt:idx,i0,i1,hl:HL,hint:'Daily closes. Hover, or focus the chart and use the arrow keys.'}:{label:`S&P 500 ${tf} candles, 2007 to mid-2013`,d:t.d,o:t.o,h:t.h,l:t.l,c:t.c,i0:0,i1:t.d.length-1,fmt:idx,hl:HL,hint:`${t.d.length} ${tf} candles. Hollow candles closed up; solid red closed down.`})};
+ el.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('[data-tf]');if(b){tf=b.dataset.tf;show()}});show();
+ picks($('#zq'),[
+  {q:'1. On the monthly chart, how would you describe March 2009 to mid-2013?',o:['An uptrend of higher highs and higher lows','A downtrend of lower highs and lower lows','A sideways range','Impossible to describe'],a:0,why:'From about 677 in March 2009 to over 1,600 in 2013, with each dip stopping higher.',hint:'Switch to Monthly and follow the highs and lows after the 2009 bottom.'},
+  {q:'2. The August 2011 fall looks dramatic on the daily chart. On the monthly chart, it looks like\u2026',o:['The start of a new crash','A sharp dip inside a longer uptrend','Nothing at all','A bull market'],a:1,why:'The monthly chart shows it as a dip that recovered within months.'},
+  {q:'3. In 2011 the index turned down between 1,340 and 1,365 three times. Which description avoids predicting?',o:['The index will never get above 1,365','It is an area of interest: price turned down there before, so it is worth watching','It is a guaranteed place to sell','It proves a crash is coming'],a:1,why:'An area of interest describes the past. In early 2012 the index pushed straight through it.'},
+  {q:'4. To describe the long-term trend, which chart should you check first?',o:['A one-minute chart','The monthly or weekly chart','The daily chart only','Any chart, they all look the same'],a:1,why:'Longer timeframes show the big picture first; then zoom in for detail.'}],done,'Described without predicting. Start wide, then zoom in, and keep every level as a question, not a promise.');
+}
+});
