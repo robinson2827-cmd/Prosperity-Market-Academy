@@ -1389,11 +1389,12 @@ const MTF=(()=>{const A=[[0,5000],[40,5052],[64,5028],[112,5094],[136,5066],[184
 function fchart(cs,o={}){const W=o.w||640,H=o.h||260,L=62,Rm=12,T=12,B=o.xl?30:14,lv=(o.levels||[]).map(l=>l[0]),all=[...cs.flat(),...lv],lo=Math.min(...all)-.5,hi=Math.max(...all)+.5,n=cs.length,cw=(W-L-Rm)/n,sx=i=>L+(i+.5)*cw,sy=v=>T+(1-(v-lo)/(hi-lo))*(H-T-B),bw=Math.max(1.5,Math.min(14,cw*.62));
  let g=axis(hi-lo).t.map(t=>t+lo).filter(v=>v>=lo&&v<=hi).map(v=>`<line x1="${L}" x2="${W-Rm}" y1="${sy(v)}" y2="${sy(v)}" stroke="var(--line)" stroke-width="1"/><text class="tk" x="${L-6}" y="${sy(v)+4}" text-anchor="end">${fp(v)}</text>`).join('');
  if(o.span)g+=`<rect x="${sx(o.span[0])-cw/2}" y="${T}" width="${(o.span[1]-o.span[0]+1)*cw}" height="${H-T-B}" fill="var(--panel)" opacity=".85"/>`;
+ g+=(o.zones||[]).map(z=>`<rect x="${z[3]!=null?sx(z[3])-cw/2:L}" y="${sy(Math.max(z[0],z[1]))}" width="${z[3]!=null?W-Rm-sx(z[3])+cw/2:W-L-Rm}" height="${Math.max(1.5,Math.abs(sy(z[0])-sy(z[1])))}" fill="${z[4]||'var(--accink)'}" opacity=".22" stroke="${z[4]||'var(--accink)'}" stroke-width="1.5"/>${z[2]?`<text class="tk" x="${W-Rm-4}" y="${sy(Math.max(z[0],z[1]))+14}" text-anchor="end">${z[2]}</text>`:''}`).join('');
  g+=(o.levels||[]).map(l=>`<line x1="${L}" x2="${W-Rm}" y1="${sy(l[0])}" y2="${sy(l[0])}" stroke="var(--mute)" stroke-dasharray="6 5" stroke-width="2"/>${l[1]?`<text class="tk" x="${W-Rm}" y="${sy(l[0])-5}" text-anchor="end">${l[1]}</text>`:''}`).join('');
  cs.forEach(([op,h,l,c],i)=>{const x=sx(i),up=c>=op,y1=sy(Math.max(op,c)),y2=sy(Math.min(op,c));g+=`<line class="${up?'wu':'wd'}" x1="${x}" x2="${x}" y1="${sy(h)}" y2="${sy(l)}"/><rect class="${up?'cu':'cd'}" x="${x-bw/2}" y="${y1}" width="${bw}" height="${Math.max(1.2,y2-y1)}"/>`});
  (o.marks||[]).forEach(([i,t,top])=>{const c=cs[i],y=top===false?sy(c[2])+18:sy(c[1])-8;g+=`<text class="ll red" x="${sx(i)}" y="${y}" text-anchor="middle">${t}</text>`});
  if(o.xl)g+=o.xl.map(([i,t])=>`<text class="tk" x="${sx(i)}" y="${H-8}" text-anchor="middle">${t}</text>`).join('');
- return{svg:`<svg viewBox="0 0 ${W} ${H}" class="fch" role="img" aria-label="${esc(o.aria||'Synthetic candlestick chart')}">${g}</svg>`,sx,sy,cw,W,H}}
+ return{inv:y=>lo+(1-(y-T)/(H-T-B))*(hi-lo),svg:`<svg viewBox="0 0 ${W} ${H}" class="fch" role="img" aria-label="${esc(o.aria||'Synthetic candlestick chart')}">${g}</svg>`,sx,sy,cw,W,H}}
 /* swing filter: a pivot is confirmed when price reverses by at least x from the extreme */
 function swingsOf(cs,x){const P=[];let dir=0,ext=cs[0][1],ei=0,lo=cs[0][2],li=0;
  for(let i=1;i<cs.length;i++){const[,h,l]=cs[i];
@@ -1494,5 +1495,115 @@ Object.assign(LABS,{
   {q:'The 4H is ranging and price is in the middle of the range. The 15m is bullish.',o:['Poor location: wait for price to reach a range boundary','Buy: the 15m is bullish','Sell: ranges always fall'],a:0,why:'Mid-range locations have no clear edge (Module 3).'},
   {q:'4H uptrend. The 15m closes below the 4H higher low.',o:['The 4H bias is in question: stand aside until new structure forms','Keep buying every dip','Nothing has changed'],a:0,why:'A key higher-timeframe swing broke.'},
   {q:'The daily chart is falling, while the 4H and 1H are rising.',o:['Follow the timeframe your plan says sets the bias, and treat the daily as a headwind that may limit targets','Trade long and short at once','Give up analysis entirely'],a:0,why:'Decide in advance which timeframe leads; use the others as context.'}],done,'All five answered. Conflict is a reason for caution, not for trading both ways.');
+}
+});
+
+/* ---------- Course 3 round 2: levels and zones ---------- */
+/* a designed synthetic 1-hour range between about 4,980 and 5,020 */
+const RNG=(()=>{const A=[[0,5000],[6,5019],[12,4982],[19,5018.5],[26,4983],[33,5019.5],[40,4981.5],[47,5018],[54,4996],[60,5003]];const r=seeded(77),q=v=>Math.round(v*4)/4,p=[];
+ for(let k=0;k<A.length-1;k++){const[i0,v0]=A[k],[i1,v1]=A[k+1],n=i1-i0;let w=0;const ws=[0];for(let j=1;j<=n;j++){w+=(r()-.5)*3;ws.push(w)}for(let j=0;j<n;j++)p.push(v0+(v1-v0)*j/n+ws[j]-ws[n]*j/n)}p.push(5003);
+ const cs=[];for(let i=1;i<p.length;i++){const o=q(p[i-1]),c=q(p[i]);cs.push([o,q(Math.max(o,c)+r()*1.4),q(Math.min(o,c)-r()*1.4),c])}
+ const at=(ix,f)=>ix.map(i=>f(cs.slice(Math.max(0,i-2),i+2))),top=at([6,19,33,47],g=>Math.max(...g.map(c=>c[1]))),bot=at([12,26,40],g=>Math.min(...g.map(c=>c[2])));return{cs,top,bot}})();
+/* designed formations: leg in, base, impulsive leg out */
+function form(type,start){let p=start;const q=v=>Math.round(v*4)/4,mk=st=>st.map(([d,wu,wd])=>{const o=q(p),c=q(p+d);p=c;return[o,q(Math.max(o,c)+wu),q(Math.min(o,c)-wd),c]});
+ const up=[[4,.5,.5],[5,.5,.25],[4.5,.75,.5],[3.5,.5,.5]],dn=up.map(([d,a,b])=>[-d,b,a]),base=[[-1.25,1,.75],[.75,.75,1.5],[-.5,1,.75]],gout=[[6.5,.25,.25],[7,.5,.25],[6,.5,.5],[5,.75,.5]],dout=gout.map(([d,a,b])=>[-d,b,a]),drift=[[.75,1.25,1],[-.5,1,1],[1,1,1.25],[-.25,1,.75],[.75,1.25,1]];
+ const M={RBR:[up,base,gout],DBD:[dn,base,dout],DBR:[dn,base,gout],RBD:[up,base,dout],NONE:[dn,base,drift]}[type];const a=mk(M[0]),b=mk(M[1]),c=mk(M[2]);return{cs:[...a,...b,...c],b0:a.length,b1:a.length+b.length-1,base:b}}
+const zoneOf=(f,kind)=>{const B=f.base;return kind==='d'?[Math.max(...B.map(c=>Math.max(c[0],c[3]))),Math.min(...B.map(c=>c[2]))]:[Math.min(...B.map(c=>Math.min(c[0],c[3]))),Math.max(...B.map(c=>c[1]))]};
+Object.assign(LABS,{
+'sr-draw'(el,done){
+ const h=MTF.h4,K=[[h[13][2],Math.max(h[6][1],h[7][1]),'the old high at about 5,095, retested as support'],[h[19][2],h[11][1],'the high at about 5,132, later support']],L=[];
+ el.innerHTML=`<div class="ofw" id="sdw" style="cursor:crosshair"></div><div class="presets"><label class="pf" for="sdi" style="margin:0"><b>Or type a price</b><input id="sdi" class="num" inputmode="decimal" placeholder="e.g. 5100"></label><button id="sda">Add level</button></div><ul class="checks" id="sdl"></ul><p class="why" id="sdf" aria-live="polite"></p><p class="note">Synthetic 4-hour prices, the same market as Module 2.</p>`;
+ let f;const near=v=>K.findIndex(k=>v>=k[0]-1.5&&v<=k[1]+1.5);
+ const draw=()=>{f=fchart(h,{h:300,levels:L.map(v=>[v,fp(v)]),aria:`Synthetic 4-hour chart with ${L.length} levels drawn`});$('#sdw').innerHTML=f.svg;
+  $('#sdl').innerHTML=L.map((v,i)=>{const k=near(v);return`<li class="${k>=0?'y':''}">${fp(v)}: ${k>=0?'a key level: '+K[k][2]:'a minor level, or one price passed through'} <button class="btn ghost sm" data-rm="${i}" aria-label="Remove level ${fp(v)}">Remove</button></li>`}).join('');
+  const hit=K.map((_,k)=>L.some(v=>near(v)===k));$('#sdf').textContent=L.length>4?'Too many lines: remove the minor ones.':hit.every(Boolean)?'Both key levels marked. Each had a clear reaction from both sides.':`${hit.filter(Boolean).length} of 2 key levels marked. Look for prices where the market turned more than once.`;
+  if(hit.every(Boolean)&&L.length<=4)done()};
+ const add=v=>{if(isNaN(v))return;v=Math.round(v*4)/4;if(L.length<8)L.push(v);draw()};
+ $('#sdw').addEventListener('click',e=>{const s=$('#sdw svg').getBoundingClientRect();add(f.inv((e.clientY-s.top)/s.height*f.H))});
+ $('#sda').onclick=()=>{add(pnum($('#sdi').value));$('#sdi').value=''};
+ el.addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){L.splice(+b.dataset.rm,1);draw()}});draw();
+},
+'sr-clean'(el,done){
+ const h=MTF.h4,V=[[5012,0,'Price passed straight through it.'],[5027,0,'One reaction (a higher low), never retested: minor.'],[5054,0,'One reaction (a swing high), never revisited: minor.'],[5093,1,'Resistance at the old high, then support on the retest: key.'],[5110,0,'Price passed through it without reacting.'],[5132,1,'The high, then support on a later pullback: key.'],[5165,0,'Price passed straight through it.']],keep=new Set(V.map(v=>v[0]));
+ el.innerHTML=`<div id="scc"></div><fieldset class="ckl"><legend>Keep these levels</legend>${V.map(v=>`<label><input type="checkbox" data-v="${v[0]}" checked> ${fp(v[0])}</label>`).join('')}</fieldset><p class="why" id="scw" aria-live="polite"></p>`;
+ const draw=()=>{$('#scc').innerHTML=fchart(h,{h:300,levels:V.filter(v=>keep.has(v[0])).map(v=>[v[0],fp(v[0])]),aria:`Synthetic 4-hour chart with ${keep.size} levels`}).svg;
+  const wrong=V.filter(v=>keep.has(v[0])!==!!v[1]);$('#scw').textContent=wrong.length?`${wrong.length} to change. `+(V.filter(v=>!keep.has(v[0])&&!v[1]).map(v=>`${fp(v[0])}: ${v[2]}`).slice(-1)[0]||''):'Only the key levels remain. '+V.filter(v=>v[1]).map(v=>`${fp(v[0])}: ${v[2]}`).join(' ');if(!wrong.length)done()};
+ el.addEventListener('change',e=>{const c=e.target.closest('[data-v]');if(!c)return;const v=+c.dataset.v,x=V.find(z=>z[0]===v);c.checked?keep.add(v):keep.delete(v);draw();if(!c.checked&&x[1])$('#scw').textContent=`Keep ${fp(v)}: ${x[2]}`});draw();
+},
+'sr-range'(el,done){
+ const {cs,top,bot}=RNG,T=[Math.min(...top)-1,Math.max(...top)+1],Bt=[Math.min(...bot)-1,Math.max(...bot)+1];
+ el.innerHTML=`<div id="rgc"></div><div class="lab"><div class="ctl">${slider('rgh','Range high',5000,5030,.25,5026)}${slider('rgl','Range low',4970,5000,.25,4975)}</div><div><p class="rd" id="rgr" aria-live="polite"></p></div></div><p class="note">Synthetic 1-hour prices. Not real market data.</p>`;
+ const touches=(v,hi)=>cs.filter(c=>Math.abs((hi?c[1]:c[2])-v)<=1.5).length;
+ const draw=user=>{const hv=+$('#rgh').value,lv=+$('#rgl').value;$('#rghv').textContent=fp(hv);$('#rglv').textContent=fp(lv);const okH=hv>=T[0]&&hv<=T[1],okL=lv>=Bt[0]&&lv<=Bt[1];
+  $('#rgc').innerHTML=fchart(cs,{h:280,levels:[[hv,'range high'],[lv,'range low']],zones:okH&&okL?[[(hv+lv)/2+(hv-lv)*.2,(hv+lv)/2-(hv-lv)*.2,'middle: poor location',null,'var(--mute)']]:[],aria:`Synthetic sideways market with range high ${fp(hv)} and range low ${fp(lv)}`}).svg;
+  $('#rgr').textContent=`High ${fp(hv)}: ${touches(hv,1)} candle highs within 1.5 points. ${okH?'On the ceiling.':hv>T[1]?'Above the highs: lower it.':'Price trades above this: raise it.'} Low ${fp(lv)}: ${touches(lv,0)} candle lows within 1.5 points. ${okL?'On the floor.':lv<Bt[0]?'Below the lows: raise it.':'Price trades below this: lower it.'}${okH&&okL?' Both boundaries placed. The shaded middle is where locations are poorest.':''}`;if(user&&okH&&okL)done()};
+ ['rgh','rgl'].forEach(id=>$('#'+id).oninput=()=>draw(true));draw(false);
+},
+'sr-refine'(el,done){
+ const m=MTF.m15,hi=Math.max(...m.slice(100,124).map(c=>c[1])),lo=Math.min(...m.slice(208,226).map(c=>c[2]));
+ el.innerHTML=`<div class="mtl"><div><p class="k">First reaction: 15-minute candles 100 to 124</p>${fchart(m.slice(100,124),{w:420,h:220,zones:[[5090,5096,'4H level']],aria:'15-minute chart of the first reaction to the level: price rises to a high, then falls away'}).svg}</div><div><p class="k">The retest: 15-minute candles 204 to 228</p>${fchart(m.slice(204,228),{w:420,h:220,zones:[[5090,5096,'4H level']],aria:'15-minute chart of the retest: price falls to a low, then recovers'}).svg}</div></div><p class="note">Exact prices: ${m.slice(100,124).map(c=>fp(c[1])).join(', ')} (highs, first reaction). ${m.slice(204,228).map(c=>fp(c[2])).join(', ')} (lows, retest).</p><div id="rfq"></div>`;
+ numQs($('#rfq'),[['1. The highest 15-minute high at the first reaction','The highest of the listed highs',hi,'Read the highest value in the first list.'],['2. The lowest 15-minute low at the retest','The lowest of the listed lows',lo,'Read the lowest value in the second list.'],['3. Width of the refined area (points)','First answer minus second answer',+(hi-lo).toFixed(2),'Subtract the low from the high.']],done,`Refined area: ${fp(lo)} to ${fp(hi)}, ${+(hi-lo).toFixed(2)} points wide. A close below ${fp(lo)} would break the level, and a stop would sit just beyond it.`,'pts');
+},
+'sr-mid'(el,done){
+ const {cs}=RNG,O=['Sound location','Avoid: mid-range','Avoid: no room to the target'];
+ el.innerHTML=`${fchart(cs,{h:280,levels:[[5019,'range high'],[4982,'range low']],marks:[[12,'A',false],[22,'B'],[33,'C'],[37,'D',false],[46,'E']],aria:'Synthetic sideways market with five planned trades marked A to E'}).svg}<p class="note">Synthetic 1-hour prices. Range about 4,982 to 5,019.</p><div id="mdq"></div>`;
+ picks($('#mdq'),[
+  {q:'A: a long near 4,983 after price rejects the range low, stop below 4,980, target 5,015.',o:O,a:0,why:'At the floor: clear invalidation and room to the ceiling.'},
+  {q:'B: a long near 5,001 because the last candle was green.',o:O,a:1,why:'Halfway between floor and ceiling: no nearby level for the stop.'},
+  {q:'C: a short near 5,018 after price rejects the range high, stop above 5,022, target 4,986.',o:O,a:0,why:'At the ceiling, with room to the floor.'},
+  {q:'D: a short near 4,999 because the 5m turned down.',o:O,a:1,why:'Mid-range, whatever the 5m says.'},
+  {q:'E: a long near 5,014, target 5,035.',o:O,a:2,why:'The range high at about 5,019 sits in the way of the target.'}],done,'All five judged. Location comes before the setup.');
+},
+'sd-label'(el,done){
+ const f1=form('DBR',5040),cs0=f1.cs,p0=cs0[cs0.length-1][3],f2=(()=>{const f=form('RBD',p0-14);return f})(),cs=[...cs0,...f2.cs.slice(4)];
+ const off=cs0.length-4,S=[['in','Leg in',0,3],['dz','Demand zone',f1.b0,f1.b1],['dep','Impulsive departure',f1.b1+1,f1.b1+4],['sz','Supply zone',off+f2.b0,off+f2.b1]],chips=[['dz','Demand zone'],['sz','Supply zone'],['dep','Impulsive departure'],['in','Leg in']];
+ const nw=el.clientWidth&&el.clientWidth<520,fc=fchart(cs,{w:nw?420:640,h:nw?380:300,aria:'Synthetic chart: a drop, a pause, a strong rally, a pause, then a strong drop'});let sel=null;const placed={};
+ el.innerHTML=`<div class="chipb" role="group" aria-label="Labels">${chips.map(c=>`<button class="tag2" draggable="true" data-ch="${c[0]}" aria-pressed="false">${c[1]}</button>`).join('')}</div><div class="ofw" id="slw">${fc.svg}${S.map((s,i)=>`<button class="ofb slz" data-z="${s[0]}" style="left:${(fc.sx(s[2])-fc.cw/2)/fc.W*100}%;width:${(s[3]-s[2]+1)*fc.cw/fc.W*100}%" aria-label="Area ${i+1}, candles ${s[2]+1} to ${s[3]+1}"><span>${i+1}</span></button>`).join('')}</div><p class="why" id="slf" aria-live="polite">Select or drag a label, then drop it on the numbered area it belongs to.</p><p class="note">A synthetic chart for practice.</p>`;
+ const put=(ch,z)=>{const b=el.querySelector(`[data-z="${z}"]`),c=el.querySelector(`[data-ch="${ch}"]`);if(placed[z])return;if(ch!==z){$('#slf').textContent=`Not there. ${{in:'The leg in is the move that arrives at the base.',dz:'A demand zone is a base followed by a strong rise.',sz:'A supply zone is a base followed by a strong drop.',dep:'The impulsive departure is the strong move away from a base.'}[ch]}`;return}
+  placed[z]=1;b.classList.add('ok');b.querySelector('span').textContent=c.textContent;b.setAttribute('aria-label',c.textContent);c.disabled=true;c.setAttribute('aria-pressed','false');sel=null;$('#slf').textContent=`Placed: ${c.textContent}.`;if(Object.keys(placed).length===4){$('#slf').textContent='All four placed. The zones are the bases; the departures are what make them zones.';done()}};
+ el.addEventListener('click',e=>{const c=e.target.closest('[data-ch]'),z=e.target.closest('[data-z]');if(c){sel=c.dataset.ch;el.querySelectorAll('[data-ch]').forEach(x=>x.setAttribute('aria-pressed',x===c));$('#slf').textContent=`Selected \u201c${c.textContent}\u201d. Now select an area.`}else if(z&&sel)put(sel,z.dataset.z)});
+ el.addEventListener('dragstart',e=>{const c=e.target.closest('[data-ch]');if(c)e.dataTransfer.setData('text/plain',c.dataset.ch)});
+ el.addEventListener('dragover',e=>{if(e.target.closest('[data-z]'))e.preventDefault()});
+ el.addEventListener('drop',e=>{const z=e.target.closest('[data-z]');if(!z)return;e.preventDefault();put(e.dataTransfer.getData('text/plain'),z.dataset.z)});
+},
+'sd-form'(el,done){
+ const O=['Rally-base-rally','Drop-base-drop','Drop-base-rally','Rally-base-drop','Not a zone'],c=t=>fchart(form(t,5000).cs,{w:420,h:170,aria:'Synthetic formation chart'}).svg;
+ picks(el,[
+  {q:c('DBR')+'Chart 1',o:O,a:2,why:'A fall, a pause, then a strong rally: reversal demand.'},
+  {q:c('RBR')+'Chart 2',o:O,a:0,why:'A rise, a pause, then a strong rise: continuation demand.'},
+  {q:c('RBD')+'Chart 3',o:O,a:3,why:'A rise, a pause, then a strong drop: reversal supply.'},
+  {q:c('NONE')+'Chart 4',o:O,a:4,why:'Price paused, then drifted with small overlapping candles: no impulsive departure, so no zone.'},
+  {q:c('DBD')+'Chart 5',o:O,a:1,why:'A fall, a pause, then a strong fall: continuation supply.'}],done,'All five named. No impulsive departure, no zone.');
+},
+'sd-draw'(el,done){
+ const D=form('DBR',5000),Su=form('RBD',5000),zd=zoneOf(D,'d'),zs=zoneOf(Su,'s'),ok={};
+ const box=(id,f,kind,z)=>`<section class="tdl"><h3>${kind==='d'?'A demand zone (drop-base-rally)':'A supply zone (rally-base-drop)'}</h3><div id="${id}c"></div><div class="pf2"><label class="pf" for="${id}p"><b>Proximal line (${kind==='d'?'highest body in the base':'lowest body in the base'})</b><input id="${id}p" class="num" type="number" step="0.25"></label><label class="pf" for="${id}d"><b>Distal line (${kind==='d'?'lowest wick in the base':'highest wick in the base'})</b><input id="${id}d" class="num" type="number" step="0.25"></label></div><p class="note">Base candles: ${f.base.map(c=>ohlc(c)).join('; ')}.</p><p class="why" id="${id}w" aria-live="polite"></p></section>`;
+ el.innerHTML=box('zd',D,'d',zd)+box('zs',Su,'s',zs)+'<p class="note">Synthetic formations. Arrow keys in each box move the line by one tick (0.25).</p>';
+ const draw=(id,f,kind,z,user)=>{const p=parseFloat($('#'+id+'p').value),d=parseFloat($('#'+id+'d').value),has=!isNaN(p)&&!isNaN(d);
+  $('#'+id+'c').innerHTML=fchart(f.cs,{w:480,h:220,span:[f.b0,f.b1],zones:has?[[p,d,'your zone',f.b0]]:[],aria:`Synthetic ${kind==='d'?'drop-base-rally':'rally-base-drop'} chart with the base shaded`}).svg;
+  if(!has){$('#'+id+'w').textContent='Enter both lines.';return}
+  const e=[Math.abs(p-z[0])<.001?'':kind==='d'?(p>z[0]?'The proximal line is above the highest body: lower it.':'The proximal line is below the highest body: raise it.'):(p<z[0]?'The proximal line is below the lowest body: raise it.':'The proximal line is above the lowest body: lower it.'),Math.abs(d-z[1])<.001?'':kind==='d'?(d<z[1]?'The distal line is below the lowest wick of the base: raise it.':'The distal line is above the lowest wick: lower it.'):(d>z[1]?'The distal line is above the highest wick of the base: lower it.':'The distal line is below the highest wick: raise it.')].filter(Boolean);
+  $('#'+id+'w').textContent=e.length?e.join(' '):`Correct: ${fp(Math.min(p,d))} to ${fp(Math.max(p,d))}.`;if(!e.length&&user){ok[id]=1;if(ok.zd&&ok.zs)done()}};
+ [['zd',D,'d',zd],['zs',Su,'s',zs]].forEach(a=>{['p','d'].forEach(k=>$('#'+a[0]+k).addEventListener('input',()=>draw(...a,true)));draw(...a,false)});
+},
+'sd-match'(el,done){
+ const O=['Rally-base-rally (continuation demand)','Drop-base-drop (continuation supply)','Drop-base-rally (reversal demand)','Rally-base-drop (reversal supply)'];
+ picks(el,[
+  {q:'Price rose all morning, paused for three small candles, then rose hard again.',o:O,a:0,why:'Rise, pause, rise.'},
+  {q:'Price fell for days, paused near an old 4H level, then rallied hard.',o:O,a:2,why:'Fall, pause, rally: the direction changed.'},
+  {q:'After a rally, price stalled at resistance for a few candles, then dropped sharply.',o:O,a:3,why:'Rise, pause, drop.'},
+  {q:'In a downtrend, a short pause was followed by another strong fall.',o:O,a:1,why:'Fall, pause, fall.'},
+  {q:'Which two formations mark a change of direction?',o:['Drop-base-rally and rally-base-drop','Rally-base-rally and drop-base-drop'],a:0,why:'The move out goes the other way from the move in.'},
+  {q:'A demand zone also sits on an old 4H resistance level that has flipped to support. What does that mean?',o:['Two kinds of evidence agree, so the area deserves more attention','The zone is guaranteed to hold','The level cancels the zone'],a:0,why:'Zones on key levels are stronger areas of interest, never certainties.'}],done,'All six matched.');
+},
+'sd-bad'(el,done){
+ const O=['Well drawn','Too wide','No impulsive departure: not a zone','Misses part of the base'],D=form('DBR',5000),zd=zoneOf(D,'d'),Su=form('RBD',5000),zs=zoneOf(Su,'s'),N=form('NONE',5000),zn=zoneOf(N,'d');
+ const c=(f,z,a)=>fchart(f.cs,{w:420,h:180,zones:[[z[0],z[1],'',f.b0]],aria:a}).svg;
+ picks(el,[
+  {q:c(D,zd,'Demand zone drawn from the base\u2019s highest body to its lowest wick')+'Zone 1',o:O,a:0,why:'From the highest body to the lowest wick of the base.'},
+  {q:c(D,[zd[0]+9,zd[1]],'Demand zone extending far up into the rally')+'Zone 2',o:O,a:1,why:'It reaches up into the rally. The zone belongs to the base only.'},
+  {q:c(N,zn,'Zone drawn on a pause followed by a slow drift')+'Zone 3',o:O,a:2,why:'Price drifted away slowly: no imbalance, so no zone.'},
+  {q:c(D,[zd[0],zd[1]+1.25],'Demand zone that stops above the lowest wick of the base')+'Zone 4',o:O,a:3,why:'The lowest wick of the base sits below the zone; the distal line should include it.'},
+  {q:c(Su,zs,'Supply zone drawn from the base\u2019s lowest body to its highest wick')+'Zone 5',o:O,a:0,why:'A correctly drawn supply zone.'}],done,'All five judged. Draw on the base, include its wicks, and only where there was a real departure.');
 }
 });

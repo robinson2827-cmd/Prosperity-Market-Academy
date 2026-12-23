@@ -1517,3 +1517,83 @@ Object.assign(LABINFO,{
  "mt-top":{t:"Build a top-down analysis",brief:"Work down from the 4H chart to the 1H and the 15-minute chart of the same synthetic market, answering two questions at each level. Your analysis is written up at the end.",goal:"Complete all 3 levels."},
  "mt-conf":{t:"Resolve conflicting timeframes",brief:"Five situations where timeframes disagree. Choose the sound response.",goal:"Answer all 5."}
 });
+
+/* ---------- Course 3 round 2: modules 3 and 4 ---------- */
+Object.assign(LESSONS,{
+ "an3-key":{t:"Major 4H levels and repeated reactions",min:7,body:[
+  "In Course 2 you drew support and resistance on a single chart. In this course, the important levels come from the 4H chart, because a level that matters to traders holding positions for hours or days moves the market more than one that only shows on a 1-minute chart.",
+  "Good places to look: significant swing points (the major highs and lows from Module 1), and prices where the market reacted more than once. A level that stopped a rally, and later stopped a fall, has been tested from both sides. Each clear reaction adds evidence that other traders care about that price.",
+  "Levels are areas, not exact prices. On the 4H, the old high might be 5,095.25 and the later retest low 5,090.50. Treat the level as the band between them. In the next lessons you will narrow that band using lower timeframes."],
+  so:"Take key levels from the 4H: major swing points and prices with more than one clear reaction. Treat each as an area, not a single price.",
+  quiz:[{q:"Why take key levels from the 4H chart in this course?",o:["Levels that matter on higher timeframes tend to affect more traders","The 4H is always right","Lower timeframes have no levels","It is required by brokers"],a:0,w:"Bigger levels, bigger audience."},
+   {q:"Which level has the most evidence?",o:["One where price reacted clearly more than once","A round number price passed straight through","The open of the first candle","Any price you like"],a:0,w:"Repeated reactions add evidence."},
+   {q:"The old high was 5,095.25 and the retest low 5,090.50. How should you treat the level?",o:["As an area from about 5,090.50 to 5,095.25","As exactly 5,093.00 and nothing else","As two unrelated levels","As unimportant"],a:0,w:"Levels are areas."}]},
+ "an3-flip":{t:"Flips, key versus minor levels",min:6,body:[
+  "A support and resistance flip happens when a broken level changes role: old resistance, once broken, is retested from above and holds as support (or old support, once broken, holds as resistance). Flips are among the clearest signs that a level matters.",
+  "Not every line deserves to stay on the chart. Key levels have major swings, repeated reactions or flips. Minor levels have one small reaction, or none. A chart covered in lines makes every price look important, which means none is.",
+  "A useful habit: before each session, remove any level price has passed straight through, and any level with only one small reaction that is far from current price. Keep the few that would change your decision if price arrived there."],
+  so:"Flips show a level matters. Keep only key levels: major swings, repeated reactions and flips. Remove the rest.",
+  quiz:[{q:"Old resistance is broken, then price comes back down to it and bounces. What is this?",o:["A support and resistance flip","A failed breakout","A gap","A range"],a:0,w:"The level changed role."},
+   {q:"Price passed straight through a level twice without reacting. What should you do with it?",o:["Remove it","Mark it as key","Draw two more nearby","Trade every touch"],a:0,w:"No reactions, no evidence."},
+   {q:"Why avoid too many lines?",o:["If every price looks important, none stands out","Lines cost money","Charts break","Brokers forbid it"],a:0,w:"Clutter hides the key levels."}]},
+ "an3-range":{t:"Ranges, boundaries and the middle",min:6,body:[
+  "A range is a market moving sideways between a ceiling and a floor. The boundaries are the range high (resistance) and the range low (support), each tested several times. Inside a range, structure is mixed: higher highs and lower lows alternate and mean little.",
+  "The best locations in a range are its boundaries: buying near the floor or selling near the ceiling gives a clear invalidation just beyond the boundary and room to the other side. The middle of a range is a poor location: there is no nearby level to define the risk, and the opposite boundary may be too close for a worthwhile target.",
+  "Before taking any trade, ask where price is within the bigger range. A setup that looks perfect on the 5m chart is still a mid-range trade if it sits halfway between 4H support and resistance."],
+  so:"Ranges have a floor and a ceiling. Trade near the boundaries, not in the middle, where risk is hard to define and room is limited.",
+  quiz:[{q:"In a range between 4,980 and 5,020, where is the poorest location for a long?",o:["Around 5,000, the middle","Near 4,982 after a rejection","Near the floor with a stop below it","None: every location is equal"],a:0,w:"No nearby level, limited room."},
+   {q:"Why is a long near the range floor a better location?",o:["The stop can sit just below the floor, with room to the ceiling","It always wins","The middle is closed","Floors never break"],a:0,w:"Clear risk, clear room."},
+   {q:"A 5m setup looks perfect but sits halfway between 4H support and resistance. What is it?",o:["A mid-range trade, so lower quality","A guaranteed winner","A reversal","A BOS"],a:0,w:"Location comes from the higher timeframe."}]},
+ "an3-refine":{t:"Refining levels on lower timeframes",min:5,body:[
+  "A 4H level is a band. Lower timeframes show where inside the band the reactions actually happened. Open the 15m chart at each reaction to the level, find the exact high or low, and use those to define a tighter area.",
+  "Refining helps with two things: it shows where a stop would sit beyond the area, and it shows where price would have to close to break the level. A tight, well-defined area allows a smaller stop, and so a larger position for the same risk (Course 2, Module 8).",
+  "Do not over-refine. If reactions on the 15m are spread over 5 points, the area is about 5 points wide. Squeezing it into a single price makes it look more precise than it is."],
+  so:"Use the 15m reactions inside a 4H level to define a tighter area, with clear prices for breaks and stops. Do not pretend it is more precise than it is.",
+  quiz:[{q:"Why refine a 4H level on the 15m?",o:["To find where reactions actually happened and define a tighter area","To change the 4H trend","To find more levels","To avoid using stops"],a:0,w:"Precision where it helps."},
+   {q:"How does a tighter area help risk?",o:["A smaller stop allows a larger size for the same dollar risk","It removes risk","It guarantees the level holds","It has no effect"],a:0,w:"Sizing from Course 2."},
+   {q:"Reactions inside a level are spread over 5 points. How wide is the area?",o:["About 5 points","Exactly 1 tick","50 points","Zero"],a:0,w:"Do not over-refine."}]},
+ "an4-zones":{t:"Buying pressure, selling pressure and zones",min:7,body:[
+  "Prices move when one side is more eager than the other. When buyers are willing to pay up faster than sellers will sell, price rises quickly. A supply and demand zone marks the area where that imbalance began.",
+  "A demand zone is an area where buyers clearly took control: price paused, then left the area upward with force. A supply zone is the opposite: price paused, then left downward with force. The pause is called the base; the forceful move away is the impulsive departure, often with displacement (Module 1).",
+  "The idea is that some orders may remain at that price: traders who missed the move, or institutions that could not fill everything at once. When price returns to the zone, those orders may react again. This is a reason to watch the zone, never a guarantee it will hold."],
+  so:"A zone marks where an imbalance began: a base, then an impulsive departure. Demand zones lead to rises; supply zones lead to drops.",
+  quiz:[{q:"What is a demand zone?",o:["An area where price paused, then left upward with force","Any low on the chart","A news release","A moving average"],a:0,w:"Buyers took control there."},
+   {q:"What is the base?",o:["The pause of small candles before the impulsive departure","The first candle of the day","The 200 EMA","The spread"],a:0,w:"The area the zone is drawn on."},
+   {q:"Price returns to a demand zone. What does that mean?",o:["A reason to watch for a reaction, not a guarantee","A guaranteed bounce","A guaranteed break","Nothing"],a:0,w:"Zones are areas of interest."}]},
+ "an4-forms":{t:"The four formations",min:7,body:[
+  "Zones come in four basic formations, named after the move in, the base, and the move out. Rally-base-rally (RBR): price rises, pauses, then rises again. It is a continuation demand zone. Drop-base-drop (DBD): price falls, pauses, falls again: a continuation supply zone.",
+  "Drop-base-rally (DBR): price falls, pauses, then rallies hard. It is a reversal demand zone, because the direction changed there. Rally-base-drop (RBD): price rises, pauses, then drops hard: a reversal supply zone.",
+  "Drawing a zone: for demand, the lower line (the distal line) goes at the lowest wick of the base, and the upper line (the proximal line) at the highest candle body in the base. For supply, the upper (distal) line goes at the highest wick of the base, and the lower (proximal) line at the lowest body. Draw on the base only, not on the move in or the move out."],
+  so:"RBR and DBD are continuation zones; DBR and RBD are reversal zones. Draw from the base\u2019s extreme wick to its nearest body edge.",
+  quiz:[{q:"Price falls, pauses, then rallies hard. Which formation?",o:["Drop-base-rally (DBR)","Rally-base-rally (RBR)","Drop-base-drop (DBD)","Rally-base-drop (RBD)"],a:0,w:"A reversal demand zone."},
+   {q:"Which formations are continuation zones?",o:["RBR and DBD","DBR and RBD","Only DBR","None"],a:0,w:"The move out continues the move in."},
+   {q:"Where does the distal line of a demand zone go?",o:["At the lowest wick of the base","At the top of the rally","At the first candle\u2019s open","Anywhere nearby"],a:0,w:"The far edge of the zone."}]},
+ "an4-imb":{t:"Imbalances and what makes a departure impulsive",min:5,body:[
+  "An imbalance is a stretch of price where one side so overwhelmed the other that the market moved without trading much in between. On a chart, it often shows as large candles in a row, closing near their extremes, with little overlap between them.",
+  "A departure counts as impulsive when it travels clearly further and faster than the candles in the base: as a rough guide, several candles in a row, each larger than the base candles, closing in the direction of the move. A slow, overlapping drift away from an area is not impulsive, so the area is not a zone.",
+  "The stronger the departure, the clearer the imbalance, and the more attention the zone deserves. Module 5 turns this into a rubric for ranking zones."],
+  so:"An impulsive departure is fast, large and one-directional. Without it, there is no zone, only a pause.",
+  quiz:[{q:"Which departure is impulsive?",o:["Several large candles closing near their extremes in one direction","Small overlapping candles drifting away","A single doji","A sideways range"],a:0,w:"Force shows imbalance."},
+   {q:"Price pauses, then drifts away slowly with overlapping candles. Is the pause a zone?",o:["No: there is no impulsive departure","Yes, always","Only on Fridays","Yes, a strong one"],a:0,w:"No force, no zone."},
+   {q:"What does a stronger departure suggest?",o:["A clearer imbalance, so the zone deserves more attention","A guaranteed reaction","Nothing at all","A weaker zone"],a:0,w:"Evidence, not certainty."}]},
+ "an4-limits":{t:"Zones versus support and resistance, and their limits",min:5,body:[
+  "Support and resistance are levels where price reacted. Zones are areas where an imbalance began. They often overlap, and the strongest areas are both: a demand zone sitting on an old 4H level that has flipped to support.",
+  "The difference matters in two ways. A level is about where price turned; a zone is about where the move started. And a zone is drawn from one specific base, so it has clear edges for a stop and a break.",
+  "Zone analysis has limits. Zones fail often. Different traders draw them differently. And because zones are easy to find after the fact, it is easy to fool yourself in hindsight. Treat a zone as an area of interest that needs confirmation (Module 8), never as an instruction to buy or sell."],
+  so:"Levels show where price turned; zones show where moves began. The best areas are both. Zones fail often and always need confirmation.",
+  quiz:[{q:"What is the strongest kind of area?",o:["A zone that sits on a key 4H level","Any zone on a 1-minute chart","A level price passed through","A round number"],a:0,w:"Two kinds of evidence agree."},
+   {q:"What is a limit of zone analysis?",o:["Zones fail often and are easy to find in hindsight","Zones never fail","Zones predict the future","There are no limits"],a:0,w:"Be honest about the evidence."},
+   {q:"Price reaches a demand zone. What should you do?",o:["Watch for confirmation before acting","Buy immediately","Sell immediately","Remove your stop"],a:0,w:"Zones are areas of interest."}]}
+});
+Object.assign(LABINFO,{
+ "sr-draw":{t:"Draw the 4H key levels",brief:"The synthetic 4H chart from Module 2. Tap the chart to place a horizontal level, or type a price. Mark the two prices where the market reacted more than once.",goal:"Mark both key levels with no more than 4 lines."},
+ "sr-clean":{t:"Remove unnecessary levels",brief:"Seven levels have been drawn on the 4H chart. Keep only the key ones.",goal:"Keep exactly the key levels."},
+ "sr-range":{t:"Mark the range boundaries",brief:"A synthetic 1-hour market moving sideways. Set the range high and the range low.",goal:"Place both boundaries."},
+ "sr-refine":{t:"Refine a 4H level on the 15-minute chart",brief:"The key 4H level near 5,095, seen on the 15-minute chart at its first reaction and at its retest. Read the exact prices and define the refined area.",goal:"Answer all 3."},
+ "sr-mid":{t:"Spot mid-range entries to avoid",brief:"Five planned trades on the range chart, marked A to E. Decide which locations are sound and which to avoid.",goal:"Judge all 5."},
+ "sd-label":{t:"Label the zone chart",brief:"Drag each label onto the right part of the chart. Or select a label, then select the place it belongs.",goal:"Place all 4 labels."},
+ "sd-form":{t:"Identify the formations",brief:"Five synthetic charts. Name each formation, or say it is not a zone.",goal:"Name all 5."},
+ "sd-draw":{t:"Draw zone rectangles",brief:"Draw a demand zone and a supply zone by setting the proximal and distal lines of each.",goal:"Draw both zones correctly."},
+ "sd-match":{t:"Match formations to scenarios",brief:"Six descriptions. Choose the formation each one describes, and whether it is continuation or reversal.",goal:"Match all 6."},
+ "sd-bad":{t:"Spot badly drawn zones",brief:"Five zones drawn by other learners. Decide which are well drawn, and what is wrong with the others.",goal:"Judge all 5."}
+});

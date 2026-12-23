@@ -453,3 +453,31 @@ Object.assign(SIMPLE,{
  'an2-topdown':'Start on the biggest chart and work down. You end up with a lean, bullish or bearish, not a promise.',
  'an2-conflict':'If a small chart goes against a big one, it is usually a dip: wait. If something important breaks on the big chart, step aside.'
 });
+
+/* Course 3 round 2 additions */
+GLOSSARY.push(
+ {t:'Key level',a:['key levels'],d:'A price with strong evidence that it matters: a major swing, repeated reactions, or a flip.'},
+ {t:'Support and resistance flip',a:['s/r flip','role reversal'],d:'When a broken level changes role: old resistance holds as support, or old support holds as resistance.'},
+ {t:'Range high',a:['range low','range boundaries','range boundary'],d:'The ceiling (range high) and floor (range low) of a sideways market.'},
+ {t:'Mid-range',d:'The middle of a range, where there is no nearby level to define risk. A poor location.'},
+ {t:'Imbalance',a:['imbalances'],d:'A stretch of price where one side overwhelmed the other, shown by large one-directional candles.'},
+ {t:'Base',a:['bases'],d:'The pause of small candles before an impulsive departure. Zones are drawn on the base.'},
+ {t:'Impulsive departure',a:['impulsive departures'],d:'The fast, forceful move away from a base that makes it a zone.'},
+ {t:'Proximal line',d:'The edge of a zone nearest to current price: the highest body of a demand base, or the lowest body of a supply base.'},
+ {t:'Distal line',d:'The far edge of a zone: the lowest wick of a demand base, or the highest wick of a supply base.'},
+ {t:'Rally-base-rally',a:['rbr'],d:'Rise, pause, rise: a continuation demand zone.'},
+ {t:'Drop-base-drop',a:['dbd'],d:'Fall, pause, fall: a continuation supply zone.'},
+ {t:'Drop-base-rally',a:['dbr'],d:'Fall, pause, strong rally: a reversal demand zone.'},
+ {t:'Rally-base-drop',a:['rbd'],d:'Rise, pause, strong drop: a reversal supply zone.'}
+);
+GLOSSARY.forEach(g=>g.id=g.id||g.t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));
+Object.assign(SIMPLE,{
+ 'an3-key':'The important lines come from the 4-hour chart. Look for big turning points and prices where the market turned more than once. Treat each one as a small area.',
+ 'an3-flip':'When a broken ceiling later holds as a floor, that line matters. Delete lines price ignored. Keep only a few.',
+ 'an3-range':'In a sideways market, buy near the floor or sell near the ceiling. Avoid the middle.',
+ 'an3-refine':'Zoom in to the 15-minute chart to see exactly where price turned. That gives a tighter area and a clearer stop.',
+ 'an4-zones':'A zone is where price paused and then shot away. Demand zones are where buyers won; supply zones are where sellers won.',
+ 'an4-forms':'There are four shapes: rise-pause-rise, fall-pause-fall, fall-pause-rise and rise-pause-fall. Draw the zone around the pause.',
+ 'an4-imb':'The move away must be fast and strong. A slow drift away does not make a zone.',
+ 'an4-limits':'Lines show where price turned; zones show where moves started. The best areas are both. Zones often fail, so always wait for confirmation.'
+});
