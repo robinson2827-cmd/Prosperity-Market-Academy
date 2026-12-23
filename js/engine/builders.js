@@ -718,3 +718,90 @@ Object.assign(LABS,{
   {q:'Setup C: Nasdaq-100, stop 90 points away. Which fit?',o:['MNQ only','NQ only','Both','Neither: skip the trade'],a:3,why:'Even one MNQ risks $180, over the limit. The disciplined choice is no trade.',hint:'Work out 90 \u00d7 $2.'}],done,'All done. If the smallest contract does not fit, the answer is to skip the trade, never to widen the limit or remove the stop.');
 }
 });
+
+/* ---------- Course 2 round 2: modules 3 and 4 ---------- */
+/* small static charts: a zigzag line, or a few candles, with optional marks and levels */
+function zz(pts,o={}){const W=o.w||420,H=o.h||190,P=24,lv=(o.levels||[]).map(l=>l.v),all=[...pts,...lv],lo=Math.min(...all),hi=Math.max(...all),sx=i=>P+i/(pts.length-1)*(W-2*P),sy=v=>P+(1-(v-lo)/(hi-lo||1))*(H-2*P);
+ let g=(o.levels||[]).map(l=>`<line x1="${P/2}" x2="${W-P/2}" y1="${sy(l.v)}" y2="${sy(l.v)}" stroke="var(--mute)" stroke-dasharray="6 5" stroke-width="2"/>${l.t?`<text class="tk" x="${W-P/2}" y="${sy(l.v)-6}" text-anchor="end">${l.t}</text>`:''}`).join('');
+ g+=`<path class="ln" stroke="var(--ink)" d="${pts.map((v,i)=>(i?'L':'M')+sx(i).toFixed(1)+' '+sy(v).toFixed(1)).join('')}"/>`;
+ (o.marks||[]).forEach(m=>{const up=m.up??(m.i>0&&m.i<pts.length-1?pts[m.i]>pts[m.i-1]:true),y=sy(pts[m.i]);g+=`<circle cx="${sx(m.i)}" cy="${y}" r="5" fill="var(--red)"/><text class="ll" x="${sx(m.i)}" y="${up?y-11:y+22}" text-anchor="middle">${m.t}</text>`});
+ return `<svg viewBox="0 0 ${W} ${H}" class="zz" role="img" aria-label="${esc(o.aria||'Synthetic price chart')}">${g}</svg>`}
+function cmini(cs,o={}){const W=o.w||(cs.length*26+40),H=o.h||150,P=18,lv=(o.levels||[]).map(l=>l.v),all=[...cs.flat(),...lv],lo=Math.min(...all),hi=Math.max(...all),sx=i=>P+12+i*26,sy=v=>P+(1-(v-lo)/(hi-lo||1))*(H-2*P);
+ let g=(o.levels||[]).map(l=>`<line x1="4" x2="${W-4}" y1="${sy(l.v)}" y2="${sy(l.v)}" stroke="var(--mute)" stroke-dasharray="6 5" stroke-width="2"/>${l.t?`<text class="tk" x="${W-4}" y="${sy(l.v)-5}" text-anchor="end">${l.t}</text>`:''}`).join('');
+ cs.forEach(([op,h,l,c],i)=>{const x=sx(i),up=c>=op,y1=sy(Math.max(op,c)),y2=sy(Math.min(op,c)),hl=o.hi===i;g+=`${hl?`<rect x="${x-12}" y="4" width="24" height="${H-8}" rx="5" fill="var(--panel)"/>`:''}<line x1="${x}" x2="${x}" y1="${sy(h)}" y2="${sy(l)}" stroke="var(--ink)" stroke-width="1.5"/><rect class="${up?'cu':'cd'}" x="${x-7}" y="${y1}" width="14" height="${Math.max(1.5,y2-y1)}"/>`});
+ return `<svg viewBox="0 0 ${W} ${H}" class="cm" style="max-width:${W}px" role="img" aria-label="${esc(o.aria||'Candlestick chart')}">${g}</svg>`}
+const ohlc=c=>`open ${c[0]}, high ${c[1]}, low ${c[2]}, close ${c[3]}`;
+Object.assign(LABS,{
+'tr-form'(el,done){
+ const SH={bull:[100,103,98,102.9],upw:[102,104,100.8,101],doji:[100,101,99,100.1],bear:[103,103.2,98.3,98.5]};
+ const opt=k=>`${cmini([SH[k]],{w:70,h:120,aria:'Candle: '+ohlc(SH[k])})}<span class="sro">${ohlc(SH[k])}</span>`;
+ const mk=(q,ans,i)=>{const ks=order(4,'trf'+i).map(j=>Object.keys(SH)[j]);return{q,o:ks.map(opt),a:ks.indexOf(ans),why:{bull:'Down first made the lower wick; the close near the high made a tall hollow body.',upw:'The push to $104 left a long upper wick; the close below the open made the body solid.',doji:'Open and close almost equal, with wicks both ways: indecision.',bear:'A steady fall closing near the low: a large solid body with small wicks.'}[ans]}};
+ picks(el,[mk('1. Opened at $100, fell to $98, then rallied to close at $102.90, near the high of $103.','bull',1),mk('2. Opened at $102, rose to $104, then sold off to close at $101.','upw',2),mk('3. Opened at $100, wandered between $99 and $101, and closed at $100.10.','doji',3),mk('4. Opened at $103, fell steadily and closed at $98.50, near the low of $98.30.','bear',4)],done,'All four matched. The path inside the 5 minutes decides the wicks; only the open and close decide the body.');
+ el.querySelectorAll('.choice').forEach(c=>c.classList.add('cands'));
+},
+'tr-read'(el,done){
+ const O=['Momentum','Rejection','Indecision'],pre=[[100,100.6,99.7,100.4],[100.4,100.8,100.1,100.3],[100.3,100.7,99.9,100.1]];
+ const C=[['A large hollow body after a quiet spell, closing at its high.',[100.1,102.4,100,102.35],0,'Big body, tiny wicks: buyers in control for that candle.'],
+  ['A long lower wick at the day\u2019s support level, closing near its high.',[100,100.3,98.2,100.2],1,'Sellers pushed down to $98.20 and buyers pushed it all the way back: lower prices rejected.',[98.4]],
+  ['Small body with wicks on both sides, in the middle of the range.',[100.1,100.6,99.6,100.15],2,'Neither side won: indecision.'],
+  ['A large solid body breaking down, closing at its low.',[100.1,100.2,97.9,98],0,'Sellers in control: bearish momentum.'],
+  ['A long upper wick at resistance, closing near its open.',[100.1,102.2,99.9,100],1,'Buyers tried higher and were turned back: higher prices rejected.',[102]],
+  ['Open and close almost identical, with short wicks, at lunchtime.',[100.1,100.3,99.95,100.12],2,'A tiny body: balance. At a quiet hour this means very little.']];
+ picks(el,C.map((c,i)=>({q:`<span class="cmq">${cmini([...pre,c[1]],{hi:3,levels:c[4]?[{v:c[4][0],t:'level'}]:[],aria:`Three small candles, then the highlighted candle: ${ohlc(c[1])}`})}</span>${i+1}. ${c[0]}`,o:O,a:c[2],why:c[3]})),done,'All six read. Remember: the label is only the start. Where the candle formed decides whether it matters.');
+},
+'tr-predict'(el,done){
+ let r=0,score=0;const N=6,res=[];
+ el.innerHTML=`<svg class="ch2" id="pdc" role="img" aria-label="Synthetic candlestick chart for prediction"></svg><p id="pdq" aria-live="polite"></p><div class="presets" id="pdb"></div><p class="why" id="pdw" aria-live="polite"></p><p class="note">Synthetic random prices. Each chart is generated, not real market data.</p>`;
+ let cs,show;const draw=()=>{const svg=el.querySelector('#pdc');if(!svg||!svg.isConnected)return;const v=cs.slice(0,show),lo=Math.min(...v.map(k=>k.l)),hi=Math.max(...v.map(k=>k.h)),pad=(hi-lo)*.1+.1;
+  plot(svg,{x:[-.5,49.5],y:[lo-pad,hi+pad],xt:[],yt:[lo,hi].map(x=>+x.toFixed(2)),fx:x=>x,fy:y=>'$'+y.toFixed(2),xl:'Candles',yl:'Price',lines:[],extra:(sx,sy)=>candleSVG(sx,sy,v)+(show>40?`<line x1="${sx(39.5)}" x2="${sx(39.5)}" y1="10" y2="${sy(lo-pad)}" stroke="var(--mute)" stroke-dasharray="4 4"/>`:'')})};
+ const round=()=>{cs=synthCandles(50,300+r*17,50);show=40;draw();$('#pdq').textContent=`Chart ${r+1} of ${N}. Will the price be higher or lower 10 candles from now?`;
+  $('#pdb').innerHTML='<button data-p="up">Higher</button><button data-p="down">Lower</button>';$('#pdw').textContent=''};
+ $('#pdb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.p){const up=cs[49].c>cs[39].c,ok=(b.dataset.p==='up')===up;score+=ok;r++;show=50;draw();res.push(ok);
+   $('#pdw').textContent=`${ok?'Right':'Not this time'}: it ended ${up?'higher':'lower'}. Score: ${score} of ${r}.`;
+   if(r<N)$('#pdb').innerHTML='<button data-n="1">Next chart</button>';
+   else{$('#pdb').innerHTML='';$('#pdq').textContent='All six charts done.';$('#pdw').textContent=`You predicted ${score} of ${N} correctly. On random charts like these, guessing is about a coin flip, and real short-term moves are not much easier to call. That is why this course waits for a confirmed close at a planned level instead of predicting the next candles.`;done()}}
+  else round()});
+ new ResizeObserver(draw).observe(el.querySelector('#pdc'));round();
+},
+'tr-label'(el,done){
+ const P=[100,104,99,106,102,110,105,108,101,104],pts=[3,4,5,6,7,8],ans=['HH','HL','HH','HL','LH','LL'],O=['HH','HL','LH','LL'];
+ el.innerHTML=`${zz(P,{w:520,h:230,marks:[{i:1,t:'$104'},{i:2,t:'$99'},...pts.map((p,k)=>({i:p,t:`${k+1}: $${P[p]}`}))],aria:'Zigzag price path with swing points: '+P.slice(1,9).map(v=>'$'+v).join(', ')})}<p class="note">Synthetic price path. The first swing high ($104) and swing low ($99) are given as the starting reference.</p><div id="lbq"></div>`;
+ picks($('#lbq'),pts.map((p,k)=>{const prev=P[p-2];return{q:`Point ${k+1} ($${P[p]}). The previous swing ${P[p]>P[p-1]?'high':'low'} was $${prev}.`,o:O,a:O.indexOf(ans[k]),why:`$${P[p]} is ${P[p]>prev?'above':'below'} $${prev}, so it is a ${{HH:'higher high',HL:'higher low',LH:'lower high',LL:'lower low'}[ans[k]]}.`,hint:'Compare it with the previous swing of the same kind: high with high, low with low.'}}),done,'All six labelled. Points 1 to 4 show an uptrend. Point 5 failed to make a new high, and point 6 broke below the last higher low: the structure turned down.');
+},
+'tr-connect'(el,done){
+ const piv=[100,106,102,109,105,112,107,115,110,113],P=[],kind=[];piv.forEach((v,i)=>{P.push(v);kind.push(i===0||i===piv.length-1?'end':i%2?'H':'L');if(i<piv.length-1){P.push(+((v+piv[i+1])/2+(i%3-1)*.4).toFixed(1));kind.push('mid')}});
+ const W=560,H=240,Pd=26,lo=99,hi=116,sx=i=>Pd+i/(P.length-1)*(W-2*Pd),sy=v=>Pd+(1-(v-lo)/(hi-lo))*(H-2*Pd);let phase='H';const sel=new Set();
+ el.innerHTML=`<p class="k" id="cnp" aria-live="polite"></p><div class="scroll cnsc"><div class="cnw"><svg viewBox="0 0 ${W} ${H}" id="cns" aria-hidden="true"></svg>${P.map((v,i)=>kind[i]==='end'?'':`<button class="cnb" data-i="${i}" style="left:${sx(i)/W*100}%;top:${sy(v)/H*100}%" aria-pressed="false" aria-label="Point at $${v}, ${i+1} of ${P.length} along the chart"></button>`).join('')}</div></div><p class="why" id="cnw" aria-live="polite"></p><p class="note">Synthetic price path.</p>`;
+ const draw=()=>{const line=(ks,cls)=>{const ix=[...sel].filter(i=>kind[i]===ks).sort((a,b)=>a-b);return ix.length>1?`<path d="${ix.map((i,j)=>(j?'L':'M')+sx(i)+' '+sy(P[i])).join('')}" fill="none" stroke="${cls}" stroke-width="3" stroke-dasharray="8 5"/>`:''};
+  $('#cns').innerHTML=`<path class="ln" stroke="var(--ink)" d="${P.map((v,i)=>(i?'L':'M')+sx(i)+' '+sy(v)).join('')}"/>`+line('H','var(--red)')+line('L','var(--mute)');
+  $('#cnp').innerHTML=phase==='H'?'Step 1: select every <b>swing high</b> (a peak with lower prices on both sides).':phase==='L'?'Step 2: now select every <b>swing low</b> (a dip with higher prices on both sides).':'Done.'};
+ el.addEventListener('click',e=>{const b=e.target.closest('.cnb');if(!b||phase==='done')return;const i=+b.dataset.i,w=$('#cnw');
+  if(sel.has(i))return;if(kind[i]!==phase){w.textContent=kind[i]==='mid'?`$${P[i]} is in the middle of a move: prices on one side are higher and on the other lower, so it is not a swing.`:`That is a swing ${phase==='H'?'low':'high'}. ${phase==='H'?'Find the peaks first.':'Now find the dips.'}`;b.classList.add('no');setTimeout(()=>b.classList.remove('no'),800);return}
+  sel.add(i);b.setAttribute('aria-pressed','true');b.classList.add(phase==='H'?'sh':'sl');w.textContent=`$${P[i]}: a swing ${phase==='H'?'high':'low'}.`;
+  if([...sel].filter(j=>kind[j]===phase).length===kind.filter(k=>k===phase).length){if(phase==='H'){phase='L';w.textContent='All four swing highs found: $106, $109, $112 and $115. Each is higher than the one before.'}else{phase='done';w.textContent='All swing lows found too: $102, $105, $107 and $110. Rising highs and rising lows, joined by the dashed lines: an uptrend.';done()}}
+  draw()});
+ draw();
+},
+'tr-bos'(el,done){
+ const P=[100,105,102,108,104,107,101,103],L=['','A','','B','C','D','E',''];
+ el.innerHTML=`${zz(P,{w:520,h:230,levels:[{v:105,t:'A: $105'},{v:104,t:'C: $104'}],marks:P.map((v,i)=>L[i]?{i,t:`${L[i]} $${v}`}:null).filter(Boolean),aria:'Synthetic path: $100, A $105, $102, B $108, C $104, D $107, E $101, $103'})}<p class="note">Synthetic price path. Assume each point is where a candle closed.</p><div id="bsq"></div>`;
+ const O=['A','B','C','D','E'];
+ picks($('#bsq'),[
+  {q:'1. Where did price break structure upwards, closing above the previous swing high A?',o:O,a:1,why:'B closed above A\u2019s $105: a break of structure in the uptrend\u2019s direction.'},
+  {q:'2. Which swing low must hold for the uptrend to stay intact?',o:O,a:2,why:'C ($104) is the most recent higher low.'},
+  {q:'3. Where is the change of character?',o:O,a:4,why:'E closed below C: the first close below the last higher low. D had already failed to make a new high. It is a warning, not a guarantee.',hint:'Look for the first close below the most recent higher low.'}],done,'All three right. BOS continues a trend; CHoCH is the first warning that it may be changing.');
+},
+'tr-class'(el,done){
+ const C=[[100,104,102,106,104,108,106,110],[100,104,100.5,103.8,100.2,104.1,100.4,103.9],[110,106,108,104,106,102,104,100],[100,103,101,104.5,100.5,103,99.8,102.5]],A=[0,2,1,2],O=['Uptrend','Downtrend','Range'];
+ picks(el,C.map((c,i)=>({q:`<span class="cmq">${zz(c,{w:300,h:130,aria:'Chart '+(i+1)+': '+c.map(v=>'$'+v).join(', ')})}</span>Chart ${i+1}`,o:O,a:A[i],why:['Higher highs and higher lows.','Highs near $104 and lows near $100: sideways.','Lower highs and lower lows.','Highs and lows overlap with no clear direction: a choppy range, where breakout rules often struggle.'][i]})),done,'All four classified. Decide which kind of market you are in before deciding whether to trade.');
+},
+'tr-noise'(el,done){
+ const O=['Confirmed break','Noise: not confirmed'],lv=[{v:100,t:'$100'}];
+ const C=[['Resistance at $100. A candle\u2019s wick reaches $100.60, but it closes at $99.80.',[[99.2,99.7,99,99.5],[99.5,99.9,99.3,99.6],[99.6,100.6,99.5,99.8]],1,'Only the wick crossed. The close stayed below: the level held.'],
+  ['Resistance at $100. A large hollow candle closes at $101.20, and the next candle dips to $100.10 and closes higher.',[[99.3,99.8,99.2,99.7],[99.7,101.3,99.6,101.2],[101.2,101.6,100.1,101.5]],0,'A strong close beyond the level, and the level held as support on the retest.'],
+  ['Resistance at $100. A candle closes just above at $100.10, and the very next candle closes back at $99.40.',[[99.4,99.9,99.3,99.8],[99.8,100.3,99.7,100.1],[100.1,100.2,99.3,99.4]],1,'The close above was reversed straight away: a failed break.'],
+  ['Support at $100. A large solid candle closes at $98.70. Price rises back to $99.90, fails to close above $100, and falls again.',[[100.6,100.8,100.3,100.4],[100.4,100.5,98.6,98.7],[98.7,99.9,98.6,99.2],[99.2,99.3,98.4,98.5]],0,'A strong close below support, and old support then acted as resistance on the retest.']];
+ picks(el,C.map((c,i)=>({q:`<span class="cmq">${cmini(c[1],{levels:lv,w:c[1].length*26+80,aria:c[0]})}</span>${i+1}. ${c[0]}`,o:O,a:c[2],why:c[3]})),done,'All four judged. Close beyond the level, then hold on a retest: that is the evidence. Wicks and quick reversals are noise.');
+}
+});

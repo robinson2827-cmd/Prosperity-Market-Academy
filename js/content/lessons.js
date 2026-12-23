@@ -1056,3 +1056,81 @@ Object.assign(LABINFO,{
  "tr-fpnl":{t:"Simulated futures P&L",brief:"Three simulated futures trades. Work out each one\u2019s P&L, including fees, in dollars.",goal:"Get all 3 right."},
  "tr-limit":{t:"Which contracts fit my risk limit?",brief:"A simulated trader has a maximum risk per trade. For each setup, find the contracts where one contract fits within the limit.",goal:"Finish all 3 setups."}
 });
+
+/* ---------- Course 2 round 2: modules 3 and 4 ---------- */
+Object.assign(LESSONS,{
+ "tr3-form":{t:"How a candle forms",min:6,body:[
+  "Day traders often watch short candles, such as 1-minute or 5-minute candles. Each one is a summary of every trade in that time. When a 5-minute candle starts, its open is fixed at the first price. As trades happen, the high stretches up and the low stretches down. The close is not known until the very last second of those 5 minutes.",
+  "That is why a candle can change completely before it finishes. A candle that looks strongly bullish two minutes in can end with a long upper wick and a small body if sellers push the price back down. Traders call a finished candle closed. Until then, it is still forming.",
+  "OHLC stands for open, high, low and close. The body runs between the open and close; the wicks reach the high and low. In this course, hollow candles closed higher than they opened and solid red candles closed lower. Many rules in this course depend on where a candle closes, not on where it briefly reached."],
+  so:"A candle is not finished until it closes. Until then, its body and wicks can still change completely.",
+  quiz:[{q:"A 5-minute candle is 3 minutes old and looks strongly bullish. What do you know for sure?",o:["Only its open so far: its close is not fixed yet","It will close bullish","It will close at its high","It has finished forming"],a:0,w:"The close is only known when the 5 minutes end."},
+   {q:"What does OHLC stand for?",o:["Open, high, low, close","Order, hold, limit, cancel","Open, hold, long, close","Only high and low count"],a:0,w:"The four prices every candle shows."},
+   {q:"Why do many trading rules use the close, not the wick?",o:["The close is where buyers and sellers finally agreed for that period","Wicks are always wrong","The close is always the highest price","Closes never change"],a:0,w:"A wick shows a price that was reached but not held."}]},
+ "tr3-moves":{t:"Momentum, rejection and indecision",min:6,body:[
+  "Momentum candles have large bodies and small wicks. The price moved strongly in one direction and closed near the end of that move. Several momentum candles in a row show one side clearly in control for now.",
+  "Rejection candles have a long wick and a small body. A long lower wick means sellers pushed the price down, but buyers pushed it back up before the close: the lower prices were rejected. A long upper wick shows higher prices being rejected. Rejection matters most when it happens at an important level.",
+  "Indecision candles have small bodies with wicks on both sides, sometimes called dojis when the open and close are almost equal. Neither buyers nor sellers won that period. An indecision candle on its own predicts nothing: it simply says the balance is even for now."],
+  so:"Big body, small wicks: momentum. Long wick, small body: rejection. Small body, wicks both sides: indecision.",
+  quiz:[{q:"A candle has a long lower wick and a small body near its high. What does it suggest?",o:["Lower prices were rejected: buyers pushed back before the close","Strong selling momentum","Nothing traded","The market closed"],a:0,w:"The long lower wick is where sellers tried and failed."},
+   {q:"Which describes a momentum candle?",o:["Large body, small wicks, closing near its high or low","Tiny body, long wicks on both sides","No body at all","Only a wick"],a:0,w:"The price moved strongly and held most of the move."},
+   {q:"What does one indecision candle tell you on its own?",o:["Buyers and sellers were balanced for that period, and nothing more","The price will reverse","The price will rise","You should trade immediately"],a:0,w:"It predicts nothing on its own."}]},
+ "tr3-break":{t:"Consolidation, breakouts and closes versus wicks",min:6,body:[
+  "Consolidation is a period where the price moves sideways in a fairly tight area, with small candles overlapping each other. Buyers and sellers are roughly balanced. Consolidations often end with a breakout: price moves out of the area with force.",
+  "A breakout candle usually has a large body that closes clearly beyond the edge of the consolidation, often with more volume than the candles before it. That close beyond the level is the evidence. A candle whose wick pokes through the level but whose body closes back inside has not broken out: buyers or sellers tested the level and it held.",
+  "This difference, a close beyond the level versus a wick through it, is one of the most important habits in this course. Acting on wicks means acting on moves that have not been confirmed. Waiting for the close means sometimes entering a little later, in exchange for fewer false signals."],
+  so:"Consolidation is sideways balance. A breakout needs a close beyond the edge; a wick that pokes through and returns is just a test.",
+  quiz:[{q:"The top of a consolidation is $50.00. A candle reaches $50.40 but closes at $49.90. What happened?",o:["The level was tested and held: no confirmed breakout","A confirmed breakout","A new trend began","The consolidation got bigger"],a:0,w:"The wick went through, but the close came back inside."},
+   {q:"What usually confirms a breakout?",o:["A candle closing clearly beyond the level, often with more volume","A wick touching the level","A small indecision candle","A news headline"],a:0,w:"The close is the evidence."},
+   {q:"What is the trade-off of waiting for a candle to close?",o:["A slightly later entry, but fewer false signals","No trade-off","Guaranteed profits","More false signals"],a:0,w:"Confirmation costs a little time."}]},
+ "tr3-context":{t:"Why candles need context",min:5,body:[
+  "The same candle can mean different things in different places. A long lower wick in the middle of a quiet range may mean very little. The same wick at a key support level, after a long fall, tells a more interesting story.",
+  "Context means asking: where is this candle? Is it at an important level, such as the opening range high, the previous day\u2019s high or a clear support area? What has the market been doing: trending, ranging, or moving fast after news? What time is it: the busy open or the quiet lunch hour?",
+  "No single candle pattern works reliably on its own. Patterns with names, such as hammers or engulfing candles, are just shapes. Professional traders use candles as one piece of evidence inside a plan, alongside levels, structure and risk rules. Predicting the next candle is guesswork; reacting to what has closed, at a level you planned for, is a process."],
+  so:"Read the candle, then read where it is. A pattern means little without a level, a trend and a plan.",
+  quiz:[{q:"When does a rejection candle tend to matter more?",o:["When it forms at a key level you planned for","Whenever it appears anywhere","Only at lunchtime","Never"],a:0,w:"Location gives the candle meaning."},
+   {q:"Which question is part of reading context?",o:["Is the market trending or ranging right now?","What colour do I like?","What did a friend predict?","Is it Friday?"],a:0,w:"Structure is part of context."},
+   {q:"What is the most reliable way to use candle patterns?",o:["As one piece of evidence inside a written plan","As guaranteed signals on their own","To predict every next candle","Not at all, ever"],a:0,w:"Patterns are evidence, not promises."}]},
+ "tr4-swings":{t:"Swing highs and swing lows",min:6,body:[
+  "Prices rarely move in straight lines. They move in waves: up, pull back, up again. The peak of each wave is a swing high, a point with lower prices on both sides. The bottom of each dip is a swing low, a point with higher prices on both sides.",
+  "Comparing each swing with the one before it tells you the structure. A higher high (HH) is a swing high above the previous swing high. A higher low (HL) is a swing low above the previous swing low. A lower high (LH) and a lower low (LL) are the opposite.",
+  "Higher highs and higher lows together describe an uptrend: buyers keep pushing to new highs and stepping in sooner on each dip. Lower highs and lower lows describe a downtrend. Labelling swings is simply a careful way of answering \u201cwho is in control?\u201d"],
+  so:"Swing highs are peaks; swing lows are dips. HH and HL mean an uptrend; LH and LL mean a downtrend.",
+  quiz:[{q:"The last swing high was $105. The new swing high is $108. What is it?",o:["A higher high (HH)","A lower high (LH)","A lower low (LL)","A higher low (HL)"],a:0,w:"Above the previous swing high."},
+   {q:"The last swing low was $98. The new swing low is $96. What is it?",o:["A lower low (LL)","A higher low (HL)","A higher high (HH)","A lower high (LH)"],a:0,w:"Below the previous swing low."},
+   {q:"Which combination describes an uptrend?",o:["Higher highs and higher lows","Lower highs and lower lows","Higher highs and lower lows","No swings at all"],a:0,w:"Both peaks and dips step up."}]},
+ "tr4-trend":{t:"Trending and ranging markets",min:5,body:[
+  "A trending market makes a clear sequence of higher highs and higher lows (an uptrend) or lower highs and lower lows (a downtrend). Pullbacks happen, but each one ends before undoing the trend\u2019s last swing.",
+  "A ranging market moves sideways between a roughly flat ceiling and floor. Highs are at about the same level; lows are at about the same level. Many markets spend a large share of their time ranging rather than trending.",
+  "Knowing which one you are in changes what makes sense. Breakout strategies tend to struggle in tight, choppy ranges, where price keeps poking out of the area and coming back. Part of a good plan is recognising choppy conditions and choosing not to trade them."],
+  so:"Trends step up or down; ranges go sideways between a ceiling and a floor. Breakout rules work best when the market is not chopping sideways.",
+  quiz:[{q:"Highs at $50.10, $50.00 and $50.05; lows at $49.00, $49.10 and $48.95. What is this?",o:["A range","An uptrend","A downtrend","A breakout"],a:0,w:"Flat ceiling and flat floor."},
+   {q:"In an uptrend, what does a healthy pullback do?",o:["Ends above the previous swing low","Falls below every previous low","Never happens","Always reverses the trend"],a:0,w:"Higher lows keep the trend intact."},
+   {q:"Why might a breakout trader avoid a tight, choppy range?",o:["Price often pokes out of the area and comes back, causing false signals","Ranges never move","Ranges are illegal to trade","Breakouts always work in ranges"],a:0,w:"Choppy conditions produce false breakouts."}]},
+ "tr4-bos":{t:"Breaks of structure and changes of character",min:7,body:[
+  "In an uptrend, each new higher high breaks above the previous swing high. Traders call a close beyond the previous swing in the direction of the trend a break of structure (BOS). It is evidence that the trend is continuing.",
+  "A change of character (CHoCH) is the first sign the trend may be changing. In an uptrend, it is the first close below the most recent higher low: buyers failed to defend the dip that kept the trend going. In a downtrend, it is the first close above the most recent lower high.",
+  "A CHoCH is a warning, not a guarantee. Sometimes price breaks a level briefly and the old trend carries on. That is why traders look for the close beyond the swing, not just a wick, and wait for more structure to form, such as a lower high after the break, before treating the trend as changed."],
+  so:"BOS: a close beyond the last swing in the trend\u2019s direction (trend continuing). CHoCH: the first close beyond the last swing the other way (trend may be changing).",
+  quiz:[{q:"In an uptrend, price closes above the last swing high. What is that?",o:["A break of structure (BOS)","A change of character (CHoCH)","A range","An indecision candle"],a:0,w:"A break in the direction of the trend."},
+   {q:"In an uptrend, price closes below the most recent higher low. What is that?",o:["A change of character (CHoCH)","A break of structure in the trend\u2019s direction","A higher high","Nothing important"],a:0,w:"The first sign the uptrend may be failing."},
+   {q:"After a CHoCH, what is a sensible next step?",o:["Wait for more structure, such as a lower high, before treating the trend as changed","Assume the new trend is certain","Double the position size","Ignore all closes"],a:0,w:"A CHoCH is a warning, not a promise."}]},
+ "tr4-sr":{t:"Support, resistance and real breaks",min:6,body:[
+  "Support is a price area where buying has tended to stop falls; resistance is an area where selling has tended to stop rises. In structure terms, old swing lows and swing highs often become support and resistance, because many traders remember them.",
+  "Levels are areas, not exact prices. Price often pokes slightly beyond a level before turning back. When a level breaks for real, it often swaps roles: old resistance can act as support when price comes back to test it from above. This is called a retest.",
+  "To separate a real break from noise, look for a candle body closing beyond the level, ideally with strong momentum, and then for the level to hold on a retest. A wick through the level that closes back inside, or a close that is quickly reversed, is noise until proven otherwise."],
+  so:"Old swings become support and resistance. A real break closes beyond the level and holds on a retest; a wick through is usually noise.",
+  quiz:[{q:"Price breaks above resistance at $40, then dips back to $40 and bounces. What is that?",o:["A retest: old resistance acting as support","A failed breakout","A change of character","A gap"],a:0,w:"Levels often swap roles after a real break."},
+   {q:"Which is the strongest evidence of a real break?",o:["A strong candle body closing beyond the level, then the level holding on a retest","A wick poking through","A small indecision candle near the level","A prediction on social media"],a:0,w:"Close beyond, then hold."},
+   {q:"Why are levels treated as areas, not exact prices?",o:["Price often pokes slightly past a level before turning","Prices never reach levels","Levels move every second","Exchanges set them"],a:0,w:"Small overshoots are normal."}]}
+});
+Object.assign(LABINFO,{
+ "tr-form":{t:"Which candle did that make?",brief:"Read how the price moved during one 5-minute period, then choose the candle it formed.",goal:"Match all 4."},
+ "tr-read":{t:"Momentum, rejection or indecision?",brief:"Six candles, each shown with where it formed. Decide what each one shows.",goal:"Read all 6 candles."},
+ "tr-predict":{t:"Predict, then reveal",brief:"Six synthetic charts. Guess whether the next ten candles will end higher or lower, then reveal what happened. Keep score.",goal:"Make all 6 predictions."},
+ "tr-label":{t:"Label market structure",brief:"A synthetic price path with numbered swing points. Label each one as a higher high, higher low, lower high or lower low.",goal:"Label all 6 points."},
+ "tr-connect":{t:"Connect the swing points",brief:"Select every swing high on the chart, then every swing low. The app joins them to show the trend\u2019s structure. Works by tapping, clicking or using Tab and Enter.",goal:"Find all the swing highs and swing lows."},
+ "tr-bos":{t:"Find the break of structure",brief:"A synthetic uptrend that changes. Use the lettered points to find the break of structure and the change of character.",goal:"Answer all 3 questions."},
+ "tr-class":{t:"Trending or ranging?",brief:"Four synthetic charts. Classify each as an uptrend, a downtrend or a range.",goal:"Classify all 4 charts."},
+ "tr-noise":{t:"Real break or noise?",brief:"Four close-ups of price meeting a level. Decide whether each is a confirmed break or just noise.",goal:"Judge all 4."}
+});

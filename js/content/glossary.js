@@ -304,3 +304,25 @@ Object.assign(SIMPLE,{
  'tr2-micro':'Micro contracts are one tenth the size of the bigger ones. They let you take small, sensible risks. If even one micro is too big, skip the trade.',
  'tr2-roll':'Futures have end dates, so traders switch to the next one. Every trade costs fees. A stop can slip in a fast market, so it is not a promise.'
 });
+
+/* Course 2 round 2 additions */
+GLOSSARY.push(
+ {t:'Momentum candle',a:['momentum candles'],d:'A candle with a large body and small wicks, closing near its high or low. One side was clearly in control.'},
+ {t:'Rejection candle',a:['rejection candles'],d:'A candle with a long wick and a small body. The prices at the end of the wick were tried and pushed back.'},
+ {t:'Consolidation',d:'A period where price moves sideways in a tight area with small, overlapping candles.'},
+ {t:'Breakout',a:['breakouts','breakout candle'],d:'When price moves out of a range or past a level. A confirmed breakout has a candle closing beyond the level.'},
+ {t:'Market structure',d:'The pattern of swing highs and lows that shows whether a market is trending up, trending down or ranging.'},
+ {t:'Range',a:['ranging market','ranging'],d:'A market moving sideways between a roughly flat ceiling and floor.'},
+ {t:'Retest',a:['retests'],d:'When price comes back to a level it has just broken, to see whether it now holds from the other side.'}
+);
+GLOSSARY.forEach(g=>g.id=g.id||g.t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));
+Object.assign(SIMPLE,{
+ 'tr3-form':'A candle keeps changing until its time is up. Only then do you know where it closed. Many rules wait for that close.',
+ 'tr3-moves':'A big body means one side pushed hard. A long wick means a price was tried and pushed back. A tiny body means nobody won.',
+ 'tr3-break':'Sideways, squeezed price is called consolidation. A real breakout closes outside the area. A wick poking out and coming back is just a test.',
+ 'tr3-context':'A candle means more at an important price than in the middle of nowhere. Shapes alone do not predict anything.',
+ 'tr4-swings':'Prices move in waves. Peaks are swing highs and dips are swing lows. Peaks and dips stepping up means an uptrend.',
+ 'tr4-trend':'A trend climbs or falls in steps. A range goes sideways between a ceiling and a floor. Breakout rules struggle in messy sideways markets.',
+ 'tr4-bos':'Closing past the last peak in an uptrend means the trend continues. Closing below the last dip is the first warning it might be turning.',
+ 'tr4-sr':'Old peaks and dips become levels people watch. A real break closes past the level and then holds when price comes back to it.'
+});
