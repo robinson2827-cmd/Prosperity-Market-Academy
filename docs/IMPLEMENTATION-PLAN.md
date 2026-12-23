@@ -89,7 +89,7 @@ Courses 2 and 3 and the bonus course are fully described in the catalog and mark
 | Phase | Scope | Status |
 | --- | --- | --- |
 | 1 Academy foundation | Audit; curriculum architecture; course and module navigation; dashboard; progress tracking; reusable module template; dictionary | **Done** |
-| 2 Course 1 completion | Fill modules 1 to 12 lesson by lesson; candlestick builder; inflation and growth simulators; account explorer; capstone plan builder; first animated videos | **Courses 1 and 2 content complete; Course 3 in progress** (Modules 1 and 2 done; videos planned) |
+| 2 Course 1 completion | Fill modules 1 to 12 lesson by lesson; candlestick builder; inflation and growth simulators; account explorer; capstone plan builder; first animated videos | **Courses 1 and 2 content complete; Course 3 in progress** (Modules 1 to 4 done; videos planned) |
 | 3 Course 2 | ORB course and the chart-replay simulator (one candle at a time, no future candles) | Later |
 | 4 Course 3 | Supply and demand, multi-timeframe charts, volume profile | Later |
 | 5 Bonus and simulators | Investing and trading simulators, prop-firm rule calculator, readiness plans | Later |
@@ -184,10 +184,16 @@ Courses 2 and 3 and the bonus course are fully described in the catalog and mark
 - Module 2 (Multi-timeframe analysis): 4 lessons on why higher timeframes matter, the default 4H/1H/15m/5m or 3m/1m framework, top-down analysis and bias, and conflicting timeframes. Activities: Synchronised charts (select a 4H candle to see the same hours on 1H and 15m; works with taps or arrow keys), Match timeframes with purposes, Build a top-down analysis (saved for Modules 8 and 12), and Resolve conflicting timeframes.
 - Dictionary: 252 terms.
 
+### Course 3, round 2 (done)
+
+- Module 3 (Higher-timeframe support and resistance): 4 lessons on major 4H levels and repeated reactions; flips and key versus minor levels; ranges and why the middle is a poor location; and refining levels on the 15-minute chart. Activities: Draw the 4H key levels (tap the chart or type a price), Remove unnecessary levels, Mark the range boundaries (a new designed synthetic range, `RNG`), Refine a 4H level on the 15-minute chart, and Spot mid-range entries to avoid. The key levels come from the Module 2 market: an old high at 5,095.25 retested at 5,090.50, and a high at 5,132 retested at 5,130.75.
+- Module 4 (Supply and demand foundations): 4 lessons on buying and selling pressure and zones; the four formations and how to draw a zone (proximal and distal lines); imbalances and impulsive departures; and zones versus support and resistance, with their limits. Activities: Label the zone chart (drag a label, or tap a label and then a place), Identify the formations, Draw zone rectangles (typed or arrow-key prices, checked tick by tick), Match formations to scenarios, and Spot badly drawn zones. Formations come from a designed builder (`form`), and `fchart` now draws zones.
+- Dictionary: 265 terms.
+
 ### Next steps, in order
 
-1. Course 3, round 2: Modules 3 and 4 (higher-timeframe support and resistance; supply and demand foundations).
-2. Course 3, rounds 3 to 6: Modules 5 to 12.
+1. Course 3, round 3: Modules 5 and 6 (evaluating and refining zones; liquidity and liquidity sweeps).
+2. Course 3, rounds 4 to 6: Modules 7 to 12.
 3. Animated videos for Courses 1 to 3, then the bonus course.
 
 ## 4. Guardrails kept in every phase
