@@ -89,7 +89,7 @@ Courses 2 and 3 and the bonus course are fully described in the catalog and mark
 | Phase | Scope | Status |
 | --- | --- | --- |
 | 1 Academy foundation | Audit; curriculum architecture; course and module navigation; dashboard; progress tracking; reusable module template; dictionary | **Done** |
-| 2 Course 1 completion | Fill modules 1 to 12 lesson by lesson; candlestick builder; inflation and growth simulators; account explorer; capstone plan builder; first animated videos | **In progress** (rounds 1 to 5 done) |
+| 2 Course 1 completion | Fill modules 1 to 12 lesson by lesson; candlestick builder; inflation and growth simulators; account explorer; capstone plan builder; first animated videos | **Course 1 content complete** (rounds 1 to 6 done; videos planned) |
 | 3 Course 2 | ORB course and the chart-replay simulator (one candle at a time, no future candles) | Later |
 | 4 Course 3 | Supply and demand, multi-timeframe charts, volume profile | Later |
 | 5 Bonus and simulators | Investing and trading simulators, prop-firm rule calculator, readiness plans | Later |
@@ -132,10 +132,17 @@ Courses 2 and 3 and the bonus course are fully described in the catalog and mark
 - Modules 1 to 11 of Course 1 now cover every planned lesson and activity in the blueprint. Videos remain planned.
 - Dictionary grows to 172 terms.
 
-### Next rounds for Phase 2, in order
+### Phase 2, round 6 (done)
 
-1. Module 12: the investor capstone. A guided plan builder covering goals, time horizon, risk, accounts, allocation, contributions, rebalancing and a downturn plan, with a final assessment and a downloadable Personal Investment Plan.
-2. Animated videos: scripted and produced per module. None are shown until they exist.
+- Module 12 (Investor capstone): 2 lessons on writing a plan. Activities: Your Personal Investment Plan (six sections that save as you go and check that the stock share fits the lower of risk tolerance and risk capacity, then download as a printable plan with a portfolio workbook and review checklist), and the Course 1 final assessment (20 questions drawn across Modules 1 to 11, 80% to pass, a new set each try, and an optional downloadable practice certificate that states it is not an accredited qualification).
+- Fix: quiz answer options are now shuffled in a stable order. Before this, the correct answer was the first option in most lesson questions.
+- Course 1 now covers every planned lesson and activity in the blueprint. Dictionary: 174 terms.
+
+### Next steps, in order
+
+1. Animated videos for Course 1: scripted and produced per module. None are shown until they exist.
+2. Course 2 (The Strategic Trader), built module by module in the same rounds, all with simulated data only.
+3. Course 3 (The Market Analyst), then the bonus course.
 
 ## 4. Guardrails kept in every phase
 
