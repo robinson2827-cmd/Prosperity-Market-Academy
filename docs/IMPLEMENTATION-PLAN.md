@@ -89,7 +89,7 @@ Courses 2 and 3 and the bonus course are fully described in the catalog and mark
 | Phase | Scope | Status |
 | --- | --- | --- |
 | 1 Academy foundation | Audit; curriculum architecture; course and module navigation; dashboard; progress tracking; reusable module template; dictionary | **Done** |
-| 2 Course 1 completion | Fill modules 1 to 12 lesson by lesson; candlestick builder; inflation and growth simulators; account explorer; capstone plan builder; first animated videos | **Course 1 content complete** (rounds 1 to 6 done; videos planned) |
+| 2 Course 1 completion | Fill modules 1 to 12 lesson by lesson; candlestick builder; inflation and growth simulators; account explorer; capstone plan builder; first animated videos | **Course 1 content complete; Course 2 in progress** (Modules 1 and 2 done; videos planned) |
 | 3 Course 2 | ORB course and the chart-replay simulator (one candle at a time, no future candles) | Later |
 | 4 Course 3 | Supply and demand, multi-timeframe charts, volume profile | Later |
 | 5 Bonus and simulators | Investing and trading simulators, prop-firm rule calculator, readiness plans | Later |
@@ -138,11 +138,18 @@ Courses 2 and 3 and the bonus course are fully described in the catalog and mark
 - Fix: quiz answer options are now shuffled in a stable order. Before this, the correct answer was the first option in most lesson questions.
 - Course 1 now covers every planned lesson and activity in the blueprint. Dictionary: 174 terms.
 
+### Course 2, round 1 (done)
+
+- Module 1 (Introduction to trading): 4 lessons on investing versus day, swing and scalp trading; long, short and P&L; sessions, volatility and liquidity; and leverage, margin and realistic expectations (most day traders lose money). Activities: Investing or trading?, Calculate profit and loss, Long or short? (a synthetic candle-by-candle simulator), and a Market-session clock.
+- Module 2 (Trading instruments and futures): 4 lessons on stocks, forex and futures; contract specifications, ticks and points; micro and mini contracts (MES, ES, MNQ, NQ, MGC, GC); and expiry, rollover, fees and liquidation risk. Activities: Match instruments, Tick and point calculator, Micro versus mini, Simulated futures P&L, and Which contracts fit my risk limit?
+- All prices are synthetic or worked examples. No live data, brokers or accounts. Dictionary: 191 terms; "rollover" now covers both its retirement and futures meanings.
+
 ### Next steps, in order
 
-1. Animated videos for Course 1: scripted and produced per module. None are shown until they exist.
-2. Course 2 (The Strategic Trader), built module by module in the same rounds, all with simulated data only.
-3. Course 3 (The Market Analyst), then the bonus course.
+1. Course 2, round 2: Modules 3 and 4 (candlesticks and price action; market structure).
+2. Course 2, later rounds: Modules 5 to 12, ending with the ORB capstone graded on decisions and rules, not profit.
+3. Animated videos for Courses 1 and 2. None are shown until they exist.
+4. Course 3 (The Market Analyst), then the bonus course.
 
 ## 4. Guardrails kept in every phase
 
