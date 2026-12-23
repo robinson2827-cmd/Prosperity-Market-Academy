@@ -326,3 +326,26 @@ Object.assign(SIMPLE,{
  'tr4-bos':'Closing past the last peak in an uptrend means the trend continues. Closing below the last dip is the first warning it might be turning.',
  'tr4-sr':'Old peaks and dips become levels people watch. A real break closes past the level and then holds when price comes back to it.'
 });
+
+/* Course 2 round 3 additions */
+GLOSSARY.push(
+ {t:'ORH',a:['opening range high'],d:'Opening range high: the highest price, including wicks, from 9:30 to 9:45 a.m. ET.'},
+ {t:'ORL',a:['opening range low'],d:'Opening range low: the lowest price, including wicks, from 9:30 to 9:45 a.m. ET.'},
+ {t:'Midpoint',a:['range midpoint'],d:'The price halfway between the opening range high and low.'},
+ {t:'Failed breakout',a:['failed breakouts'],d:'A close beyond a range followed by a close back inside it.'},
+ {t:'Range expansion',d:'Price moving well beyond the opening range after a breakout.'},
+ {t:'Confirmation candle',a:['confirmation close'],d:'In a breakout-and-retest entry, the candle after a retest that closes away from the level in the breakout direction.'},
+ {t:'Premature entry',a:['premature entries'],d:'Entering before all the conditions in the plan are met, such as before 9:45 or before a candle closes.'},
+ {t:'Chasing',d:'Entering after a planned signal has passed, far from the planned price.'}
+);
+GLOSSARY.forEach(g=>g.id=g.id||g.t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));
+Object.assign(SIMPLE,{
+ 'tr5-what':'The opening range is the highest and lowest price in the first 15 minutes after 9:30 a.m. in New York. The open is busy, so those two prices matter for the rest of the morning.',
+ 'tr5-levels':'Look at the three 5-minute candles from 9:30 to 9:45. The top of the highest wick is the ORH, the bottom of the lowest wick is the ORL, and halfway between is the midpoint.',
+ 'tr5-breaks':'A breakout is a candle closing outside the range. If price comes back to the line and bounces, the breakout held. If it closes back inside, it failed.',
+ 'tr5-expand':'Some days the range is wide and some days narrow. Wide ranges can mean wide stops. Other time windows work differently and need their own testing.',
+ 'tr6-wait':'Do nothing until 9:45. Let a closed candle outside the range tell you the direction. Jumping in early means trading without proof.',
+ 'tr6-confirm':'You can buy on the first close outside the range, or wait for price to come back, hold the line and close away again. Waiting gives a closer stop but misses some moves.',
+ 'tr6-place':'Buy at the confirmation close. Put the stop just past the retest. The target is twice the risk away. Write all three down first.',
+ 'tr6-invalid':'No full set of steps, no trade. Stop too big, big news coming, too late in the morning: no trade. If you miss it, let it go.'
+});

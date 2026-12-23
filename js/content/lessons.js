@@ -1134,3 +1134,85 @@ Object.assign(LABINFO,{
  "tr-class":{t:"Trending or ranging?",brief:"Four synthetic charts. Classify each as an uptrend, a downtrend or a range.",goal:"Classify all 4 charts."},
  "tr-noise":{t:"Real break or noise?",brief:"Four close-ups of price meeting a level. Decide whether each is a confirmed break or just noise.",goal:"Judge all 4."}
 });
+
+/* ---------- Course 2 round 3: modules 5 and 6 (opening range and ORB entries) ---------- */
+Object.assign(LESSONS,{
+ "tr5-what":{t:"What an opening range is",min:6,body:[
+  "An opening range is the high and low price reached in a set period right after a market opens. This course studies the New York session, when the US stock market opens at 9:30 a.m. ET, and uses the first 15 minutes: 9:30 to 9:45 a.m.",
+  "Market opens attract attention because a lot happens at once. Orders that built up overnight are filled, big institutions adjust positions, and news from before the open is priced in. Volume and volatility are usually much higher in the first hour than at midday.",
+  "The opening range gives traders two clear reference prices for the rest of the morning. If price later closes above the top of the range, buyers have pushed beyond everything the busy open could reach. If it closes below the bottom, sellers have. The Opening Range Breakout (ORB) model is built around that idea. It is one structured approach, not a guaranteed edge."],
+  so:"The opening range is the high and low of the first 15 minutes after 9:30 a.m. ET. It gives two reference prices for the rest of the morning.",
+  quiz:[{q:"Which period does this course use for the opening range?",o:["9:30 to 9:45 a.m. ET","8:00 to 9:00 a.m. ET","The whole day","The last 15 minutes"],a:0,w:"The first 15 minutes of the New York session."},
+   {q:"Why does the market open attract attention?",o:["Overnight orders, institutions and news all meet at once, so volume is high","Prices are fixed at the open","Nobody trades then","It is the quietest time of day"],a:0,w:"The open is usually the busiest part of the day."},
+   {q:"What does a close above the opening range high suggest?",o:["Buyers pushed beyond everything the open reached","A guaranteed rise for the rest of the day","The market is closed","Nothing at all"],a:0,w:"It is evidence, not a promise."}]},
+ "tr5-levels":{t:"ORH, ORL and the midpoint",min:6,body:[
+  "On a 5-minute chart, the opening range is made by three candles: the ones starting at 9:30, 9:35 and 9:40 a.m. The range is complete when the 9:40 candle closes at 9:45. Before that, the high or low can still change.",
+  "The opening range high (ORH) is the highest price any of those three candles reached, including wicks. The opening range low (ORL) is the lowest price, including wicks. The range size is ORH minus ORL, in points.",
+  "The midpoint is halfway between them: (ORH + ORL) \u00f7 2. Some traders use it as a reference for stops or to judge whether a breakout is losing strength. Mark all three levels on your chart at 9:45 and leave them fixed for the morning."],
+  so:"Use the three 5-minute candles from 9:30 to 9:45. ORH is their highest high, ORL their lowest low, and the midpoint is halfway between.",
+  quiz:[{q:"The three opening candles have highs of 5,004.50, 5,006.00 and 5,003.75. What is the ORH?",o:["5,006.00","5,004.50","5,003.75","5,014.25"],a:0,w:"The highest high, including wicks."},
+   {q:"ORH is 5,106.00 and ORL is 5,098.00. What is the midpoint?",o:["5,102.00","5,104.00","5,100.00","8.00"],a:0,w:"(5,106 + 5,098) \u00f7 2 = 5,102."},
+   {q:"When is the 15-minute opening range complete?",o:["When the 9:40 candle closes at 9:45","At 9:30","At 9:35","At noon"],a:0,w:"Until 9:45 the high or low can still change."}]},
+ "tr5-breaks":{t:"Breakouts, retests and failed breakouts",min:7,body:[
+  "A breakout, in this model, is a 5-minute candle that closes beyond the opening range: above ORH for a possible long, or below ORL for a possible short. A wick that pokes through and closes back inside is not a breakout.",
+  "After a breakout, price often comes back to test the level it broke. If price returns to ORH, does not close back inside the range, and turns up again, the old ceiling is acting as a floor. That is a retest that held.",
+  "A failed breakout is a close beyond the range followed by a close back inside it. Failed breakouts are common, especially on choppy days and when the range is very narrow. Some days have failed breakouts in both directions and no valid trade at all."],
+  so:"A breakout is a close beyond ORH or ORL. A retest that holds supports it; a close back inside means it failed.",
+  quiz:[{q:"ORH is 5,006. A candle reaches 5,007.50 but closes at 5,005.25. What is it?",o:["Not a breakout: only the wick crossed","A confirmed breakout","A failed breakout short","A retest that held"],a:0,w:"The close stayed inside the range."},
+   {q:"A candle closes at 5,105 above an ORH of 5,104. The next candle closes at 5,103. What happened?",o:["A failed breakout","A confirmed retest","A short signal","The range got bigger"],a:0,w:"A close back inside the range."},
+   {q:"What makes a retest one that held?",o:["Price returns to the broken level without closing back inside, then turns away","Price closes deep inside the range","Price never returns","Any wick touch"],a:0,w:"The level keeps holding from the other side."}]},
+ "tr5-expand":{t:"Range size, expansion and other durations",min:6,body:[
+  "Opening ranges vary a lot from day to day. Busy days, often after big news, can produce wide ranges; quiet days produce narrow ones. Range size matters because it affects how far a stop might need to be, and so how large a position your risk limit allows.",
+  "Range expansion means price moving well beyond the opening range after a breakout. A day that expands can move several times the range size. Many days do not expand at all and spend the morning inside or around the range.",
+  "Some traders use 5-minute, 30-minute or 60-minute opening ranges instead of 15. Each behaves differently, so each must be tested separately on its own, over many days, before being trusted. This course uses 15 minutes throughout so you can learn one version properly."],
+  so:"Range size changes daily and affects stop distance and size. Other durations exist, but each needs its own testing.",
+  quiz:[{q:"Why does the size of the opening range matter?",o:["It affects stop distance and how large a position your risk limit allows","It sets the day\u2019s closing price","It never matters","It decides your broker\u2019s fees"],a:0,w:"A wide range can mean a wide stop."},
+   {q:"What is range expansion?",o:["Price moving well beyond the opening range after a breakout","The range getting wider before 9:45","A type of order","A failed breakout"],a:0,w:"Some days expand a lot; many do not."},
+   {q:"Can you assume a 30-minute range works the same as a 15-minute one?",o:["No: each duration must be tested separately","Yes, always","Only on Fridays","Only for gold"],a:0,w:"Different durations behave differently."}]},
+ "tr6-wait":{t:"Waiting for the range, and choosing a direction",min:6,body:[
+  "The first rule of the ORB model is patience. No trade is taken until the opening range is complete at 9:45. Entering at 9:40 because price looks strong means trading a range that does not exist yet.",
+  "Direction comes from the breakout, not from a guess. A close above ORH opens the possibility of a long; a close below ORL opens the possibility of a short. Until one of those happens, the plan says wait. You do not need an opinion about which way the market will go.",
+  "Premature entries are the most common mistake: entering before 9:45, entering while a candle is still forming, or entering on the first push before the plan\u2019s conditions are met. Each feels like getting in early. In practice, each means trading without the evidence the plan requires."],
+  so:"No trades before 9:45. Let a close beyond the range choose the direction. Entering early means trading without evidence.",
+  quiz:[{q:"At 9:41 price surges above the 9:30 high. What does the plan say?",o:["Wait: the opening range is not complete until 9:45","Buy now","Sell now","Double the size"],a:0,w:"The range is still forming."},
+   {q:"What decides the direction of an ORB trade?",o:["Which side of the range a candle closes beyond","A prediction made before the open","A news headline","The colour of the first candle"],a:0,w:"The breakout chooses the direction."},
+   {q:"A candle is pushing above ORH with 2 minutes left before it closes. What should you do?",o:["Wait for it to close","Enter now before it closes","Move the range","Cancel the plan"],a:0,w:"An unclosed candle is not confirmation."}]},
+ "tr6-confirm":{t:"Breakout entries and breakout-and-retest entries",min:7,body:[
+  "There are two common ways to enter. A breakout entry buys (or sells short) at the close of the first candle that closes beyond the range. It never misses a strong move, but it often enters far from the level, needs a wider stop, and is caught by more failed breakouts.",
+  "A breakout-and-retest entry waits for three things in order: a close beyond the range, a pullback to the broken level that does not close back inside, and then a confirmation candle that closes away from the level in the breakout direction. You enter at the close of that confirmation candle.",
+  "The retest version usually gives a closer stop and filters out some failed breakouts, but it misses days when price breaks out and never comes back. Neither is \u201cbetter\u201d in general. This course practises the breakout-and-retest version, and Module 11 shows how to test both."],
+  so:"Breakout entry: enter on the first close beyond the range. Breakout-and-retest: wait for a close beyond, a retest that holds, and a confirmation close.",
+  quiz:[{q:"In the breakout-and-retest model, when do you enter?",o:["At the close of the confirmation candle after the retest holds","At the first touch of ORH","At 9:30","When the breakout candle is still forming"],a:0,w:"Three steps, in order."},
+   {q:"What is a common advantage of waiting for a retest?",o:["A closer stop and fewer failed breakouts","It never misses a move","It guarantees profit","No stop is needed"],a:0,w:"The trade-off is missing some moves."},
+   {q:"What is a common cost of waiting for a retest?",o:["Missing days when price breaks out and never comes back","Higher fees","Trading before 9:45","Using a wider stop"],a:0,w:"Some breakouts never retest."}]},
+ "tr6-place":{t:"Placing the entry, stop and target",min:7,body:[
+  "In this course\u2019s example plan, a long entry is at the close of the confirmation candle. The stop goes one tick below the lowest low of the retest, which is the point that would prove the retest failed. For a short, the stop goes one tick above the highest high of the retest.",
+  "Risk, in points, is the distance from entry to stop. If the entry is 5,009.50 and the stop is 5,006.00, the risk is 3.50 points. One R means one unit of that risk. A target of 2R is twice the risk away from entry: 5,009.50 + 7.00 = 5,016.50.",
+  "Write all three prices down before entering, and size the position so that hitting the stop loses no more than your risk limit (Module 8). This is an example rule set for learning. A real plan must be tested, and even tested plans lose often."],
+  so:"Stop: one tick beyond the retest. Risk = entry to stop. Target = entry plus (or minus) 2 \u00d7 risk. Write them down first.",
+  quiz:[{q:"Long entry at 5,009.50, stop at 5,006.00. What is the 2R target?",o:["5,016.50","5,013.00","5,012.50","5,019.00"],a:0,w:"Risk is 3.50, so 2R is 7.00 above entry."},
+   {q:"For a short, where does this plan put the stop?",o:["One tick above the highest high of the retest","At the opening range low","Far below the entry","No stop is needed"],a:0,w:"That is the price that would prove the retest failed."},
+   {q:"Short entry at 5,191.25, stop at 5,196.00. What is the risk in points?",o:["4.75","5.25","191.25","2.00"],a:0,w:"5,196.00 \u2212 5,191.25 = 4.75."}]},
+ "tr6-invalid":{t:"Invalid setups",min:5,body:[
+  "Knowing when a setup does not count is as important as knowing when it does. In this model, there is no trade if: the opening range is not complete; the breakout was only a wick; the breakout closed back inside the range before a confirmation; or the confirmation candle closed against the breakout direction.",
+  "There is also no trade if the setup is fine but the situation is not: the stop needed is too large for even one micro contract within your risk limit, major economic news is due in the next few minutes, the plan\u2019s cut-off time for new trades has passed (this course uses 11:00 a.m.), or you have already hit your daily loss limit.",
+  "Finally, chasing is invalid: if the confirmation candle closed and you missed it, the setup has passed. Entering later, far from the planned price, means a different stop and a different trade from the one you planned. A missed trade costs nothing. A chased trade often does."],
+  so:"No trade without the full sequence, a stop that fits your risk, a calm news window and time left. Missing a trade is fine; chasing is not.",
+  quiz:[{q:"The setup is perfect, but even one micro contract would risk more than your limit. What do you do?",o:["Skip the trade","Trade anyway","Remove the stop","Use a bigger contract"],a:0,w:"If the smallest size does not fit, there is no trade."},
+   {q:"You missed the confirmation close and price has moved 12 points further. What now?",o:["Let it go: chasing is not the planned trade","Enter immediately","Enter double size","Move your stop closer to make it fit"],a:0,w:"A missed trade costs nothing."},
+   {q:"Which of these makes a setup invalid?",o:["The breakout closed back inside the range before confirmation","The range completed at 9:45","The confirmation candle closed in the breakout direction","Your stop fits your risk limit"],a:0,w:"That is a failed breakout."}]}
+});
+Object.assign(LABINFO,{
+ "or-first":{t:"Find the opening range candles",brief:"A synthetic 5-minute chart of a New York morning. Select the candles that make up the 9:30 to 9:45 a.m. opening range.",goal:"Select the right 3 candles."},
+ "or-draw":{t:"Draw the ORH and ORL",brief:"Move the two lines to the opening range high and low. Use the candle prices in the readout below the chart.",goal:"Place both lines exactly."},
+ "or-label":{t:"Label the opening-range levels",brief:"Three unlabelled lines on a synthetic chart. Name each one, then work out the range size and midpoint.",goal:"Label all 3 lines and get both numbers right."},
+ "or-valid":{t:"Valid or invalid breakout?",brief:"Four marked candles on synthetic charts. Decide whether each one is a valid breakout close, and if not, why not.",goal:"Judge all 4 candles."},
+ "or-wick":{t:"Wick break or close break?",brief:"Five close-ups of candles meeting the opening range high or low. Decide which ones closed beyond it.",goal:"Judge all 5."},
+ "or-days":{t:"Compare opening ranges across days",brief:"Five synthetic mornings with very different opening ranges. Compare them and decide what the comparison does and does not tell you.",goal:"Answer all 4 questions."},
+ "orb-steps":{t:"Put the entry steps in order",brief:"Six steps of the breakout-and-retest entry, shuffled. Move them into the right order with the Up and Down buttons.",goal:"Get all 6 steps in order."},
+ "orb-pick":{t:"Find the valid entry",brief:"Synthetic mornings with lettered candles. Find the valid entry under each set of rules, or decide there is none.",goal:"Answer all 4 questions."},
+ "orb-mark":{t:"Mark the entry, stop and target",brief:"A completed long setup. Work out the entry, the stop, the risk and the 2R target from the candle prices, and see them drawn on the chart.",goal:"Get all 4 numbers right."},
+ "orb-early":{t:"Premature or rules met?",brief:"Six moments from a trader\u2019s morning. Decide whether each entry follows the plan or jumps ahead of it.",goal:"Judge all 6."},
+ "orb-compare":{t:"Breakout-only versus breakout-and-retest",brief:"The same four synthetic mornings traded with both entry styles. Compare the results, and what they can and cannot prove.",goal:"Answer all 3 questions."},
+ "orb-replay":{t:"Replay three mornings, one candle at a time",brief:"Three synthetic mornings. After each 5-minute candle closes, choose Wait, Enter long or Enter short. You are graded on following the breakout-and-retest rules, not on profit.",goal:"Finish all 3 mornings."}
+});

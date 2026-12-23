@@ -618,7 +618,7 @@ const pnum=s=>{const r=String(s||'').replace(/[$,\s]/g,'').replace(/\u2212/g,'-'
 /* number-answer helper: rows [label, hint, answer]; done() when all right */
 function numQs(host,rows,done,end,unit){
  host.innerHTML=`<div class="ibl">${rows.map((r,i)=>`<label for="nq${i}"><b>${r[0]}</b><small>${r[1]}</small><input id="nq${i}" class="num" inputmode="decimal" placeholder="${unit||'$'}"></label><small class="fb" id="nqf${i}" aria-live="polite"></small>`).join('')}</div><div class="presets"><button id="nqc">Check my answers</button></div><p class="why" id="nqw" aria-live="polite"></p>`;
- host.querySelector('#nqc').onclick=()=>{let ok=0;rows.forEach((r,i)=>{const v=pnum(host.querySelector('#nq'+i).value),f=host.querySelector('#nqf'+i);if(Math.abs(v-r[2])<.005){ok++;f.textContent='\u2713 '+(unit==='ticks'?r[2]:usd2(r[2]))}else f.textContent=isNaN(v)?'':`Not yet. ${r[3]||'Check the direction: a loss is a negative number.'}`});
+ host.querySelector('#nqc').onclick=()=>{let ok=0;rows.forEach((r,i)=>{const v=pnum(host.querySelector('#nq'+i).value),f=host.querySelector('#nqf'+i);if(Math.abs(v-r[2])<.005){ok++;f.textContent='\u2713 '+(!unit||unit==='$'?usd2(r[2]):unit==='ticks'?r[2]:fp(r[2]))}else f.textContent=isNaN(v)?'':`Not yet. ${r[3]||'Check the direction: a loss is a negative number.'}`});
   const w=host.querySelector('#nqw');if(ok===rows.length){w.textContent=end;done()}else w.textContent=`${ok} of ${rows.length} correct.`};
 }
 function seeded(seed){let h=seed>>>0||1;return()=>((h=Math.imul(h^h>>>15,2246822507)^Math.imul(h^h>>>13,3266489909),h^=h>>>16)>>>0)/4294967296}
@@ -803,5 +803,164 @@ Object.assign(LABS,{
   ['Resistance at $100. A candle closes just above at $100.10, and the very next candle closes back at $99.40.',[[99.4,99.9,99.3,99.8],[99.8,100.3,99.7,100.1],[100.1,100.2,99.3,99.4]],1,'The close above was reversed straight away: a failed break.'],
   ['Support at $100. A large solid candle closes at $98.70. Price rises back to $99.90, fails to close above $100, and falls again.',[[100.6,100.8,100.3,100.4],[100.4,100.5,98.6,98.7],[98.7,99.9,98.6,99.2],[99.2,99.3,98.4,98.5]],0,'A strong close below support, and old support then acted as resistance on the retest.']];
  picks(el,C.map((c,i)=>({q:`<span class="cmq">${cmini(c[1],{levels:lv,w:c[1].length*26+80,aria:c[0]})}</span>${i+1}. ${c[0]}`,o:O,a:c[2],why:c[3]})),done,'All four judged. Close beyond the level, then hold on a retest: that is the evidence. Wicks and quick reversals are noise.');
+}
+});
+
+/* ---------- Course 2 round 3: opening range and ORB entries ---------- */
+/* Three synthetic 5-minute New York mornings, 9:30 to 11:00 a.m. ET, shaped like ES prices. Not real data. */
+const ORS={
+ A:[[5000,5004.5,4998,5003],[5003,5006,5001.5,5002.25],[5002.25,5003.75,4999.5,5001],[5001,5004,5000.25,5003.5],[5003.5,5006.75,5002.75,5005.25],[5005.25,5009.5,5005,5009],[5009,5010.25,5007.5,5008],[5008,5008.5,5006.25,5006.75],[5006.75,5009.75,5006.5,5009.5],[5009.5,5012,5009,5011.5],[5011.5,5013.25,5010.75,5012.75],[5012.75,5014,5011.5,5013.5],[5013.5,5017,5013,5016.25],[5016.25,5016.75,5014.5,5015],[5015,5016,5013.75,5014.25],[5014.25,5015.5,5013.5,5015],[5015,5016.25,5014.25,5015.75],[5015.75,5016.5,5014.75,5015.25],[5015.25,5015.75,5014,5014.5]],
+ B:[[5100,5103,5098.5,5101.75],[5101.75,5104,5100.5,5102.5],[5102.5,5103.25,5099,5100],[5100,5102.75,5099.25,5102.25],[5102.25,5106,5101.75,5105.25],[5105.25,5105.75,5102.5,5103],[5103,5104.5,5100.75,5101.25],[5101.25,5102,5097.75,5098.25],[5098.25,5100.25,5097.5,5099.75],[5099.75,5101.5,5099,5100.75],[5100.75,5102.25,5100,5101.5],[5101.5,5103.5,5101,5102],[5102,5102.75,5099.75,5100.25],[5100.25,5101.25,5098.75,5099.5],[5099.5,5100.75,5099,5100.5],[5100.5,5103.75,5100.25,5103.25],[5103.25,5103.75,5101.5,5102],[5102,5102.5,5100.25,5100.75],[5100.75,5101.75,5100,5101.25]],
+ C:[[5200,5201.5,5196.75,5197.5],[5197.5,5199.75,5195.5,5199],[5199,5202,5198.25,5198.75],[5198.75,5199.5,5196.25,5196.75],[5196.75,5197,5192.25,5192.75],[5192.75,5195.75,5192.5,5194.75],[5194.75,5195,5191,5191.25],[5191.25,5192,5188.5,5189],[5189,5190.25,5186.75,5187.25],[5187.25,5188,5184.5,5185],[5185,5186.5,5182.75,5183.5],[5183.5,5184,5181.25,5182],[5182,5184.25,5181.5,5183.75],[5183.75,5185,5182.5,5184.5],[5184.5,5185.25,5183,5183.25],[5183.25,5184,5181.75,5182.5],[5182.5,5183.5,5181,5181.75],[5181.75,5183,5181.25,5182.75],[5182.75,5183.25,5181.5,5182.25]]};
+const ort=i=>{const m=30+5*i;return `${9+Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`};
+const orr=cs=>{const f=cs.slice(0,3),h=Math.max(...f.map(c=>c[1])),l=Math.min(...f.map(c=>c[2]));return{h,l,m:(h+l)/2,size:h-l}};
+const fp=v=>v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+/* the breakout-and-retest rules as a state machine, judged at the close of candle i */
+function orbAt(cs,i){const R=orr(cs);let ph='wait',side=null,rt=null,ent=null;
+ for(let j=3;j<=i;j++){const[o,h,l,c]=cs[j],pc=cs[j-1][3];
+  if(ph==='valid'){ph='passed';continue}if(ph==='passed')continue;
+  if(ph==='wait'||ph==='failed'){if(c>R.h){ph='broke';side='long'}else if(c<R.l){ph='broke';side='short'}else if(ph==='failed')ph='failed';continue}
+  const back=side==='long'?c<=R.h:c>=R.l;if(back){ph='failed';side=null;rt=null;continue}
+  if(ph==='retest'&&(side==='long'?c>o&&c>pc:c<o&&c<pc)){ph='valid';ent=j;continue}
+  if(side==='long'?l<=R.h+1:h>=R.l-1){ph='retest';rt=rt??j}}
+ return{ph,side,rt,ent,R}}
+function orbTrade(cs){for(let i=3;i<cs.length;i++){const s=orbAt(cs,i);if(s.ph==='valid'){const seg=cs.slice(s.rt,i+1),e=cs[i][3],st=s.side==='long'?Math.min(...seg.map(c=>c[2]))-.25:Math.max(...seg.map(c=>c[1]))+.25,r=Math.abs(e-st),tg=s.side==='long'?e+2*r:e-2*r;
+  let out=null,k=i+1;for(;k<cs.length;k++){const[,h,l]=cs[k];if(s.side==='long'?l<=st:h>=st){out=-1;break}if(s.side==='long'?h>=tg:l<=tg){out=2;break}}
+  if(out==null){k=cs.length-1;out=+(((s.side==='long'?cs[k][3]-e:e-cs[k][3])/r).toFixed(2))}return{i,side:s.side,e,st,tg,r,out,k}}}return null}
+/* draw a session: candles 0..upto, with optional levels, marks, shading and trade lines */
+function sess(cs,o={}){const n=19,W=o.w||640,H=o.h||300,L=74,Rm=14,T=14,B=34,upto=o.upto??cs.length-1,vis=cs.slice(0,upto+1),R=orr(cs);
+ const vals=[...vis.flat(),...(o.lv||[]).map(x=>x[0]),...(o.lines||[]).map(x=>x[0])],lo=Math.min(...vals)-.5,hi=Math.max(...vals)+.5,sx=i=>L+(i+.5)/n*(W-L-Rm),sy=v=>T+(1-(v-lo)/(hi-lo))*(H-T-B),cw=(W-L-Rm)/n;
+ let g='';const yt=axis(hi-lo).t.map(t=>t+lo);
+ [lo+(hi-lo)*.15,lo+(hi-lo)*.5,lo+(hi-lo)*.85].forEach(v=>{v=Math.round(v*4)/4;g+=`<line class="grid" x1="${L}" x2="${W-Rm}" y1="${sy(v)}" y2="${sy(v)}"/><text class="tk" x="${L-6}" y="${sy(v)+4}" text-anchor="end">${fp(v)}</text>`});
+ [0,3,6,9,12,15,18].forEach(i=>g+=`<text class="tk" x="${sx(i)}" y="${H-12}" text-anchor="middle">${ort(i)}</text>`);
+ if(o.shade)g+=`<rect x="${sx(0)-cw/2}" y="${T}" width="${cw*3}" height="${H-T-B}" fill="var(--panel)"/><text class="tk" x="${sx(1)}" y="${T+12}" text-anchor="middle">Opening range</text>`;
+ if(o.sel)o.sel.forEach(i=>g+=`<rect x="${sx(i)-cw/2}" y="${T}" width="${cw}" height="${H-T-B}" fill="#f6c4c0" opacity=".6"/>`);
+ (o.lv||[]).forEach(([v,t,d])=>g+=`<line x1="${L}" x2="${W-Rm}" y1="${sy(v)}" y2="${sy(v)}" stroke="${d==='r'?'var(--red)':'var(--mute)'}" stroke-dasharray="${d==='s'?'0':'7 5'}" stroke-width="2"/>${t?`<text class="ll" x="${W-Rm-4}" y="${sy(v)-6}" text-anchor="end">${t}</text>`:''}`);
+ vis.forEach(([op,h,l,c],i)=>{const x=sx(i),w=Math.max(5,cw*.55),up=c>=op,y1=sy(Math.max(op,c)),y2=sy(Math.min(op,c));g+=`<line x1="${x}" x2="${x}" y1="${sy(h)}" y2="${sy(l)}" stroke="var(--ink)" stroke-width="1.5"/><rect class="${up?'cu':'cd'}" x="${x-w/2}" y="${y1}" width="${w}" height="${Math.max(1.5,y2-y1)}"/>`});
+ (o.lines||[]).forEach(([v,t,cl])=>g+=`<line x1="${sx(o.from??0)-cw/2}" x2="${W-Rm}" y1="${sy(v)}" y2="${sy(v)}" stroke="${cl}" stroke-width="2.5"/><text class="ll" x="${sx(o.from??0)+cw*1.5}" y="${sy(v)-6}">${t} ${fp(v)}</text>`);
+ (o.marks||[]).forEach(([i,t,top])=>{const c=cs[i],y=top===false?sy(c[2])+20:sy(c[1])-10;g+=`<text class="ll" x="${sx(i)}" y="${y}" text-anchor="middle" fill="var(--red)">${t}</text>`});
+ return{svg:`<svg viewBox="0 0 ${W} ${H}" class="ses" role="img" aria-label="${esc(o.aria||'Synthetic 5-minute chart of a New York morning')}">${g}</svg>`,sx,W,H,cw}}
+const ohl=(c,i)=>`${ort(i)} candle: open ${fp(c[0])}, high ${fp(c[1])}, low ${fp(c[2])}, close ${fp(c[3])}`;
+const SYN='<p class="note">Synthetic prices shaped like S&amp;P 500 futures (ES). Not real market data.</p>';
+Object.assign(LABS,{
+'or-first'(el,done){
+ const cs=ORS.A.slice(0,10),sel=new Set();
+ const draw=()=>{const s=sess(ORS.A,{upto:9,sel:[...sel],aria:'Synthetic morning from 9:30 to 10:15 a.m.'});
+  el.querySelector('.ofw').innerHTML=s.svg+cs.map((c,i)=>`<button class="ofb" data-i="${i}" style="left:${(s.sx(i)-s.cw/2)/s.W*100}%;width:${s.cw/s.W*100}%" aria-pressed="${sel.has(i)}" aria-label="${ohl(c,i)}"></button>`).join('')};
+ el.innerHTML=`<p class="k">Select the candles that make up the 9:30 to 9:45 a.m. opening range. Each candle is labelled by the time it starts.</p><div class="ofw"></div><div class="presets"><button id="ofc">Check</button></div><p class="why" id="ofw" aria-live="polite"></p>${SYN}`;
+ el.addEventListener('click',e=>{const b=e.target.closest('.ofb');if(b){const i=+b.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);draw();el.querySelector(`.ofb[data-i="${i}"]`).focus()}});
+ $('#ofc').onclick=()=>{const ok=sel.size===3&&[0,1,2].every(i=>sel.has(i)),w=$('#ofw');
+  if(ok){w.textContent='Right: the candles starting at 9:30, 9:35 and 9:40. The range is complete when the 9:40 candle closes at 9:45.';done()}
+  else w.textContent=[...sel].some(i=>i>2)?'One of your candles starts at 9:45 or later, after the range is complete.':sel.size<3?'Not yet: the first 15 minutes contains three 5-minute candles.':'Check again.'};
+ draw();
+},
+'or-draw'(el,done){
+ const cs=ORS.A,R=orr(cs);
+ el.innerHTML=`<div id="odc"></div><div class="lab"><div class="ctl">${slider('odh','Opening range high (ORH)',4995,5012,.25,5008)}${slider('odl','Opening range low (ORL)',4995,5012,.25,5001)}</div>
+  <div><ul class="checks"><li id="odk0">ORH matches the highest high from 9:30 to 9:45</li><li id="odk1">ORL matches the lowest low from 9:30 to 9:45</li></ul></div></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Candle</th><th>Open</th><th>High</th><th>Low</th><th>Close</th></tr></thead><tbody>${cs.slice(0,3).map((c,i)=>`<tr><td>${ort(i)}</td>${c.map(v=>`<td>${fp(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="why" id="odw" aria-live="polite"></p>${SYN}`;
+ const draw=user=>{const h=+$('#odh').value,l=+$('#odl').value;$('#odhv').textContent=fp(h);$('#odlv').textContent=fp(l);
+  $('#odc').innerHTML=sess(cs,{upto:5,shade:1,lv:[[h,'Your ORH','r'],[l,'Your ORL','r']]}).svg;
+  const a=h===R.h,b=l===R.l;$('#odk0').className=a?'y':'';$('#odk1').className=b?'y':'';
+  $('#odw').textContent=a&&b?`Both exact: ORH ${fp(R.h)} (the 9:35 high) and ORL ${fp(R.l)} (the 9:30 low). Wicks count.`:h<l?'Your high line is below your low line.':'';if(a&&b&&user)done()};
+ ['odh','odl'].forEach(id=>$('#'+id).oninput=()=>draw(true));draw(false);
+},
+'or-label'(el,done){
+ const cs=ORS.C,R=orr(cs);let n=0;const fin=()=>{if(++n===2)done()};
+ el.innerHTML=sess(cs,{upto:8,lv:[[R.h,'A'],[R.m,'B'],[R.l,'C']],aria:`Synthetic morning with three lines: A at ${fp(R.h)}, B at ${fp(R.m)}, C at ${fp(R.l)}`}).svg+`<p class="note">A ${fp(R.h)} \u00b7 B ${fp(R.m)} \u00b7 C ${fp(R.l)}. Synthetic prices.</p><div id="olq"></div><div id="oln"></div>`;
+ const O=['A','B','C'];
+ picks($('#olq'),[{q:'Which line is the opening range high (ORH)?',o:O,a:0,why:'A is the highest price reached from 9:30 to 9:45.'},{q:'Which line is the opening range low (ORL)?',o:O,a:2,why:'C is the lowest low of the first three candles.'},{q:'Which line is the midpoint?',o:O,a:1,why:'B is halfway between A and C.'}],fin,'All three named.');
+ numQs($('#oln'),[['Range size (points)','ORH \u2212 ORL',R.size,'Subtract the low from the high.'],['Midpoint price','(ORH + ORL) \u00f7 2',R.m,'Add them, then halve.']],fin,`Range ${R.size} points, midpoint ${fp(R.m)}.`,'pts');
+},
+'or-valid'(el,done){
+ const O=['Valid breakout close','Invalid: range not complete','Invalid: only the wick broke','Invalid: it then closed back inside'];
+ const S=[['A',1,1,'The 9:35 candle is still inside the forming range. Nothing counts before 9:45.'],['A',4,2,'The 9:50 candle reached 5,006.75, above ORH 5,006.00, but closed at 5,005.25, inside.'],['A',5,0,'The 9:55 candle closed at 5,009.00, above ORH 5,006.00: a valid breakout close.'],['B',4,3,'The 9:50 candle closed above ORH, but the 9:55 candle closed back inside: a failed breakout.']];
+ picks(el,S.map(([k,i,a,w],j)=>{const cs=ORS[k],R=orr(cs);return{q:`<span class="cmq">${sess(cs,{upto:Math.max(i+1,5),lv:i>2||k==='B'?[[R.h,'ORH '+fp(R.h)],[R.l,'ORL']]:[],marks:[[i,'X']],shade:1,aria:`Synthetic chart. Candle X is the ${ohl(cs[i],i)}. ORH ${fp(R.h)}, ORL ${fp(R.l)}.`}).svg}</span>${j+1}. Is candle X (the ${ort(i)} candle) a valid breakout?`,o:O,a,why:w}}),done,'All four judged. Only a close beyond a completed range counts, and it must not close straight back inside.');
+},
+'or-wick'(el,done){
+ const O=['Closed beyond: breakout','Wick only: no breakout'];
+ const C=[['ORH 5,006.00. High 5,007.25, close 5,005.50.',[[5004,5005.5,5003.5,5005],[5005,5007.25,5004.75,5005.5]],5006,1],['ORH 5,006.00. High 5,008.50, close 5,008.00.',[[5004,5005.5,5003.5,5005],[5005,5008.5,5004.75,5008]],5006,0],['ORL 5,195.50. Low 5,194.25, close 5,196.00.',[[5197,5197.5,5196,5196.5],[5196.5,5197,5194.25,5196]],5195.5,1],['ORL 5,195.50. Low 5,192.25, close 5,192.75.',[[5197,5197.5,5196,5196.5],[5196.5,5197,5192.25,5192.75]],5195.5,0],['ORH 5,104.00. High 5,104.75, close exactly 5,104.00.',[[5102,5103.5,5101.75,5103],[5103,5104.75,5102.5,5104]],5104,1]];
+ picks(el,C.map((c,i)=>({q:`<span class="cmq">${cmini(c[1],{w:150,levels:[{v:c[2],t:c[2]>5150&&c[2]<5250?'ORL':'ORH'}],aria:c[0]})}</span>${i+1}. ${c[0]}`,o:O,a:c[3],why:[ 'The close is back below ORH.','A clear close above ORH.','The close is back above ORL.','A clear close below ORL.','A close exactly at the level is not beyond it.'][i]})),done,'All five judged. Look only at where the body closed.');
+},
+'or-days'(el,done){
+ const D=[['Monday','5,006.00','4,998.00',8,'Broke up, retested, reached 2R'],['Tuesday','5,104.00','5,098.50',5.5,'Failed breakouts both ways; no valid trade'],['Wednesday','5,202.00','5,195.50',6.5,'Broke down, retested, reached 2R'],['Thursday','5,310.00','5,289.50',20.5,'Wide range after big news; broke up, but the stop needed was large'],['Friday','5,250.25','5,248.50',1.75,'Very narrow; broke up and failed']];
+ el.innerHTML=`<div class="scroll"><table class="stack"><thead><tr><th>Day</th><th>ORH</th><th>ORL</th><th>Range (points)</th><th>What happened</th></tr></thead><tbody>${D.map(d=>`<tr><td>${d[0]}</td><td>${d[1]}</td><td>${d[2]}</td><td>${d[3]}</td><td>${d[4]}</td></tr>`).join('')}</tbody></table></div><p class="note">Five synthetic mornings for comparison. Not real data.</p><div id="odq"></div>`;
+ const W=['Monday','Tuesday','Wednesday','Thursday','Friday'];
+ picks($('#odq'),[
+  {q:'1. Which day had the widest opening range?',o:W,a:3,why:'20.5 points, after big news.'},
+  {q:'2. Which day had no valid trade at all?',o:W,a:1,why:'Both breakouts failed, so the rules never lined up.'},
+  {q:'3. Why might a wide range like Thursday\u2019s be a problem?',o:['Stops can be far away, so even one contract may exceed the risk limit','Wide ranges cannot break out','The market is closed','It means guaranteed profit'],a:0,why:'Wider ranges usually mean wider stops.'},
+  {q:'4. Three of the five days produced a winner or a clean move. What does that prove about the ORB?',o:['Nothing reliable: five days is far too small a sample','It works 60% of the time','It never loses','It only works on Mondays'],a:0,why:'Testing needs many days and honest records (Module 11).'}],done,'All four answered. Ranges vary a lot, and small samples prove nothing.');
+},
+'orb-steps'(el,done){
+ const T=['Mark the high and low from 9:30 to 9:45 a.m. ET','Check the range fits your risk limit and no major news is due','Wait for a 5-minute candle to close beyond the high or low','Wait for price to retest the broken level without closing back inside','Wait for a confirmation candle to close away from the level','Enter at the confirmation close, with the stop one tick beyond the retest and the target at 2R'];
+ let ord=order(T.length,'orbsteps');if(ord.every((v,i)=>v===i))ord.reverse();
+ el.innerHTML=`<ol class="ordl" id="osl"></ol><div class="presets"><button id="osc">Check the order</button></div><p class="why" id="osw" aria-live="polite"></p>`;
+ const draw=(chk,f)=>{$('#osl').innerHTML=ord.map((t,i)=>`<li${chk?` class="${t===i?'ok':'no'}"`:''}><span>${T[t]}${chk?` <b class="sro">${t===i?'correct':'not yet'}</b>`:''}</span><span class="ordb"><button class="btn ghost sm" data-u="${i}" aria-label="Move up: ${T[t]}"${i?'':' disabled'}>Up</button><button class="btn ghost sm" data-d="${i}" aria-label="Move down: ${T[t]}"${i<T.length-1?'':' disabled'}>Down</button></span></li>`).join('');if(f)$('#osl').querySelector(f)?.focus()};
+ el.addEventListener('click',e=>{const u=e.target.closest('[data-u]'),d=e.target.closest('[data-d]');if(u||d){const i=+(u||d).dataset[u?'u':'d'],j=u?i-1:i+1;[ord[i],ord[j]]=[ord[j],ord[i]];draw(false);const f=$('#osl').querySelector(`[data-${u?'u':'d'}="${j}"]:not([disabled])`)||$('#osl').querySelector(`[data-${u?'d':'u'}="${j}"]`);f?.focus()}});
+ $('#osc').onclick=()=>{draw(true);const ok=ord.filter((t,i)=>t===i).length,w=$('#osw');if(ok===T.length){w.textContent='All six in order. Notice that the first four steps are all waiting.';done()}else w.textContent=`${ok} of 6 in the right place. Marked steps with a cross are not in place yet.`};
+ draw(false);
+},
+'orb-pick'(el,done){
+ const A=ORS.A,C=ORS.C,B=ORS.B,ra=orr(A),rc=orr(C),rb=orr(B),L4=['A','B','C','D'];
+ const ca=sess(A,{upto:12,lv:[[ra.h,'ORH'],[ra.l,'ORL']],marks:[[1,'A'],[5,'B'],[7,'C',false],[8,'D']],aria:'Synthetic long morning with candles A (9:35), B (9:55, first close above ORH), C (10:05, dips back to ORH) and D (10:10, closes higher)'}).svg;
+ const cc=sess(C,{upto:12,lv:[[rc.h,'ORH'],[rc.l,'ORL']],marks:[[2,'A'],[4,'B',false],[5,'C'],[6,'D',false]],aria:'Synthetic short morning with candles A (9:40), B (9:50, first close below ORL), C (9:55, rises back to ORL) and D (10:00, closes lower)'}).svg;
+ const cb=sess(B,{lv:[[rb.h,'ORH'],[rb.l,'ORL']],aria:'Synthetic choppy morning: a close above ORH at 9:50 then back inside at 9:55; a close below ORL at 10:05 then back inside at 10:10'}).svg;
+ picks(el,[
+  {q:`<span class="cmq">${ca}</span>1. Using the breakout-and-retest rules, which candle is the long entry?`,o:L4,a:3,why:'D: the confirmation candle after C retested ORH and held.',hint:'You need a close beyond, a retest that holds, then a confirmation close.'},
+  {q:'2. On the same morning, which candle would a breakout-only trader enter on?',o:L4,a:1,why:'B: the first close above ORH.'},
+  {q:`<span class="cmq">${cc}</span>3. Using the breakout-and-retest rules, which candle is the short entry?`,o:L4,a:3,why:'D: it closed lower after C retested ORL from below and held.'},
+  {q:`<span class="cmq">${cb}</span>4. Is there a valid breakout-and-retest entry on this morning before 11:00?`,o:['No: both breakouts closed back inside','Yes: the 9:50 candle','Yes: the 10:05 candle','Yes: at 9:30'],a:0,why:'Each breakout failed before any retest and confirmation. No trade is the right answer.'}],done,'All four right. On some mornings the rules never line up, and doing nothing is the plan working.');
+},
+'orb-mark'(el,done){
+ const A=ORS.A,T=orbTrade(A),R=orr(A);
+ const show=lines=>$('#omc').innerHTML=sess(A,{upto:lines?T.k:8,lv:[[R.h,'ORH'],[R.l,'ORL']],marks:[[7,'retest',false],[8,'confirm']],lines:lines?[[T.e,'Entry','var(--ink)'],[T.st,'Stop','var(--red)'],[T.tg,'Target','#5b6670']]:[],from:8,aria:'Synthetic long setup'}).svg;
+ el.innerHTML=`<div id="omc"></div><div class="scroll"><table class="stack"><thead><tr><th>Candle</th><th>Open</th><th>High</th><th>Low</th><th>Close</th></tr></thead><tbody>${[7,8].map(i=>`<tr><td>${ort(i)} (${i===7?'retest':'confirmation'})</td>${A[i].map(v=>`<td>${fp(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><div id="omq"></div>${SYN}`;
+ show(false);
+ numQs($('#omq'),[['1. Entry price','The close of the confirmation candle',T.e,'Use the 10:10 close.'],['2. Stop price','One tick (0.25) below the lowest low of the retest',T.st,'The retest low is 5,006.25.'],['3. Risk (points)','Entry \u2212 stop',T.r,'Subtract the stop from the entry.'],['4. 2R target price','Entry + 2 \u00d7 risk',T.tg,'Add twice the risk to the entry.']],()=>{show(true);done()},`Entry ${fp(T.e)}, stop ${fp(T.st)}, risk ${T.r} points, target ${fp(T.tg)}. On this synthetic morning the target was reached at ${ort(T.k)}. On many real mornings the stop is hit instead.`,'price');
+},
+'orb-early'(el,done){
+ const O=['Rules met','Premature or off-plan'];
+ picks(el,[
+  {q:'9:41 a.m. Price surges above the 9:30 high. The trader buys.',o:O,a:1,why:'The range is not complete until 9:45.'},
+  {q:'9:52 a.m. The 9:50 candle is pushing above ORH with 3 minutes left. The trader buys.',o:O,a:1,why:'The candle has not closed.'},
+  {q:'9:55 a.m. A candle has just closed above ORH. The trader\u2019s plan uses breakout-and-retest, but they buy now.',o:O,a:1,why:'Their own plan waits for the retest and confirmation.'},
+  {q:'10:10 a.m. Price retested ORH without closing inside, and the next candle closed higher. The stop fits the risk limit. The trader buys at the close.',o:O,a:0,why:'Every condition in the plan is met.'},
+  {q:'10:25 a.m. The trader missed the 10:00 short signal. Price has fallen 15 points further. They sell now.',o:O,a:1,why:'Chasing: a different entry and stop from the planned trade.'},
+  {q:'9:50 a.m. A confirmation candle closes after a retest, but a major inflation report is due at 10:00. The trader skips it.',o:['Following the plan','Premature or off-plan'],a:0,why:'Skipping trades right before major news is part of the plan.'}],done,'All six judged. Most mistakes come from acting before the evidence is in.');
+},
+'orb-compare'(el,done){
+ const A=ORS.A,B=ORS.B,C=ORS.C,ta=orbTrade(A),tc=orbTrade(C);
+ const D=[['Monday (long)','Entry 5,009.00 at 9:55, stop at the midpoint 5,002.00. Target not reached; closed at 11:00.','+0.8R',`Entry ${fp(ta.e)}, stop ${fp(ta.st)}. Target reached.`,'+2R'],
+  ['Tuesday (choppy)','Entry 5,105.25 at 9:50, stop at the midpoint 5,101.25. Stopped out at 10:00.','\u22121R','Both breakouts failed. No trade.','0R'],
+  ['Wednesday (short)','Entry 5,192.75 at 9:50, stop at the midpoint 5,198.75. Target reached.','+2R',`Entry ${fp(tc.e)}, stop ${fp(tc.st)}. Target reached.`,'+2R'],
+  ['Thursday (runaway)','Entry at the first close above ORH. Price never came back. Target reached.','+2R','No retest ever came. No trade.','0R']];
+ el.innerHTML=`<div class="scroll"><table class="stack"><thead><tr><th>Morning</th><th>Breakout-only</th><th>Result</th><th>Breakout-and-retest</th><th>Result</th></tr></thead><tbody>${D.map(d=>`<tr>${d.map((x,i)=>`<td>${i===2||i===4?`<b>${x}</b>`:x}</td>`).join('')}</tr>`).join('')}<tr><td><b>Total</b></td><td></td><td><b>+3.8R</b></td><td></td><td><b>+4R</b></td></tr></tbody></table></div>
+  <p class="note">Four synthetic mornings. R means multiples of the risk on each trade. Fees and slippage are ignored here, which flatters both.</p><div id="ocq"></div>`;
+ picks($('#ocq'),[
+  {q:'1. What did breakout-and-retest gain on Tuesday?',o:['It avoided a losing trade on a failed breakout','A bigger win','Nothing','It traded twice'],a:0,why:'Waiting filtered out the failed breakout.'},
+  {q:'2. What did it cost on Thursday?',o:['A missed winner, because the retest never came','A loss of 1R','Higher fees','Nothing'],a:0,why:'Some breakouts never come back.'},
+  {q:'3. The totals are +3.8R and +4R. What does that show?',o:['Nothing reliable yet: four mornings is far too few, and real costs are missing','Retest is always better','Breakout-only is always better','Both are guaranteed to profit'],a:0,why:'Comparing styles properly needs many sessions and costs (Module 11).'}],done,'All three answered. Each style trades one kind of mistake for another. Only testing on many sessions can tell you which suits a plan.');
+},
+'orb-replay'(el,done){
+ const K=['A','B','C'];let d=0,i=0,log=[],brk=0,taken=null,fin=[];
+ el.innerHTML=`<p class="k" id="orh"></p><div id="orc"></div><p class="rd" id="orr" aria-live="polite"></p><div class="presets" id="orb"></div><ol class="lslog" id="orl"></ol>${SYN}<div id="ors"></div>`;
+ const cs=()=>ORS[K[d]],R=()=>orr(cs());
+ const draw=()=>{const c=cs(),r=R(),tr=taken?.t;$('#orc').innerHTML=sess(c,{upto:i,lv:i>=2?[[r.h,'ORH '+fp(r.h)],[r.l,'ORL '+fp(r.l)]]:[],shade:i<3,lines:tr?[[tr.e,'Entry','var(--ink)'],[tr.st,'Stop','var(--red)'],[tr.tg,'Target','#5b6670']]:[],from:tr?tr.i:0,aria:`Replay, ${ohl(c[i],i)}`}).svg;
+  $('#orh').textContent=`Morning ${d+1} of 3. The ${ort(i)} candle has just closed.`;$('#orr').textContent=ohl(c[i],i)+'.';
+  $('#orl').innerHTML=log.map(x=>`<li>${x}</li>`).join('')};
+ const btns=()=>{$('#orb').innerHTML=i>=cs().length-1||taken?'':'<button data-a="wait">Wait (next candle)</button><button data-a="long" class="btn ghost">Enter long</button><button data-a="short" class="btn ghost">Enter short</button>'};
+ const why=(s,side)=>{if(i<2)return'the opening range is not complete until 9:45';if(i>17)return'the plan takes no new trades after 11:00';
+  if(s.ph==='valid')return`the rules point ${s.side}, not ${side}`;return{wait:'no candle has closed beyond the range yet',failed:'the last breakout closed back inside the range, so it failed',broke:`a candle closed beyond the range, but this plan waits for a retest${s.side!==side?`, and the breakout was ${s.side}`:''}`,retest:'price is retesting the level; wait for a confirmation close',passed:'the entry signal has already passed, so this would be chasing'}[s.ph]};
+ const endDay=()=>{const t=orbTrade(cs()),sum=`Morning ${d+1}: ${brk?`${brk} rule break${brk>1?'s':''}. `:'No rule breaks. '}${t?(taken?`You took the valid ${t.side} at ${ort(t.i)}: result ${t.out>0?'+':''}${t.out}R.`:`You missed the valid ${t.side} at ${ort(t.i)}. Missing is fine; chasing would not be.`):'There was no valid entry: waiting all morning was correct.'}`;
+  fin.push(sum);log.push('<b>'+sum+'</b>');draw();$('#orb').innerHTML=d<2?'<button data-a="next">Next morning</button>':'';
+  if(d===2){$('#ors').innerHTML=`<div class="fres ok"><b>All three mornings replayed</b><p>${fin.join('<br>')}</p><p>You are graded on following the rules. A rule-following loss is a good trade; a rule-breaking win is a bad habit.</p></div>`;done()}};
+ const step=()=>{const s=orbAt(cs(),i);if(s.ph==='valid'&&!taken)log.push(`${ort(i)}: that candle completed the setup. Rules were met for a ${s.side} at ${fp(cs()[i][3])}, and you waited. Missing it is fine; entering later would be chasing.`);i++;draw();if(i>=cs().length-1){endDay();return}btns()};
+ $('#orb').addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;
+  if(a==='next'){d++;i=0;log=[];brk=0;taken=null;draw();btns();return}
+  if(a==='wait'){step();return}
+  const s=orbAt(cs(),i);if(i>=2&&i<=17&&s.ph==='valid'&&s.side===a){const t=orbTrade(cs());taken={t};log.push(`${ort(i)}: entered ${a} at ${fp(t.e)}. Stop ${fp(t.st)}, target ${fp(t.tg)}. Rules met.`);i=t.k;draw();log.push(`${ort(t.k)}: ${t.out===2?'target reached, +2R':t.out===-1?'stop hit, \u22121R':`closed at the end of the replay, ${t.out}R`}.`);endDay();return}
+  brk++;log.push(`${ort(i)}: you chose ${a}, but ${why(s,a)}. Rule break, so this practice trade is not opened.`);draw()});
+ draw();btns();
 }
 });
