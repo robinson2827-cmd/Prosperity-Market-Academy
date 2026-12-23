@@ -124,7 +124,7 @@ function home(){
   <section class="band two"><div class="wrap">
    <div><h2>Daily challenge</h2><p class="k">One question a day from across the lessons. One attempt, 25 XP.</p>
     <div class="daily"><span class="tag">${esc(dq.c)}</span>
-     <fieldset><legend>${dq.q}</legend>${dq.o.map((o,i)=>`<button class="opt" data-act="daily" data-o="${i}" data-a="${dq.a}"${doneToday?' disabled':''}>${o}</button>`).join('')}<p class="why"${doneToday?'':' hidden'}>${doneToday?(S.dailyOk?'Answered correctly today. ':'Answered today. ')+'The answer: '+dq.o[dq.a]+'. '+dq.w+' Come back tomorrow for a new one.':''}</p></fieldset>
+     <fieldset><legend>${dq.q}</legend>${order(dq.o.length,today()+dq.q).map(i=>`<button class="opt" data-act="daily" data-o="${i}" data-a="${dq.a}"${doneToday?' disabled':''}>${dq.o[i]}</button>`).join('')}<p class="why"${doneToday?'':' hidden'}>${doneToday?(S.dailyOk?'Answered correctly today. ':'Answered today. ')+'The answer: '+dq.o[dq.a]+'. '+dq.w+' Come back tomorrow for a new one.':''}</p></fieldset>
     </div></div>
    <div><h2>How every module works</h2><ol class="flow">${[['Learn it','Short, plain-language lessons'],['See it','Visual examples and charts'],['Build it','Labs where you move the numbers'],['Find it','Spot the idea on real charts'],['Show it','A mastery check at 80%'],['Reflect','Explain your thinking in your own words']].map(f=>`<li><b>${f[0]}</b><span>${f[1]}</span></li>`).join('')}</ol>
     <p class="note">Animated videos, the trading simulators and the later courses are still being built. Anything not ready is labelled "Planned".</p></div>
@@ -147,7 +147,7 @@ function coursePage(c){
 }
 
 let quizAns={};
-function quizHTML(key,qs){return `<div data-quiz="${key}">${qs.map((q,qi)=>`<fieldset><legend>${qi+1}. ${q.q}</legend>${q.o.map((o,oi)=>`<button class="opt" data-act="ans" data-q="${qi}" data-o="${oi}">${o}</button>`).join('')}<p class="why" hidden></p></fieldset>`).join('')}<div class="qres"></div></div>`}
+function quizHTML(key,qs){return `<div data-quiz="${key}">${qs.map((q,qi)=>`<fieldset><legend>${qi+1}. ${q.q}</legend>${order(q.o.length,key+qi+q.q).map(oi=>`<button class="opt" data-act="ans" data-q="${qi}" data-o="${oi}">${q.o[oi]}</button>`).join('')}<p class="why" hidden></p></fieldset>`).join('')}<div class="qres"></div></div>`}
 
 function stepBody(m,st,i,all){
  if(st.k==='intro'){const b=m.built;
@@ -284,7 +284,7 @@ function bindDict(){const q=$('#dq');q.addEventListener('input',()=>{const v=q.v
 function onAnswer(b){
  const box=b.closest('[data-quiz]'),key=box.dataset.quiz,[kind,id]=key.split(':'),qi=+b.dataset.q,a=quizAns[key]=quizAns[key]||{};if(qi in a)return;
  const m=modById(location.hash.slice(1)),qs=kind==='L'?LESSONS[id].quiz:mqs(m),q=qs[qi],o=+b.dataset.o,fs=b.closest('fieldset');
- a[qi]=o===q.a;fs.querySelectorAll('.opt').forEach((x,i)=>{x.disabled=true;if(i===q.a)x.classList.add('right')});if(o!==q.a)b.classList.add('wrong');
+ a[qi]=o===q.a;fs.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.o===q.a)x.classList.add('right')});if(o!==q.a)b.classList.add('wrong');
  const w=fs.querySelector('.why');w.hidden=false;
  if(o===q.a)w.textContent='Correct. '+q.w;
  else{const ls=kind==='M'?steps(m).findIndex(s=>s.id===q.lid):-1;
@@ -312,7 +312,7 @@ document.addEventListener('click',e=>{
  if(a==='dgo'){closeTerm();const id=b.dataset.go;if(location.hash==='#dictionary')$('#g-'+id)?.scrollIntoView();else{e.preventDefault();location.hash='dictionary';setTimeout(()=>$('#g-'+id)?.scrollIntoView(),60)}}
  if(a==='az'){e.preventDefault();const d=$$('#gl>div').find(x=>x.querySelector('dt').textContent[0].toUpperCase()===b.dataset.l);d?.scrollIntoView({behavior:RM?'auto':'smooth'})}
  if(a==='daily'){if(S.daily===today())return;const o=+b.dataset.o,ok=o===+b.dataset.a,fs=b.closest('fieldset');
-  fs.querySelectorAll('.opt').forEach((x,i)=>{x.disabled=true;if(i===+b.dataset.a)x.classList.add('right')});if(!ok)b.classList.add('wrong');
+  fs.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.o===b.dataset.a)x.classList.add('right')});if(!ok)b.classList.add('wrong');
   S.daily=today();S.dailyOk=S.dailyOk||ok;if(!S.days.includes(today()))S.days.push(today());
   const w=fs.querySelector('.why');w.hidden=false;w.textContent=(ok?'Correct. ':'Not this time. ')+'Come back tomorrow for a new question.';
   if(ok)award(25,'Daily challenge');else{badges();save();chrome()}}
