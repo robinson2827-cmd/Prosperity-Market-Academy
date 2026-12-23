@@ -89,7 +89,7 @@ Courses 2 and 3 and the bonus course are fully described in the catalog and mark
 | Phase | Scope | Status |
 | --- | --- | --- |
 | 1 Academy foundation | Audit; curriculum architecture; course and module navigation; dashboard; progress tracking; reusable module template; dictionary | **Done** |
-| 2 Course 1 completion | Fill modules 1 to 12 lesson by lesson; candlestick builder; inflation and growth simulators; account explorer; capstone plan builder; first animated videos | **In progress** (rounds 1 to 4 done) |
+| 2 Course 1 completion | Fill modules 1 to 12 lesson by lesson; candlestick builder; inflation and growth simulators; account explorer; capstone plan builder; first animated videos | **In progress** (rounds 1 to 5 done) |
 | 3 Course 2 | ORB course and the chart-replay simulator (one candle at a time, no future candles) | Later |
 | 4 Course 3 | Supply and demand, multi-timeframe charts, volume profile | Later |
 | 5 Bonus and simulators | Investing and trading simulators, prop-firm rule calculator, readiness plans | Later |
@@ -125,11 +125,17 @@ Courses 2 and 3 and the bonus course are fully described in the catalog and mark
 - Module 9 (Economic and market analysis): 3 new lessons on GDP, CPI and jobs; economic cycles, sector rotation and earnings seasons; and sentiment, calendars and surprises. Activities: The economic cycle (animated, and still when reduced motion is on), Headlines and possible effects, and Read an economic calendar.
 - Dictionary grows to 163 terms.
 
+### Phase 2, round 5 (done)
+
+- Module 10 (Building an investment portfolio): 2 new lessons on goals, concentration and international exposure, and on dollar-cost averaging, lump sums and target-date funds. Activities: Build a portfolio for Jamie (drag and drop, with Add buttons as the alternative, and a live allocation chart), Conservative, moderate or aggressive?, and Spot concentration and overlap.
+- Module 11 (Managing and monitoring investments): 3 new lessons on total return and benchmarks, rebalancing, fees and taxes, and when to reassess. Activities: Calculate portfolio returns, Rebalance a portfolio, Live through a downturn (synthetic two-year path with five decisions), Plan or emotion?, and Build your review checklist (saves and downloads). The Module 5 fee calculator is reused for "Compare fees over time".
+- Modules 1 to 11 of Course 1 now cover every planned lesson and activity in the blueprint. Videos remain planned.
+- Dictionary grows to 172 terms.
+
 ### Next rounds for Phase 2, in order
 
-1. Modules 10 and 11 remaining lessons and activities (portfolio building, rebalancing, fees over time, a simulated downturn).
-2. Module 12: capstone plan builder with a downloadable workbook.
-3. Animated videos: scripted and produced per module. None are shown until they exist.
+1. Module 12: the investor capstone. A guided plan builder covering goals, time horizon, risk, accounts, allocation, contributions, rebalancing and a downturn plan, with a final assessment and a downloadable Personal Investment Plan.
+2. Animated videos: scripted and produced per module. None are shown until they exist.
 
 ## 4. Guardrails kept in every phase
 
