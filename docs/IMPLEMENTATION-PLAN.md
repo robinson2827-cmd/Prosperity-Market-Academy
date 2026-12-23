@@ -170,11 +170,17 @@ Courses 2 and 3 and the bonus course are fully described in the catalog and mark
 - Module 10 (Trading psychology and no-trade decisions): 4 lessons on FOMO, fear and revenge trading; overtrading, chop and news; biases, losses and missed trades; and daily stopping rules. Activities: Trade, wait or no trade?, Spot emotional trading, the 20-chart decision lab (16 of 20 to pass), Build your stopping rules (saved for the Module 12 plan), and Rule-breaking win or rule-following loss?
 - Dictionary: 235 terms. Common words such as "flat", "filled", "bracket" and "break-even" are deliberately not linked, so they do not point to trading meanings in other lessons.
 
+### Course 2, round 6 (done)
+
+- A generator for random synthetic mornings (`genMorning`). After any setup, prices move randomly, so the mornings have no built-in edge: over 2,000 simulated trades the rules average slightly below 0R. The activities say this plainly, so learners see what honest testing looks like and are never shown a "winning system".
+- Module 11 (Backtesting, forward testing and journaling): 4 lessons on testing honestly and look-ahead bias; sample size and overfitting; win rate, expectancy, profit factor and drawdown; and journaling. Activities: Guided backtest (8 mornings), Log 50 simulated trades (with a running-total chart), Strategy statistics, Compare sessions (200 New York-open and 200 quieter midday mornings), Commissions and slippage, and Build your trading journal (saved in the browser, downloadable as CSV).
+- Module 12 (ORB trading capstone): 2 lessons on writing a plan. Your Personal ORB Trading Plan has 7 sections and pre-fills the confluence checklist from Module 7 and the stopping rules from Module 10. It downloads as a printable plan with the journal, a pre-trade checklist and a weekly review table. The final assessment replays six unseen mornings one candle at a time and scores 3 points per morning for decisions, sizing and rule-following, never profit. One morning tests the daily loss limit. Only waiting scores 50%; 80% passes, and a certificate states that it is based on simulated trading only.
+- Dictionary: 243 terms.
+
 ### Next steps, in order
 
-1. Course 2, round 6: Modules 11 and 12 (backtesting, forward testing and journaling; the ORB capstone graded on decisions and rules, not profit).
-2. Animated videos for Courses 1 and 2. None are shown until they exist.
-3. Course 3 (The Market Analyst), then the bonus course.
+1. Animated videos for Courses 1 and 2. None are shown until they exist.
+2. Course 3 (The Market Analyst), then the bonus course.
 
 ## 4. Guardrails kept in every phase
 
