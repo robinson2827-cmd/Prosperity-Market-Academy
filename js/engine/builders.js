@@ -618,7 +618,7 @@ const pnum=s=>{const r=String(s||'').replace(/[$,\s]/g,'').replace(/\u2212/g,'-'
 /* number-answer helper: rows [label, hint, answer]; done() when all right */
 function numQs(host,rows,done,end,unit){
  host.innerHTML=`<div class="ibl">${rows.map((r,i)=>`<label for="nq${i}"><b>${r[0]}</b><small>${r[1]}</small><input id="nq${i}" class="num" inputmode="decimal" placeholder="${unit||'$'}"></label><small class="fb" id="nqf${i}" aria-live="polite"></small>`).join('')}</div><div class="presets"><button id="nqc">Check my answers</button></div><p class="why" id="nqw" aria-live="polite"></p>`;
- host.querySelector('#nqc').onclick=()=>{let ok=0;rows.forEach((r,i)=>{const v=pnum(host.querySelector('#nq'+i).value),f=host.querySelector('#nqf'+i);if(Math.abs(v-r[2])<.005){ok++;f.textContent='\u2713 '+(!unit||unit==='$'?usd2(r[2]):unit==='ticks'?r[2]:fp(r[2]))}else f.textContent=isNaN(v)?'':`Not yet. ${r[3]||'Check the direction: a loss is a negative number.'}`});
+ host.querySelector('#nqc').onclick=()=>{let ok=0;rows.forEach((r,i)=>{const v=pnum(host.querySelector('#nq'+i).value),f=host.querySelector('#nqf'+i);if(Math.abs(v-r[2])<.005){ok++;f.textContent='\u2713 '+(!unit||unit==='$'?usd2(r[2]):unit==='ticks'||unit==='contracts'?r[2]:fp(r[2]))}else f.textContent=isNaN(v)?'':`Not yet. ${r[3]||'Check the direction: a loss is a negative number.'}`});
   const w=host.querySelector('#nqw');if(ok===rows.length){w.textContent=end;done()}else w.textContent=`${ok} of ${rows.length} correct.`};
 }
 function seeded(seed){let h=seed>>>0||1;return()=>((h=Math.imul(h^h>>>15,2246822507)^Math.imul(h^h>>>13,3266489909),h^=h>>>16)>>>0)/4294967296}
@@ -828,14 +828,16 @@ function orbTrade(cs){for(let i=3;i<cs.length;i++){const s=orbAt(cs,i);if(s.ph==
   let out=null,k=i+1;for(;k<cs.length;k++){const[,h,l]=cs[k];if(s.side==='long'?l<=st:h>=st){out=-1;break}if(s.side==='long'?h>=tg:l<=tg){out=2;break}}
   if(out==null){k=cs.length-1;out=+(((s.side==='long'?cs[k][3]-e:e-cs[k][3])/r).toFixed(2))}return{i,side:s.side,e,st,tg,r,out,k}}}return null}
 /* draw a session: candles 0..upto, with optional levels, marks, shading and trade lines */
-function sess(cs,o={}){const n=19,W=o.w||640,H=o.h||300,L=74,Rm=14,T=14,B=34,upto=o.upto??cs.length-1,vis=cs.slice(0,upto+1),R=orr(cs);
- const vals=[...vis.flat(),...(o.lv||[]).map(x=>x[0]),...(o.lines||[]).map(x=>x[0])],lo=Math.min(...vals)-.5,hi=Math.max(...vals)+.5,sx=i=>L+(i+.5)/n*(W-L-Rm),sy=v=>T+(1-(v-lo)/(hi-lo))*(H-T-B),cw=(W-L-Rm)/n;
+function sess(cs,o={}){const n=19,W=o.w||640,VB=o.vol?62:0,H=(o.h||300)+VB,L=74,Rm=14,T=14,B=34,upto=o.upto??cs.length-1,vis=cs.slice(0,upto+1),R=orr(cs);
+ const vals=[...vis.flat(),...(o.lv||[]).map(x=>x[0]),...(o.lines||[]).map(x=>x[0]),...(o.paths||[]).flatMap(x=>x[0].slice(0,upto+1))],lo=Math.min(...vals)-.5,hi=Math.max(...vals)+.5,sx=i=>L+(i+.5)/n*(W-L-Rm),sy=v=>T+(1-(v-lo)/(hi-lo))*(H-T-B-VB),cw=(W-L-Rm)/n;
  let g='';const yt=axis(hi-lo).t.map(t=>t+lo);
  [lo+(hi-lo)*.15,lo+(hi-lo)*.5,lo+(hi-lo)*.85].forEach(v=>{v=Math.round(v*4)/4;g+=`<line class="grid" x1="${L}" x2="${W-Rm}" y1="${sy(v)}" y2="${sy(v)}"/><text class="tk" x="${L-6}" y="${sy(v)+4}" text-anchor="end">${fp(v)}</text>`});
  [0,3,6,9,12,15,18].forEach(i=>g+=`<text class="tk" x="${sx(i)}" y="${H-12}" text-anchor="middle">${ort(i)}</text>`);
- if(o.shade)g+=`<rect x="${sx(0)-cw/2}" y="${T}" width="${cw*3}" height="${H-T-B}" fill="var(--panel)"/><text class="tk" x="${sx(1)}" y="${T+12}" text-anchor="middle">Opening range</text>`;
+ if(o.shade)g+=`<rect x="${sx(0)-cw/2}" y="${T}" width="${cw*3}" height="${H-T-B-VB}" fill="var(--panel)"/><text class="tk" x="${sx(1)}" y="${T+12}" text-anchor="middle">Opening range</text>`;
  if(o.sel)o.sel.forEach(i=>g+=`<rect x="${sx(i)-cw/2}" y="${T}" width="${cw}" height="${H-T-B}" fill="#f6c4c0" opacity=".6"/>`);
  (o.lv||[]).forEach(([v,t,d])=>g+=`<line x1="${L}" x2="${W-Rm}" y1="${sy(v)}" y2="${sy(v)}" stroke="${d==='r'?'var(--red)':'var(--mute)'}" stroke-dasharray="${d==='s'?'0':'7 5'}" stroke-width="2"/>${t?`<text class="ll" x="${W-Rm-4}" y="${sy(v)-6}" text-anchor="end">${t}</text>`:''}`);
+ if(o.vol){const mv=Math.max(...o.vol);o.vol.slice(0,upto+1).forEach((v,i)=>{const bh=v/mv*48;g+=`<rect x="${sx(i)-cw*.3}" y="${H-B-bh}" width="${cw*.6}" height="${bh}" fill="#c9d0d6"/>`});g+=`<text class="tk" x="${L-6}" y="${H-B-20}" text-anchor="end">Volume</text>`}
+ (o.paths||[]).forEach(([vals,col,t,dash])=>{const v=vals.slice(0,upto+1);g+=`<path d="${v.map((y,i)=>(i?'L':'M')+sx(i).toFixed(1)+' '+sy(y).toFixed(1)).join('')}" fill="none" stroke="${col}" stroke-width="2.5"${dash?` stroke-dasharray="${dash}"`:''}/><text class="ll" x="${sx(v.length-1)+6}" y="${sy(v[v.length-1])+4}" fill="${col}">${t}</text>`});
  vis.forEach(([op,h,l,c],i)=>{const x=sx(i),w=Math.max(5,cw*.55),up=c>=op,y1=sy(Math.max(op,c)),y2=sy(Math.min(op,c));g+=`<line x1="${x}" x2="${x}" y1="${sy(h)}" y2="${sy(l)}" stroke="var(--ink)" stroke-width="1.5"/><rect class="${up?'cu':'cd'}" x="${x-w/2}" y="${y1}" width="${w}" height="${Math.max(1.5,y2-y1)}"/>`});
  (o.lines||[]).forEach(([v,t,cl])=>g+=`<line x1="${sx(o.from??0)-cw/2}" x2="${W-Rm}" y1="${sy(v)}" y2="${sy(v)}" stroke="${cl}" stroke-width="2.5"/><text class="ll" x="${sx(o.from??0)+cw*1.5}" y="${sy(v)-6}">${t} ${fp(v)}</text>`);
  (o.marks||[]).forEach(([i,t,top])=>{const c=cs[i],y=top===false?sy(c[2])+20:sy(c[1])-10;g+=`<text class="ll" x="${sx(i)}" y="${y}" text-anchor="middle" fill="var(--red)">${t}</text>`});
@@ -962,5 +964,115 @@ Object.assign(LABS,{
   const s=orbAt(cs(),i);if(i>=2&&i<=17&&s.ph==='valid'&&s.side===a){const t=orbTrade(cs());taken={t};log.push(`${ort(i)}: entered ${a} at ${fp(t.e)}. Stop ${fp(t.st)}, target ${fp(t.tg)}. Rules met.`);i=t.k;draw();log.push(`${ort(t.k)}: ${t.out===2?'target reached, +2R':t.out===-1?'stop hit, \u22121R':`closed at the end of the replay, ${t.out}R`}.`);endDay();return}
   brk++;log.push(`${ort(i)}: you chose ${a}, but ${why(s,a)}. Rule break, so this practice trade is not opened.`);draw()});
  draw();btns();
+}
+});
+
+/* ---------- Course 2 round 4: confluences and risk ---------- */
+const ORV=[5200,3800,3500,2600,2900,5600,3100,2400,3300,2700,2500,2300,3000,2200,2000,1900,2100,1800,1700];
+const vwapOf=(cs,v)=>{let pv=0,vv=0;return cs.map((c,i)=>{pv+=(c[1]+c[2]+c[3])/3*v[i];vv+=v[i];return pv/vv})};
+const ema200=cs=>{const r=seeded(2024),pre=[];let p=4978;for(let i=0;i<200;i++){p+=(r()-.45)*1.1;pre.push(p)}const k=2/201;let e=pre[0];pre.forEach(x=>e=x*k+e*(1-k));return cs.map(c=>e=c[3]*k+e*(1-k))};
+Object.assign(LABS,{
+'cf-match'(el,done){
+ const O=['Is the bigger trend with me?','Is there room to my target?','Is there real participation?','Is it safe to trade right now?'];
+ picks(el,[
+  {q:'The 1-hour chart\u2019s structure',o:O,a:0,why:'Higher-timeframe structure shows the bigger trend.'},
+  {q:'Previous day\u2019s high and low',o:O,a:1,why:'Major levels can stop price before the target.'},
+  {q:'Volume on the breakout candle',o:O,a:2,why:'Volume shows how many contracts took part.'},
+  {q:'The economic calendar',o:O,a:3,why:'Major news can make prices jump and stops slip.'},
+  {q:'Price above or below the 200 EMA',o:O,a:0,why:'A slow average reflects the longer trend.'},
+  {q:'Overnight high and low',o:O,a:1,why:'Another set of levels that can block the path.'}],done,'All six matched. Each confluence answers a different question, which is what makes them useful together.');
+},
+'cf-toggle'(el,done){
+ const cs=ORS.A,R=orr(cs),vw=vwapOf(cs,ORV),em=ema200(cs),on={vwap:1,ema:0,pd:0,vol:0},PDH=5021.5,PDL=4991.25,t=orbTrade(cs);
+ el.innerHTML=`<div class="seg" role="group" aria-label="Indicators">${[['vwap','VWAP'],['ema','200 EMA'],['pd','Yesterday\u2019s high and low'],['vol','Volume']].map(x=>`<button data-t="${x[0]}" aria-pressed="${!!on[x[0]]}">${x[1]}</button>`).join('')}</div><div id="ctc"></div><p class="rd" id="ctr"></p>${SYN.replace('Not real','Volume, VWAP and the 200 EMA are synthetic too. Not real')}<div id="ctq"></div>`;
+ const draw=()=>{const paths=[];if(on.vwap)paths.push([vw,'#e8251a','VWAP','6 4']);if(on.ema)paths.push([em,'#5b6670','200 EMA']);
+  $('#ctc').innerHTML=sess(cs,{upto:12,lv:[[R.h,'ORH'],[R.l,'ORL'],...(on.pd?[[PDH,'PDH '+fp(PDH),'s'],[PDL,'PDL '+fp(PDL),'s']]:[])],paths,vol:on.vol?ORV:null,marks:[[8,'entry']],aria:'Synthetic long morning with the selected indicators'}).svg;
+  $('#ctr').textContent=`At the 10:10 entry (${fp(t.e)}): VWAP ${fp(vw[8])}; 200 EMA ${fp(em[8])}; breakout candle volume ${ORV[5].toLocaleString()} against an average of ${Math.round(ORV.slice(1,5).reduce((a,b)=>a+b)/4).toLocaleString()} for the 4 candles before it; yesterday\u2019s high ${fp(PDH)}; 2R target ${fp(t.tg)}.`};
+ el.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;on[b.dataset.t]^=1;b.setAttribute('aria-pressed',!!on[b.dataset.t]);draw()});draw();
+ picks($('#ctq'),[
+  {q:'1. At the 10:10 entry, where is price compared with VWAP and the 200 EMA?',o:['Above both','Below both','Above VWAP, below the 200 EMA','Exactly on both'],a:t.e>vw[8]&&t.e>em[8]?0:t.e<vw[8]&&t.e<em[8]?1:2,why:'Both lines are below price, so both lean towards longs.',hint:'Switch on VWAP and the 200 EMA and compare them with the entry candle.'},
+  {q:'2. How did volume on the 9:55 breakout candle compare with the four candles before it?',o:['Clearly higher','About the same','Clearly lower'],a:0,why:'5,600 against an average of about 3,200.',hint:'Switch on Volume.'},
+  {q:'3. Is yesterday\u2019s high between the entry and the 2R target?',o:['No: it is above the target, so there is room','Yes: the trade is trapped'],a:0,why:`PDH ${fp(PDH)} is above the target ${fp(t.tg)}.`,hint:'Switch on yesterday\u2019s high and low.'}],done,'All three answered. On this synthetic morning the evidence lined up: a clean setup. Clean setups still lose sometimes.');
+},
+'cf-clean'(el,done){
+ const O=['Clean: the evidence agrees','Conflicting'];
+ picks(el,[
+  {q:'Long breakout. 1-hour uptrend, price above VWAP, high breakout volume, room to PDH, no news due.',o:O,a:0,why:'Every clue points the same way.'},
+  {q:'Long breakout. 1-hour downtrend, price below VWAP, low volume.',o:O,a:1,why:'The breakout is the only thing pointing up.'},
+  {q:'Short breakout. Price below VWAP and the 200 EMA, but CPI inflation data is released in 2 minutes.',o:O,a:1,why:'The setup is fine but the timing is not: major news is about to hit.'},
+  {q:'Short breakout. 1-hour downtrend, below VWAP, above-average volume, PDL well below the 2R target.',o:O,a:0,why:'Trend, VWAP, volume and room all agree.'},
+  {q:'Long breakout. Everything agrees, but yesterday\u2019s high sits 1 point above the entry with a 2R target 7 points away.',o:O,a:1,why:'No room: a major level blocks the path to the target.'}],done,'All five judged. When the evidence disagrees, waiting is a decision too.');
+},
+'cf-build'(el,done){
+ const G=['The higher-timeframe trend agrees','Price is on the right side of VWAP','Price is on the right side of the 200 EMA','Breakout volume is above the recent average','There is room to the target before major levels','No major news in the next 15 minutes'];
+ const Bd=[['RSI, MACD, stochastic and CCI all agree','Four indicators measuring the same recent price movement: overload, not evidence.'],['A social media post agrees','Other people\u2019s opinions are not part of a tested plan.'],['I have a good feeling about it','Feelings are exactly what a checklist is meant to replace.'],['The last trade lost, so this one is due to win','Each trade is independent. This is the gambler\u2019s fallacy.']];
+ const all=[...G.map(t=>[t,1]),...Bd.map(b=>[b[0],0,b[1]])].sort((a,b)=>a[0].localeCompare(b[0]));
+ S.confl=S.confl||{items:[],need:''};const C=S.confl;
+ el.innerHTML=`<fieldset class="ckl"><legend>Choose 2 to 4 items to check before every ORB trade</legend>${all.map((x,i)=>`<label><input type="checkbox" data-c="${i}"${C.items.includes(x[0])?' checked':''}> ${x[0]}</label>`).join('')}</fieldset>
+  <fieldset class="ckl"><legend>How many must agree before you trade?</legend><div class="seg" role="group">${[['all','All of them'],['most','All but one'],['one','Any one']].map(f=>`<button data-n="${f[0]}" aria-pressed="${C.need===f[0]}">${f[1]}</button>`).join('')}</div></fieldset>
+  <ul class="checks"><li id="cb0">2 to 4 useful items</li><li id="cb1">No items that are opinions, feelings or overload</li><li id="cb2">A clear rule for how many must agree</li></ul><p class="why" id="cbw" aria-live="polite"></p>`;
+ const chk=user=>{const sel=all.filter(x=>C.items.includes(x[0])),g=sel.filter(x=>x[1]).length,bad=sel.filter(x=>!x[1]),r=[g>=2&&g<=4,!bad.length,C.need==='all'||C.need==='most'];
+  r.forEach((v,i)=>$('#cb'+i).className=v?'y':'');$('#cbw').textContent=bad.length?`Think again about \u201c${bad[0][0]}\u201d: ${bad[0][2]}`:g>4?'More than 4 items starts to become overload. Keep the ones that answer different questions.':C.need==='one'?'If any single item is enough, the checklist filters almost nothing.':r.every(Boolean)?'A short, clear checklist. Saved in this browser; you will use it in the Module 12 trading plan.':'';
+  save();if(user&&r.every(Boolean))done()};
+ el.addEventListener('change',e=>{const c=e.target.closest('[data-c]');if(!c)return;const t=all[+c.dataset.c][0];C.items=c.checked?[...new Set([...C.items,t])]:C.items.filter(x=>x!==t);chk(true)});
+ el.querySelectorAll('.seg')[0].addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;C.need=b.dataset.n;el.querySelectorAll('[data-n]').forEach(x=>x.setAttribute('aria-pressed',x===b));chk(true)});
+ chk(false);
+},
+'cf-trap'(el,done){
+ const cs=ORS.A,t=orbTrade(cs),R=orr(cs),day=pd=>sess(cs,{upto:12,lv:[[R.h,'ORH'],[pd,'PDH '+fp(pd),'s']],lines:[[t.e,'Entry','var(--ink)'],[t.tg,'Target','#5b6670']],from:8,aria:`Long entry ${fp(t.e)}, target ${fp(t.tg)}, yesterday\u2019s high ${fp(pd)}`}).svg;
+ picks(el,[
+  {q:`<span class="cmq">${day(5011)}</span>Day 1: yesterday\u2019s high is 5,011.00. Entry ${fp(t.e)}, stop ${fp(t.st)}, target ${fp(t.tg)}. Does the trade have room?`,o:['Room: the path to the target is clear','Trapped: yesterday\u2019s high sits between entry and target'],a:1,why:'PDH is only 1.5 points above entry; the target is 7 points away.'},
+  {q:`<span class="cmq">${day(5021.5)}</span>Day 2: yesterday\u2019s high is 5,021.50. Does the trade have room?`,o:['Room: the path to the target is clear','Trapped: yesterday\u2019s high sits between entry and target'],a:0,why:'PDH is above the target.'},
+  {q:'On Day 1, the plan allows a closer target at yesterday\u2019s high. Is it worth it?',o:['No: 1.5 points of reward against 3.5 points of risk is less than 1:1, so skip','Yes: any profit is good','Yes: remove the stop to improve the ratio','Yes: double the size'],a:0,why:'Reward smaller than risk needs a very high win rate to break even.'}],done,'All three answered. A good setup with no room is not a good trade.');
+},
+'rk-dollar'(el,done){
+ el.innerHTML=`<div class="lab"><div><label class="pf" for="rdc"><b>Contract</b><select id="rdc">${Object.entries(CS).map(([k,v])=>`<option value="${k}">${k}: ${v[0]} (${usd2(v[3])} per point)</option>`).join('')}</select></label><div class="pf2"><label class="pf" for="rde"><b>Entry</b><input id="rde" class="num" inputmode="decimal" value="5009.50"></label><label class="pf" for="rds"><b>Stop</b><input id="rds" class="num" inputmode="decimal" value="5006.00"></label></div><div class="ctl">${slider('rdn','Contracts',1,10,1,1)}</div></div><div><dl class="tkd" id="rdd" aria-live="polite"></dl></div></div><h3>Challenges</h3><div id="rdq"></div>`;
+ const draw=()=>{const c=CS[$('#rdc').value],e=pnum($('#rde').value),s=pnum($('#rds').value),n=+$('#rdn').value,d=Math.abs(e-s);$('#rdnv').textContent=n;
+  $('#rdd').innerHTML=isNaN(d)?'<dt>Enter prices</dt><dd></dd>':`<dt>Stop distance</dt><dd>${+d.toFixed(2)} points (${Math.round(d/c[1])} ticks)</dd><dt>Risk per contract</dt><dd>${usd2(d*c[3])}</dd><dt>Total risk, ${n} contract${n>1?'s':''}</dt><dd><b>${usd2(d*c[3]*n)}</b></dd>`};
+ ['rdc','rde','rds','rdn'].forEach(id=>$('#'+id).addEventListener('input',draw));draw();
+ numQs($('#rdq'),[['1. 2 MES. Long at 5,009.50, stop 5,006.00. Total dollar risk?','3.5 points \u00d7 $5 \u00d7 2',35,'3.5 \u00d7 $5 = $17.50 per contract.'],['2. 1 MNQ. Short at 18,250.00, stop 18,268.50. Dollar risk?','18.5 points \u00d7 $2',37,'For a short, the stop is above the entry.'],['3. 3 MGC. Long at 2,350.0, stop 2,346.2. Total dollar risk?','3.8 points \u00d7 $10 \u00d7 3',114,'MGC is $10 per $1 move.']],done,'All three solved. Work this out before every trade, not after.');
+},
+'rk-qty'(el,done){
+ el.innerHTML=`<div class="lab"><div class="ctl">${slider('rqb','Practice account balance',1000,50000,1000,10000)}${slider('rqp','Risk per trade (% of balance)',.25,2,.25,1)}${slider('rqs','Stop distance (points)',1,40,.25,6)}<label class="pf" for="rqc"><b>Contract</b><select id="rqc">${Object.entries(CS).map(([k,v])=>`<option value="${k}">${k} (${usd2(v[3])} per point)</option>`).join('')}</select></label></div><div><dl class="tkd" id="rqd" aria-live="polite"></dl></div></div><h3>Challenges</h3><div id="rqq"></div>`;
+ const draw=()=>{const b=+$('#rqb').value,pc=+$('#rqp').value,st=+$('#rqs').value,c=CS[$('#rqc').value],lim=b*pc/100,per=st*c[3],n=Math.floor(lim/per+1e-9);
+  $('#rqbv').textContent=money(b);$('#rqpv').textContent=pc+'%';$('#rqsv').textContent=st;
+  $('#rqd').innerHTML=`<dt>Risk limit</dt><dd>${usd2(lim)}</dd><dt>Risk per contract</dt><dd>${usd2(per)}</dd><dt>Largest size that fits</dt><dd><b>${n?n+' contract'+(n>1?'s':''):'0: skip this trade'}</b></dd><dt>Risk at that size</dt><dd>${usd2(n*per)}</dd>`};
+ ['rqb','rqp','rqs','rqc'].forEach(id=>$('#'+id).addEventListener('input',draw));draw();
+ numQs($('#rqq'),[['1. $10,000 balance, 1% risk, MES, 6-point stop. How many contracts?','$100 \u00f7 $30, rounded down',3,'Each contract risks $30.'],['2. $25,000 balance, 0.5% risk, MNQ, 25-point stop. How many contracts?','$125 \u00f7 $50, rounded down',2,'Round down, never up.'],['3. $5,000 balance, 1% risk, MES, 12-point stop. How many contracts?','$50 \u00f7 $60',0,'If it rounds down to zero, the answer is 0.']],done,'All three solved. Zero is a real answer: it means skip the trade.','contracts');
+},
+'rk-rr'(el,done){
+ el.innerHTML=`<div class="lab"><div class="ctl">${slider('rrr','Reward, in R (risk = 1R)',.5,4,.5,2)}${slider('rrw','Win rate (%)',10,90,5,45)}</div><div><dl class="tkd" id="rrd" aria-live="polite"></dl></div></div><p class="note">Before costs. Real costs push the break-even win rate a little higher.</p><div id="rrq"></div>`;
+ const draw=()=>{const r=+$('#rrr').value,w=+$('#rrw').value/100,be=1/(1+r),ex=w*r-(1-w);$('#rrrv').textContent=`1:${r}`;$('#rrwv').textContent=Math.round(w*100)+'%';
+  $('#rrd').innerHTML=`<dt>Break-even win rate</dt><dd>${(be*100).toFixed(1)}%</dd><dt>Expectancy per trade</dt><dd><b>${ex>=0?'+':'\u2212'}${Math.abs(ex).toFixed(2)}R</b></dd><dt>Over 100 trades</dt><dd>${ex>=0?'+':'\u2212'}${Math.abs(ex*100).toFixed(0)}R</dd><dt>Verdict</dt><dd>${ex>0.001?'Positive expectancy, before costs':ex<-0.001?'Loses over time':'Breaks even'}</dd>`};
+ ['rrr','rrw'].forEach(id=>$('#'+id).oninput=draw);draw();
+ picks($('#rrq'),[
+  {q:'1. A strategy wins 60% of the time but its winners are only 0.5R. What happens over time?',o:['It loses: expectancy is about \u22120.1R per trade','It profits, because it wins most of the time','It breaks even exactly','It cannot be calculated'],a:0,why:'0.6 \u00d7 0.5 \u2212 0.4 \u00d7 1 = \u22120.1R.',hint:'Set the sliders to 1:0.5 and 60%.'},
+  {q:'2. A strategy wins only 35% of the time with 1:2 winners. What is its expectancy before costs?',o:['About +0.05R per trade','About \u22120.3R per trade','Exactly 0','About +2R per trade'],a:0,why:'0.35 \u00d7 2 \u2212 0.65 = +0.05R: barely positive, and costs could erase it.'}],done,'Both right. Win rate alone tells you nothing; it only means something next to the size of wins and losses.');
+},
+'rk-streak'(el,done){
+ let runs=0;
+ el.innerHTML=`<p class="k">An imaginary strategy for this simulation, with numbers chosen for illustration, not measured from the ORB model.</p><div class="seg" role="group" aria-label="Strategy edge"><button data-e="none" aria-pressed="true">No edge: wins 33% at +2R</button><button data-e="pos" aria-pressed="false">Assumed small edge: wins 45% at +2R</button></div><svg class="ch2" id="rsc" role="img" aria-label="Two practice account balances over 100 simulated trades"></svg><div class="presets"><button id="rsb">Run 100 trades</button></div><div class="scroll"><table class="stack"><thead><tr><th>Risk per trade</th><th>End balance</th><th>Maximum drawdown</th><th>Longest losing streak</th></tr></thead><tbody id="rst"><tr><td colspan="4">Press Run to start.</td></tr></tbody></table></div><p class="why" id="rsw" aria-live="polite"></p><p class="note">Random synthetic trades on a $10,000 practice account. Each run is different.</p>`;
+ let last=null;const chart=()=>{const svg=el.querySelector('#rsc');if(!svg||!svg.isConnected||!last)return;const mx=Math.max(...last.flatMap(r=>r.eq)),t=axis(mx*1.05);
+  plot(svg,{x:[0,100],y:[0,t.top],xt:[0,25,50,75,100],yt:t.t,fx:v=>v,fy:kfmt,xl:'Trade number',yl:'Balance',lines:[{p:last[0].eq.map((v,i)=>[i,v]),c:'mut',label:'1% risk',dy:18},{p:last[1].eq.map((v,i)=>[i,v]),c:'red',label:'5% risk'}]})};
+ let edge='none';el.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!b)return;edge=b.dataset.e;el.querySelectorAll('[data-e]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ $('#rsb').onclick=()=>{runs++;const r=seeded(Date.now()%100000+runs*977),pw=edge==='pos'?.45:1/3,seq=Array.from({length:100},()=>r()<pw);
+  last=[.01,.05].map(f=>{let b=10000,pk=b,dd=0,st=0,mst=0;const eq=[b];seq.forEach(w=>{b+=w?b*f*2:-b*f;st=w?0:st+1;mst=Math.max(mst,st);pk=Math.max(pk,b);dd=Math.max(dd,(pk-b)/pk);eq.push(b)});return{f,eq,b,dd,mst}});
+  chart();$('#rst').innerHTML=last.map(x=>`<tr><td>${x.f*100}%</td><td>${money(Math.round(x.b))}</td><td>${(x.dd*100).toFixed(0)}%</td><td>${x.mst} losses</td></tr>`).join('');
+  const ten=[.01,.05].map(f=>10000*Math.pow(1-f,10));
+  $('#rsw').textContent=`Run ${runs}. Same trades, same streaks; only the risk changed. The 5% account\u2019s drawdown was ${(last[1].dd*100).toFixed(0)}% against ${(last[0].dd*100).toFixed(0)}% at 1%. Ten losses in a row would leave ${money(Math.round(ten[0]))} at 1% but ${money(Math.round(ten[1]))} at 5%.${edge==='pos'?' This run assumes an edge that no real trader can be sure of. Any extra gain at 5% comes only from that assumption, and arrives with much deeper drawdowns. If the edge is smaller than hoped, or disappears, 5% risk is how accounts are wiped out.':' With no edge, bigger risk mostly means losing faster.'}${runs>=3?' Long losing streaks appear in almost every run, edge or not.':''}`;if(runs===3)done()};
+ new ResizeObserver(chart).observe(el.querySelector('#rsc'));
+},
+'rk-over'(el,done){
+ const O=['Fits the $100 limit','Oversized'];
+ const T=[['2 MES, stop 8 points',80],['1 ES, stop 4 points',200],['5 MNQ, stop 12 points',120],['3 MNQ, stop 15 points',90],['1 MGC, stop $6.00',60],['4 MES, stop 6 points',120]];
+ picks(el,T.map(([q,v])=>({q,o:O,a:v>100?1:0,why:`Risk: ${usd2(v)}.${v>100?' Over the limit.':''}`,hint:'Stop points \u00d7 point value \u00d7 contracts.'})),done,'All six judged. Oversized trades usually feel fine until the stop is hit.');
+},
+'rk-reject'(el,done){
+ const O=['0: reject the trade','1 contract','2 contracts','3 contracts'];
+ picks(el,[
+  {q:'Limit $100. MES, stop 18 points.',o:O,a:1,why:'One MES risks $90. Two would risk $180.'},
+  {q:'Limit $100. MES, stop 22 points.',o:O,a:0,why:'Even one MES risks $110. Reject it.'},
+  {q:'Limit $60. MNQ, stop 14 points.',o:O,a:2,why:'Each risks $28, so two contracts ($56) fit.'},
+  {q:'Limit $50. MNQ, stop 30 points.',o:O,a:0,why:'One MNQ risks $60. MNQ is already the smallest Nasdaq contract, so the trade is rejected.'}],done,'All four right. When the smallest contract is too big, the plan has already decided: no trade.');
 }
 });

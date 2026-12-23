@@ -349,3 +349,34 @@ Object.assign(SIMPLE,{
  'tr6-place':'Buy at the confirmation close. Put the stop just past the retest. The target is twice the risk away. Write all three down first.',
  'tr6-invalid':'No full set of steps, no trade. Stop too big, big news coming, too late in the morning: no trade. If you miss it, let it go.'
 });
+
+/* Course 2 round 4 additions */
+GLOSSARY.push(
+ {t:'Confluence',a:['confluences'],d:'A separate piece of evidence that agrees with a setup, such as the bigger trend or a key level.'},
+ {t:'Directional bias',d:'The side a trader leans towards before a setup forms, based on the bigger picture. A filter, not a trade.'},
+ {t:'Higher timeframe',a:['higher-timeframe'],d:'A longer chart, such as 1-hour or daily, used to see the bigger trend behind a short-term setup.'},
+ {t:'EMA',a:['exponential moving average','200 EMA'],d:'An average of recent closing prices that gives more weight to the newest ones. The 200 EMA is a slow version many traders watch.'},
+ {t:'VWAP',a:['volume-weighted average price'],d:'The average price paid so far today, weighted by volume. It resets at each open.'},
+ {t:'Previous day high',a:['PDH','previous day\u2019s high','PDL','previous day\u2019s low'],d:'Yesterday\u2019s highest (PDH) and lowest (PDL) prices: levels many traders mark each morning.'},
+ {t:'Overnight range',a:['overnight high','overnight low'],d:'For futures, the high and low traded between the previous close and today\u2019s 9:30 a.m. open.'},
+ {t:'Opening gap',a:['opening gaps'],d:'When the market opens well above or below the previous close.'},
+ {t:'Supply zone',a:['supply zones','demand zone','demand zones'],d:'An area where price previously turned down sharply (supply) or up sharply (demand), suggesting sellers or buyers waited there.'},
+ {t:'Indicator overload',d:'Using so many indicators that the chart is cluttered and they mostly repeat the same information.'},
+ {t:'Risk per trade',d:'The most you will lose on one trade if it hits its stop, often 0.5% to 1% of the account.'},
+ {t:'Expectancy',d:'The average result per trade in R: win rate times average win, minus loss rate times average loss.'},
+ {t:'Win rate',d:'The share of trades that make money. It means little without the size of wins and losses.'},
+ {t:'Daily loss limit',a:['daily loss limits'],d:'The loss after which you stop trading for the rest of the day, no matter what.'},
+ {t:'Maximum drawdown',a:['max drawdown'],d:'The biggest fall from a high point to a later low over a period.'},
+ {t:'Losing streak',a:['losing streaks'],d:'Several losing trades in a row. Normal for every strategy, which is why risk per trade is kept small.'}
+);
+GLOSSARY.forEach(g=>g.id=g.id||g.t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));
+Object.assign(SIMPLE,{
+ 'tr7-conf':'A confluence is another clue that agrees with your trade. If the bigger chart is going the same way, that is a good sign. It still is not a promise.',
+ 'tr7-ind':'VWAP is today\u2019s average price. The 200 EMA is a slow average line. Price above them helps buyers; below helps sellers. High volume means lots of people joined the move.',
+ 'tr7-levels':'Mark yesterday\u2019s high and low and the overnight high and low. If one of them sits between your entry and your target, the trade may not have room.',
+ 'tr7-filter':'Don\u2019t trade just before big news. If the clues disagree, wait. Use a few tools well instead of lots of tools badly.',
+ 'tr8-risk':'Decide how much you are willing to lose first, often 1% or less. Stop distance times the value per point tells you what one contract risks.',
+ 'tr8-size':'Divide what you can lose by what one contract risks, and round down. If that gives zero, skip the trade.',
+ 'tr8-rr':'R is one unit of risk. Winning 2R means making twice what you risked. Bigger wins mean you can lose more often and still break even.',
+ 'tr8-limits':'Have a daily limit and stop when you hit it. Everyone has losing streaks. Stops can slip in fast markets.'
+});

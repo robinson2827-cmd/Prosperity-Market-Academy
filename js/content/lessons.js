@@ -1216,3 +1216,84 @@ Object.assign(LABINFO,{
  "orb-compare":{t:"Breakout-only versus breakout-and-retest",brief:"The same four synthetic mornings traded with both entry styles. Compare the results, and what they can and cannot prove.",goal:"Answer all 3 questions."},
  "orb-replay":{t:"Replay three mornings, one candle at a time",brief:"Three synthetic mornings. After each 5-minute candle closes, choose Wait, Enter long or Enter short. You are graded on following the breakout-and-retest rules, not on profit.",goal:"Finish all 3 mornings."}
 });
+
+/* ---------- Course 2 round 4: modules 7 and 8 ---------- */
+Object.assign(LESSONS,{
+ "tr7-conf":{t:"Confluence, bias and the bigger picture",min:6,body:[
+  "A confluence is a separate piece of evidence that points the same way as your setup. If an ORB long forms while the higher-timeframe trend is up and price is above an important average, several independent clues agree. A setup with agreeing evidence is often called clean.",
+  "Directional bias is the side you lean towards before a setup forms, based on that bigger picture. A trader might note before the open that the daily and hourly charts are making higher highs and higher lows, so longs line up with the trend and shorts go against it. Bias is a filter, not a trade: you still wait for the setup\u2019s rules.",
+  "Higher-timeframe trend means the structure on a longer chart, such as the 1-hour or daily chart, from Module 4. A 5-minute breakout in the same direction as the 1-hour trend has the bigger flow behind it. A breakout against it is working uphill."],
+  so:"Confluences are extra, independent evidence that agrees with the setup. Bias from the bigger trend filters which setups you take; it never replaces the rules.",
+  quiz:[{q:"What is a confluence?",o:["A separate piece of evidence that agrees with the setup","A guaranteed signal","A type of order","The opening range midpoint"],a:0,w:"More agreeing evidence, not certainty."},
+   {q:"The 1-hour chart is making lower highs and lower lows. An ORB long forms. What does the bigger picture say?",o:["The long is against the higher-timeframe trend","The long is with the trend","Nothing: timeframes never matter","Shorts are banned"],a:0,w:"It is working uphill against the bigger structure."},
+   {q:"What is directional bias for?",o:["Filtering which setups you take","Entering before the range completes","Skipping your stop","Predicting exact prices"],a:0,w:"A filter, not a trade."}]},
+ "tr7-ind":{t:"The 200 EMA, VWAP and volume",min:7,body:[
+  "An exponential moving average (EMA) is an average of recent closing prices that gives more weight to the newest ones. The 200 EMA on an intraday chart is a slow line many traders watch: price above it suggests buyers have had the upper hand over a long stretch, and below it suggests sellers have.",
+  "VWAP stands for volume-weighted average price. It starts fresh at the open each day and shows the average price paid so far, weighted by how much traded at each price. Many large traders use it as a benchmark, so price holding above VWAP supports longs and below it supports shorts.",
+  "Volume is how many contracts traded in each candle. A breakout candle with clearly higher volume than recent candles shows more participation behind the move. A breakout on very low volume has less behind it. None of these three tools is a signal on its own; each is one more clue for or against a setup."],
+  so:"Above the 200 EMA and VWAP supports longs; below supports shorts. Higher volume on the breakout shows participation. All three are clues, not signals.",
+  quiz:[{q:"What does VWAP show?",o:["The average price paid so far today, weighted by volume","Yesterday\u2019s closing price","The highest price of the week","A guaranteed target"],a:0,w:"It resets at each open."},
+   {q:"An ORB long forms with price below VWAP and below the 200 EMA. What do these tools say?",o:["They disagree with the long","They confirm the long","They are always ignored","They mean a guaranteed short"],a:0,w:"Both point the other way."},
+   {q:"What does clearly higher volume on a breakout candle suggest?",o:["More participation behind the move","The breakout will fail","Nothing traded","The market is closed"],a:0,w:"More traders took part."}]},
+ "tr7-levels":{t:"Yesterday\u2019s levels, overnight levels and gaps",min:6,body:[
+  "Some of the most-watched levels were set before today\u2019s open. The previous day\u2019s high and low (PDH and PDL) and the overnight high and low (the range futures traded between yesterday\u2019s close and today\u2019s 9:30 open) are levels many traders mark every morning.",
+  "These levels matter for room. If an ORB long triggers just below the previous day\u2019s high, price may stall there before reaching your target. A setup with a major level sitting between the entry and the target is trapped. A setup whose path to the target is clear has room.",
+  "An opening gap is when the market opens well above or below the previous close. Gaps show that news or orders arrived while the main session was closed. Price sometimes moves back towards the previous close (\u201cfilling\u201d the gap) and sometimes runs further. Basic supply and demand zones are simply areas where price previously turned sharply, suggesting sellers (supply) or buyers (demand) were waiting there."],
+  so:"Mark yesterday\u2019s and overnight highs and lows. Check there is room between your entry and your target, and note any opening gap.",
+  quiz:[{q:"A long entry is at 5,009.50, the target is 5,016.50, and the previous day\u2019s high is 5,011.00. What is the concern?",o:["A major level sits between entry and target, so price may stall","There is no concern","The stop is too close","The range is not complete"],a:0,w:"The setup is trapped below PDH."},
+   {q:"What is the overnight range for index futures?",o:["Where they traded between yesterday\u2019s close and today\u2019s 9:30 open","The 9:30 to 9:45 range","Last week\u2019s range","The midpoint"],a:0,w:"Futures trade nearly around the clock."},
+   {q:"What is an opening gap?",o:["Opening well above or below the previous close","A missing candle on the chart","A type of stop","The lunch break"],a:0,w:"News or orders arrived while the main session was closed."}]},
+ "tr7-filter":{t:"News, conflicting signals and indicator overload",min:6,body:[
+  "Scheduled economic news, such as the jobs report, inflation (CPI) or a central bank decision, can move prices sharply in seconds. Spreads widen and stops can fill far from their price. Many plans simply avoid opening trades in the minutes before and after major releases. Check an economic calendar each morning (Course 1, Module 9).",
+  "Conflicting signals are common: the breakout is long, but price is below VWAP and the hourly trend is down. When the evidence disagrees, the safest plan is usually to skip or wait. A plan can say how many confluences are needed, so the decision is made before the pressure of the moment.",
+  "More indicators are not better. Five indicators that all measure recent price movement are really one opinion repeated five times, and a cluttered chart makes it harder to see price and levels. Most consistent traders use a short list of tools they understand well. In this course: structure, the opening range, a couple of levels, VWAP or one average, and volume."],
+  so:"Avoid trading into major news, skip setups when the evidence disagrees, and keep a short list of tools you understand.",
+  quiz:[{q:"The jobs report is due in 3 minutes and an ORB setup confirms. What do many plans say?",o:["Skip it: avoid opening trades right before major news","Double the size","Remove the stop","Enter twice"],a:0,w:"Prices can jump and stops can slip."},
+   {q:"Why are five price-based indicators often no better than one?",o:["They mostly repeat the same information and clutter the chart","They are illegal","They always disagree","They cost money to view"],a:0,w:"One opinion repeated five times."},
+   {q:"The breakout is long, but price is below VWAP and the hourly trend is down. What is a sensible choice?",o:["Skip or wait: the evidence conflicts","Take it with a bigger size","Go short instead without a setup","Ignore all evidence"],a:0,w:"Disagreeing evidence is a reason for caution."}]},
+ "tr8-risk":{t:"Risk per trade and stop distance",min:6,body:[
+  "Risk per trade is the most you will lose if a trade hits its stop. Many traders keep it small, often around 0.5% to 1% of the account, so that a run of losses cannot do lasting damage. On a $10,000 practice account, 1% is $100.",
+  "Some accounts, such as practice or evaluation accounts, also have a maximum loss: the account is closed if it falls by a set amount. Then what matters is not only the balance but how much you can lose before that limit, sometimes called available risk. Risking 1% of the balance can be far too much if the account is only $500 away from its limit.",
+  "Stop distance is how far the stop is from the entry, in points. Dollar risk per contract = stop distance \u00d7 point value. A 3.5-point stop on one MES ($5 per point) risks $17.50; on one ES ($50 per point) it risks $175. The stop is set by the chart\u2019s structure first; the position size is then chosen to fit it."],
+  so:"Decide the dollar risk first (often 0.5% to 1%). Dollar risk per contract = stop distance \u00d7 point value. Structure sets the stop; size fits the stop.",
+  quiz:[{q:"What is 1% risk on a $10,000 practice account?",o:["$100","$1,000","$10","$1"],a:0,w:"$10,000 \u00d7 0.01."},
+   {q:"Stop distance 6 points on one MES ($5 per point). What is the dollar risk?",o:["$30","$300","$6","$60"],a:0,w:"6 \u00d7 $5."},
+   {q:"Which comes first: the stop or the position size?",o:["The stop, from the chart structure; then size the position to fit","The size, then move the stop to fit","Neither matters","Always trade 10 contracts"],a:0,w:"Never move a stop to make a bigger size fit."}]},
+ "tr8-size":{t:"Position sizing",min:6,body:[
+  "Position sizing answers one question: how many contracts can I trade so that hitting the stop loses no more than my risk limit? The formula is: contracts = dollar risk limit \u00f7 (stop distance \u00d7 point value), rounded down to a whole number.",
+  "Example: a $100 limit, a 6-point stop on MES ($5 per point). Risk per contract is $30. $100 \u00f7 $30 = 3.33, so 3 contracts, risking $90. Always round down: rounding up to 4 would risk $120, breaking the rule.",
+  "If the answer rounds down to zero, even one contract is too big. With a $50 limit and a 12-point MES stop ($60 per contract), the correct size is zero: skip the trade. Moving the stop closer just to make it fit puts the stop where the chart says the trade is not yet wrong, which tends to turn good setups into losses."],
+  so:"Contracts = risk limit \u00f7 (stop points \u00d7 point value), rounded down. If that is zero, skip the trade.",
+  quiz:[{q:"Limit $150, stop 10 points on MES ($5 per point). How many contracts?",o:["3","2","4","15"],a:0,w:"Each risks $50, so $150 \u00f7 $50 = 3."},
+   {q:"Limit $125, stop 25 points on MNQ ($2 per point). How many contracts?",o:["2","3","2.5","5"],a:0,w:"$125 \u00f7 $50 = 2.5, rounded down to 2."},
+   {q:"The size works out to 0.8 contracts. What do you do?",o:["Skip the trade","Round up to 1","Move the stop closer","Use ES instead"],a:0,w:"Zero contracts means no trade."}]},
+ "tr8-rr":{t:"Risk-to-reward and R-multiples",min:6,body:[
+  "The risk-to-reward ratio compares what a trade risks with what it aims to make. A trade risking 4 points with a target 8 points away is 1:2. A reward bigger than the risk means you can be wrong more often than you are right and still come out ahead, before costs.",
+  "An R-multiple expresses any result in units of the risk. If you risked $50 and made $100, that is +2R. If you were stopped out, that is \u22121R. Measuring in R lets you compare trades of different sizes and instruments fairly.",
+  "The win rate you need to break even depends on the ratio: 1 \u00f7 (1 + reward). At 1:1 you need over 50%; at 1:2, over 33%; at 1:3, over 25%. Bigger targets are reached less often, though, so a higher ratio is not automatically better. Expectancy, the average result per trade in R, brings both together: (win rate \u00d7 average win) \u2212 (loss rate \u00d7 average loss)."],
+  so:"Measure results in R. Break-even win rate = 1 \u00f7 (1 + reward). Expectancy combines win rate and the size of wins and losses.",
+  quiz:[{q:"Risk 5 points, target 10 points. What is the risk-to-reward ratio?",o:["1:2","2:1","1:5","1:10"],a:0,w:"Reward is twice the risk."},
+   {q:"You risked $80 and lost $80. What is the result in R?",o:["\u22121R","\u221280R","+1R","0R"],a:0,w:"A full stop-out is \u22121R."},
+   {q:"At 1:2, roughly what win rate breaks even before costs?",o:["About 33%","About 50%","About 66%","About 10%"],a:0,w:"1 \u00f7 (1 + 2) \u2248 33%."}]},
+ "tr8-limits":{t:"Daily limits, drawdowns, streaks and slippage",min:7,body:[
+  "A daily loss limit is the amount of loss after which you stop trading for the day, no matter what. For example, 2R or 2% of the account. Its job is to stop one bad day, often made worse by frustration, from becoming a disaster.",
+  "Drawdown is the fall from an account\u2019s highest value to a later low. Maximum drawdown is the biggest such fall over a period. Losing streaks are normal: a strategy that wins 45% of the time will regularly lose 5 or more trades in a row over a few hundred trades. Small risk per trade is what makes those streaks survivable.",
+  "Costs and slippage reduce every result. Slippage is the difference between the price you expected and the price you got, often worse in fast markets. A stop order becomes a market order when triggered, so in a gap or a fast move it can fill several points past your stop. A stop limits risk, but it cannot guarantee the exit price."],
+  so:"Set a daily loss limit, expect losing streaks and drawdowns, and remember that costs and slippage come out of every trade.",
+  quiz:[{q:"What is a daily loss limit for?",o:["Stopping a bad day from becoming a disaster","Guaranteeing a profit","Choosing the opening range","Removing fees"],a:0,w:"Stop, step away, come back tomorrow."},
+   {q:"An account rose to $11,000, then fell to $9,900. What is the drawdown from the high?",o:["$1,100, or 10%","$900","$9,900","$0"],a:0,w:"$11,000 \u2212 $9,900 = $1,100."},
+   {q:"Why can a stop fill worse than its price?",o:["It becomes a market order and fast moves or gaps can skip past it","Stops always fill better","Brokers ignore stops","Stops are not allowed"],a:0,w:"That difference is slippage."}]}
+});
+Object.assign(LABINFO,{
+ "cf-match":{t:"Match confluences to their purpose",brief:"Six common confluences. Match each one to what it helps a trader judge.",goal:"Match all 6."},
+ "cf-toggle":{t:"Toggle the indicators",brief:"The synthetic long morning from Module 6. Switch VWAP, the 200 EMA, yesterday\u2019s levels and volume on and off, then answer three questions about what they show.",goal:"Answer all 3 questions."},
+ "cf-clean":{t:"Clean or conflicting?",brief:"Five ORB setups with their evidence listed. Decide whether each is clean or conflicting.",goal:"Judge all 5."},
+ "cf-build":{t:"Build your confluence checklist",brief:"Choose the evidence you will check before every ORB trade, and how many items must agree. Saves in this browser.",goal:"Build a checklist of 2 to 4 useful items."},
+ "cf-trap":{t:"Is there room to the target?",brief:"The same long setup on two different days, with yesterday\u2019s high in different places. Decide whether each trade has room.",goal:"Answer all 3 questions."},
+ "rk-dollar":{t:"Dollar risk calculator",brief:"Choose a contract, an entry and a stop to see the dollar risk. Then solve three challenges.",goal:"Solve all 3 challenges."},
+ "rk-qty":{t:"Contract quantity calculator",brief:"Set a practice account balance, a risk percentage and a stop distance to see the largest size that fits. Then solve three challenges.",goal:"Solve all 3 challenges."},
+ "rk-rr":{t:"Risk-to-reward and win rate",brief:"Change the reward and the win rate to see the break-even point and the expectancy per trade.",goal:"Answer both questions."},
+ "rk-streak":{t:"Simulate losing streaks",brief:"Run an imaginary strategy for 100 trades at 1% and at 5% risk per trade, and compare drawdowns and losing streaks.",goal:"Run the simulation 3 times."},
+ "rk-over":{t:"Spot the oversized position",brief:"Six simulated trades with a $100 risk limit. Decide whether each fits or is oversized.",goal:"Judge all 6."},
+ "rk-reject":{t:"Trade it or reject it?",brief:"Four setups where the smallest contract may already be too big. Decide the correct size, including zero.",goal:"Answer all 4."}
+});
