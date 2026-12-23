@@ -89,7 +89,7 @@ Courses 2 and 3 and the bonus course are fully described in the catalog and mark
 | Phase | Scope | Status |
 | --- | --- | --- |
 | 1 Academy foundation | Audit; curriculum architecture; course and module navigation; dashboard; progress tracking; reusable module template; dictionary | **Done** |
-| 2 Course 1 completion | Fill modules 1 to 12 lesson by lesson; candlestick builder; inflation and growth simulators; account explorer; capstone plan builder; first animated videos | **Courses 1 and 2 content complete; Course 3 in progress** (Modules 1 to 8 done; videos planned) |
+| 2 Course 1 completion | Fill modules 1 to 12 lesson by lesson; candlestick builder; inflation and growth simulators; account explorer; capstone plan builder; first animated videos | **Courses 1 and 2 content complete; Course 3 in progress** (Modules 1 to 10 done; videos planned) |
 | 3 Course 2 | ORB course and the chart-replay simulator (one candle at a time, no future candles) | Later |
 | 4 Course 3 | Supply and demand, multi-timeframe charts, volume profile | Later |
 | 5 Bonus and simulators | Investing and trading simulators, prop-firm rule calculator, readiness plans | Later |
@@ -206,11 +206,18 @@ Courses 2 and 3 and the bonus course are fully described in the catalog and mark
 - A shared `ordering` helper now backs the step-ordering activities.
 - Dictionary: 286 terms.
 
+### Course 3, round 5 (done)
+
+- Module 9 (Advanced confluence and market context): 4 lessons on trend alignment and the 200 EMA; zone, profile, sweep and session-timing evidence; economic events and the ORB inside higher-timeframe zones; and trend-following versus countertrend with conflicting evidence. Activities: Personal confluence matrix (the learner's own weights and minimum, saved as `S.confl3`, applied to three setups with two fixed filters), Compare scenarios, Spot conflicting signals, Setup-quality rubric, and Reject trades with no room (R to the next level, then decide).
+- Module 10 (Advanced trade management): 4 lessons on structure stops and level targets; partials, break-even and trailing stops; fixed versus dynamic exits and testing rules; and scaling, correlation and exposure. Activities: Manage simulated trades (follow a written plan candle by candle, graded on following it), Partial-profit outcomes, Fixed versus trailing exits, Spot excess combined exposure, and Compare methods on identical prices (5 methods on 3 synthetic paths).
+- Trade-management engine: `MGP` (trend, chop and reversal paths from `bridgeCs`), `MGM` (5 methods) and `manage(cs,method)`. The stop is checked before the target inside each candle, which is the cautious assumption. No method wins on every path, and the three best finish within 0.05R of each other, so the lesson is about testing, not a winner.
+- A shared `rubricLab` helper backs the setup-quality rubric.
+- Dictionary: 295 terms.
+
 ### Next steps, in order
 
-1. Course 3, round 5: Modules 9 and 10 (advanced confluence and market context; advanced trade management).
-2. Course 3, round 6: Modules 11 and 12 (building a personal trading system; the advanced capstone).
-3. Animated videos for Courses 1 to 3, then the bonus course.
+1. Course 3, round 6: Modules 11 and 12 (building a personal trading system; the advanced capstone).
+2. Animated videos for Courses 1 to 3, then the bonus course.
 
 ## 4. Guardrails kept in every phase
 
