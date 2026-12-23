@@ -89,7 +89,7 @@ Courses 2 and 3 and the bonus course are fully described in the catalog and mark
 | Phase | Scope | Status |
 | --- | --- | --- |
 | 1 Academy foundation | Audit; curriculum architecture; course and module navigation; dashboard; progress tracking; reusable module template; dictionary | **Done** |
-| 2 Course 1 completion | Fill modules 1 to 12 lesson by lesson; candlestick builder; inflation and growth simulators; account explorer; capstone plan builder; first animated videos | **Course 1 content complete; Course 2 in progress** (Modules 1 to 8 done; videos planned) |
+| 2 Course 1 completion | Fill modules 1 to 12 lesson by lesson; candlestick builder; inflation and growth simulators; account explorer; capstone plan builder; first animated videos | **Course 1 content complete; Course 2 in progress** (Modules 1 to 10 done; videos planned) |
 | 3 Course 2 | ORB course and the chart-replay simulator (one candle at a time, no future candles) | Later |
 | 4 Course 3 | Supply and demand, multi-timeframe charts, volume profile | Later |
 | 5 Bonus and simulators | Investing and trading simulators, prop-firm rule calculator, readiness plans | Later |
@@ -164,12 +164,17 @@ Courses 2 and 3 and the bonus course are fully described in the catalog and mark
 - Safeguard: the losing-streak simulation defaults to a strategy with no edge, and every run that assumes an edge says the edge is an assumption, so higher risk is never presented as a route to higher profit.
 - Dictionary: 222 terms. The full-site regression test now takes about 5 minutes.
 
+### Course 2, round 5 (done)
+
+- Module 9 (Executing and managing a trade): 4 lessons on market, limit and stop orders; bracket and OCO orders; partials, break-even and trailing stops; and leaving a trade alone. Activities: Place simulated orders (a practice ticket), Place the entry, stop and target lines (drag, arrow keys or typed prices), Build a bracket order, Manage a developing trade (graded against a written management plan), and Proper or improper stop move?
+- Module 10 (Trading psychology and no-trade decisions): 4 lessons on FOMO, fear and revenge trading; overtrading, chop and news; biases, losses and missed trades; and daily stopping rules. Activities: Trade, wait or no trade?, Spot emotional trading, the 20-chart decision lab (16 of 20 to pass), Build your stopping rules (saved for the Module 12 plan), and Rule-breaking win or rule-following loss?
+- Dictionary: 235 terms. Common words such as "flat", "filled", "bracket" and "break-even" are deliberately not linked, so they do not point to trading meanings in other lessons.
+
 ### Next steps, in order
 
-1. Course 2, round 5: Modules 9 and 10 (executing and managing a trade; trading psychology and no-trade decisions).
-2. Course 2, round 6: Modules 11 and 12 (backtesting and journaling; the ORB capstone graded on decisions and rules, not profit).
-3. Animated videos for Courses 1 and 2. None are shown until they exist.
-4. Course 3 (The Market Analyst), then the bonus course.
+1. Course 2, round 6: Modules 11 and 12 (backtesting, forward testing and journaling; the ORB capstone graded on decisions and rules, not profit).
+2. Animated videos for Courses 1 and 2. None are shown until they exist.
+3. Course 3 (The Market Analyst), then the bonus course.
 
 ## 4. Guardrails kept in every phase
 
