@@ -89,7 +89,7 @@ Courses 2 and 3 and the bonus course are fully described in the catalog and mark
 | Phase | Scope | Status |
 | --- | --- | --- |
 | 1 Academy foundation | Audit; curriculum architecture; course and module navigation; dashboard; progress tracking; reusable module template; dictionary | **Done** |
-| 2 Course 1 completion | Fill modules 1 to 12 lesson by lesson; candlestick builder; inflation and growth simulators; account explorer; capstone plan builder; first animated videos | **Course 1 content complete; Course 2 in progress** (Modules 1 and 2 done; videos planned) |
+| 2 Course 1 completion | Fill modules 1 to 12 lesson by lesson; candlestick builder; inflation and growth simulators; account explorer; capstone plan builder; first animated videos | **Course 1 content complete; Course 2 in progress** (Modules 1 to 4 done; videos planned) |
 | 3 Course 2 | ORB course and the chart-replay simulator (one candle at a time, no future candles) | Later |
 | 4 Course 3 | Supply and demand, multi-timeframe charts, volume profile | Later |
 | 5 Bonus and simulators | Investing and trading simulators, prop-firm rule calculator, readiness plans | Later |
@@ -144,10 +144,16 @@ Courses 2 and 3 and the bonus course are fully described in the catalog and mark
 - Module 2 (Trading instruments and futures): 4 lessons on stocks, forex and futures; contract specifications, ticks and points; micro and mini contracts (MES, ES, MNQ, NQ, MGC, GC); and expiry, rollover, fees and liquidation risk. Activities: Match instruments, Tick and point calculator, Micro versus mini, Simulated futures P&L, and Which contracts fit my risk limit?
 - All prices are synthetic or worked examples. No live data, brokers or accounts. Dictionary: 191 terms; "rollover" now covers both its retirement and futures meanings.
 
+### Course 2, round 2 (done)
+
+- Module 3 (Candlesticks and price action): 4 lessons on how a candle forms; momentum, rejection and indecision; consolidation, breakouts and closes versus wicks; and context. Activities: Build a candle and Label a candlestick (reused from Course 1), Which candle did that make?, Momentum, rejection or indecision?, and Predict, then reveal (six random synthetic charts, showing that guessing is close to a coin flip).
+- Module 4 (Market structure): 4 lessons on swing highs and lows; trending and ranging markets; breaks of structure and changes of character; and support, resistance and real breaks. Activities: Label market structure, Connect the swing points (tap, click or Tab and Enter), Find the break of structure, Trending or ranging?, and Real break or noise?
+- Dictionary: 198 terms.
+
 ### Next steps, in order
 
-1. Course 2, round 2: Modules 3 and 4 (candlesticks and price action; market structure).
-2. Course 2, later rounds: Modules 5 to 12, ending with the ORB capstone graded on decisions and rules, not profit.
+1. Course 2, round 3: Modules 5 and 6 (the opening range; the ORB entry model).
+2. Course 2, later rounds: Modules 7 to 12, ending with the ORB capstone graded on decisions and rules, not profit.
 3. Animated videos for Courses 1 and 2. None are shown until they exist.
 4. Course 3 (The Market Analyst), then the bonus course.
 
