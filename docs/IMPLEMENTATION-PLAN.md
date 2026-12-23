@@ -89,7 +89,7 @@ Courses 2 and 3 and the bonus course are fully described in the catalog and mark
 | Phase | Scope | Status |
 | --- | --- | --- |
 | 1 Academy foundation | Audit; curriculum architecture; course and module navigation; dashboard; progress tracking; reusable module template; dictionary | **Done** |
-| 2 Course 1 completion | Fill modules 1 to 12 lesson by lesson; candlestick builder; inflation and growth simulators; account explorer; capstone plan builder; first animated videos | **Courses 1 and 2 content complete; Course 3 in progress** (Modules 1 to 10 done; videos planned) |
+| 2 Course 1 completion | Fill modules 1 to 12 lesson by lesson; candlestick builder; inflation and growth simulators; account explorer; capstone plan builder; first animated videos | **Courses 1, 2 and 3 content complete** (videos planned) |
 | 3 Course 2 | ORB course and the chart-replay simulator (one candle at a time, no future candles) | Later |
 | 4 Course 3 | Supply and demand, multi-timeframe charts, volume profile | Later |
 | 5 Bonus and simulators | Investing and trading simulators, prop-firm rule calculator, readiness plans | Later |
@@ -214,10 +214,19 @@ Courses 2 and 3 and the bonus course are fully described in the catalog and mark
 - A shared `rubricLab` helper backs the setup-quality rubric.
 - Dictionary: 295 terms.
 
+### Course 3, round 6 (done)
+
+- Module 11 (Building a personalised trading system): 4 lessons on conditions, instruments and sessions; repeatable setups with required and optional confluences; trend and range playbooks, backtesting and forward testing; and overfitting and performance review. Activities: Trading-system flowchart (order seven checks, then trace four situations), Trend and range playbooks, Session-specific rules (the learner's own rules, saved as `S.sysess`, applied to four situations), Test one variable at a time, and Strategy evaluation report (a synthetic 40-trade log `RLOG` with an equity curve: win rate, expectancy, profit factor and maximum drawdown, then judgement questions).
+- Module 12 (Advanced trader capstone): 2 lessons. Activities:
+  - Personal trading playbook (`S.play3`, seven sections, pre-filled from the saved confluence matrix, session rules and Course 2 plan). Downloads `advanced-trading-playbook.html` with the playbook, a pre-trade checklist, a weekly performance dashboard and a journal.
+  - Final assessment (`S.final3`): six unseen scenarios built by `emScen` from the Module 8 shape, moved, scaled (1x or 2x), mirrored and on MES or MNQ, in a shuffled order each attempt. Types: valid long, valid short, invalidated area, countertrend, no room, and news. 3 points each: side, room, and the decision (with correct size when trading). 80% passes; certificate download. Graded on decisions, sizing and rules, never profit.
+- Dictionary: 299 terms.
+- **Course 3 content is complete** apart from its videos.
+
 ### Next steps, in order
 
-1. Course 3, round 6: Modules 11 and 12 (building a personal trading system; the advanced capstone).
-2. Animated videos for Courses 1 to 3, then the bonus course.
+1. Animated videos for Courses 1 to 3 (scripts, storyboards, then production), replacing the "planned" markers only when each video really exists.
+2. The bonus course, From Education to Execution (6 modules).
 
 ## 4. Guardrails kept in every phase
 
