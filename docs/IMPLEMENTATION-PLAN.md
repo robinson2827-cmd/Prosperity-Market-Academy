@@ -89,7 +89,7 @@ Courses 2 and 3 and the bonus course are fully described in the catalog and mark
 | Phase | Scope | Status |
 | --- | --- | --- |
 | 1 Academy foundation | Audit; curriculum architecture; course and module navigation; dashboard; progress tracking; reusable module template; dictionary | **Done** |
-| 2 Course 1 completion | Fill modules 1 to 12 lesson by lesson; candlestick builder; inflation and growth simulators; account explorer; capstone plan builder; first animated videos | **Courses 1 and 2 content complete; Course 3 in progress** (Modules 1 to 6 done; videos planned) |
+| 2 Course 1 completion | Fill modules 1 to 12 lesson by lesson; candlestick builder; inflation and growth simulators; account explorer; capstone plan builder; first animated videos | **Courses 1 and 2 content complete; Course 3 in progress** (Modules 1 to 8 done; videos planned) |
 | 3 Course 2 | ORB course and the chart-replay simulator (one candle at a time, no future candles) | Later |
 | 4 Course 3 | Supply and demand, multi-timeframe charts, volume profile | Later |
 | 5 Bonus and simulators | Investing and trading simulators, prop-firm rule calculator, readiness plans | Later |
@@ -198,10 +198,18 @@ Courses 2 and 3 and the bonus course are fully described in the catalog and mark
 - Dictionary: 273 terms.
 - The full regression test now takes about 7 minutes.
 
+### Course 3, round 4 (done)
+
+- Volume profile engine: `vprof` spreads each synthetic candle's volume evenly across its range in 1-point bins, then finds the POC and a 70% value area; `profChart` draws candles with the profile beside them. Synthetic volumes come from `synthVol`. The lessons say plainly that real platforms use actual trades at each price.
+- Module 7 (Volume profile and market sessions): 4 lessons on volume by price and fixed range profiles; POC, value area and high- and low-volume areas; acceptance and rejection; and Asia, London and New York sessions. Activities: Construct a volume profile (candle by candle), Label POC, VAH and VAL, Choose the profile range (two anchoring tasks), Compare session profiles (one synthetic day in three sessions), and Value-area reactions.
+- Module 8 (Advanced supply and demand entry model): 4 lessons on context and the area of interest; sweep, CHoCH, lower-timeframe zone and retest; confirmation candles; and stop, target and the full sequence. Activities: Assemble the entry sequence (ten steps), Valid confirmation candles, Mark the lower-timeframe zone, Build long and short trades (entry, stop, risk and R), Confirmation versus anticipation, and Replay full setups. The replays are a long, the same long mirrored as a short, and a third setup that is invalidated, where not trading is the right answer. All are graded on decisions, never profit. One hand-designed synthetic 3-minute setup (`EMS`) drives all of this.
+- A shared `ordering` helper now backs the step-ordering activities.
+- Dictionary: 286 terms.
+
 ### Next steps, in order
 
-1. Course 3, round 4: Modules 7 and 8 (volume profile and sessions; the advanced supply and demand entry model).
-2. Course 3, rounds 5 and 6: Modules 9 to 12.
+1. Course 3, round 5: Modules 9 and 10 (advanced confluence and market context; advanced trade management).
+2. Course 3, round 6: Modules 11 and 12 (building a personal trading system; the advanced capstone).
 3. Animated videos for Courses 1 to 3, then the bonus course.
 
 ## 4. Guardrails kept in every phase
