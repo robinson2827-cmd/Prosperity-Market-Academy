@@ -1837,3 +1837,64 @@ Object.assign(LABINFO,{
  "mg-expo":{t:"Spot excess combined exposure",brief:"Five combinations of open positions, judged against a written exposure rule.",goal:"Judge all 5."},
  "mg-cmp":{t:"Compare methods on identical prices",brief:"Run five management methods on the same three synthetic price paths and compare the results.",goal:"Fill the table and answer the questions."}
 });
+
+/* ---------- Course 3 round 6: modules 11 and 12 ---------- */
+Object.assign(LESSONS,{
+ "an11-cond":{t:"Preferred conditions, instruments and sessions",min:6,body:[
+  "A trading system is a written set of rules that decides, ahead of time, what you trade, when, how and how much. It starts with conditions: the market states in which your setup has worked when tested. Some traders only trade clear trends; others only trade ranges; few setups work equally well in both.",
+  "Choose a small number of instruments and learn them well: for example, MES alone, or MES and MNQ (treated as one position, Module 10). Each instrument has its own typical range, speed and volatility around news.",
+  "Choose sessions too. A setup tested in the first two hours of New York may behave very differently at midday or in Asia. Your system should say, for each session, whether you trade, trade at reduced size, only watch and mark levels, or do not trade at all."],
+  so:"A system starts with conditions, a few instruments learned well, and clear rules for each session.",
+  quiz:[{q:"What is a trading system?",o:["A written set of rules deciding what, when, how and how much","A feeling about the market","A piece of software that guarantees profit"],a:0,w:"Decided ahead of time."},
+   {q:"Why limit yourself to a few instruments?",o:["To learn each one\u2019s behaviour well","Because others are illegal","To trade more"],a:0,w:"Depth beats breadth."},
+   {q:"Your setup was tested only in the New York morning. What should your system say about midday?",o:["Treat it differently, for example watch only, until it is tested","Trade it the same","Double the size"],a:0,w:"Untested conditions need their own rules."}]},
+ "an11-setup":{t:"A repeatable setup and required versus optional confluences",min:6,body:[
+  "A repeatable setup is described so precisely that two people reading your rules would take the same trades. \u201cBuy at good demand\u201d is not repeatable. \u201cBuy at a fresh 1H demand zone on a 4H key level, after a sweep, a 3m CHoCH, a retest and a valid confirmation candle\u201d is.",
+  "Separate required confluences from optional ones. Required ones must all be present, or there is no trade: for example, 4H alignment, the full entry sequence, and at least 2R of room. Optional ones add to a score, and may change size: a profile level, the 200 EMA, an ideal session time.",
+  "Too many required items and you will almost never trade; too few and the setup stops being specific. Your confluence matrix from Module 9 is a good starting point."],
+  so:"Write the setup so precisely that someone else would take the same trades. Required confluences decide whether; optional ones add to the score.",
+  quiz:[{q:"Which is a repeatable setup description?",o:["Long at a fresh 1H demand zone after a sweep, CHoCH, retest and confirmation","Buy when it looks good","Buy low, sell high"],a:0,w:"Specific enough to repeat."},
+   {q:"A required confluence is missing. What happens?",o:["No trade","Trade at full size","Trade anyway if the others are strong"],a:0,w:"Required means required."},
+   {q:"What can optional confluences change?",o:["The score, and possibly the size","Whether you need a stop","The rules after the trade"],a:0,w:"They add evidence."}]},
+ "an11-test":{t:"Trend and range rules, backtesting and forward testing",min:7,body:[
+  "Many systems keep two playbooks. A trend playbook trades with the 4H trend: pullbacks into zones after a BOS, with targets at the next swing beyond the trend. A range playbook trades between clear range edges: buying near the low and selling near the high, with targets at the opposite edge, and no trades in the middle. Some rules, such as the entry sequence and stop placement, belong to both.",
+  "Backtesting (Course 2) applies your rules to past charts. Forward testing applies them to new charts as they happen, in a simulator, without changing the rules. A system should pass both: a backtest shows it might work; a forward test checks that it still works on data it has never seen.",
+  "When testing changes, change one variable at a time. If you change the target and the stop together, you cannot know which change caused the difference."],
+  so:"Keep separate trend and range playbooks. Backtest on past charts, then forward test on new ones without changing rules, and change one variable at a time.",
+  quiz:[{q:"Where does a range playbook usually target?",o:["The opposite edge of the range","The next trend swing","Nowhere"],a:0,w:"Edge to edge."},
+   {q:"What is forward testing?",o:["Applying unchanged rules to new data as it happens, in simulation","Changing rules every day","Testing on last year\u2019s charts"],a:0,w:"New, unseen data."},
+   {q:"You changed the target and the stop together and results improved. What do you know?",o:["Not which change helped","That both changes helped","That the system is finished"],a:0,w:"One variable at a time."}]},
+ "an11-review":{t:"Avoiding overfitting, and performance review",min:7,body:[
+  "Overfitting means tuning rules so closely to past data that they describe that data\u2019s noise, not a real pattern. A sign of it: you tried twenty settings and kept the best one on the same data. The best of many tries almost always looks good by luck, and usually disappoints on new data.",
+  "Protect against it: keep rules simple and few; decide them for a reason before testing; test on a large sample; and confirm on separate data you did not use to choose the rules.",
+  "Review performance regularly with the same measures each time: number of trades, win rate, average win and loss, expectancy, profit factor (gross wins \u00f7 gross losses), maximum drawdown and rule breaks. Judge the system on many trades, and judge yourself on rule-following."],
+  so:"Overfitting tunes rules to past noise. Keep rules simple, decide them for reasons, and confirm on new data. Review the same measures every time.",
+  quiz:[{q:"You tested 20 settings and kept the best on the same data. What is the risk?",o:["Overfitting: it may only look good by luck","None","It is guaranteed to work"],a:0,w:"Best-of-many looks good by chance."},
+   {q:"What is profit factor?",o:["Gross wins \u00f7 gross losses","Win rate \u00d7 2","Total trades \u00f7 wins"],a:0,w:"Above 1 means wins outweigh losses."},
+   {q:"What should you judge yourself on, trade by trade?",o:["Following the rules","Profit on each trade","How exciting it was"],a:0,w:"Process over outcome."}]},
+ "an12-analysis":{t:"Capstone: from the 4H chart to the area of interest",min:6,body:[
+  "The capstone puts the whole course into one routine. Start on the 4H chart: trend direction, key levels and higher-timeframe zones. Your plan trades with the trend, so the 4H trend sets which side you may trade today.",
+  "Next, conditions and location: is the 1H trending or ranging? Where are the fresh, high-quality zones, the profile levels and the pools of liquidity (equal highs or lows, session highs and lows)? Mark one or two areas of interest, not ten.",
+  "Then check room and the calendar. If the next opposing level is less than 2R from the likely entry, or a high-impact release is due near the likely entry time, the plan already says no, before any entry chart is opened."],
+  so:"4H trend sets the side; mark one or two areas of interest; check room and the calendar before looking for an entry.",
+  quiz:[{q:"The 4H trend is down and your plan is trend-following only. Which side may you trade?",o:["Shorts only","Longs only","Both"],a:0,w:"The 4H sets the side."},
+   {q:"How many areas of interest should you mark?",o:["One or two","As many as possible","None"],a:0,w:"Focus."},
+   {q:"A release is due at the likely entry time. When does the plan say no?",o:["Before you even open the entry chart","Only after you enter","Never"],a:0,w:"Filters first."}]},
+ "an12-execute":{t:"Capstone: confirm, execute or reject, manage and review",min:6,body:[
+  "If price reaches the area of interest, run the entry model: sweep, CHoCH, lower-timeframe zone, retest, confirmation candle. Enter only on the confirmation close. Then size: contracts = risk limit \u00f7 (stop points \u00d7 point value), rounded down; zero means no trade.",
+  "Rejecting is a decision, not a failure. An invalidated area, a countertrend pattern, no room or a news filter all mean the correct action is to do nothing, and a capstone graded on decisions rewards that.",
+  "After every session, review: did I follow every rule? Record trades and no-trades in your journal, and update your performance dashboard each week. In this course you are graded on decisions, sizing and rules, never on profit."],
+  so:"Execute only on the full sequence with the right size; reject everything else calmly; review every session against your rules.",
+  quiz:[{q:"When do you enter?",o:["On the confirmation candle\u2019s close","When price first touches the area","When the CHoCH starts"],a:0,w:"After the full sequence."},
+   {q:"Is rejecting a trade a failure?",o:["No: it is a decision the plan rewards","Yes","Only on Fridays"],a:0,w:"Doing nothing is often correct."},
+   {q:"What is graded in this capstone?",o:["Decisions, sizing and rules","Profit","Speed"],a:0,w:"Never profit."}]}
+});
+Object.assign(LABINFO,{
+ "sy-flow":{t:"Trading-system flowchart",brief:"Put the seven checks of a trading system in order, then trace four situations through the flowchart.",goal:"Order the checks and trace all 4."},
+ "sy-play":{t:"Trend and range playbooks",brief:"Sort nine rules into the trend playbook, the range playbook, or both.",goal:"Sort all 9."},
+ "sy-sess":{t:"Session-specific rules",brief:"Write a rule for each session, then apply your own rules to four situations.",goal:"Save your rules and apply them."},
+ "sy-var":{t:"Test one variable at a time",brief:"Six ways to test a change to a system. Decide which are fair tests.",goal:"Answer all 6."},
+ "sy-report":{t:"Strategy evaluation report",brief:"A synthetic log of 40 trades from one system. Calculate its key measures, then judge what they can and cannot tell you.",goal:"Calculate all 4 and answer the questions."},
+ "cp-play":{t:"Personal trading playbook",brief:"Write your own advanced playbook in seven sections, using what you saved in earlier modules. Download it with a pre-trade checklist, a performance dashboard and a journal.",goal:"Complete all 7 sections."},
+ "cp-exam":{t:"Final assessment: unseen scenarios",brief:"Six synthetic scenarios you have not seen. For each, analyse the context, then replay the 3-minute chart and execute or reject. 3 points each, graded on decisions, sizing and rules, never profit. 80% passes.",goal:"Score at least 80%."}
+});

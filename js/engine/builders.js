@@ -1959,3 +1959,146 @@ Object.assign(LABS,{
  tab();
 }
 });
+
+/* ---------- Course 3 round 6: trading system and capstone ---------- */
+const SEG=(k,o,cur)=>`<div class="seg" role="group">${o.map(x=>`<button type="button" data-sg="${k}" data-v="${x[0]}" aria-pressed="${cur===x[0]}">${x[1]}</button>`).join('')}</div>`;
+const SESS=[['asia','Asia (6 p.m. to 3 a.m. ET)','no'],['lon','London (3 to 8 a.m. ET)','watch'],['nyo','New York open (9:30 to 11:30 a.m. ET)','full'],['nym','New York midday (11:30 a.m. to 2 p.m. ET)','watch'],['nyc','New York afternoon (2 to 4 p.m. ET)','watch']];
+const SOPT=[['full','Trade, full size'],['half','Trade, half size'],['watch','Watch and mark levels only'],['no','No trading']];
+/* synthetic 40-trade log for the evaluation report */
+const RLOG=(()=>{const r=seeded(311),a=[...Array(15).fill(2),...Array(20).fill(-1),...Array(5).fill(0)];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}let eq=0,pk=0,dd=0;const curve=[0];a.forEach(x=>{eq+=x;curve.push(eq);pk=Math.max(pk,eq);dd=Math.max(dd,pk-eq)});return{a,curve,dd}})();
+/* exam scenarios: the Module 8 shape, moved, scaled and mirrored, with different context */
+function emScen(type,r){const sc=r()<.5?1:2,off=4800+Math.floor(r()*17)*25,mir=type==='S'?true:type==='L'||type==='F'||type==='C'?false:r()<.5,base=type==='F'?EMS.fail:EMS.long;
+ const T=v=>mir?off-(v-5010)*sc:off+(v-5010)*sc,cs=base.cs.map(c=>mir?[T(c[0]),T(c[2]),T(c[1]),T(c[3])]:c.map(T));
+ const side=mir?'short':'long',inst=r()<.5?'MES':'MNQ',pv=inst==='MES'?5:2,L=EMS.long,CF=L.CF;
+ const E=T(L.cs[CF][3]),ext=mir?Math.max(...cs.slice(L.SW,CF+1).map(c=>c[1])):Math.min(...cs.slice(L.SW,CF+1).map(c=>c[2])),dz=T(L.zone[1]),st=mir?Math.max(ext,dz)+.25:Math.min(ext,dz)-.25,D=Math.abs(E-st);
+ const trendUp=type==='C'?mir:!mir,tg=type==='R'?Math.round((mir?E-1.6*D:E+1.6*D)*4)/4:T(L.tgt),room=Math.abs(tg-E)/D>=2,valid=type==='L'||type==='S';
+ return{type,cs,side,mir,inst,pv,E,st,D,tg,room,trendUp,valid,news:type==='N',aoi:[T(L.aoi[0]),T(L.aoi[1])],lh:T(L.lh),CF,size:Math.floor(100/(D*pv))}}
+Object.assign(LABS,{
+'sy-flow'(el,done){
+ const Q=['Is it one of my sessions, with no high-impact news within 15 minutes?','Am I under my daily loss limit and maximum number of trades?','What is the 4H and 1H bias: trend up, trend down, or range?','Is price at one of my marked areas of interest?','Has the full entry sequence appeared: sweep, CHoCH, retest, confirmation?','Do the required confluences pass, with at least 2R of room?','Does at least one contract fit my risk limit?'];
+ el.innerHTML=`<div id="sfo"></div><div id="sfq"></div>`;
+ ordering($('#sfo'),Q,'syflow',()=>{const O=[...Q.map((_,i)=>'Stops at check '+(i+1)),'Passes every check: trade'];
+  $('#sfq').insertAdjacentHTML('beforebegin','<p class="note">Now trace each situation through the flowchart above. Each one stops at the first check it fails.</p>');
+  picks($('#sfq'),[{q:'10:15 a.m. You have already lost 2R today, your daily limit. A perfect setup appears.',o:O,a:1,why:'The daily limit comes before any analysis.'},
+   {q:'10:40 a.m. Price is in the middle of the 1H range, far from your marked areas. A 3m CHoCH appears.',o:O,a:3,why:'Not at an area of interest: no trade, whatever the 3m shows.'},
+   {q:'At your demand zone, in a 4H uptrend, the full sequence appears, but the next opposing level is 1.5R away.',o:O,a:5,why:'Room is a required confluence.'},
+   {q:'9:50 a.m., no news, under all limits, 4H uptrend, at your zone, full sequence, 2.4R of room, and two MES fit your risk limit.',o:O,a:7,why:'Every check passes.'}],done,'All four traced. The flowchart makes most decisions before you ever look for an entry.')},'All seven in order. The first two checks can stop the day before any analysis.');
+},
+'sy-play'(el,done){
+ const O=['Trend playbook','Range playbook','Both'];
+ picks(el,[
+  {q:'Only trade in the direction of the 4H trend.',o:O,a:0,why:'Trend-following.'},
+  {q:'Buy near the range low; sell near the range high.',o:O,a:1,why:'Edge to edge.'},
+  {q:'Target the opposite edge of the range.',o:O,a:1,why:'Range target.'},
+  {q:'Target the next swing beyond the current trend leg.',o:O,a:0,why:'Trend target.'},
+  {q:'No trades in the middle third of the range.',o:O,a:1,why:'Mid-range is no-man\u2019s land.'},
+  {q:'Enter on pullbacks to demand zones after a BOS.',o:O,a:0,why:'Trend continuation.'},
+  {q:'Wait for a sweep, CHoCH, retest and confirmation candle.',o:O,a:2,why:'The entry model applies to both.'},
+  {q:'Stop one tick beyond the sweep or the zone\u2019s distal line.',o:O,a:2,why:'Stop placement is shared.'},
+  {q:'If price closes outside the range and is accepted there, stop using this playbook.',o:O,a:1,why:'Acceptance outside ends the range.'}],done,'All nine sorted. Shared rules keep your two playbooks consistent.');
+},
+'sy-sess'(el,done){
+ S.sysess=S.sysess||Object.fromEntries(SESS.map(s=>[s[0],s[2]]));const R=S.sysess;
+ el.innerHTML=`<div class="scroll"><table class="stack"><thead><tr><th>Session</th><th>My rule</th></tr></thead><tbody>${SESS.map(s=>`<tr><td><label for="ss_${s[0]}">${s[1]}</label></td><td><select id="ss_${s[0]}">${SOPT.map(o=>`<option value="${o[0]}"${R[s[0]]===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div><p class="note">The suggested starting rules follow where the setups in this course were practised: the New York open. Change them if you like.</p><div class="presets"><button id="ssc">Save and apply my rules</button></div><p class="why" id="ssw" aria-live="polite"></p><div id="ssq"></div>`;
+ $('#ssc').onclick=()=>{SESS.forEach(s=>R[s[0]]=$('#ss_'+s[0]).value);if(!SESS.some(s=>R[s[0]]==='full'||R[s[0]]==='half')){$('#ssw').textContent='Choose at least one session where you trade.';return}save();$('#ssw').textContent='Saved with your progress. Your playbook in Module 12 will use these rules.';
+  const O=SOPT.map(o=>o[1]),ix=k=>SOPT.findIndex(o=>o[0]===R[k]);
+  picks($('#ssq'),[{q:'A full entry-model setup completes at 10:20 a.m. ET. What does your rule allow?',o:O,a:ix('nyo'),why:'Your New York open rule.'},
+   {q:'The same setup completes at 12:45 p.m. ET.',o:O,a:ix('nym'),why:'Your New York midday rule.'},
+   {q:'The same setup completes at 4:30 a.m. ET.',o:O,a:ix('lon'),why:'Your London rule.'},
+   {q:'A setup completes at 9:58 a.m. ET, with an inflation report due at 10:00 a.m.',o:O,a:3,why:'The news filter overrides every session rule.'}],done,'All four applied. Session rules turn \u201cshould I trade now?\u201d into a lookup.')};
+},
+'sy-var'(el,done){
+ const O=['A fair test of one variable','Changes more than one thing'];
+ picks(el,[
+  {q:'Version B: target 3R instead of 2R. Same trades, same entries, same stops.',o:O,a:0,why:'Only the target changes.'},
+  {q:'Version B: target 3R, and the stop beyond the zone instead of beyond the sweep.',o:O,a:1,why:'Two changes: you cannot tell which mattered.'},
+  {q:'Version A tested on January\u2019s charts, version B on February\u2019s.',o:O,a:1,why:'The data changed as well as the rules.'},
+  {q:'Version B: adds a rule that price must be on the right side of the 1H 200 EMA. Everything else the same, same charts.',o:O,a:0,why:'One filter added.'},
+  {q:'Version B: adds a session filter and removes the sweep requirement.',o:O,a:1,why:'Two changes at once.'},
+  {q:'Version B made 4R more than version A over 30 trades. What should come next?',o:['Forward test both on new data before switching','Switch at once: it is proven','Change the stop too, to improve it further'],a:0,why:'30 trades is a small sample; confirm on unseen data.'}],done,'All six answered. One change, same data, then confirm on new data.');
+},
+'sy-report'(el,done){
+ const {a,curve,dd}=RLOG,W=640,H=200,L=40,mx=Math.max(...curve),mn=Math.min(...curve),sx=i=>L+i*(W-L-10)/(curve.length-1),sy=v=>10+(mx-v)*(H-30)/(mx-mn||1);
+ const grid=[];for(let v=Math.ceil(mn);v<=mx;v+=2)grid.push(v);
+ const svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Synthetic equity curve of 40 trades, in R"><title>Synthetic equity curve of 40 trades, in R</title>${grid.map(v=>`<line x1="${L}" x2="${W-10}" y1="${sy(v)}" y2="${sy(v)}" stroke="var(--line)"/><text class="tk" x="${L-6}" y="${sy(v)+4}" text-anchor="end">${v}R</text>`).join('')}<polyline fill="none" stroke="var(--accink)" stroke-width="2.5" points="${curve.map((v,i)=>`${sx(i)},${sy(v)}`).join(' ')}"/><text class="tk" x="${L}" y="${H-4}">Trade 0</text><text class="tk" x="${W-10}" y="${H-4}" text-anchor="end">Trade 40</text></svg>`;
+ el.innerHTML=`<div class="scroll"><table class="stack"><thead><tr><th>Trades</th><th>Wins (+2R)</th><th>Losses (\u22121R)</th><th>Break-even (0R)</th></tr></thead><tbody><tr><td>40</td><td>15</td><td>20</td><td>5</td></tr></tbody></table></div><p class="k">Trade results in order</p><p class="rd">${a.map((x,i)=>`${i+1}: ${x>0?'+':''}${x}R`).join(' \u00b7 ')}</p>${svg}<p class="note">A synthetic trade log for practice. Not the results of any real system.</p><div id="srn"></div><div id="srq"></div>`;
+ numQs($('#srn'),[['Win rate (%)','Wins \u00f7 trades \u00d7 100',37.5,'15 \u00f7 40 \u00d7 100.',.06],['Expectancy (R per trade), to 2 decimals','Total R \u00f7 trades',.25,'Total R is 30 \u2212 20 = +10R.',.006],['Profit factor, to 2 decimals','Gross wins \u00f7 gross losses',1.5,'30R \u00f7 20R.',.006],['Maximum drawdown (R)','The largest fall from a peak to a later low on the curve',dd,'Find the biggest drop from any high point to a later low.']],()=>{
+  picks($('#srq'),[{q:'The win rate is under 40%. Is the system losing?',o:['No: wins are twice the size of losses, so expectancy is positive','Yes: most trades lose'],a:0,why:'Expectancy, not win rate, decides.'},
+   {q:'Is 40 trades enough to trust these numbers?',o:['No: it is a small sample, and results could be luck','Yes, 40 is plenty'],a:0,why:'Much larger samples, and a forward test, are needed.'},
+   {q:'The rules were chosen as the best of 15 versions tried on these same 40 trades. What is the main risk?',o:['Overfitting','Too few rules','None'],a:0,why:'Best-of-many on the same data looks good by luck.'},
+   {q:`A ${dd}R drawdown happened even with positive expectancy. What does that mean for planning?`,o:['Expect losing streaks; size so that a drawdown like this is survivable','It will never happen again','Stop using stops'],a:0,why:'Drawdowns are normal; risk per trade must allow for them.'}],done,'Report complete. A positive result on a small, tuned sample is a reason to keep testing, not to trust it.')},'All four calculated.','R');
+},
+'cp-play'(el,done){
+ S.play3=S.play3||{};const P=S.play3,c3=S.confl3,ss=S.sysess,tp=S.tplan||{};
+ const F=[['tr','4H and 1H trends agree'],['lv','4H or 1H key level'],['zn','Fresh, high-quality zone'],['vp','Volume profile level'],['lq','Liquidity swept into the area'],['ny','First three hours of New York'],['em','Right side of the 1H 200 EMA']];
+ if(P.inst==null&&tp.inst)P.inst=tp.inst;if(P.risk==null&&tp.risk)P.risk=tp.risk;if(P.acct==null&&tp.acct)P.acct=tp.acct;
+ if(P.sess==null&&ss)P.sess=SESS.map(s=>`${s[1]}: ${SOPT.find(o=>o[0]===ss[s[0]])[1]}`).join('\n');
+ if(P.opt==null&&c3)P.opt=F.filter(f=>c3.w[f[0]]>0).map(f=>`${f[1]} (${c3.w[f[0]]})`).join('\n')+`\nMinimum score: ${c3.min}`;
+ if(P.routine==null)P.routine='1. 4H: trend, key levels, zones\n2. 1H: trend or range, zones, swings\n3. Mark profile levels and liquidity pools\n4. Mark one or two areas of interest\n5. Check the calendar and room';
+ const txt=(k,l,ph,rows)=>`<label class="pf" for="cp_${k}"><b>${l}</b><textarea id="cp_${k}" data-k="${k}" rows="${rows||3}" placeholder="${ph}">${esc(P[k]||'')}</textarea></label>`;
+ const num=(k,l,ph)=>`<label class="pf" for="cp_${k}"><b>${l}</b><input id="cp_${k}" class="num" data-k="${k}" inputmode="decimal" placeholder="${ph}" value="${esc(P[k]||'')}"></label>`;
+ const sec=(i,t,b)=>`<section class="pls" id="cps${i}"><h3><span class="pnum" aria-hidden="true">${i}</span>${t} <small class="pst" id="cpst${i}"></small></h3>${b}</section>`;
+ el.innerHTML=`<p class="note">A playbook for simulated trading only. Do not enter account numbers or passwords. Sections that use your earlier work are filled in for you; change anything.</p>
+ ${sec(1,'Markets and sessions',`<p class="k">Instrument</p>${SEG('inst',[['MES','MES'],['MNQ','MNQ'],['MGC','MGC']],P.inst)}${txt('sess','My session rules (one per line)','New York open: trade, full size',5)}`)}
+ ${sec(2,'Analysis routine',txt('routine','My top-down routine, in order','1. 4H trend and levels',5))}
+ ${sec(3,'Playbooks and confluence',`<p class="k">Which playbooks will I use?</p>${SEG('books',[['trend','Trend only'],['both','Trend and range']],P.books)}${txt('req','Required confluences (all must pass)','4H alignment\nFull entry sequence\nAt least 2R of room')}${txt('opt','Optional confluences and weights','Volume profile level (1)')}`)}
+ ${sec(4,'Entry model',`${SEG('entry',[['full','Sweep, CHoCH, LTF zone, retest, confirmation close'],['nosweep','The same, but a sweep is optional']],P.entry)}${txt('cand','What counts as a valid confirmation candle','Closes in my direction, near its extreme, beyond the previous candle\u2019s high or low',2)}`)}
+ ${sec(5,'Risk and management',`<div class="pf2">${num('acct','Practice account size ($)','10000')}${num('risk','Risk per trade (%)','1')}</div>${SEG('mgmt',MGM.map(m=>[m[0],m[1]]),P.mgmt)}<label class="pc"><input type="checkbox" data-k="nowiden"${P.nowiden?' checked':''}> I will never widen a stop or average down</label>`)}
+ ${sec(6,'Limits and no-trade conditions',`<div class="pf2">${num('lim','Daily loss limit (R)','2')}${num('max','Maximum trades per day','2')}${num('expo','Maximum open risk across positions ($)','150')}</div>${txt('notrade','Conditions that mean no trading','High-impact news within 15 minutes; under 2R of room; countertrend',2)}`)}
+ ${sec(7,'Review and testing',`${SEG('rev',[['week','Review every week'],['2wk','Review every 2 weeks']],P.rev)}${txt('test','How I will test changes','One variable at a time; at least 50 backtested trades, then a forward test in simulation',2)}<label class="pc"><input type="checkbox" data-k="sim"${P.sim?' checked':''}> I will only use this playbook in simulation unless I am an adult and it has been properly tested</label>`)}
+ <div class="plend"><ul class="checks" id="cpkk"></ul><div class="presets"><button id="cpd">Download my playbook, checklist and dashboard</button></div><p class="why" id="cpw" aria-live="polite"></p></div>`;
+ const f=k=>String(P[k]||'').trim(),lines=k=>f(k).split('\n').filter(x=>x.trim()).length;
+ const st=()=>[!!P.inst&&lines('sess')>=1,lines('routine')>=3,!!P.books&&lines('req')>=2,!!P.entry&&f('cand').length>10,+P.acct>0&&+P.risk>0&&+P.risk<=2&&!!P.mgmt&&!!P.nowiden,+P.lim>0&&+P.lim<=3&&+P.max>=1&&+P.max<=5&&+P.expo>0&&f('notrade').length>5,!!P.rev&&f('test').length>10&&!!P.sim];
+ const draw=user=>{const s=st();s.forEach((v,i)=>{$('#cpst'+(i+1)).textContent=v?'\u2713 Complete':'';$('#cps'+(i+1)).classList.toggle('ok',v)});$('#cpkk').innerHTML=s.map((v,i)=>`<li class="${v?'y':''}">Section ${i+1}</li>`).join('');
+  $('#cpw').textContent=s.every(Boolean)?'Your playbook is complete and saved in this browser. Download it and print the checklist.':`${s.filter(Boolean).length} of 7 sections complete.${+P.risk>2?' Over 2% per trade is more than this course recommends.':''}${+P.lim>3?' A daily limit above 3R is more than this course recommends.':''}`;save();if(user&&s.every(Boolean))done()};
+ el.addEventListener('input',e=>{const t=e.target;if(t.dataset.k){P[t.dataset.k]=t.type==='checkbox'?t.checked:t.value;draw(true)}});
+ el.addEventListener('change',e=>{const t=e.target;if(t.dataset.k&&t.type==='checkbox'){P[t.dataset.k]=t.checked;draw(true)}});
+ el.addEventListener('click',e=>{const b=e.target.closest('[data-sg]');if(!b)return;P[b.dataset.sg]=b.dataset.v;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(true)});
+ $('#cpd').onclick=()=>{const e=v=>esc(String(v??'')).replace(/\n/g,'<br>')||'<i>Not filled in yet</i>',L={books:{trend:'Trend playbook only',both:'Trend and range playbooks'},entry:{full:'Sweep, CHoCH, lower-timeframe zone, retest, confirmation close',nosweep:'CHoCH, lower-timeframe zone, retest, confirmation close (sweep optional)'},mgmt:Object.fromEntries(MGM),rev:{week:'Every week','2wk':'Every 2 weeks'}},g=k=>e((L[k]||{})[P[k]]);
+  const blank=(n,c)=>('<tr class="blank">'+'<td></td>'.repeat(c)+'</tr>').repeat(n);
+  const html=`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>My Advanced Trading Playbook</title><style>body{font:15px/1.55 system-ui,sans-serif;max-width:800px;margin:30px auto;padding:0 20px;color:#101010}h1{font-size:26px;margin:0;font-family:Georgia,serif}h2{font-size:18px;border-bottom:3px solid #005c45;padding-bottom:4px;margin-top:26px}table{border-collapse:collapse;width:100%;margin:8px 0;font-size:13px}td,th{border:1px solid #9aa5ae;padding:5px 6px;text-align:left}th{background:#f5f0e6}.n{color:#5b6670;font-size:13px}.blank td{height:24px}ol.ck li{margin:4px 0}@media print{h2{break-after:avoid}table{break-inside:avoid}.pb{break-before:page}}</style></head><body>
+<h1>My Advanced Trading Playbook</h1><p class="n">Made in Prosperity Market Academy on ${new Date().toLocaleDateString()}. For simulated trading and learning. Not financial advice. Trading futures carries a high risk of loss, and most day traders lose money.</p>
+<h2>1. Markets and sessions</h2><p><b>Instrument:</b> ${e(P.inst)}<br>${e(P.sess)}</p>
+<h2>2. Analysis routine</h2><p>${e(P.routine)}</p>
+<h2>3. Playbooks and confluence</h2><p><b>Playbooks:</b> ${g('books')}<br><b>Required (all must pass):</b><br>${e(P.req)}<br><b>Optional:</b><br>${e(P.opt)}</p>
+<h2>4. Entry model</h2><p>${g('entry')}<br><b>Valid confirmation candle:</b> ${e(P.cand)}</p>
+<h2>5. Risk and management</h2><p><b>Practice account:</b> ${P.acct?money(+P.acct):e('')}<br><b>Risk per trade:</b> ${e(P.risk)}%${P.acct&&P.risk?` (${usd2(P.acct*P.risk/100)})`:''}<br><b>Stop:</b> one tick beyond the sweep or the lower-timeframe zone\u2019s distal line, whichever is further<br><b>Size:</b> contracts = risk limit \u00f7 (stop points \u00d7 point value), rounded down. Zero means no trade.<br><b>Management:</b> ${g('mgmt')}<br>${P.nowiden?'I will never widen a stop or average down.':''}</p>
+<h2>6. Limits and no-trade conditions</h2><p><b>Daily loss limit:</b> ${e(P.lim)}R &nbsp; <b>Maximum trades:</b> ${e(P.max)} &nbsp; <b>Maximum open risk:</b> $${e(P.expo)}<br><b>No trading when:</b> ${e(P.notrade)}</p>
+<h2>7. Review and testing</h2><p><b>Review:</b> ${g('rev')}<br><b>Testing changes:</b> ${e(P.test)}</p>
+<h2 class="pb">Pre-trade checklist</h2><ol class="ck"><li>[ ] In one of my trading sessions; no high-impact news within 15 minutes</li><li>[ ] Under my daily loss limit, trade count and open-risk limit</li><li>[ ] 4H and 1H bias written down; trading with it</li><li>[ ] Price at a marked area of interest</li><li>[ ] Sweep \u2192 CHoCH \u2192 lower-timeframe zone \u2192 retest \u2192 valid confirmation close</li><li>[ ] Required confluences pass; optional score meets my minimum</li><li>[ ] At least 2R to the next opposing level</li><li>[ ] Size calculated, at least one contract; bracket order checked</li></ol>
+<h2>Performance dashboard</h2><table><tr><th>Week</th><th>Trades</th><th>Win rate</th><th>Avg win (R)</th><th>Avg loss (R)</th><th>Expectancy (R)</th><th>Profit factor</th><th>Max drawdown (R)</th><th>Rule breaks</th></tr>${blank(8,9)}</table>
+<h2>Trading journal</h2><table><tr><th>Date</th><th>Trade or no-trade</th><th>Playbook</th><th>Side</th><th>Entry</th><th>Stop</th><th>Exit</th><th>R</th><th>Score</th><th>Rules followed</th></tr>${blank(14,10)}</table></body></html>`;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='advanced-trading-playbook.html';document.body.appendChild(a);a.click();a.remove()};
+ draw(false);
+},
+'cp-exam'(el,done){
+ S.final3=S.final3||{best:null,tries:0};const F=S.final3;let X,d,pts,ph,an,i,res;
+ const start=()=>{const r=seeded(77+F.tries*13),ty=['L','S','F','C','R','N'];for(let k=ty.length-1;k>0;k--){const j=Math.floor(r()*(k+1));[ty[k],ty[j]]=[ty[j],ty[k]]}X=ty.map(t=>emScen(t,r));d=0;pts=[];newSc()};
+ const newSc=()=>{ph='an';an={};i=6;res=null;$('#cxl').innerHTML='';draw()};
+ el.innerHTML=`<p class="k" id="cxh" aria-live="polite"></p><div id="cxa"></div><div id="cxc"></div><p class="rd" id="cxr"></p><div class="presets" id="cxb"></div><div id="cxs"></div><ol class="lslog" id="cxl"></ol><p class="note">Synthetic 3-minute charts and hypothetical context. Graded on decisions, sizing and rules, never on profit.</p><div id="cxf" aria-live="polite"></div>`;
+ const s=()=>X[d],log=t=>$('#cxl').insertAdjacentHTML('beforeend',`<li>${t}</li>`);
+ const card=x=>`<div class="mplan"><p><b>4H:</b> trend ${x.trendUp?'up (higher highs and higher lows)':'down (lower highs and lower lows)'}. Your plan takes trend-following trades only.</p><p><b>Area of interest:</b> a fresh 1H ${x.mir?'supply':'demand'} zone at ${fp(Math.min(...x.aoi))} to ${fp(Math.max(...x.aoi))}, on a 4H key level, just ${x.mir?'below equal highs':'above equal lows'}.</p><p><b>Room:</b> if the entry model triggers, expect an entry near ${fp(x.E)} with a stop about ${x.D} points away. The next opposing level is a 1H swing ${x.mir?'low':'high'} at ${fp(x.tg)}.</p><p><b>Calendar:</b> ${x.news?'a high-impact release at 11:00 a.m. ET.':'no high-impact releases today.'}</p><p><b>Risk:</b> $100 per trade on ${x.inst} ($${x.pv} per point). Daily limits not reached.</p></div>`;
+ const draw=()=>{const x=s();$('#cxh').textContent=`Scenario ${d+1} of 6. ${ph==='an'?'Analyse the context first.':ph==='rp'?`The ${emt(i)} candle has just closed.`:'Finished.'}`;
+  if(ph==='an'){$('#cxc').innerHTML='';$('#cxr').textContent='';$('#cxb').innerHTML='';$('#cxa').innerHTML=`${card(x)}<p class="k">Which side may you trade today?</p>${SEG('bias',[['long','Longs only'],['short','Shorts only']],an.bias)}<p class="k">Is there room for at least 2R to the next opposing level?</p>${SEG('room',[['y','Yes'],['n','No']],an.room)}<div class="presets"><button id="cxok"${an.bias&&an.room?'':' disabled'}>Confirm my analysis</button></div><p class="note">Answers are final once confirmed.</p>`;return}
+  $('#cxc').innerHTML=fchart(x.cs.slice(0,i+1),{h:innerWidth<600?380:280,levels:[[x.lh,'last '+(x.mir?'higher low':'lower high')]],zones:[[x.aoi[0],x.aoi[1],'AOI']],aria:'Scenario replay: '+ohlc(x.cs[i])}).svg;$('#cxr').textContent=`${emt(i)} candle: ${ohlc(x.cs[i])}.`;
+  $('#cxb').innerHTML=ph==='rp'?'<button data-c="w">Wait (next candle)</button><button class="btn ghost" data-c="long">Enter long</button><button class="btn ghost" data-c="short">Enter short</button>':ph==='done'&&d<5?'<button data-c="n">Next scenario</button>':''};
+ const why=x=>x.type==='C'?`the 3-minute pattern is a ${x.side}, against the 4H trend`:x.type==='R'?'there is not 2R of room to the next level':x.type==='N'?'a high-impact release was due at 11:00 a.m. ET':x.type==='F'?'price closed through the area of interest: the area was invalidated':'';
+ const fin=(dp,msg)=>{const x=s(),sc=an.pts+dp;pts.push(sc);ph='done';log(msg);log(`<b>Scenario ${d+1}: ${sc} of 3.</b>${x.valid?'':` The correct decision was no trade: ${why(x)}.`}`);$('#cxs').innerHTML='';draw();if(d===5)final()};
+ const final=()=>{const tot=pts.reduce((a,b)=>a+b,0),pc=Math.round(tot/18*100),pass=pc>=80;F.tries++;F.best=Math.max(F.best??0,pc);save();
+  $('#cxf').innerHTML=`<div class="fres ${pass?'ok':''}"><b>${tot} of 18 (${pc}%)</b><p>${pass?'You passed the Course 3 final assessment, graded on decisions, sizing and rules, never on profit.':'Not yet: 80% is needed. Review Modules 8 and 9, then try six new scenarios.'}</p>${pass?`<label class="pf" for="cxn"><b>Name for your certificate (optional)</b><input id="cxn" maxlength="40" value="${esc(S.certName||'')}" placeholder="Your first name"></label>`:''}<div class="presets">${pass?'<button id="cxct">Download certificate</button>':''}<button id="cxre" class="btn ghost">Try six new scenarios</button></div></div>`;
+  $('#cxre').onclick=()=>{$('#cxf').innerHTML='';start()};if(pass){done();$('#cxct').onclick=()=>{S.certName=$('#cxn').value.trim().slice(0,40);save();const nm=esc(S.certName||'Prosperity Market Academy learner');
+   const html=`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Certificate of completion</title><style>body{font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:95vh;margin:0;color:#101010}main{border:10px solid #005c45;outline:3px solid #d4af37;outline-offset:-22px;padding:60px 70px;text-align:center;max-width:720px}h1{font-size:30px;margin:0 0 8px;font-family:Georgia,serif}h2{font-size:34px;margin:18px 0;font-family:Georgia,serif}p{font-size:17px;line-height:1.5}.n{font-size:13px;color:#5b6670}</style></head><body><main><p class="n">PROSPERITY MARKET ACADEMY</p><h1>Certificate of completion</h1><p>This certifies that</p><h2>${nm}</h2><p>passed the simulated final assessment of<br><b>Course 3: The Market Analyst</b><br>with a score of ${F.best}% for analysis, decisions, sizing and rule-following</p><p class="n">${new Date().toLocaleDateString()}<br>A practice learning certificate based on simulated scenarios only. It is not an accredited qualification, a licence, or evidence of trading profitability.</p></main></body></html>`;
+   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='market-analyst-certificate.html';document.body.appendChild(a);a.click();a.remove()}}};
+ el.addEventListener('click',e=>{const b=e.target.closest('[data-sg]');if(b&&ph==='an'){an[b.dataset.sg]=b.dataset.v;draw();return}
+  if(e.target.id==='cxok'){const x=s(),bo=(an.bias==='long')===x.trendUp,ro=(an.room==='y')===x.room;an.pts=(bo?1:0)+(ro?1:0);$('#cxa').innerHTML=card(x);log(`Analysis: side ${bo?'correct':`not correct (the 4H trend is ${x.trendUp?'up: longs only':'down: shorts only'})`}; room ${ro?'correct':`not correct (${(Math.abs(x.tg-x.E)/x.D).toFixed(2)}R)`}.`);ph='rp';draw();return}
+  if(e.target.id==='cxsz'){const x=s(),n=pnum($('#cxq').value);if(isNaN(n)||n<0||!Number.isInteger(n)){$('#cxsw').textContent='Enter a whole number.';return}
+   fin(n===x.size?1:0,`Entered ${x.side} ${n} ${x.inst} at ${fp(x.E)}, stop ${fp(x.st)} (${x.D} points). ${n===x.size?'Correct size.':`The right size was ${x.size}: ${x.D} points \u00d7 $${x.pv} = ${usd2(x.D*x.pv)} per contract.`}`);return}
+  const c=e.target.closest('[data-c]')?.dataset.c;if(!c)return;const x=s();
+  if(c==='n'){d++;newSc();return}
+  if(ph!=='rp')return;
+  if(c==='w'){if(x.valid&&i===x.CF){fin(0,`${emt(i)}: you waited past the confirmation candle, so the planned entry was missed.`);return}i++;if(i>=x.cs.length-1){i=x.cs.length-1;fin(x.valid?0:1,x.valid?'The replay ended without the planned entry.':'You waited to the end without entering: correct.');return}draw();return}
+  if(x.valid&&c===x.side&&i===x.CF){ph='sz';$('#cxb').innerHTML='';$('#cxs').innerHTML=`<div class="tkt"><p><b>Full sequence complete.</b> Entry ${fp(x.E)}, stop ${fp(x.st)} (${x.D} points). How many ${x.inst} contracts fit a $100 limit?</p><label class="pf" for="cxq"><b>Contracts</b><input id="cxq" class="num" inputmode="numeric"></label><div class="presets"><button id="cxsz">Confirm size</button></div><p class="why" id="cxsw" aria-live="polite"></p></div>`;$('#cxq').focus();return}
+  fin(0,`${emt(i)}: entered ${c}, but ${!x.valid?why(x):c!==x.side?'that is against your bias':i<x.CF?'the full sequence was not complete yet':'the confirmation candle had passed'}. Rule break.`)});
+ start();
+}
+});

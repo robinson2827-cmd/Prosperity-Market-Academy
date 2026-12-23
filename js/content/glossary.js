@@ -556,3 +556,20 @@ Object.assign(SIMPLE,{
  'an10-exits':'Planned exits are simple. Moving exits need rules. Test them on the same trades, lots of them, before choosing.',
  'an10-expo':'Count all your open risk together. Markets that move together are one bet. Only add to winners, never to losers.'
 });
+
+/* Course 3 round 6 additions */
+GLOSSARY.push(
+ {t:'Trading system',a:['trading systems'],d:'A written set of rules that decides in advance what you trade, when, how and how much.'},
+ {t:'Playbook',a:['playbooks','trend playbook','range playbook'],d:'A written set of rules for one kind of market condition, such as trends or ranges.'},
+ {t:'Required confluence',a:['required confluences'],d:'Evidence that must be present for a trade to be allowed at all.'},
+ {t:'Optional confluence',a:['optional confluences'],d:'Evidence that adds to a setup\u2019s score but is not required.'}
+);
+GLOSSARY.forEach(g=>g.id=g.id||g.t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));
+Object.assign(SIMPLE,{
+ 'an11-cond':'A system is your rules written down. Pick when your setup works, a few markets to learn well, and a rule for each part of the day.',
+ 'an11-setup':'Describe your setup so clearly that someone else would take the same trades. Some clues must be there; others just help.',
+ 'an11-test':'Have rules for trends and rules for ranges. Test on old charts, then on new ones without changing rules. Change one thing at a time.',
+ 'an11-review':'If you keep tweaking rules until old results look great, they may only be lucky. Keep rules simple and check them on new data.',
+ 'an12-analysis':'Start with the big chart to choose a side. Mark one or two areas. Check room and the news before anything else.',
+ 'an12-execute':'Enter only when every step is done, with the right size. Saying no is often the right answer. Review every day.'
+});
