@@ -429,3 +429,27 @@ Object.assign(SIMPLE,{
  'tr12-plan1':'Write down what you trade, when, the exact steps for getting in, and your short checklist of clues.',
  'tr12-plan2':'Write down how much you risk, where the stop and target go, when you stop for the day, what you may do during a trade, and when you review.'
 });
+
+/* Course 3 round 1 additions */
+GLOSSARY.push(
+ {t:'External structure',a:['major swing','major swings'],d:'The major swing highs and lows that start and end each large move, used to judge the overall trend.'},
+ {t:'Internal structure',a:['minor swing','minor swings'],d:'The smaller swings inside one larger move. Useful detail, but not a trend change on its own.'},
+ {t:'Impulse move',a:['impulse moves','impulse'],d:'A fast leg in the direction of the trend, with large candles and little overlap.'},
+ {t:'Corrective move',a:['corrective moves'],d:'A slower, overlapping leg against the trend.'},
+ {t:'Displacement',d:'A forceful run of large candles showing one side overwhelmed the other.'},
+ {t:'Invalidation',a:['invalidation point'],d:'The price that would prove an idea wrong. Stops belong just beyond it.'},
+ {t:'Multi-timeframe analysis',d:'Reading the same market on several timeframes, each with its own job.'},
+ {t:'Top-down analysis',d:'Starting on the highest timeframe and working down to the entry timeframe.'},
+ {t:'Fractal',a:['fractal behaviour'],d:'The same shapes, such as trends, pullbacks and ranges, appearing on every timeframe.'}
+);
+GLOSSARY.forEach(g=>g.id=g.id||g.t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));
+Object.assign(SIMPLE,{
+ 'an1-layers':'Big swings tell you the trend. Small swings happen inside them. A small dip is not the trend changing.',
+ 'an1-impulse':'Moves with the trend are fast. Moves against it are slow and messy. A sudden fast move against the trend is a warning.',
+ 'an1-breaks':'Closing past the last swing with the trend is a BOS. The first close the other way is a CHoCH, a warning. Count closes, not wicks.',
+ 'an1-invalid':'Every idea has a price that proves it wrong. Put your stop just past it. Swings that would not change your idea are noise.',
+ 'an2-why':'Big candles show the big picture. Small candles show the detail. A dip on a big chart looks like a drop on a small chart.',
+ 'an2-frame':'Use the 4-hour chart for direction, the 1-hour to refine, the 15-minute to watch, and the 5- or 3-minute to confirm. Give each one job.',
+ 'an2-topdown':'Start on the biggest chart and work down. You end up with a lean, bullish or bearish, not a promise.',
+ 'an2-conflict':'If a small chart goes against a big one, it is usually a dip: wait. If something important breaks on the big chart, step aside.'
+});

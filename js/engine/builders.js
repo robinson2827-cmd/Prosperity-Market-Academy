@@ -1376,3 +1376,123 @@ Object.assign(LABS,{
  start();
 }
 });
+/* ---------- Course 3 round 1: market structure and multi-timeframe ---------- */
+/* One designed synthetic market at 15 minutes, combined into 1-hour and 4-hour candles.
+   4H: uptrend (higher highs and higher lows). Late on, a pullback into the old breakout level, then a lower-timeframe change of character back up. */
+const MTF=(()=>{const A=[[0,5000],[40,5052],[64,5028],[112,5094],[136,5066],[184,5131],[216,5092],[232,5108],[244,5096],[258,5121],[268,5106],[300,5150],[320,5132],[384,5178]];
+ const r=seeded(316),q=v=>Math.round(v*4)/4,path=[];for(let k=0;k<A.length-1;k++){const[i0,v0]=A[k],[i1,v1]=A[k+1],n=i1-i0;let w=0;const ws=[0];for(let j=1;j<=n;j++){w+=(r()-.5)*3.2;ws.push(w)}
+  for(let j=0;j<n;j++)path.push(v0+(v1-v0)*j/n+ws[j]-ws[n]*j/n)}path.push(A[A.length-1][1]);
+ const m15=[];for(let i=1;i<path.length;i++){const o=q(path[i-1]),c=q(path[i]);m15.push([o,q(Math.max(o,c)+r()*1.6),q(Math.min(o,c)-r()*1.6),c])}
+ const agg=k=>{const out=[];for(let i=0;i<m15.length;i+=k){const g=m15.slice(i,i+k);out.push([g[0][0],Math.max(...g.map(c=>c[1])),Math.min(...g.map(c=>c[2])),g[g.length-1][3]])}return out};
+ return{m15,h1:agg(4),h4:agg(16)}})();
+/* fitted candlestick chart: any number of candles in a fixed width */
+function fchart(cs,o={}){const W=o.w||640,H=o.h||260,L=62,Rm=12,T=12,B=o.xl?30:14,lv=(o.levels||[]).map(l=>l[0]),all=[...cs.flat(),...lv],lo=Math.min(...all)-.5,hi=Math.max(...all)+.5,n=cs.length,cw=(W-L-Rm)/n,sx=i=>L+(i+.5)*cw,sy=v=>T+(1-(v-lo)/(hi-lo))*(H-T-B),bw=Math.max(1.5,Math.min(14,cw*.62));
+ let g=axis(hi-lo).t.map(t=>t+lo).filter(v=>v>=lo&&v<=hi).map(v=>`<line x1="${L}" x2="${W-Rm}" y1="${sy(v)}" y2="${sy(v)}" stroke="var(--line)" stroke-width="1"/><text class="tk" x="${L-6}" y="${sy(v)+4}" text-anchor="end">${fp(v)}</text>`).join('');
+ if(o.span)g+=`<rect x="${sx(o.span[0])-cw/2}" y="${T}" width="${(o.span[1]-o.span[0]+1)*cw}" height="${H-T-B}" fill="var(--panel)" opacity=".85"/>`;
+ g+=(o.levels||[]).map(l=>`<line x1="${L}" x2="${W-Rm}" y1="${sy(l[0])}" y2="${sy(l[0])}" stroke="var(--mute)" stroke-dasharray="6 5" stroke-width="2"/>${l[1]?`<text class="tk" x="${W-Rm}" y="${sy(l[0])-5}" text-anchor="end">${l[1]}</text>`:''}`).join('');
+ cs.forEach(([op,h,l,c],i)=>{const x=sx(i),up=c>=op,y1=sy(Math.max(op,c)),y2=sy(Math.min(op,c));g+=`<line class="${up?'wu':'wd'}" x1="${x}" x2="${x}" y1="${sy(h)}" y2="${sy(l)}"/><rect class="${up?'cu':'cd'}" x="${x-bw/2}" y="${y1}" width="${bw}" height="${Math.max(1.2,y2-y1)}"/>`});
+ (o.marks||[]).forEach(([i,t,top])=>{const c=cs[i],y=top===false?sy(c[2])+18:sy(c[1])-8;g+=`<text class="ll red" x="${sx(i)}" y="${y}" text-anchor="middle">${t}</text>`});
+ if(o.xl)g+=o.xl.map(([i,t])=>`<text class="tk" x="${sx(i)}" y="${H-8}" text-anchor="middle">${t}</text>`).join('');
+ return{svg:`<svg viewBox="0 0 ${W} ${H}" class="fch" role="img" aria-label="${esc(o.aria||'Synthetic candlestick chart')}">${g}</svg>`,sx,sy,cw,W,H}}
+/* swing filter: a pivot is confirmed when price reverses by at least x from the extreme */
+function swingsOf(cs,x){const P=[];let dir=0,ext=cs[0][1],ei=0,lo=cs[0][2],li=0;
+ for(let i=1;i<cs.length;i++){const[,h,l]=cs[i];
+  if(dir>=0){if(h>=ext){ext=h;ei=i}if(ext-l>=x&&(dir===1||ext-lo>=x)){if(dir===0)P.push({i:li,v:lo,t:'L'});P.push({i:ei,v:ext,t:'H'});dir=-1;lo=l;li=i;continue}}
+  if(dir<=0){if(l<=lo){lo=l;li=i}if(h-lo>=x&&(dir===-1||ext-lo>=x)){if(dir===0)P.push({i:ei,v:ext,t:'H'});P.push({i:li,v:lo,t:'L'});dir=1;ext=h;ei=i}}}
+ P.forEach((p,k)=>{const prev=P.slice(0,k).reverse().find(q=>q.t===p.t);p.lab=prev?(p.t==='H'?(p.v>prev.v?'HH':'LH'):(p.v>prev.v?'HL':'LL')):''});return P}
+Object.assign(LABS,{
+'an-ie'(el,done){
+ const pts=[20,55,40,72,58,95,74,84,62,120],ch=k=>zz(pts,{w:460,h:200,marks:[{i:k,t:'?'}],aria:`Synthetic swing chart: a rise from 20 to 95 with small pullbacks, a pullback to 62 with a small bounce, then a rise to 120. The point at ${pts[k]} is marked.`}),O=['External (major)','Internal (minor)'];
+ el.innerHTML=`<p class="k">The whole chart: a rally from 20 to 95, a pullback to 62, then a new high at 120.</p>${zz(pts,{w:460,h:200,aria:'Synthetic swing chart overview'})}<div id="ieq"></div>`;
+ picks($('#ieq'),[
+  {q:ch(5)+'Point at 95',o:O,a:0,why:'The top of the whole first rally: a major swing high.'},
+  {q:ch(3)+'Point at 72',o:O,a:1,why:'A small high inside the rally from 20 to 95.'},
+  {q:ch(8)+'Point at 62',o:O,a:0,why:'The low of the whole pullback, from which the next rally starts: a major higher low.'},
+  {q:ch(6)+'Point at 74',o:O,a:1,why:'A small low inside the pullback from 95 to 62.'},
+  {q:ch(1)+'Point at 55',o:O,a:1,why:'A minor swing high early in the rally.'},
+  {q:'If price later fell back, which close below would matter more for the overall uptrend?',o:['A close below 62','A close below 74'],a:0,why:'62 is the external higher low the trend depends on; 74 is internal.'}],done,'All six labelled. Use external swings for the trend, internal swings for detail.');
+},
+'an-bos'(el,done){
+ const O=['Break of structure (BOS)','Change of character (CHoCH)','No confirmed break'],z=(p,lv,a)=>zz(p,{w:420,h:170,levels:lv,aria:a});
+ const wick=cmini([[110,113,106,112],[112,114,108,109],[109,110,99,107],[107,111,105,110]],{levels:[{v:103,t:'higher low 103'}],aria:'Uptrend: one candle wicks below the higher low at 103 but closes back above it at 107'});
+ picks(el,[
+  {q:z([10,50,30,70,52,82],[{v:70,t:'swing high 70'}],'Uptrend of higher highs and higher lows; the last move closes above the previous high at 70')+'An uptrend. The last move closes above the swing high at 70.',o:O,a:0,why:'A close beyond the last swing in the trend\u2019s direction confirms continuation.'},
+  {q:z([10,50,30,70,52,74,44],[{v:52,t:'higher low 52'}],'Uptrend; the last move closes below the most recent higher low at 52')+'An uptrend. The last move closes below the higher low at 52.',o:O,a:1,why:'The first close against the trend is a change of character.'},
+  {q:z([90,55,72,40,60,28],[{v:40,t:'swing low 40'}],'Downtrend of lower highs and lower lows; the last move closes below the previous low at 40')+'A downtrend. The last move closes below the swing low at 40.',o:O,a:0,why:'A break in the downtrend\u2019s direction: bearish BOS.'},
+  {q:z([90,55,72,40,60,32,66],[{v:60,t:'lower high 60'}],'Downtrend; the last move closes above the most recent lower high at 60')+'A downtrend. The last move closes above the lower high at 60.',o:O,a:1,why:'The first close against the downtrend: bullish CHoCH.'},
+  {q:wick+'An uptrend. One candle wicks below the higher low at 103, then closes back above it.',o:O,a:2,why:'Breaks are measured on closes. A wick that closes back inside is not a break (often a sweep, Module 6).'},
+  {q:z([10,50,30,70,52,82,64,76,58],[{v:52,t:'external higher low 52'},{v:64,t:'internal low 64'}],'Uptrend; a pullback closes below an internal low at 64 but stays above the external higher low at 52')+'An uptrend. A pullback closes below the internal low at 64, but stays above the external higher low at 52.',o:['Internal CHoCH only; the external uptrend is intact','External CHoCH: the uptrend is over','BOS higher'],a:0,why:'An internal break is useful detail, but the external structure still says up.'}],done,'All six answered. Closes beyond swings with the trend are BOS; the first close against it is a CHoCH.');
+},
+'an-noise'(el,done){
+ const cs=MTF.h1,vals=[1,2,3,4,5,6,8,10,12,15,20,25,30,40],clean=x=>{const P=swingsOf(cs,x).filter(p=>p.lab);return P.length>=4&&P.every(p=>p.lab==='HH'||p.lab==='HL')},target=vals.find(clean);let tried=new Set(),asked=false;
+ el.innerHTML=`<div class="ctl">${slider('anz','Swing filter: minimum reversal (points)',0,vals.length-1,1,1)}</div><div id="anc"></div><p class="rd" id="anr" aria-live="polite"></p><div id="anq"></div><p class="note">Synthetic 1-hour prices. Not real market data.</p>`;
+ const draw=()=>{const x=vals[+$('#anz').value];$('#anzv').textContent=x;tried.add(x);const P=swingsOf(cs,x),lab=P.filter(p=>p.lab),bad=lab.filter(p=>p.lab==='LH'||p.lab==='LL').length;
+  const f=fchart(cs,{h:280,aria:`Synthetic 1-hour chart with a swing filter of ${x} points: ${P.length} swings, ${bad} lower highs or lower lows`});
+  const path=P.map((p,k)=>(k?'L':'M')+f.sx(p.i).toFixed(1)+' '+f.sy(p.v).toFixed(1)).join('');
+  $('#anc').innerHTML=f.svg.replace('</svg>',`<path d="${path}" fill="none" stroke="var(--accink)" stroke-width="2.5"/>${(P.length>40?[]:P.filter(p=>p.lab)).map(p=>`<text class="ll" x="${f.sx(p.i)}" y="${p.t==='H'?f.sy(p.v)-8:f.sy(p.v)+18}" text-anchor="middle" font-size="12">${p.lab}</text>`).join('')}</svg>`);
+  $('#anr').textContent=`${P.length} swings: ${lab.filter(p=>p.lab==='HH').length} HH, ${lab.filter(p=>p.lab==='HL').length} HL, ${bad} LH or LL. `+(P.length>40?'(Too many swings to label.) ':'')+(x===target?'This is the smallest setting that shows a clean trend of higher highs and higher lows.':x<target?'Small wiggles are still counted as swings, so the picture looks mixed.':P.length<6?'So few swings remain that useful detail is lost.':'Clean, but a smaller setting would keep more detail.');
+  if(x===target&&!asked){asked=true;picks($('#anq'),[{q:`At ${target} points the trend is clean. On the 1-point setting, the chart showed several lower highs and lower lows. What were they?`,o:['Internal noise inside an external uptrend','Proof that the trend was down','Errors in the data'],a:0,why:'They are real swings, but too small to change the picture. Which swings matter depends on your purpose.'}],done,'Found it. In your own analysis, you filter by eye: ask whether a swing\u2019s break would change your idea.')}};
+ $('#anz').oninput=draw;draw();
+},
+'an-cont'(el,done){
+ const O=['Continuation','Reversal','Not yet clear'],z=(p,a)=>zz(p,{w:420,h:170,aria:a});
+ picks(el,[
+  {q:z([10,50,30,70,52,62,55,88],'Uptrend; a slow pullback holds above the higher low, then price breaks to a new high')+'An uptrend. A slow, overlapping pullback holds above the higher low, then price breaks to a new high.',o:O,a:0,why:'Corrective pullback, then BOS in the trend direction.'},
+  {q:z([10,50,30,70,52,80,40,62,30],'Uptrend; a strong drop breaks the higher low, a lower high forms, then a lower low')+'An uptrend. A strong drop breaks the higher low (CHoCH), then a lower high forms, then a lower low.',o:O,a:1,why:'CHoCH plus new bearish structure (lower high, then BOS lower) confirms a reversal.'},
+  {q:z([10,50,30,70,52,80,45],'Uptrend; the last move breaks below the higher low, nothing after it yet')+'An uptrend. The last move just closed below the higher low. Nothing has formed after it yet.',o:O,a:2,why:'A single CHoCH is a warning. Without a lower high and a further break, it could still be a deep pullback.'},
+  {q:z([90,55,72,40,60,32,70,52,84],'Downtrend; a forceful rally breaks the lower high, a higher low holds, then a higher high')+'A downtrend. A forceful rally closes above the lower high, a higher low holds, then a higher high forms.',o:O,a:1,why:'CHoCH up with displacement, then bullish structure: a reversal.'},
+  {q:z([90,55,72,40,58,48,52,25],'Downtrend; a slow bounce stays below the previous lower high, then a new lower low')+'A downtrend. A slow bounce stays below the previous lower high, then price makes a new lower low.',o:O,a:0,why:'A corrective bounce, then a bearish BOS: continuation.'}],done,'All five classified. A reversal needs new structure, not just one break.');
+},
+'mt-sync'(el,done){
+ const {h4,h1,m15}=MTF,A=13,g=m15.slice(A*16,A*16+16),hiI=g.findIndex(c=>c[1]===Math.max(...g.map(c=>c[1]))),loI=g.findIndex(c=>c[2]===Math.min(...g.map(c=>c[2])));let sel=A-3;
+ const lbl=i=>`4H candle ${i+1} (hours ${i*4} to ${i*4+4})`;
+ el.innerHTML=`<div class="mts"><div><p class="k">4-hour chart (24 candles). Select a candle.</p><div class="ofw" id="mta"></div></div><div class="mtl"><div><p class="k" id="mtbh"></p><div id="mtb"></div></div><div><p class="k" id="mtch"></p><div id="mtc"></div></div></div></div><p class="rd" id="mtr" aria-live="polite"></p><p class="note">One synthetic market shown three ways. Not real market data.</p><div id="mtq"></div>`;
+ const draw=focus=>{const f=fchart(h4,{h:240,span:[sel,sel],marks:[[A,'A']],aria:'Synthetic 4-hour chart, 24 candles in an uptrend'});
+  $('#mta').innerHTML=f.svg+h4.map((c,i)=>`<button class="ofb" style="left:${(f.sx(i)-f.cw/2)/f.W*100}%;width:${f.cw/f.W*100}%" data-c="${i}" aria-label="${lbl(i)}${i===A?', marked A':''}: ${ohlc(c)}" aria-pressed="${i===sel}"></button>`).join('');
+  const s1=Math.max(0,Math.min(h1.length-24,sel*4-10)),b=fchart(h1.slice(s1,s1+24),{w:420,h:200,span:[sel*4-s1,sel*4-s1+3],aria:'1-hour chart around the selected 4H candle, with its four hours shaded'});$('#mtbh').textContent='1-hour chart: the selected 4H candle is the 4 shaded candles';$('#mtb').innerHTML=b.svg;
+  const s2=Math.max(0,Math.min(m15.length-24,sel*16-4)),c2=fchart(m15.slice(s2,s2+24),{w:420,h:200,span:[sel*16-s2,sel*16-s2+15],aria:'15-minute chart of the selected 4H candle, with its sixteen candles shaded'});$('#mtch').textContent='15-minute chart: the selected 4H candle is the 16 shaded candles';$('#mtc').innerHTML=c2.svg;
+  $('#mtr').textContent=`Selected ${lbl(sel)}${sel===A?' (A)':''}: ${ohlc(h4[sel].map(v=>+v.toFixed(2)))}.`;if(focus)el.querySelector(`[data-c="${sel}"]`).focus()};
+ el.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){sel=+b.dataset.c;draw(true)}});
+ el.addEventListener('keydown',e=>{if(!e.target.closest('[data-c]'))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();sel=Math.max(0,Math.min(23,sel+(e.key==='ArrowRight'?1:-1)));draw(true)}});
+ draw(false);
+ picks($('#mtq'),[
+  {q:'Select candle A. On the 15-minute chart, which came first inside it?',o:['The high, then the low','The low, then the high'],a:hiI<loI?0:1,why:`Inside A, the high came in 15-minute candle ${hiI+1} and the low in candle ${loI+1}. A 4H candle never shows this order.`},
+  {q:'How many 15-minute candles make up one 4H candle?',o:['4','16','60'],a:1,why:'4 hours \u00d7 four 15-minute candles per hour.'},
+  {q:'Candle A dipped and then closed back near its open. What do the smaller charts show that the 4H chart hides?',o:['The path: a fall to the low, then a recovery','Nothing extra','What happens next'],a:0,why:'Lower timeframes show how price moved inside the bigger candle.'},
+  {q:'What does the 4H chart show that the 15-minute chart cannot?',o:['The bigger trend and key levels','The exact entry candle','The future'],a:0,why:'Context lives on the higher timeframe.'}],done,'All four answered. Every candle on a higher timeframe is a whole chart on a lower one.');
+},
+'mt-match'(el,done){
+ const O=['Monthly or weekly','4H','1H','15m','5m or 3m','1m'];
+ picks(el,[
+  {q:'A long-term investor checks the direction over several years.',o:O,a:0,why:'Very long horizons use the biggest candles.'},
+  {q:'Decide the main direction and mark the key levels for a day trade.',o:O,a:1,why:'In this course\u2019s framework, the 4H sets direction and key levels.'},
+  {q:'Refine structure and mark the area of interest.',o:O,a:2,why:'The 1H adds detail while keeping context.'},
+  {q:'Watch price arrive at the area and spot a sweep.',o:O,a:3,why:'The 15m shows the approach clearly.'},
+  {q:'See a change of character as confirmation.',o:O,a:4,why:'The 5m or 3m shows the turn.'},
+  {q:'Place the entry and stop precisely, if needed.',o:O,a:5,why:'The 1m shows the finest detail.'}],done,'All six matched. Give each timeframe one job and stick to it.');
+},
+'mt-top'(el,done){
+ const {h4,h1,m15}=MTF,lo=Math.min(...m15.slice(208,226).map(c=>c[2])),lh=Math.max(...m15.slice(226,240).map(c=>c[1])),old=Math.max(...h4.slice(6,8).map(c=>c[1]));
+ el.innerHTML=`<section class="tdl" id="td1"><h3>Level 1: 4-hour chart</h3><div id="td1c"></div><div id="td1q"></div></section><section class="tdl" id="td2" hidden><h3>Level 2: 1-hour chart</h3><div id="td2c"></div><div id="td2q"></div></section><section class="tdl" id="td3" hidden><h3>Level 3: 15-minute chart</h3><div id="td3c"></div><div id="td3q"></div></section><div id="tds" aria-live="polite"></div><p class="note">One designed synthetic market. Not real market data.</p>`;
+ $('#td1c').innerHTML=fchart(h4.slice(0,16),{h:240,levels:[[old,'old high '+fp(old)]],aria:'Synthetic 4-hour chart: higher highs and higher lows, now pulling back to the old high'}).svg;
+ const one=()=>{$('#td2').hidden=false;$('#td2c').innerHTML=fchart(h1.slice(30,65),{h:240,levels:[[old,'4H level '+fp(old)]],aria:'Synthetic 1-hour chart: a pullback of lower highs into the 4H level, then a bounce'}).svg;
+  picks($('#td2q'),[{q:'What is the 1H chart doing?',o:['Pulling back with lower highs into the 4H level','Trending strongly up the whole time','Ranging sideways for days'],a:0,why:'On the 1H, the move from the high is a small downtrend: the 4H pullback seen in detail.'},
+   {q:'Does the 1H pullback change the 4H bias?',o:['No: it is a pullback while the 4H higher low holds','Yes: the trend is now down','Yes: switch to shorts only'],a:0,why:'A lower-timeframe pullback inside a higher-timeframe trend is normal.'}],two)};
+ const two=()=>{$('#td3').hidden=false;$('#td3c').innerHTML=fchart(m15.slice(200,263),{h:260,levels:[[lh,'lower high '+fp(lh)],[lo,'low '+fp(lo)]],aria:`Synthetic 15-minute chart: a low at ${fp(lo)}, a lower high at ${fp(lh)}, a higher low, then a close above the lower high`}).svg;
+  picks($('#td3q'),[{q:'What did the 15-minute chart just do?',o:[`A CHoCH up: it closed above the last lower high at ${fp(lh)}`,'A BOS down','Nothing at all'],a:0,why:'After falling into the 4H level, the 15m broke its own lower high: the first sign the pullback may be ending.'},
+   {q:'What is a sound plan from here?',o:[`Bullish bias: look for a long on 5m or 3m confirmation, with invalidation below ${fp(lo)}`,'Short, because the 1H was falling','Buy at market now with no stop'],a:0,why:'All three levels now point the same way, and the invalidation is clear. Confirmation still comes first.'}],three)};
+ const three=()=>{S.topdown={date:today(),txt:`4H: bullish (higher highs and higher lows); price pulled back to the old high near ${fp(old)}. 1H: pulling back with lower highs into that level; 4H bias unchanged. 15m: CHoCH up above ${fp(lh)}. Plan: bullish bias, look for a long on 5m or 3m confirmation; invalid below ${fp(lo)}.`};save();
+  $('#tds').innerHTML=`<div class="fres ok"><b>Your top-down analysis</b><p>${esc(S.topdown.txt)}</p><p>A bias, not a prediction. Saved in this browser; you will build on it in Modules 8 and 12.</p></div>`;done()};
+ picks($('#td1q'),[{q:'What is the 4H trend?',o:['Bullish: higher highs and higher lows','Bearish: lower highs and lower lows','Ranging'],a:0,why:'Each high and each low on the 4H is higher than the last.'},
+  {q:'Which level is price reacting to now?',o:[`The old high near ${fp(old)}, now acting as support`,'The very first candle\u2019s open','A random round number'],a:0,why:'Old resistance often becomes support after a break (Course 2, Module 4).'}],one);
+},
+'mt-conf'(el,done){
+ const O1=['Wait for the 15m to turn back up, ideally at a key level','Short, because the 15m is falling','Buy at market immediately','Ignore the 4H'];
+ picks(el,[
+  {q:'4H uptrend, 4H higher low intact. The 15m is falling in a pullback.',o:O1,a:0,why:'A lower-timeframe pullback: wait for it to realign with the 4H.'},
+  {q:'4H downtrend, price at 4H resistance. The 5m shows a CHoCH down.',o:['Aligned: look for a short with confirmation and a clear stop','Conflict: do nothing ever','Buy, because the 5m was rising earlier'],a:0,why:'Higher and lower timeframes now agree, at a good location.'},
+  {q:'The 4H is ranging and price is in the middle of the range. The 15m is bullish.',o:['Poor location: wait for price to reach a range boundary','Buy: the 15m is bullish','Sell: ranges always fall'],a:0,why:'Mid-range locations have no clear edge (Module 3).'},
+  {q:'4H uptrend. The 15m closes below the 4H higher low.',o:['The 4H bias is in question: stand aside until new structure forms','Keep buying every dip','Nothing has changed'],a:0,why:'A key higher-timeframe swing broke.'},
+  {q:'The daily chart is falling, while the 4H and 1H are rising.',o:['Follow the timeframe your plan says sets the bias, and treat the daily as a headwind that may limit targets','Trade long and short at once','Give up analysis entirely'],a:0,why:'Decide in advance which timeframe leads; use the others as context.'}],done,'All five answered. Conflict is a reason for caution, not for trading both ways.');
+}
+});

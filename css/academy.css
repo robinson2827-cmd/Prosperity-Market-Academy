@@ -351,3 +351,7 @@ svg#dtc{width:100%;height:300px;display:block;background:var(--bg);border-radius
 .crest cite{display:block;font:600 13px Inter,sans-serif;letter-spacing:.18em;color:#cfe1d9;margin-top:6px;font-style:normal}
 .readout .lvn{color:#fff;margin:0;font-size:clamp(32px,5vw,52px)}
 footer .verse{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:16px}
+.fch{width:100%;height:auto;display:block}
+.mts{display:grid;gap:14px}.mtl{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.mts .ofb[aria-pressed=true]{border-color:var(--accink)}
+.tdl{border-top:2px solid var(--line);padding-top:6px;margin-top:10px}.tdl h3{margin-top:.4em}

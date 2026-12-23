@@ -1439,3 +1439,81 @@ Object.assign(LABINFO,{
  "tp-plan":{t:"Your Personal ORB Trading Plan",brief:"Write your complete trading plan in seven sections. Your confluence checklist and stopping rules from earlier modules are filled in where you saved them. Download it as a printable plan with a journal template.",goal:"Complete all 7 sections."},
  "tp-exam":{t:"Course 2 final assessment: six unseen mornings",brief:"Six new synthetic mornings replayed one candle at a time, with a $100 risk limit on MES. You are graded on decisions, sizing and rule-following, never on profit. Score 80% or more to pass.",goal:"Score 80% or more."}
 });
+
+/* ---------- Course 3 round 1: modules 1 and 2 ---------- */
+Object.assign(LESSONS,{
+ "an1-layers":{t:"Internal versus external structure",min:7,body:[
+  "In Course 2 you labelled swing highs and lows. Look closer and every big swing contains smaller swings inside it. External structure is the big picture: the major swing highs and lows that start and end each large move. Internal structure is the smaller ups and downs inside one of those moves.",
+  "Major swings are the external points: the high that the whole rally reached, and the low it started from. Minor swings are internal: the small pullbacks on the way up. A minor pullback inside a rally can make a \u201clower low\u201d on a small scale while the bigger trend is still clearly rising.",
+  "Which swings count depends on the question you are asking. To decide the overall direction, use external structure. To time an entry inside a pullback, internal structure is useful. Mixing the two is a common source of confusion: an internal lower low is not a trend change."],
+  so:"External structure is the big swings that define the trend. Internal structure is the smaller swings inside one move. Judge the trend on external swings.",
+  quiz:[{q:"A rally runs from 5,000 to 5,100 with small pullbacks along the way. What are those small pullbacks?",o:["Internal structure","External structure","A trend reversal","A gap"],a:0,w:"They sit inside one larger move."},
+   {q:"Which swings decide the overall trend?",o:["External (major) swings","The most recent minor swing","Any wick","The first candle of the day"],a:0,w:"Big decisions use the big structure."},
+   {q:"Inside a strong uptrend, a small pullback makes a lower low on the small scale. What is the best reading?",o:["An internal move; the external trend is still up unless the major higher low breaks","The uptrend is over","A guaranteed buy","A guaranteed sell"],a:0,w:"Internal breaks are not trend changes on their own."}]},
+ "an1-impulse":{t:"Impulse, correction and displacement",min:6,body:[
+  "Trends move in two kinds of legs. Impulse moves travel in the direction of the trend: fast, with large candles and little overlap. Corrective moves travel against it: slower, smaller and overlapping, often drifting sideways or gently against the trend.",
+  "Displacement is a particularly strong impulse: several large candles in a row, closing near their extremes, often leaving a gap between the first candle\u2019s wick and the third candle\u2019s wick. It shows one side overwhelmed the other. A break of structure made with displacement carries more weight than one made by a slow drift.",
+  "Reading the legs helps you know where you are. If the last leg against the trend was slow and overlapping, it looks corrective, and the trend may resume. If a leg against the trend suddenly shows displacement, the balance may be shifting."],
+  so:"Impulse legs are fast and in the trend\u2019s direction; corrective legs are slow and overlapping. Displacement is a forceful impulse that adds weight to a break.",
+  quiz:[{q:"Which describes a corrective move?",o:["Slow, small, overlapping candles against the trend","Large candles closing near their highs in the trend direction","A gap at the open","A single long wick"],a:0,w:"Corrections drift; impulses travel."},
+   {q:"What is displacement?",o:["A forceful run of large candles showing one side overwhelmed the other","A small pullback","A sideways range","A news headline"],a:0,w:"It shows conviction."},
+   {q:"In an uptrend, a downward leg suddenly shows displacement. What might that mean?",o:["The balance may be shifting; watch structure closely","Nothing at all","The uptrend is guaranteed to continue","Buy more immediately"],a:0,w:"Force against the trend is a warning."}]},
+ "an1-breaks":{t:"BOS, CHoCH, continuation and reversal",min:7,body:[
+  "A break of structure (BOS) is a close beyond the last swing in the trend\u2019s direction: in an uptrend, a close above the last swing high. It confirms continuation. A change of character (CHoCH) is the first close beyond a swing against the trend: in an uptrend, the first close below the last higher low.",
+  "A CHoCH is a warning, not yet a new trend. A reversal is confirmed when new structure forms in the other direction: after a bearish CHoCH, a lower high and then a bearish BOS. Until then, the move could be a deep correction that resumes the old trend.",
+  "Breaks are measured on closes, not wicks. A wick that pokes beyond a swing and closes back inside is not a break; in Module 6 you will see that such wicks are often liquidity sweeps. Breaks of external structure matter more than breaks of internal structure."],
+  so:"BOS confirms continuation; CHoCH is the first warning of a possible reversal. Reversals are confirmed by new structure. Measure breaks on closes.",
+  quiz:[{q:"In an uptrend, price closes above the last swing high. What is this?",o:["A break of structure (BOS)","A change of character (CHoCH)","A reversal","Noise"],a:0,w:"A break in the trend\u2019s direction."},
+   {q:"In an uptrend, price first closes below the last higher low. What is this?",o:["A change of character (CHoCH)","A BOS higher","A confirmed new downtrend","A gap"],a:0,w:"The first break against the trend."},
+   {q:"A wick pokes below the higher low but the candle closes back above it. Is structure broken?",o:["No: breaks are measured on closes","Yes, always","Only on Mondays","Only if volume is high"],a:0,w:"Closes, not wicks."}]},
+ "an1-invalid":{t:"Structural invalidation",min:5,body:[
+  "Every structural idea has a price where it is proven wrong. That price is its invalidation. For a bullish idea in an uptrend, invalidation is usually a close below the external higher low that the trend depends on. For a bearish idea, it is a close above the lower high.",
+  "Knowing invalidation in advance is what makes a stop-loss logical. A stop placed just beyond the point that would prove the idea wrong has a reason; a stop placed at a round number or a random distance does not.",
+  "Separate structure from noise by asking: if this swing breaks, does my idea change? If the answer is no, it is noise for your purpose. On the analysis charts you will see that a filter for swing size can turn a messy chart into a clean sequence of highs and lows."],
+  so:"Invalidation is the price that would prove your structural idea wrong. Stops belong just beyond it. Noise is any swing whose break would not change your idea.",
+  quiz:[{q:"You are bullish in an uptrend. What usually invalidates the idea?",o:["A close below the external higher low","Any red candle","A wick above the high","A slow day"],a:0,w:"That is the point the trend depends on."},
+   {q:"Why place a stop just beyond the invalidation point?",o:["If price gets there, the idea is proven wrong","It guarantees a win","Brokers require it","It is the closest round number"],a:0,w:"The stop has a reason."},
+   {q:"A small internal swing breaks, but your 4H bullish idea is unchanged. For your purpose this swing is\u2026",o:["Noise","Invalidation","A reversal","A BOS"],a:0,w:"It does not change the idea."}]},
+ "an2-why":{t:"Why higher timeframes matter",min:6,body:[
+  "A timeframe is how much time each candle represents. A 4-hour (4H) candle contains sixteen 15-minute candles; a 1-hour candle contains four. The same market can look like a strong rally on one chart and a falling pullback on another, because each chart shows a different slice of the story.",
+  "Higher timeframes show context: the main trend, the key levels and where price sits within the bigger range. Lower timeframes show detail: how price is moving right now, and where an entry or stop could go. Neither is \u201ccorrect\u201d. They answer different questions.",
+  "Markets are fractal: the same shapes (trends, pullbacks, ranges, breaks) appear on every timeframe. A pullback on the 4H chart is a downtrend on the 15-minute chart. Recognising this stops you from mistaking a higher-timeframe pullback for a new downtrend."],
+  so:"Higher timeframes give context; lower timeframes give detail. The same shapes repeat on every timeframe, so a pullback on one chart is a trend on a smaller one.",
+  quiz:[{q:"How many 15-minute candles are in one 4-hour candle?",o:["16","4","60","240"],a:0,w:"4 hours \u00d7 4 per hour."},
+   {q:"What does a higher timeframe mainly show?",o:["Context: main trend and key levels","The exact entry candle","Tomorrow\u2019s price","Nothing useful"],a:0,w:"The big picture."},
+   {q:"The 4H is in an uptrend and the 15m is falling. What is most likely happening?",o:["A 4H pullback, which looks like a downtrend on the 15m","The 4H trend has certainly ended","Charts are broken","A guaranteed crash"],a:0,w:"Fractal behaviour."}]},
+ "an2-frame":{t:"Monthly to 1-minute: a default framework",min:6,body:[
+  "Long-term investors use monthly and weekly charts. Day traders usually work from a few hours down to a minute. This course uses a default framework: 4H for the main direction and key levels, 1H to refine structure and areas of interest, 15m to watch price arrive and to spot sweeps, 5m or 3m for confirmation such as a CHoCH, and 1m for precise entry and stop placement if needed.",
+  "Each timeframe has one job. Problems start when a trader uses a 1-minute chart to decide the trend, or a 4H chart to place a tight stop. Write down what each timeframe is for, and stick to it.",
+  "Fewer timeframes is often better. Three or four, each with a clear purpose, give context and detail without overload. Your Module 11 system will fix which ones you use."],
+  so:"4H: direction and key levels. 1H: refine. 15m: watch arrival. 5m or 3m: confirmation. 1m: precise entry. Give each timeframe one job.",
+  quiz:[{q:"In this framework, which timeframe sets the main direction?",o:["4H","1m","5m","15m"],a:0,w:"Context comes from the top."},
+   {q:"Which timeframe is used for confirmation such as a CHoCH?",o:["5m or 3m","Monthly","4H","Weekly"],a:0,w:"Lower timeframes show the turn."},
+   {q:"What is a common mistake?",o:["Using a 1-minute chart to decide the trend","Giving each timeframe a job","Using three or four timeframes","Writing the framework down"],a:0,w:"Small charts show noise, not direction."}]},
+ "an2-topdown":{t:"Top-down analysis and directional bias",min:6,body:[
+  "Top-down analysis means starting on the highest timeframe and working down. On the 4H: is the trend up, down or ranging, and what are the key levels? On the 1H: is price pulling back or pushing, and where is the area of interest? On the 15m: has price arrived, and how is it behaving? Only then look at the 5m or 3m for confirmation.",
+  "The result is a directional bias: bullish, bearish or neutral. A bias is a preference, not a prediction. A bullish bias means you look for longs at good locations and generally ignore shorts, until the 4H structure says otherwise.",
+  "Write your top-down analysis before the session starts, in a few short lines. It stops you from reacting to every candle and keeps your decisions consistent with the bigger picture."],
+  so:"Work from the highest timeframe down: trend and levels, then area of interest, then arrival, then confirmation. The result is a bias, not a prediction.",
+  quiz:[{q:"Where does top-down analysis start?",o:["On the highest timeframe in your framework","On the 1-minute chart","On the news","On yesterday\u2019s trades"],a:0,w:"Context first."},
+   {q:"What is a directional bias?",o:["A preference for longs or shorts based on higher-timeframe structure","A guaranteed prediction","A type of order","An indicator"],a:0,w:"A preference, not a promise."},
+   {q:"With a bullish 4H bias, what do you generally look for?",o:["Longs at good locations","Shorts at every high","Trades at random","Nothing ever"],a:0,w:"Trade with the bigger picture."}]},
+ "an2-conflict":{t:"Conflicting timeframes",min:6,body:[
+  "Timeframes often disagree. Most of the time, a lower timeframe moving against a higher one is simply a pullback. The usual answer is to wait: let the lower timeframe turn back in the higher timeframe\u2019s direction, ideally at a key level, before acting.",
+  "When the lower timeframe breaks something important on the higher timeframe, such as a close below the 4H higher low, the higher-timeframe bias itself is in question. Then the honest position is neutral: stand aside until new structure forms.",
+  "When even higher timeframes disagree (for example, the daily is falling but the 4H is rising), decide in advance which timeframe sets your bias, and treat the other as context: a headwind that may limit how far a move can go. Conflict is a reason for caution, not a reason to trade both ways."],
+  so:"A lower timeframe against a higher one is usually a pullback: wait for realignment. If a key higher-timeframe swing breaks, go neutral. Conflict means caution.",
+  quiz:[{q:"4H uptrend, 15m falling, 4H higher low intact. What is the usual approach?",o:["Wait for the 15m to turn back up, ideally at a key level","Short because the 15m is falling","Buy immediately at market","Ignore the 4H"],a:0,w:"Let the pullback finish."},
+   {q:"The 15m closes below the 4H higher low. What now?",o:["The 4H bias is in question: stand aside until new structure forms","Keep buying every dip","Nothing has changed","Double the size"],a:0,w:"A key higher-timeframe swing broke."},
+   {q:"The daily is falling and the 4H is rising. What is a sound approach?",o:["Decide in advance which timeframe sets the bias and treat the other as context","Trade both directions at once","Flip a coin","Use only the 1-minute"],a:0,w:"Have a rule before the conflict appears."}]}
+});
+Object.assign(LABINFO,{
+ "an-ie":{t:"Label internal and external structure",brief:"One synthetic swing chart. For each marked point, decide whether it is external (major) or internal (minor) structure.",goal:"Label all 6."},
+ "an-bos":{t:"Identify BOS and CHoCH",brief:"Six synthetic moments. Decide whether each shows a break of structure, a change of character, or no confirmed break.",goal:"Answer all 6."},
+ "an-noise":{t:"Separate structure from noise",brief:"A synthetic 1-hour chart with a swing filter. Small settings show every wiggle; larger ones show only meaningful swings. Find the smallest setting that shows a clean trend.",goal:"Find the right setting and answer the question."},
+ "an-cont":{t:"Continuation or reversal?",brief:"Five synthetic swing charts. Decide whether each shows continuation, a reversal, or a picture that is not yet clear.",goal:"Classify all 5."},
+ "mt-sync":{t:"Synchronised charts",brief:"The same synthetic market on 4H, 1H and 15-minute charts. Select any 4H candle (tap it, or use the arrow keys) and see the same hours on the smaller charts.",goal:"Answer all 4 questions."},
+ "mt-match":{t:"Match timeframes with purposes",brief:"Six jobs in an analysis. Choose the timeframe this course uses for each one.",goal:"Match all 6."},
+ "mt-top":{t:"Build a top-down analysis",brief:"Work down from the 4H chart to the 1H and the 15-minute chart of the same synthetic market, answering two questions at each level. Your analysis is written up at the end.",goal:"Complete all 3 levels."},
+ "mt-conf":{t:"Resolve conflicting timeframes",brief:"Five situations where timeframes disagree. Choose the sound response.",goal:"Answer all 5."}
+});
