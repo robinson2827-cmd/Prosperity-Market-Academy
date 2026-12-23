@@ -1597,3 +1597,82 @@ Object.assign(LABINFO,{
  "sd-match":{t:"Match formations to scenarios",brief:"Six descriptions. Choose the formation each one describes, and whether it is continuation or reversal.",goal:"Match all 6."},
  "sd-bad":{t:"Spot badly drawn zones",brief:"Five zones drawn by other learners. Decide which are well drawn, and what is wrong with the others.",goal:"Judge all 5."}
 });
+
+/* ---------- Course 3 round 3: modules 5 and 6 ---------- */
+Object.assign(LESSONS,{
+ "an5-fresh":{t:"Fresh versus tested zones",min:6,body:[
+  "A fresh zone is one price has not returned to since it formed. A tested zone has been revisited at least once. The common idea is that each visit uses up some of the orders that created the zone, so later reactions tend to be weaker.",
+  "You can often see this on a chart: the first bounce from a zone is large, the second smaller, the third smaller still, until price closes straight through. A zone that has been tested several times is less likely to hold, and a break of it can be forceful.",
+  "Freshness is one piece of evidence, not a rule. Fresh zones still fail, and tested zones sometimes hold. That is why the next lessons combine several pieces of evidence into a rubric instead of relying on one."],
+  so:"Fresh zones have not been revisited; tested zones have. Each test tends to weaken a zone. Freshness is evidence, not a guarantee.",
+  quiz:[{q:"What is a fresh zone?",o:["One price has not returned to since it formed","One that formed today","One with a big base","One on a 1-minute chart"],a:0,w:"Untouched since it formed."},
+   {q:"Why might tested zones be weaker?",o:["Each visit may use up some of the orders that created the zone","They are older","Brokers remove them","They are always wrong"],a:0,w:"Fewer orders left."},
+   {q:"Is a fresh zone guaranteed to hold?",o:["No: it is one piece of evidence","Yes, always","Only in uptrends","Only on Mondays"],a:0,w:"Combine evidence."}]},
+ "an5-strength":{t:"Departure strength, width and time at base",min:6,body:[
+  "Three features of the zone itself carry weight. Strength of departure: did price leave with several large candles (displacement), or only a moderate push? A stronger departure suggests a bigger imbalance.",
+  "Time at base: a short base of one to three candles suggests orders were filled quickly and price had to leave. A long base, with many candles, suggests the market was balanced for a while, which weakens the case that one side was in control.",
+  "Width: a narrow zone gives a precise area and a small stop; a very wide zone gives a vague area and a large stop. If a zone is so wide that a sensible stop beyond it would be too big for your risk limit, the zone may still matter for analysis but does not suit a trade."],
+  so:"Stronger departures, shorter bases and narrower zones make better zones. A zone too wide for your risk limit may matter, but is not tradeable.",
+  quiz:[{q:"Which base is stronger evidence?",o:["Two candles, then a forceful departure","Twelve sideways candles, then a slow drift","A single doji with no departure","A gap"],a:0,w:"Short base, strong departure."},
+   {q:"A zone is 20 points wide and your risk limit fits a 6-point stop. What follows?",o:["The zone may matter for analysis, but it does not suit a trade","Trade it with a 6-point stop inside the zone","Double the risk limit","Remove the stop"],a:0,w:"The stop must fit beyond the zone."},
+   {q:"What does a long base suggest?",o:["The market was balanced for a while","One side was clearly in control","The zone is guaranteed","Nothing at all"],a:0,w:"Balance weakens the case."}]},
+ "an5-context":{t:"Structure, higher-timeframe alignment and invalidation",min:6,body:[
+  "Context often matters more than the zone\u2019s shape. Structural significance: did the departure from the zone break structure? A demand zone whose rally broke an external swing high (a BOS) started a meaningful move; one whose rally broke nothing started a small one.",
+  "Higher-timeframe alignment: a demand zone in a 4H uptrend, sitting on a 4H key level, has the bigger picture on its side. A demand zone in a 4H downtrend is countertrend: it may still produce a bounce, but expect less.",
+  "Invalidation: a demand zone is invalidated when a candle closes below its distal line; a supply zone when a candle closes above its distal line. A wick through the distal line that closes back inside is not invalidation, and may be a sweep (Module 6). Once invalidated, remove the zone."],
+  so:"Prefer zones whose departure broke structure and that align with the 4H. A close beyond the distal line invalidates a zone; a wick does not.",
+  quiz:[{q:"Which demand zone has more structural significance?",o:["One whose rally broke an external swing high","One whose rally broke nothing","One in the middle of a range","One drawn on the move out"],a:0,w:"A BOS from the zone."},
+   {q:"When is a demand zone invalidated?",o:["When a candle closes below its distal line","When a wick touches its proximal line","After one hour","Never"],a:0,w:"Closes, not wicks."},
+   {q:"A demand zone sits in a 4H downtrend. What is it?",o:["Countertrend: a bounce is possible, but expect less","Guaranteed to hold","Invalidated","A supply zone"],a:0,w:"The bigger picture is against it."}]},
+ "an5-refine":{t:"Refining, nesting and choosing zones",min:6,body:[
+  "A wide zone on a higher timeframe often contains a smaller, nested zone on a lower timeframe: usually the last small base just before the departure. Refining means using that nested zone instead of the whole wide one.",
+  "The trade-off is simple. A refined zone gives a smaller stop, and so a larger position for the same risk. But price may pierce a tight zone and still hold the wider one, stopping you out before the move. Neither choice is free; your testing (Module 11) decides which suits you.",
+  "Not every zone deserves a trade. Many are weak, tested, countertrend or mid-range. A short checklist, such as the rubric in this module\u2019s first activity, filters most of them out. Fewer, better zones is the aim."],
+  so:"Refining uses the nested zone just before the departure: smaller stop, but more chance of being pierced. Filter zones with a rubric and trade few.",
+  quiz:[{q:"What is a nested zone?",o:["A smaller zone inside a wider one, usually the last base before the departure","Two zones on different markets","A zone drawn twice","A supply zone inside a demand zone"],a:0,w:"Zones within zones."},
+   {q:"What is the cost of refining a zone?",o:["Price may pierce the tight zone and stop you out while the wider zone holds","There is no cost","It increases the stop","It removes the zone"],a:0,w:"Tighter means easier to pierce."},
+   {q:"Should every zone be traded?",o:["No: filter for the few with the strongest evidence","Yes, every one","Only the widest","Only the oldest"],a:0,w:"Fewer, better zones."}]},
+ "an6-what":{t:"What liquidity means, and where stops sit",min:6,body:[
+  "Liquidity is the supply of orders waiting to be filled. To buy a large amount, a trader needs many sellers; to sell a large amount, many buyers. Some of the most reliable clusters of orders are stop-losses, because traders place them in predictable places.",
+  "Buy-side liquidity sits above highs: the stops of traders who are short (a buy stop closes a short), and the buy-stop entry orders of breakout traders. Sell-side liquidity sits below lows: the stops of traders who are long, and sell-stop breakout entries.",
+  "Common stop areas are just beyond obvious swing highs and lows, beyond equal highs and lows, beyond the previous session\u2019s high and low, and beyond round numbers. Price often travels to these areas, because that is where large orders can be filled."],
+  so:"Liquidity is waiting orders. Buy-side liquidity sits above highs; sell-side liquidity sits below lows. Stops cluster just beyond obvious levels.",
+  quiz:[{q:"Where is buy-side liquidity?",o:["Above highs, where shorts\u2019 stops and breakout buy orders sit","Below lows","In the middle of the range","At the open"],a:0,w:"A buy stop closes a short."},
+   {q:"Where do traders who are long usually place stops?",o:["Below a recent low","Above a recent high","At the target","Nowhere"],a:0,w:"So sell-side liquidity sits below lows."},
+   {q:"Why does price often travel to obvious highs and lows?",o:["Many orders wait there, so large trades can be filled","Prices like round shapes","It is random","Brokers move it there"],a:0,w:"That is where the liquidity is."}]},
+ "an6-pools":{t:"Equal highs and lows, and session highs and lows",min:5,body:[
+  "Equal highs are two or more swing highs at almost the same price; equal lows are the same below. They look like strong resistance or support, so many traders place stops just beyond them. That makes them obvious pools of liquidity.",
+  "The previous session\u2019s high and low (for example, yesterday\u2019s regular-session high and low) are watched by many traders and attract stops and breakout orders too. So do the Asia and London session highs and lows for a New York trader (Module 7).",
+  "\u201cEqual\u201d is a matter of degree: on an index future, highs within about a point of each other are usually treated as equal. The more obvious the level, the more liquidity is likely to sit beyond it."],
+  so:"Equal highs and lows, and previous session highs and lows, are obvious places for stops: pools of liquidity.",
+  quiz:[{q:"Why are equal lows a pool of liquidity?",o:["They look like strong support, so many stops sit just below them","They are always broken","They never matter","They show volume"],a:0,w:"Obvious levels attract stops."},
+   {q:"Two swing highs at 5,062.00 and 5,062.25. What are they?",o:["Equal highs","A gap","A supply zone","Unrelated"],a:0,w:"Within about a point."},
+   {q:"Which is a common liquidity level for a New York trader?",o:["The previous session\u2019s high","A random candle\u2019s open","The middle of a candle","The 13th candle"],a:0,w:"Widely watched, so widely used for stops."}]},
+ "an6-sweep":{t:"Sweeps versus genuine breakouts",min:6,body:[
+  "A liquidity sweep is a move just beyond a liquidity level that fills the stops there and then reverses back inside. On a chart, it is often a wick beyond the level with a close back inside, or a close beyond followed straight away by a close back inside.",
+  "A genuine breakout closes beyond the level and keeps going: the next candles hold beyond it, often with displacement, and a retest of the level holds from the other side (Course 2).",
+  "You usually cannot tell which it is while it is happening. A wick that is still forming might close beyond the level; a close beyond might be reversed by the next candle. That is why the decision waits for closes, and why the next lesson adds confirmation."],
+  so:"A sweep goes beyond a liquidity level and comes back inside. A breakout closes beyond and holds. You often cannot tell until candles close.",
+  quiz:[{q:"A candle wicks below equal lows and closes back above them. What is it most likely?",o:["A sweep of sell-side liquidity","A genuine breakdown","A bullish BOS","A gap"],a:0,w:"Beyond, then back inside."},
+   {q:"What does a genuine breakout look like?",o:["A close beyond the level that holds, often with displacement","A wick that closes back inside","A doji","A small base"],a:0,w:"It keeps going."},
+   {q:"Price is pushing below equal lows and the candle has not closed. What can you say?",o:["Not enough information yet: wait for the close","It is certainly a sweep","It is certainly a breakdown","Buy now"],a:0,w:"Decide on closes."}]},
+ "an6-confirm":{t:"Confirmation after a sweep",min:6,body:[
+  "A sweep alone is not an entry. Many sweeps are followed by further moves in the same direction. In this course\u2019s model, a bullish idea after a sweep of sell-side liquidity needs confirmation: a change of character upward on the lower timeframe, meaning a close above the last lower high.",
+  "Entering on the sweep wick itself is anticipation: guessing that the sweep will reverse before the market shows it. It can work, but over many trades it means taking every sweep, including the ones that turn into breakdowns.",
+  "After confirmation, the stop usually sits just beyond the sweep\u2019s extreme, and targets often sit at the opposite pool of liquidity: after a sweep of equal lows, equal highs or the previous session\u2019s high. Module 8 builds the full entry sequence."],
+  so:"Sweep, then CHoCH, then consider an entry. Entering on the sweep itself is anticipation. Stops go beyond the sweep; targets at the opposite liquidity.",
+  quiz:[{q:"Price sweeps equal lows. What confirms a bullish idea in this model?",o:["A close above the last lower high (CHoCH up)","The sweep wick itself","A red candle","Nothing; enter at once"],a:0,w:"Confirmation comes after the sweep."},
+   {q:"What is buying on the sweep wick before any confirmation?",o:["Anticipation","Confirmation","A BOS","Risk management"],a:0,w:"Guessing the reversal."},
+   {q:"After a bullish sweep and CHoCH, where does the stop usually go?",o:["Just beyond the sweep\u2019s low","At the equal highs","In the middle of the range","No stop needed"],a:0,w:"Beyond the extreme."}]}
+});
+Object.assign(LABINFO,{
+ "zn-rank":{t:"Rank zones with a rubric",brief:"Three synthetic demand zones, each described with its evidence. Score each against the five-point rubric, then choose the zone that deserves the most attention.",goal:"Score all 15 boxes correctly and choose the strongest zone."},
+ "zn-refine":{t:"Refine a broad zone",brief:"A wide demand zone with a nested base inside it. Choose the refined zone, then compare the stop and size for each with a $100 risk limit on MES.",goal:"Answer all 5."},
+ "zn-inval":{t:"Fresh, tested or invalidated?",brief:"Five synthetic charts, each with a zone and what price did next. Decide the zone\u2019s status.",goal:"Judge all 5."},
+ "zn-fresh":{t:"Compare fresh and tested zones",brief:"One synthetic demand zone visited several times. Watch what happens to each bounce.",goal:"Answer all 3."},
+ "lq-label":{t:"Label liquidity areas",brief:"A synthetic 15-minute session with five levels drawn. Decide whether each is buy-side or sell-side liquidity.",goal:"Label all 5."},
+ "lq-equal":{t:"Spot equal highs and lows",brief:"Six swing points are marked on the chart. Select the two that form equal highs and the two that form equal lows.",goal:"Find both pairs."},
+ "lq-sweep":{t:"Sweep or breakout?",brief:"Five synthetic moments at a liquidity level. Decide whether each is a sweep, a genuine breakout, or not clear yet.",goal:"Answer all 5."},
+ "lq-replay":{t:"Replay a sweep with confirmation",brief:"The synthetic session revealed one candle at a time. Wait, or go long when the model\u2019s confirmation appears. You are graded on the timing of the decision, not the outcome.",goal:"Enter on the confirmation candle."},
+ "lq-early":{t:"Spot entries made before confirmation",brief:"Five entries after a sweep. Decide whether each waited for confirmation.",goal:"Judge all 5."}
+});

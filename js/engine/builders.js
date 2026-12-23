@@ -1607,3 +1607,99 @@ Object.assign(LABS,{
   {q:c(Su,zs,'Supply zone drawn from the base\u2019s lowest body to its highest wick')+'Zone 5',o:O,a:0,why:'A correctly drawn supply zone.'}],done,'All five judged. Draw on the base, include its wicks, and only where there was a real departure.');
 }
 });
+
+/* ---------- Course 3 round 3: zone quality and liquidity ---------- */
+/* extend a candle list: items [close, high, low]; high and low default to half a point beyond the body */
+function ext(cs,items){const out=[...cs];items.forEach(([c,h,l])=>{const o=out[out.length-1][3],q=v=>Math.round(v*4)/4;out.push([o,q(Math.max(o,c,h??-1e9)+(h==null?.5:0)),q(Math.min(o,c,l??1e9)-(l==null?.5:0)),q(c)])});return out}
+/* one designed synthetic 15-minute session with equal highs, equal lows, a sweep and a CHoCH */
+const LIQ={cs:[[5050,5053,5048.5,5052.5],[5052.5,5058,5052,5057.25],[5057.25,5062,5056,5059.5],[5059.5,5060.25,5054,5055],[5055,5056,5049.5,5050.25],[5050.25,5051,5045,5046],[5046,5047,5040,5042.75],[5042.75,5049,5042.25,5048.5],[5048.5,5055.5,5048,5055],[5055,5061,5054.5,5060.25],[5060.25,5062.25,5057.5,5058],[5058,5058.75,5052,5052.75],[5052.75,5053.5,5046.5,5047.25],[5047.25,5048,5040.25,5041.5],[5041.5,5046.5,5041,5045.75],[5045.75,5050,5044.75,5046.5],[5046.5,5047,5042,5042.75],[5042.75,5043.5,5037.5,5041.5],[5041.5,5046,5041,5045.5],[5045.5,5051.5,5045,5051],[5051,5052,5047.5,5049],[5049,5056,5048.5,5055.5],[5055.5,5061.5,5055,5061],[5061,5064.5,5060,5063.75],[5063.75,5067,5062.5,5066.25],[5066.25,5070.5,5065.5,5069.75],[5069.75,5070.25,5065,5066],[5066,5068,5063.5,5064]],PDH:5070,PDL:5030,EH:5062.25,EL:5040,LH:5050,SW:17,CF:19};
+const lqt=i=>{const m=9*60+30+i*15;return`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`};
+Object.assign(LABS,{
+'zn-rank'(el,done){
+ const C=[['Freshness','2: never tested \u00b7 1: tested once \u00b7 0: tested twice or more'],['Departure','2: three or more large candles \u00b7 1: a moderate push \u00b7 0: a slow drift'],['Time at base','2: one to three candles \u00b7 1: four to six \u00b7 0: seven or more'],['Structure','2: the departure broke external structure \u00b7 1: internal structure only \u00b7 0: no break'],['4H alignment','2: with the 4H trend and on a 4H key level \u00b7 1: one of the two \u00b7 0: neither']];
+ const Z=[['Zone A','Never tested. Price left with three large candles in a row after a two-candle base. The rally broke the last external swing high. It sits on the 4H key level, in a 4H uptrend.',[2,2,2,2,2]],['Zone B','Tested twice already. A moderate two-candle push after a five-candle base. The rally broke only an internal high. It is in a 4H uptrend but on no 4H level.',[0,1,1,1,1]],['Zone C','Tested once. Four large candles away after a three-candle base. The rally broke no swing. It sits on a 4H key level, but the 4H trend is down.',[1,2,2,0,1]]];
+ el.innerHTML=`<dl class="tkd rub">${C.map(c=>`<dt>${c[0]}</dt><dd>${c[1]}</dd>`).join('')}</dl>${Z.map((z,i)=>`<section class="tdl"><h3>${z[0]}</h3><p>${z[1]}</p><div class="rubg">${C.map((c,k)=>`<label class="pf" for="rb${i}${k}"><b>${c[0]}</b><select id="rb${i}${k}"><option value="">Score</option><option>2</option><option>1</option><option>0</option></select></label>`).join('')}</div><p class="rd" id="rbt${i}"></p></section>`).join('')}<div class="presets"><button id="rbc">Check scores</button></div><p class="why" id="rbw" aria-live="polite"></p><div id="rbq"></div><p class="note">Hypothetical zones for practice. A higher score means more evidence, never a guarantee.</p>`;
+ $('#rbc').onclick=()=>{let bad=[],blank=0;Z.forEach((z,i)=>{let t=0;C.forEach((c,k)=>{const s=$(`#rb${i}${k}`),v=s.value;if(v==='')blank++;else{t+=+v;if(+v!==z[2][k])bad.push(`${z[0]}, ${c[0]}`)}s.classList.toggle('bad',v!==''&&+v!==z[2][k])});$('#rbt'+i).textContent=`Total: ${t} of 10`});
+  if(blank){$('#rbw').textContent=`${blank} boxes still empty.`;return}if(bad.length){$('#rbw').textContent=`${bad.length} to check: ${bad.slice(0,3).join('; ')}${bad.length>3?'\u2026':''}. Reread each description against the rubric.`;return}
+  $('#rbw').textContent='All 15 scores correct: A 10, B 4, C 6.';$('#rbc').disabled=true;
+  picks($('#rbq'),[{q:'Which zone deserves the most attention?',o:['Zone A','Zone B','Zone C'],a:0,why:'Zone A has the most evidence on every point. Zone C has a strong departure but fights the 4H trend; Zone B is worn out.'},{q:'Zone A scores 10 of 10. What does that mean?',o:['It has the most evidence, but still needs confirmation','It will certainly hold','It can be traded without a stop'],a:0,why:'A rubric ranks evidence; it never removes risk.'}],done,'Ranked. A rubric turns many zones into a few worth watching.')};
+},
+'zn-refine'(el,done){
+ const cs=[[5030,5031,5024,5025],[5025,5026,5018,5019],[5019,5020,5012,5013],[5013,5014,5009.5,5010],[5010,5011,5006.5,5007],[5007,5009.5,5005.5,5009],[5009,5010,5006,5006.5],[5006.5,5008,5004,5005],[5005,5005.5,5002,5003.25],[5003.25,5004.75,5002.25,5004.5],[5004.5,5011,5004,5010.5],[5010.5,5017,5010,5016.5],[5016.5,5022,5016,5021.5],[5021.5,5026,5021,5025.25]];
+ const ch=(z,a)=>fchart(cs,{w:460,h:220,zones:[[z[0],z[1],'',z[2]]],aria:a}).svg;
+ el.innerHTML=`${fchart(cs,{h:260,zones:[[5010,5002,'broad zone 5,002 to 5,010',4]],aria:'Synthetic chart: a drop, a six-candle base from 5,002 to 5,010, then a strong rally. The broad zone covers the whole base.'}).svg}<p class="note">Synthetic prices. The base is candles 5 to 10; the last two candles of the base are the tightest.</p><div id="zrq"></div><div id="zrn"></div>`;
+ picks($('#zrq'),[{q:`${ch([5010,5007,4],'Option A: zone over the first two base candles')}Option A`,o:['The refined zone','Not the refined zone'],a:1,why:'The first candles of the base are not where the departure started.'},
+  {q:`${ch([5005,5002,8],'Option B: zone over the last two base candles, just before the rally')}Option B: the last two base candles, 5,002 to 5,005`,o:['The refined zone','Not the refined zone'],a:0,why:'The nested zone is the last small base before the departure: highest body 5,005, lowest wick 5,002.'}],()=>{
+  numQs($('#zrn'),[['3. Broad zone: risk per contract in points, entering at 5,010 with a stop one tick below 5,002','5,010 \u2212 5,001.75',8.25,''],['4. Refined zone: risk in points, entering at 5,005 with the same stop','5,005 \u2212 5,001.75',3.25,''],['5. MES contracts within $100 for the refined zone ($5 per point, rounded down)','100 \u00f7 (3.25 \u00d7 5), rounded down',6,'']],done,'Refined: 6 MES instead of 2 for the same $100 risk (broad: 100 \u00f7 41.25 = 2). The cost: if price only dips to 5,007 and rallies from the broad zone, the refined order at 5,005 never fills and the move is missed.','pts')});
+},
+'zn-inval'(el,done){
+ const D=form('DBR',5000),[P,Dd]=zoneOf(D,'d'),e=D.cs[D.cs.length-1][3],S=form('RBD',5000),[Ps,Ds]=zoneOf(S,'s'),es=S.cs[S.cs.length-1][3],O=['Fresh','Tested, still valid','Invalidated'];
+ const c=(cs,z,a)=>fchart(cs,{w:460,h:200,zones:[[z[0],z[1],'',z[2]]],aria:a}).svg;
+ picks(el,[
+  {q:c(ext(D.cs,[[e+2],[e+4],[e+3],[e+6]]),[P,Dd,D.b0],'Demand zone; price keeps rising and never returns')+'Chart 1',o:O,a:0,why:'Price has not returned to the zone.'},
+  {q:c(ext(D.cs,[[e-6],[e-12],[P+.5,null,(P+Dd)/2],[P+5],[P+10]]),[P,Dd,D.b0],'Demand zone; price returns into the zone and bounces')+'Chart 2',o:O,a:1,why:'Price returned into the zone and held: tested.'},
+  {q:c(ext(D.cs,[[e-6],[e-12],[P+.5,null,Dd-1.25],[P+5],[P+10]]),[P,Dd,D.b0],'Demand zone; a wick pokes below the distal line but the candle closes back inside, then price rallies')+'Chart 3',o:O,a:1,why:'A wick below the distal line that closes back inside is not invalidation. It may be a sweep.'},
+  {q:c(ext(D.cs,[[e-6],[e-12],[Dd-2],[Dd-5],[Dd-7]]),[P,Dd,D.b0],'Demand zone; price closes below the distal line and keeps falling')+'Chart 4',o:O,a:2,why:'A close below the distal line invalidates a demand zone. Remove it.'},
+  {q:c(ext(S.cs,[[es+6],[es+12],[Ds+2],[Ds+5]]),[Ps,Ds,S.b0],'Supply zone; price closes above the distal line')+'Chart 5 (a supply zone)',o:O,a:2,why:'A close above the distal line invalidates a supply zone.'}],done,'All five judged. Closes beyond the distal line invalidate; wicks do not.');
+},
+'zn-fresh'(el,done){
+ const D=form('DBR',5000),[P,Dd]=zoneOf(D,'d'),e=D.cs[D.cs.length-1][3],cs=ext(D.cs,[[e-6],[e-13],[P+.75,null,P-.5],[P+6],[P+11],[P+13],[P+7],[P+2],[P+.5,null,P-1],[P+4],[P+7],[P+3],[P+.25,null,Dd+.25],[P+2.5],[P+1],[Dd-2],[Dd-6],[Dd-9]]);
+ el.innerHTML=`${fchart(cs,{h:280,zones:[[P,Dd,'demand zone',D.b0]],marks:[[D.cs.length+2,'1',false],[D.cs.length+8,'2',false],[D.cs.length+12,'3',false]],aria:'Synthetic demand zone visited three times: a bounce of about 13 points, then about 7, then about 2.5, then a close below the zone'}).svg}<p class="note">Synthetic prices drawn to show the idea. Not a statistic about real markets.</p><div id="zfq"></div>`;
+ picks($('#zfq'),[
+  {q:'What happened to the size of each bounce from the zone?',o:['Each bounce was smaller than the last','Each bounce was bigger','They were all the same'],a:0,why:'About 13 points, then 7, then 2.5.'},
+  {q:'What happened after the third visit?',o:['Price closed below the zone: invalidated','The zone became fresh again','Price bounced harder'],a:0,why:'A worn-out zone often breaks.'},
+  {q:'Which visit had the most evidence for a long?',o:['Visit 1, when the zone was fresh','Visit 3, because the zone was well known','All visits equally'],a:0,why:'Freshness was one piece of evidence in favour; by visit 3, it was gone.'}],done,'All three answered. Each test tends to weaken a zone, which the rubric scores as freshness.');
+},
+'lq-label':function(el,done){
+ const cs=LIQ.cs.slice(0,17),O=['Buy-side liquidity (above highs)','Sell-side liquidity (below lows)'];
+ el.innerHTML=`${fchart(cs,{h:300,levels:[[LIQ.PDH,'1: previous session high'],[LIQ.EH,'2: equal highs'],[LIQ.LH,'3: last swing high'],[LIQ.EL,'4: equal lows'],[LIQ.PDL,'5: previous session low']],xl:[[0,'9:30'],[6,'11:00'],[12,'12:30']],aria:'Synthetic 15-minute session with five levels: previous session high 5,070, equal highs near 5,062, last swing high 5,050, equal lows near 5,040, previous session low 5,030'}).svg}<p class="note">A designed synthetic session. Not real market data.</p><div id="llq"></div>`;
+ picks($('#llq'),[
+  {q:'Level 1: the previous session high, 5,070',o:O,a:0,why:'Stops of shorts and breakout buy orders sit above it.'},
+  {q:'Level 2: equal highs near 5,062',o:O,a:0,why:'Two highs at almost the same price: an obvious place for buy stops.'},
+  {q:'Level 3: the last swing high, 5,050',o:O,a:0,why:'Above any swing high, some shorts will have stops.'},
+  {q:'Level 4: equal lows near 5,040',o:O,a:1,why:'Longs place stops below obvious support.'},
+  {q:'Level 5: the previous session low, 5,030',o:O,a:1,why:'Below it sit stops of longs and breakout sell orders.'}],done,'All five labelled. Highs hold buy-side liquidity; lows hold sell-side.');
+},
+'lq-equal'(el,done){
+ const cs=LIQ.cs.slice(0,17),P=[[0,'l'],[2,'h'],[6,'l'],[10,'h'],[13,'l'],[15,'h']],want=new Set(['2','6','10','13']),sel=new Set(),nw=el.clientWidth&&el.clientWidth<520,f=fchart(cs,{w:nw?420:640,h:nw?420:300,aria:'Synthetic 15-minute session with six swing points marked'});
+ const pv=([i,t])=>t==='h'?cs[i][1]:cs[i][2];
+ el.innerHTML=`<div class="ofw" id="lqw">${f.svg}${P.map(p=>`<button class="pvb" data-p="${p[0]}" style="left:${f.sx(p[0])/f.W*100}%;top:${f.sy(pv(p))/f.H*100}%" aria-pressed="false" aria-label="Swing ${p[1]==='h'?'high':'low'} at ${lqt(p[0])}, ${fp(pv(p))}"></button>`).join('')}</div><p class="k">Selected: <span id="lqs">none</span></p><div class="presets"><button id="lqc">Check</button></div><p class="why" id="lqf" aria-live="polite"></p><p class="note">A designed synthetic session. Highs or lows within about a point count as equal.</p>`;
+ const show=()=>{$('#lqs').textContent=[...sel].map(i=>{const p=P.find(x=>x[0]==i);return`${p[1]==='h'?'high':'low'} ${fp(pv(p))}`}).join(', ')||'none'};
+ el.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const k=b.dataset.p;sel.has(k)?sel.delete(k):sel.add(k);b.setAttribute('aria-pressed',sel.has(k));show()});
+ $('#lqc').onclick=()=>{const miss=[...want].filter(k=>!sel.has(k)).length,extra=[...sel].filter(k=>!want.has(k));
+  if(!miss&&!extra.length){$('#lqf').textContent=`Both pairs found: equal highs at ${fp(cs[2][1])} and ${fp(cs[10][1])}, equal lows at ${fp(cs[6][2])} and ${fp(cs[13][2])}. Stops are likely to cluster just beyond each pair.`;done();return}
+  $('#lqf').textContent=extra.length?`${extra.length} selected point${extra.length>1?'s are':' is'} not part of an equal pair. Compare the prices: equal means within about a point.`:`${miss} still to find.`};
+},
+'lq-sweep'(el,done){
+ const O=['Sweep','Genuine breakout','Not clear yet'],lv=[[5040,'equal lows 5,040']],c=(cs,a)=>cmini(cs,{levels:[{v:5040,t:'equal lows 5,040'}],aria:a});
+ picks(el,[
+  {q:c([[5046,5047,5042,5043],[5043,5044,5037.5,5041.5],[5041.5,5046,5041,5045.5]],'A candle wicks to 5,037.50 and closes at 5,041.50, back above the equal lows; the next candle rises')+'Chart 1',o:O,a:0,why:'Beyond the level, then a close back inside, then a move away.'},
+  {q:c([[5046,5047,5042,5043],[5043,5043.5,5036,5036.5],[5036.5,5037,5031,5031.5],[5031.5,5034,5030.5,5033.5],[5033.5,5034.5,5029,5029.5]],'A candle closes at 5,036.50, below the equal lows, and the next candles keep falling; a bounce fails below 5,040')+'Chart 2',o:O,a:1,why:'A close beyond that holds, with follow-through and a failed retest.'},
+  {q:c([[5046,5047,5042,5043],[5043,5043.5,5038,5038.5]],'A candle is still forming, currently at 5,038.50 below the equal lows')+'Chart 3 (the last candle has not closed)',o:O,a:2,why:'The candle has not closed. It could still close back above the level.'},
+  {q:c([[5046,5047,5042,5043],[5043,5043.5,5038,5038.5],[5038.5,5044,5038,5043.5],[5043.5,5047,5043,5046.5]],'A candle closes below the equal lows at 5,038.50, then the next candle closes back above at 5,043.50 and price rises')+'Chart 4',o:O,a:0,why:'A close beyond, reversed straight away by a close back inside: a sweep (a failed breakdown).'},
+  {q:c([[5046,5047,5042,5043],[5043,5043.5,5038,5038.5]],'A candle closes below the equal lows at 5,038.50; nothing after it yet')+'Chart 5 (the last candle has closed; nothing after it yet)',o:O,a:2,why:'One close beyond. The next candles decide whether it holds or reverses.'}],done,'All five answered. Sweeps and breakouts are told apart by what the closes do next.');
+},
+'lq-replay'(el,done){
+ const cs=LIQ.cs,ST=Math.min(...cs.slice(LIQ.SW,LIQ.CF+1).map(c=>c[2]))-.25;let i=10,over=false;
+ el.innerHTML=`<p class="k" id="lrh" aria-live="polite"></p><div id="lrc"></div><p class="rd" id="lrr"></p><div class="presets" id="lrb"></div><p class="why" id="lrw" aria-live="polite"></p><p class="note">A designed synthetic session, revealed one candle at a time. Your bias is bullish from the 4H (Module 2).</p>`;
+ const draw=(lines)=>{$('#lrh').textContent=over?'Replay finished.':`The ${lqt(i)} candle has just closed.`;$('#lrc').innerHTML=fchart(cs.slice(0,i+1),{h:280,levels:[[LIQ.EH,'equal highs'],[LIQ.EL,'equal lows'],[LIQ.LH,'last lower high']],zones:lines||[],aria:'Replay: '+ohlc(cs[i])}).svg;$('#lrr').textContent=`${lqt(i)} candle: ${ohlc(cs[i])}.`;
+  $('#lrb').innerHTML=over?'<button id="lrx">Replay again</button>':'<button data-r="w">Wait (next candle)</button><button class="btn ghost" data-r="l">Go long now</button>'};
+ const early=()=>i<LIQ.SW?'Price has not swept the equal lows yet; there is no setup.':i===LIQ.SW?'This is the sweep candle itself. Buying here is anticipation: the market has not yet shown it will reverse.':`The sweep held, but there is no CHoCH yet: price has not closed above the last lower high at ${fp(LIQ.LH)}.`;
+ el.addEventListener('click',e=>{if(e.target.id==='lrx'){i=10;over=false;$('#lrw').textContent='';draw();return}const r=e.target.closest('[data-r]')?.dataset.r;if(!r)return;
+  if(r==='w'){if(i===LIQ.CF)$('#lrw').textContent='That was the confirmation candle. Waiting past it means the planned entry has gone; chasing later is off-plan.';i++;if(i>=cs.length-1){over=true;$('#lrw').textContent+=' You did not take the confirmed entry this time. Try again.'}draw();return}
+  if(i<LIQ.CF){$('#lrw').textContent='Too early. '+early()+' Try again.';over=true;draw();return}
+  if(i>LIQ.CF){$('#lrw').textContent='Late: the confirmation candle has passed and price has moved away from the sweep. The plan says skip rather than chase. Try again.';over=true;draw();return}
+  const E=cs[i][3],R=E-ST,T=LIQ.PDH,k=cs.findIndex((c,j)=>j>i&&c[1]>=T);i=k;over=true;draw([[E,ST,'',LIQ.CF,'var(--red)'],[T,E,'',LIQ.CF,'#5b6670']]);
+  $('#lrw').textContent=`Correct timing. Sweep of the equal lows at ${lqt(LIQ.SW)}, then a CHoCH: the ${lqt(LIQ.CF)} candle closed at ${fp(E)}, above the lower high at ${fp(LIQ.LH)}. Long at ${fp(E)}, stop one tick below the sweep low at ${fp(ST)}, target the previous session high at ${fp(T)} (buy-side liquidity). On the chart, red shading is the risk and grey the distance to the target. Price took the equal highs and reached the target at ${lqt(k)}: +${(( T-E)/R).toFixed(2)}R. Outcome not graded; the timing was.`;done()});
+ draw();
+},
+'lq-early'(el,done){
+ const O=['Waited for confirmation','Entered before confirmation'];
+ picks(el,[
+  {q:'Bought as price wicked below the equal lows, before the candle closed.',o:O,a:1,why:'Not even the sweep was complete.'},
+  {q:'Bought after the sweep candle closed back above the equal lows, then a later candle closed above the last lower high.',o:O,a:0,why:'Sweep, then CHoCH: the model\u2019s confirmation.'},
+  {q:'Bought when the sweep candle closed back above the equal lows, without waiting for anything else.',o:O,a:1,why:'The sweep is complete, but there is no CHoCH yet.'},
+  {q:'Shorted as price pushed above the equal highs, assuming it would be a sweep.',o:O,a:1,why:'Assuming a sweep is anticipation; it could be a genuine breakout.'},
+  {q:'After a sweep of the equal highs and a close below the last higher low, shorted on that close.',o:O,a:0,why:'Bearish sweep, then bearish CHoCH.'}],done,'All five judged. A sweep is the beginning of the evidence, not the end of it.');
+}
+});

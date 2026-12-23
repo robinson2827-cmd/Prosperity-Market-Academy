@@ -481,3 +481,26 @@ Object.assign(SIMPLE,{
  'an4-imb':'The move away must be fast and strong. A slow drift away does not make a zone.',
  'an4-limits':'Lines show where price turned; zones show where moves started. The best areas are both. Zones often fail, so always wait for confirmation.'
 });
+
+/* Course 3 round 3 additions */
+GLOSSARY.push(
+ {t:'Buy-side liquidity',d:'Orders waiting above highs: the stops of short traders and the buy orders of breakout traders.'},
+ {t:'Sell-side liquidity',d:'Orders waiting below lows: the stops of long traders and the sell orders of breakout traders.'},
+ {t:'Equal highs',a:['equal lows'],d:'Two or more swing highs (or lows) at almost the same price. Obvious places for stops, so pools of liquidity.'},
+ {t:'Liquidity sweep',a:['sweep','sweeps','stop hunt'],d:'A move just beyond a liquidity level that fills the stops there and then reverses back inside.'},
+ {t:'Fresh zone',a:['fresh zones'],d:'A zone price has not returned to since it formed.'},
+ {t:'Tested zone',a:['tested zones'],d:'A zone price has already revisited. Each test tends to weaken it.'},
+ {t:'Nested zone',a:['refined zone','nested zones'],d:'A smaller zone inside a wider one, usually the last small base before the departure.'},
+ {t:'Anticipation',d:'Entering before the market has shown the confirmation your plan requires.'}
+);
+GLOSSARY.forEach(g=>g.id=g.id||g.t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));
+Object.assign(SIMPLE,{
+ 'an5-fresh':'A zone price has not come back to yet is fresh. Each time price comes back, the zone usually gets weaker.',
+ 'an5-strength':'Good zones have a short pause and a fast, strong move away. If a zone is too wide for your stop, do not trade it.',
+ 'an5-context':'Zones are better when the move away broke a big swing and the 4-hour chart agrees. A close past the far edge ends the zone.',
+ 'an5-refine':'Inside a wide zone there is often a small one just before the move. It allows a smaller stop, but is easier to break. Trade only a few zones.',
+ 'an6-what':'Liquidity means orders waiting to be filled. Many stop orders sit just above highs and just below lows.',
+ 'an6-pools':'Two highs or lows at the same price, and yesterday\u2019s high and low, are places where many stops wait.',
+ 'an6-sweep':'A sweep pokes past a level and comes back. A real breakout closes past it and keeps going. Wait for the candles to close.',
+ 'an6-confirm':'After a sweep, wait for the small chart to break its last swing the other way before you act. Buying on the sweep itself is guessing.'
+});
