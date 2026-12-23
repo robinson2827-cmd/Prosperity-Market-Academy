@@ -610,3 +610,111 @@ final(el,done){
  start();
 }
 });
+
+/* ---------- Course 2 round 1: The Strategic Trader, modules 1 and 2 ---------- */
+const CS={MES:['Micro E-mini S&P 500',.25,1.25,5,'S&P 500'],ES:['E-mini S&P 500',.25,12.5,50,'S&P 500'],MNQ:['Micro E-mini Nasdaq-100',.25,.5,2,'Nasdaq-100'],NQ:['E-mini Nasdaq-100',.25,5,20,'Nasdaq-100'],MGC:['Micro Gold',.1,1,10,'Gold'],GC:['Gold',.1,10,100,'Gold']};
+const usd2=v=>(v<0?'\u2212':'')+'$'+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const pnum=s=>{const r=String(s||'').replace(/[$,\s]/g,'').replace(/\u2212/g,'-');return r===''?NaN:+r};
+/* number-answer helper: rows [label, hint, answer]; done() when all right */
+function numQs(host,rows,done,end,unit){
+ host.innerHTML=`<div class="ibl">${rows.map((r,i)=>`<label for="nq${i}"><b>${r[0]}</b><small>${r[1]}</small><input id="nq${i}" class="num" inputmode="decimal" placeholder="${unit||'$'}"></label><small class="fb" id="nqf${i}" aria-live="polite"></small>`).join('')}</div><div class="presets"><button id="nqc">Check my answers</button></div><p class="why" id="nqw" aria-live="polite"></p>`;
+ host.querySelector('#nqc').onclick=()=>{let ok=0;rows.forEach((r,i)=>{const v=pnum(host.querySelector('#nq'+i).value),f=host.querySelector('#nqf'+i);if(Math.abs(v-r[2])<.005){ok++;f.textContent='\u2713 '+(unit==='ticks'?r[2]:usd2(r[2]))}else f.textContent=isNaN(v)?'':`Not yet. ${r[3]||'Check the direction: a loss is a negative number.'}`});
+  const w=host.querySelector('#nqw');if(ok===rows.length){w.textContent=end;done()}else w.textContent=`${ok} of ${rows.length} correct.`};
+}
+function seeded(seed){let h=seed>>>0||1;return()=>((h=Math.imul(h^h>>>15,2246822507)^Math.imul(h^h>>>13,3266489909),h^=h>>>16)>>>0)/4294967296}
+function synthCandles(n,seed,start){const r=seeded(seed);let p=start||50,out=[],drift=0;for(let i=0;i<n;i++){if(i%12===0)drift=(r()-.5)*.5;const o=p,c=Math.max(1,o+drift+(r()-.5)*1.2),h=Math.max(o,c)+r()*.5,l=Math.min(o,c)-r()*.5;out.push({o,h,l,c});p=c}return out}
+function candleSVG(sx,sy,cs,from){return cs.map((k,i)=>{const x=sx(i+(from||0)),w=Math.max(3,(sx(1)-sx(0))*.6),up=k.c>=k.o,y1=sy(Math.max(k.o,k.c)),y2=sy(Math.min(k.o,k.c));return `<line x1="${x}" x2="${x}" y1="${sy(k.h)}" y2="${sy(k.l)}" stroke="var(--ink)" stroke-width="1"/><rect class="${up?'cu':'cd'}" x="${x-w/2}" y="${y1}" width="${w}" height="${Math.max(1,y2-y1)}"/>`}).join('')}
+Object.assign(LABS,{
+'tr-sort'(el,done){
+ const O=['Long-term investing','Swing trading','Day trading','Scalping'];
+ picks(el,[
+  {who:'Dev',q:'buys an S&P 500 index fund every month and plans to hold it until retirement.',o:O,a:0,why:'Holding for decades and owning the whole market is investing.'},
+  {who:'Rosa',q:'buys a stock on Monday, expecting a rise over the next two weeks, then sells.',o:O,a:1,why:'Days to weeks, aiming for one swing.'},
+  {who:'Kenji',q:'opens and closes a few futures trades between 9:45 a.m. and noon, and holds nothing overnight.',o:O,a:2,why:'All positions closed the same day.'},
+  {who:'Ana',q:'makes 60 trades a day, each lasting under two minutes, aiming for a few ticks each.',o:O,a:3,why:'Seconds to minutes, for very small moves.'},
+  {who:'Omar',q:'buys shares in companies he has researched and expects to hold them for 5 to 10 years.',o:O,a:0,why:'Long-term ownership of businesses.'},
+  {who:'Lee',q:'buys gold futures on Tuesday and closes them on Friday after a planned move.',o:O,a:1,why:'Several days: a swing trade.'}],done,'All six sorted. The holding period is the clearest clue to the style.');
+},
+'tr-pnl'(el,done){
+ el.innerHTML=`<article class="stmt"><header><b>Four simulated trades</b><span>Made-up prices. Costs are the total for the trade.</span></header><div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Side</th><th>Shares</th><th>Entry</th><th>Exit</th><th>Costs</th></tr></thead><tbody>
+ <tr><td>1</td><td>Long</td><td>50</td><td>$20.00</td><td>$21.20</td><td>$1.00</td></tr><tr><td>2</td><td>Short</td><td>30</td><td>$45.00</td><td>$46.50</td><td>$1.00</td></tr><tr><td>3</td><td>Long</td><td>100</td><td>$12.40</td><td>$12.10</td><td>$0.00</td></tr><tr><td>4</td><td>Short</td><td>10</td><td>$210.00</td><td>$201.50</td><td>$2.00</td></tr></tbody></table></div></article><div id="pnq"></div>`;
+ numQs($('#pnq'),[['Trade 1 P&L ($)','Long: (exit \u2212 entry) \u00d7 shares \u2212 costs',59],['Trade 2 P&L ($)','Short: (entry \u2212 exit) \u00d7 shares \u2212 costs',-46],['Trade 3 P&L ($)','Long, and the price fell',-30],['Trade 4 P&L ($)','Short, and the price fell',83]],done,'All four right. Notice trade 4: a short profits when the price falls. And costs come off every trade, winning or losing.');
+},
+'tr-ls'(el,done){
+ let seed=7,cs=synthCandles(60,seed,50),i=12,pos=null;const did={long:0,short:0},log=[];const Q=10;
+ el.innerHTML=`<svg class="ch2" id="lsc" role="img" aria-label="Synthetic candlestick chart"></svg><p class="rd" id="lsr" aria-live="polite"></p>
+  <div class="presets"><button id="lsL">Go long (buy 10)</button><button id="lsS">Go short (sell 10)</button><button id="lsN" class="btn ghost">Next candle</button><button id="ls5" class="btn ghost">Next 5 candles</button><button id="lsX">Close position</button></div>
+  <ul class="checks"><li id="lsk0">Close a long trade</li><li id="lsk1">Close a short trade</li></ul><ol class="lslog" id="lsg"></ol><p class="note">Synthetic prices for a made-up stock. Hollow candles closed up; solid red candles closed down.</p>`;
+ const draw=()=>{const svg=el.querySelector('#lsc');if(!svg||!svg.isConnected)return;const v=cs.slice(0,i),lo=Math.min(...v.map(k=>k.l)),hi=Math.max(...v.map(k=>k.h)),pad=(hi-lo)*.1+.2;
+  plot(svg,{x:[-.5,Math.max(30,i)+.5],y:[lo-pad,hi+pad],xt:[],yt:[lo,(lo+hi)/2,hi].map(x=>+x.toFixed(2)),fx:x=>x,fy:y=>'$'+y.toFixed(2),xl:'Candles',yl:'Price',lines:[],
+   extra:(sx,sy)=>candleSVG(sx,sy,v)+(pos?`<line x1="${sx(pos.i)}" x2="${sx(i)}" y1="${sy(pos.e)}" y2="${sy(pos.e)}" stroke="var(--ink)" stroke-dasharray="5 4" stroke-width="2"/><text class="ll" x="${sx(pos.i)}" y="${sy(pos.e)-8}">${pos.s==='long'?'Long':'Short'} entry $${pos.e.toFixed(2)}</text>`:'')});
+  const px=cs[i-1].c,pl=pos?(pos.s==='long'?px-pos.e:pos.e-px)*Q:0;
+  $('#lsr').textContent=`Last price $${px.toFixed(2)}.`+(pos?` Open ${pos.s} of ${Q} shares from $${pos.e.toFixed(2)}: ${pl>=0?'up':'down'} ${usd2(Math.abs(pl))}.`:' No open position.');
+  $('#lsL').disabled=$('#lsS').disabled=!!pos;$('#lsX').disabled=!pos;$('#lsN').disabled=$('#ls5').disabled=i>=cs.length;
+  $('#lsk0').className=did.long?'y':'';$('#lsk1').className=did.short?'y':'';$('#lsg').innerHTML=log.map(x=>`<li>${x}</li>`).join('')};
+ const open=s=>{pos={s,e:cs[i-1].c,i:i-1};draw()};
+ const adv=n=>{i=Math.min(cs.length,i+n);if(i>=cs.length&&!pos){seed++;cs=synthCandles(60,seed,cs[cs.length-1].c);i=12}draw()};
+ $('#lsL').onclick=()=>open('long');$('#lsS').onclick=()=>open('short');$('#lsN').onclick=()=>adv(1);$('#ls5').onclick=()=>adv(5);
+ $('#lsX').onclick=()=>{const px=cs[i-1].c,pl=(pos.s==='long'?px-pos.e:pos.e-px)*Q;did[pos.s]=1;
+  log.push(`${pos.s==='long'?'Long':'Short'} ${Q} at $${pos.e.toFixed(2)}, closed at $${px.toFixed(2)}: ${usd2(pl)}. ${pos.s==='long'?(px>pos.e?'Price rose, so the long made money.':'Price fell, so the long lost money.'):(px<pos.e?'Price fell, so the short made money.':'Price rose, so the short lost money.')}`);
+  pos=null;draw();if(did.long&&did.short)done()};
+ new ResizeObserver(draw).observe(el.querySelector('#lsc'));draw();
+},
+'tr-clock'(el,done){
+ const SS=[['Asia (Tokyo)',19,4],['London',3,12],['New York',8,17],['US stock market (regular hours)',9.5,16]];
+ const open=(s,t)=>s[1]<s[2]?t>=s[1]&&t<s[2]:t>=s[1]||t<s[2];
+ const hl=t=>{const h=Math.floor(t),m=t%1?'30':'00',ap=h<12?'a.m.':'p.m.',h12=h%12||12;return h===12&&m==='00'?'noon':h===0&&m==='00'?'midnight':`${h12}:${m} ${ap}`};
+ el.innerHTML=`<div class="clk"><svg viewBox="0 0 720 200" class="clks" role="img" aria-label="Sessions across a 24-hour day in New York time">${SS.map((s,j)=>{const y=14+j*36,seg=s[1]<s[2]?[[s[1],s[2]]]:[[s[1],24],[0,s[2]]];return seg.map(g=>`<rect x="${g[0]*30}" y="${y}" width="${(g[1]-g[0])*30}" height="26" rx="5" class="cb${j}"/>`).join('')+`<text x="${(s[1]<s[2]?s[1]:0)*30+6}" y="${y+18}" class="cbt">${s[0]}</text>`}).join('')}
+   <rect x="510" y="158" width="30" height="10" fill="var(--line)"/><text x="504" y="167" class="tk" text-anchor="end">Futures daily break, 5 to 6 p.m.</text>${[0,3,6,9,12,15,18,21].map(h=>`<text x="${h*30}" y="${192}" class="tk">${hl(h).replace(':00','')}</text>`).join('')}<line id="clkm" x1="0" x2="0" y1="6" y2="160" stroke="var(--red)" stroke-width="3"/></svg>
+  <div class="ctl">${slider('clt','Time in New York (ET)',0,23.5,.5,9.5)}</div><div id="clkr" aria-live="polite"></div></div>
+  <p class="note">Approximate session hours in New York time. Exact hours shift with daylight saving time and holidays. Many futures, including ES and NQ, trade from Sunday 6 p.m. to Friday 5 p.m. ET with a one-hour break each day.</p><div id="clq"></div>`;
+ const t=$('#clt');const draw=()=>{const v=+t.value,o=SS.filter(s=>open(s,v)),brk=v>=17&&v<18,n=o.length;$('#cltv').textContent=hl(v);$('#clkm').setAttribute('x1',v*30);$('#clkm').setAttribute('x2',v*30);
+  const act=brk?'Futures are on their daily break.':v>=9.5&&v<10.5?'Tends to be very busy: the New York open.':v>=8&&v<12?'Tends to be busy: London and New York overlap.':n>=2?'Tends to be fairly active.':n===1?'Tends to be quieter.':'Tends to be quiet.';
+  $('#clkr').innerHTML=`<p><b>Open now:</b> ${o.length?o.map(s=>s[0]).join(', '):'none of the main sessions'}${brk?'':'; futures are trading'}.</p><p><b>Activity:</b> ${act}</p>`};
+ t.oninput=draw;draw();
+ picks($('#clq'),[
+  {q:'1. When do the London and New York sessions overlap?',o:['8 a.m. to noon ET','7 p.m. to 4 a.m. ET','4 p.m. to 6 p.m. ET','They never overlap'],a:0,why:'Both are open from about 8 a.m. until London closes around noon ET.',hint:'Move the slider to the morning and look at which bars are lit.'},
+  {q:'2. When do ES and NQ futures take their daily break?',o:['5 to 6 p.m. ET','9:30 to 10:30 a.m. ET','Noon to 1 p.m. ET','They never stop'],a:0,why:'A one-hour pause each weekday evening.'},
+  {q:'3. The opening range this course studies starts when the US stock market opens. When is that?',o:['9:30 a.m. ET','8:00 a.m. ET','3:00 a.m. ET','7:00 p.m. ET'],a:0,why:'Regular US trading opens at 9:30 a.m. New York time.'}],done,'All three right. Knowing the clock helps you decide when you will and will not trade.');
+},
+'tr-instr'(el,done){
+ const O=['Stock','Forex','Futures'];
+ picks(el,[
+  {q:'Part-ownership of one company.',o:O,a:0,why:'A share is a slice of a business.'},
+  {q:'Traded in pairs, such as EUR/USD.',o:O,a:1,why:'Currencies are always priced against another currency.'},
+  {q:'A standard contract with an expiry date.',o:O,a:2,why:'Futures expire, and traders roll to the next month.'},
+  {q:'Can pay you a dividend.',o:O,a:0,why:'Companies can share profits with shareholders.'},
+  {q:'Has a tick value set by the exchange, such as $12.50 for ES.',o:O,a:2,why:'Each futures contract has fixed specifications.'},
+  {q:'Trades mostly between banks and brokers around the clock on weekdays, rather than on one central exchange.',o:O,a:1,why:'The currency market is spread across dealers worldwide.'}],done,'All six matched.');
+},
+'tr-tick'(el,done){
+ el.innerHTML=`<div class="lab"><div><label class="pf" for="tkc"><b>Contract</b><select id="tkc">${Object.entries(CS).map(([k,v])=>`<option value="${k}">${k}: ${v[0]}</option>`).join('')}</select></label><div class="ctl">${slider('tkm','Price move in ticks',-80,80,1,8)}${slider('tkn','Contracts',1,10,1,1)}</div></div>
+  <div><dl class="tkd" id="tkd" aria-live="polite"></dl></div></div><h3>Challenges</h3><div id="tkq"></div>`;
+ const draw=()=>{const c=CS[$('#tkc').value],t=+$('#tkm').value,n=+$('#tkn').value,pts=t*c[1];$('#tkmv').textContent=t;$('#tknv').textContent=n;
+  $('#tkd').innerHTML=`<dt>Tick size</dt><dd>${c[1]} points</dd><dt>Tick value</dt><dd>${usd2(c[2])} per contract</dd><dt>Point value</dt><dd>${usd2(c[3])} per contract</dd><dt>This move</dt><dd>${t} ticks = ${(+pts.toFixed(2))} points</dd><dt>For ${n} contract${n>1?'s':''}</dt><dd><b>${usd2(t*c[2]*n)}</b></dd>`};
+ ['tkc','tkm','tkn'].forEach(id=>$('#'+id).addEventListener('input',draw));draw();
+ numQs($('#tkq'),[['1. MES moves from 5,000.00 to 5,006.25. What is that worth on 1 contract?','Points \u00d7 $5',31.25,'Count the points: 6.25. Then multiply by $5.'],['2. NQ moves 12 ticks. What is that worth on 2 contracts?','Ticks \u00d7 $5 \u00d7 contracts',120,'Each NQ tick is $5.'],['3. MGC moves from 2,400.0 to 2,397.5. How much is that on 3 contracts (ignore the sign)?','Points \u00d7 $10 \u00d7 contracts',75,'2.5 points \u00d7 $10 \u00d7 3.']],done,'All three solved. Always check the contract specs before working out risk.');
+},
+'tr-micro'(el,done){
+ const PR=[['MES','ES'],['MNQ','NQ'],['MGC','GC']];
+ el.innerHTML=`<div class="ctl">${slider('mcp','Points moved',1,50,1,10)}</div><div class="scroll"><table class="stack"><thead><tr><th>Market</th><th>Micro</th><th>Mini or standard</th></tr></thead><tbody id="mct"></tbody></table></div><p class="note">The percentage move is the same; only the size of each contract differs.</p><div id="mcq"></div>`;
+ const draw=()=>{const p=+$('#mcp').value;$('#mcpv').textContent=p;$('#mct').innerHTML=PR.map(r=>`<tr><td>${CS[r[0]][4]}</td><td>${r[0]}: <b>${usd2(p*CS[r[0]][3])}</b></td><td>${r[1]}: <b>${usd2(p*CS[r[1]][3])}</b></td></tr>`).join('')};
+ $('#mcp').oninput=draw;draw();
+ picks($('#mcq'),[
+  {q:'1. One ES contract moves the same dollar amount as how many MES contracts?',o:['10','2','5','100'],a:0,why:'MES is one tenth of ES.'},
+  {q:'2. A simulated trader can risk $100, with a stop 12 points away on the S&P 500. Which position fits?',o:['1 MES ($60 at risk)','1 ES ($600 at risk)','3 MES ($180 at risk)','2 ES ($1,200 at risk)'],a:0,why:'12 \u00d7 $5 = $60, within the $100 limit.'}],done,'Both right. Micros let small accounts size trades within a sensible risk limit.');
+},
+'tr-fpnl'(el,done){
+ el.innerHTML=`<article class="stmt"><header><b>Three simulated futures trades</b><span>Fees are per contract, each way (once to enter and once to exit).</span></header><div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Side</th><th>Contracts</th><th>Entry</th><th>Exit</th><th>Fee per side</th></tr></thead><tbody>
+ <tr><td>1</td><td>Long</td><td>2 MES</td><td>5,120.00</td><td>5,128.50</td><td>$0.75</td></tr><tr><td>2</td><td>Short</td><td>1 MNQ</td><td>18,240.00</td><td>18,262.25</td><td>$0.75</td></tr><tr><td>3</td><td>Long</td><td>1 MGC</td><td>2,350.0</td><td>2,357.4</td><td>$1.00</td></tr></tbody></table></div></article><div id="fpq"></div>`;
+ numQs($('#fpq'),[['Trade 1 P&L ($)','8.5 points \u00d7 $5 \u00d7 2, minus fees for 2 contracts both ways',82,'Gross is $85. Fees: $0.75 \u00d7 2 contracts \u00d7 2 sides = $3.'],['Trade 2 P&L ($)','A short, and the price rose',-46,'22.25 points \u00d7 $2 = $44.50 lost, plus $1.50 in fees.'],['Trade 3 P&L ($)','7.4 points \u00d7 $10, minus fees',72,'Gross is $74. Fees are $1 each way.']],done,'All three right. Fees are small on one trade but add up over hundreds of trades.');
+},
+'tr-limit'(el,done){
+ el.innerHTML=`<p class="k">A simulated trader\u2019s rule: risk no more than <b>$150</b> on any one trade. Risk per contract = stop distance in points \u00d7 point value.</p><div id="lmq"></div>`;
+ picks($('#lmq'),[
+  {q:'Setup A: S&P 500, stop 6 points away. Which contracts fit with one contract?',o:['MES only ($30)','ES only ($300)','Both','Neither: skip the trade'],a:0,why:'MES risks $30; ES would risk $300.',hint:'Work out 6 \u00d7 $5 and 6 \u00d7 $50.'},
+  {q:'Setup A again: what is the most MES contracts the trader could use?',o:['5','1','3','10'],a:0,why:'$150 \u00f7 $30 = 5 contracts.'},
+  {q:'Setup B: Nasdaq-100, stop 40 points away. Which fit?',o:['MNQ only ($80)','NQ only ($800)','Both','Neither: skip the trade'],a:0,why:'40 \u00d7 $2 = $80 fits; 40 \u00d7 $20 = $800 does not.'},
+  {q:'Setup C: Nasdaq-100, stop 90 points away. Which fit?',o:['MNQ only','NQ only','Both','Neither: skip the trade'],a:3,why:'Even one MNQ risks $180, over the limit. The disciplined choice is no trade.',hint:'Work out 90 \u00d7 $2.'}],done,'All done. If the smallest contract does not fit, the answer is to skip the trade, never to widen the limit or remove the stop.');
+}
+});

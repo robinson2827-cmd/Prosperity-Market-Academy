@@ -142,7 +142,7 @@ function coursePage(c){
   <div class="ch"><span class="ico">${ICON[c.id]}</span><div><p class="k">${c.n<4?'Course '+c.n:'Bonus course'} · ${c.level}</p><h1>${c.name}</h1><p>${c.sub}</p></div>
   <div class="cring">${ring(courseProg(c))}<div class="rv"><b>${Math.round(courseProg(c)*100)}%</b></div></div></div>
   <p class="out"><b>Purpose</b> ${c.purpose}</p></div></section>
- <section class="band"><div class="wrap mods">${c.mods.map(m=>{const b=m.built,ready=[b.lessons.length&&`${b.lessons.length} lesson${b.lessons.length>1?'s':''}`,b.labs.length&&`${b.labs.length} lab`,b.ex.length&&`${b.ex.length} chart exercise${b.ex.length>1?'s':''}`].filter(Boolean).join(', ');
+ <section class="band"><div class="wrap mods">${c.mods.map(m=>{const b=m.built,ready=[b.lessons.length&&`${b.lessons.length} lesson${b.lessons.length>1?'s':''}`,b.labs.length&&`${b.labs.length} lab${b.labs.length>1?'s':''}`,b.ex.length&&`${b.ex.length} chart exercise${b.ex.length>1?'s':''}`].filter(Boolean).join(', ');
   return `<a class="mcard ${status(m)[0]}" href="#${m.id}"><div class="mtop"><span class="mn">${m.n}</span>${chip(m)}</div><b>${m.t}</b><p>${m.eq}</p><small>${ready?'Ready now: '+ready:`${m.lessons.length} lessons and ${m.acts.length} activities planned`}</small>${isBuilt(m)?bar(modProg(m)):''}</a>`}).join('')}</div></section>`;
 }
 

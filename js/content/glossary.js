@@ -159,7 +159,7 @@ GLOSSARY.push(
  {t:'Settlement fund',d:'Where cash sits inside an investment account before it is invested. Money can wait here for years if no one chooses investments.'},
  {t:'HSA',a:['health savings account'],d:'Health savings account: a tax-advantaged account for people with certain high-deductible health plans, used for medical costs.'},
  {t:'Pension',d:'A retirement income an employer promises to pay each month, usually based on your salary and years of work.'},
- {t:'Rollover',d:'Moving retirement savings from an old plan into a new plan or an IRA, without cashing out.'},
+ {t:'Rollover',d:'In retirement savings: moving money from an old plan into a new plan or an IRA, without cashing out. In futures trading: switching from a contract that is about to expire to the next contract month.'},
  {t:'Early withdrawal penalty',d:'An extra charge, on top of tax, for taking money out of a retirement account too early, generally before age 59\u00bd.'}
 );
 GLOSSARY.forEach(g=>g.id=g.id||g.t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));
@@ -271,4 +271,36 @@ GLOSSARY.forEach(g=>g.id=g.id||g.t.toLowerCase().replace(/[^a-z0-9]+/g,'-').repl
 Object.assign(SIMPLE,{
  'inv12-plan':'Write down three things: what the money is for and when, how much risk you can take (go with the safer of what you feel and what you can afford), and which account it goes in.',
  'inv12-keep':'Then write down what you will own and why, how much you will add and when, and what you will do if prices drop a lot. Deciding now makes the hard days easier.'
+});
+
+/* Course 2 round 1 additions */
+GLOSSARY.push(
+ {t:'Day trading',a:['day trader','day traders'],d:'Opening and closing every position within the same day, so nothing is held overnight.'},
+ {t:'Swing trading',a:['swing trader','swing traders'],d:'Holding a trade for a few days to a few weeks to catch one move in price.'},
+ {t:'Scalping',a:['scalper','scalpers'],d:'Very short trades lasting seconds to minutes, aiming for very small price moves.'},
+ {t:'Going long',a:['long position','long positions'],d:'Buying first and selling later. It profits if the price rises.'},
+ {t:'Going short',a:['short position','short positions','short selling','short seller'],d:'Selling first and buying back later. It profits if the price falls, and the possible loss has no fixed ceiling.'},
+ {t:'P&L',a:['profit and loss'],d:'Profit and loss: the money made or lost on a trade, after costs.'},
+ {t:'Trading session',a:['trading sessions'],d:'The hours when a major market centre, such as Tokyo, London or New York, is most active.'},
+ {t:'Margin',d:'In futures, the deposit a broker holds so you can control a contract worth much more. Losses come out of it.'},
+ {t:'Liquidation',d:'When a broker closes your positions automatically because losses have used up too much of your margin.'},
+ {t:'Tick',a:['ticks','tick size'],d:'The smallest price step a futures contract can move. For ES it is 0.25 points.'},
+ {t:'Tick value',d:'How much money one tick is worth on one contract. For ES it is $12.50.'},
+ {t:'Point value',d:'How much money a full one-point move is worth on one contract. For ES it is $50.'},
+ {t:'Contract specifications',a:['contract specs'],d:'The official rules of a futures contract: what it tracks, its size, tick size, hours and expiry dates.'},
+ {t:'Micro contract',a:['micro contracts','micros'],d:'A futures contract one tenth the size of the standard or E-mini version, such as MES or MNQ.'},
+ {t:'E-mini',d:'A popular size of stock index futures contract, such as ES (S&P 500) or NQ (Nasdaq-100).'},
+ {t:'Commission',a:['commissions'],d:'A fee a broker charges for each trade, often per contract and each way.'},
+ {t:'Expiration',a:['expiry'],d:'The date a futures contract ends. Stock index futures expire in March, June, September and December.'}
+);
+GLOSSARY.forEach(g=>g.id=g.id||g.t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));
+Object.assign(SIMPLE,{
+ 'tr1-styles':'Investors buy and hold for years. Traders try to make money from shorter price moves. Day traders finish every trade the same day.',
+ 'tr1-longshort':'Long means buy low, sell high. Short means sell high first, then buy back lower. Your profit or loss is the gap between the two prices, times how much you traded, minus fees.',
+ 'tr1-sessions':'Markets are busiest when big cities like London and New York are open, especially at 9:30 a.m. in New York. Quiet hours can be jumpy and hard to trade.',
+ 'tr1-reality':'Leverage lets a small deposit control a big trade, so losses get big fast. Most day traders lose money. Here, everything is practice with pretend money.',
+ 'tr2-instr':'A stock is a piece of a company. Forex is trading one currency for another. A futures contract is a standard deal on things like an index or gold, with an end date.',
+ 'tr2-ticks':'A tick is the smallest step a price can take. Each contract has a set dollar value per tick. Count the ticks, multiply by the value, and you know the profit or loss.',
+ 'tr2-micro':'Micro contracts are one tenth the size of the bigger ones. They let you take small, sensible risks. If even one micro is too big, skip the trade.',
+ 'tr2-roll':'Futures have end dates, so traders switch to the next one. Every trade costs fees. A stop can slip in a fast market, so it is not a promise.'
 });
