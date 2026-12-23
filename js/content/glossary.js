@@ -504,3 +504,31 @@ Object.assign(SIMPLE,{
  'an6-sweep':'A sweep pokes past a level and comes back. A real breakout closes past it and keeps going. Wait for the candles to close.',
  'an6-confirm':'After a sweep, wait for the small chart to break its last swing the other way before you act. Buying on the sweep itself is guessing.'
 });
+
+/* Course 3 round 4 additions */
+GLOSSARY.push(
+ {t:'Volume profile',a:['volume profiles'],d:'Volume shown by price instead of by time: horizontal bars showing how much traded at each price.'},
+ {t:'Fixed range volume profile',a:['frvp'],d:'A volume profile measured only over the candles you choose.'},
+ {t:'Point of control',a:['poc'],d:'The price with the most volume in a profile.'},
+ {t:'Value area',a:['value areas'],d:'The band of prices around the point of control holding about 70% of the volume.'},
+ {t:'Value area high',a:['vah'],d:'The top of the value area.'},
+ {t:'Value area low',a:['val'],d:'The bottom of the value area.'},
+ {t:'High-volume node',a:['high-volume nodes','hvn','hvns'],d:'A price with heavy trading. Price tends to slow down and chop there.'},
+ {t:'Low-volume node',a:['low-volume nodes','lvn','lvns'],d:'A price with little trading. Price tends to move through it quickly.'},
+ {t:'Acceptance',d:'Price spending time and trading volume beyond the previous value area, suggesting value is moving.'},
+ {t:'Rejection',d:'Price moving beyond a level or value area and quickly returning inside.'},
+ {t:'Bullish engulfing',a:['bearish engulfing','engulfing'],d:'A candle whose body covers the whole body of the previous candle, closing in the opposite direction.'},
+ {t:'Lower-timeframe zone',a:['ltf zone','ltf demand zone','ltf supply zone'],d:'The small base on the entry timeframe that a CHoCH move started from.'},
+ {t:'Entry model',d:'A fixed sequence of evidence that must all appear, in order, before a trade is taken.'}
+);
+GLOSSARY.forEach(g=>g.id=g.id||g.t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));
+Object.assign(SIMPLE,{
+ 'an7-profile':'A volume profile shows how much was traded at each price, as bars on the side of the chart. You choose which candles it measures.',
+ 'an7-value':'The POC is the busiest price. The value area holds most of the trading. Busy prices slow price down; quiet prices let it move fast.',
+ 'an7-accept':'If price stays outside the busy area and keeps trading there, things may be moving. If it pokes out and comes straight back, it often heads back to the middle.',
+ 'an7-sessions':'Asia is usually quiet, London starts moving, New York is busiest. The highs and lows of each session are places where stops wait.',
+ 'an8-context':'First decide the direction from the big chart and mark your area. Then wait. If price never comes to your area, there is no trade.',
+ 'an8-confirm':'At your area, look for a sweep, then a small-chart break the other way. Mark the small zone that move came from and wait for price to come back to it.',
+ 'an8-candle':'The last clue is a strong candle closing in your direction, above the last candle\u2019s high. A doji or weak candle does not count.',
+ 'an8-trade':'Enter on that candle\u2019s close. Put the stop just past the sweep. Aim at the next pool of stops. If that is less than 2R away, skip it.'
+});

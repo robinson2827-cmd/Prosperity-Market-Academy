@@ -1386,7 +1386,7 @@ const MTF=(()=>{const A=[[0,5000],[40,5052],[64,5028],[112,5094],[136,5066],[184
  const agg=k=>{const out=[];for(let i=0;i<m15.length;i+=k){const g=m15.slice(i,i+k);out.push([g[0][0],Math.max(...g.map(c=>c[1])),Math.min(...g.map(c=>c[2])),g[g.length-1][3]])}return out};
  return{m15,h1:agg(4),h4:agg(16)}})();
 /* fitted candlestick chart: any number of candles in a fixed width */
-function fchart(cs,o={}){const W=o.w||640,H=o.h||260,L=62,Rm=12,T=12,B=o.xl?30:14,lv=(o.levels||[]).map(l=>l[0]),all=[...cs.flat(),...lv],lo=Math.min(...all)-.5,hi=Math.max(...all)+.5,n=cs.length,cw=(W-L-Rm)/n,sx=i=>L+(i+.5)*cw,sy=v=>T+(1-(v-lo)/(hi-lo))*(H-T-B),bw=Math.max(1.5,Math.min(14,cw*.62));
+function fchart(cs,o={}){const W=o.w||640,H=o.h||260,L=62,Rm=o.rm||12,T=12,B=o.xl?30:14,lv=(o.levels||[]).map(l=>l[0]),all=[...cs.flat(),...lv],lo=Math.min(...all)-.5,hi=Math.max(...all)+.5,n=cs.length,cw=(W-L-Rm)/n,sx=i=>L+(i+.5)*cw,sy=v=>T+(1-(v-lo)/(hi-lo))*(H-T-B),bw=Math.max(1.5,Math.min(14,cw*.62));
  let g=axis(hi-lo).t.map(t=>t+lo).filter(v=>v>=lo&&v<=hi).map(v=>`<line x1="${L}" x2="${W-Rm}" y1="${sy(v)}" y2="${sy(v)}" stroke="var(--line)" stroke-width="1"/><text class="tk" x="${L-6}" y="${sy(v)+4}" text-anchor="end">${fp(v)}</text>`).join('');
  if(o.span)g+=`<rect x="${sx(o.span[0])-cw/2}" y="${T}" width="${(o.span[1]-o.span[0]+1)*cw}" height="${H-T-B}" fill="var(--panel)" opacity=".85"/>`;
  g+=(o.zones||[]).map(z=>`<rect x="${z[3]!=null?sx(z[3])-cw/2:L}" y="${sy(Math.max(z[0],z[1]))}" width="${z[3]!=null?W-Rm-sx(z[3])+cw/2:W-L-Rm}" height="${Math.max(1.5,Math.abs(sy(z[0])-sy(z[1])))}" fill="${z[4]||'var(--accink)'}" opacity=".22" stroke="${z[4]||'var(--accink)'}" stroke-width="1.5"/>${z[2]?`<text class="tk" x="${W-Rm-4}" y="${sy(Math.max(z[0],z[1]))+14}" text-anchor="end">${z[2]}</text>`:''}`).join('');
@@ -1701,5 +1701,147 @@ Object.assign(LABS,{
   {q:'Bought when the sweep candle closed back above the equal lows, without waiting for anything else.',o:O,a:1,why:'The sweep is complete, but there is no CHoCH yet.'},
   {q:'Shorted as price pushed above the equal highs, assuming it would be a sweep.',o:O,a:1,why:'Assuming a sweep is anticipation; it could be a genuine breakout.'},
   {q:'After a sweep of the equal highs and a close below the last higher low, shorted on that close.',o:O,a:0,why:'Bearish sweep, then bearish CHoCH.'}],done,'All five judged. A sweep is the beginning of the evidence, not the end of it.');
+}
+});
+
+/* ---------- Course 3 round 4: volume profile and the entry model ---------- */
+function bridgeCs(A,seed,nz,wk){const r=seeded(seed),q=v=>Math.round(v*4)/4,p=[];for(let k=0;k<A.length-1;k++){const[i0,v0]=A[k],[i1,v1]=A[k+1],n=i1-i0;let w=0;const ws=[0];for(let j=1;j<=n;j++){w+=(r()-.5)*nz;ws.push(w)}for(let j=0;j<n;j++)p.push(v0+(v1-v0)*j/n+ws[j]-ws[n]*j/n)}p.push(A[A.length-1][1]);
+ const cs=[];for(let i=1;i<p.length;i++){const o=q(p[i-1]),c=q(p[i]);cs.push([o,q(Math.max(o,c)+r()*wk),q(Math.min(o,c)-r()*wk),c])}return cs}
+const synthVol=(cs,seed,base,k)=>{const r=seeded(seed);return cs.map(c=>Math.round(base+(c[1]-c[2])*k+r()*base*.4))};
+const LIQV=(()=>{const v=synthVol(LIQ.cs,5,900,110);v[LIQ.SW]=Math.round(v[LIQ.SW]*1.9);v[LIQ.CF]=Math.round(v[LIQ.CF]*1.5);return v})();
+/* volume by price: each candle's volume spread evenly over its range, in 1-point bins */
+function vprof(cs,vol){const lo=Math.floor(Math.min(...cs.map(c=>c[2]))),hi=Math.ceil(Math.max(...cs.map(c=>c[1]))),B=[];for(let p=lo;p<hi;p++)B.push({p,v:0});
+ cs.forEach((c,i)=>{const n=c[1]-c[2]||.25;B.forEach(b=>{const ov=Math.min(c[1],b.p+1)-Math.max(c[2],b.p);if(ov>0)b.v+=vol[i]*ov/n})});
+ const tot=B.reduce((a,b)=>a+b.v,0),pi=B.reduce((m,b,i)=>b.v>B[m].v?i:m,0);let a=pi,z=pi,s=B[pi].v;while(s<tot*.7){const up=z+1<B.length?B[z+1].v:-1,dn=a>0?B[a-1].v:-1;if(up<0&&dn<0)break;if(up>=dn){z++;s+=up}else{a--;s+=dn}}
+ return{B,tot,poc:B[pi].p+.5,vah:B[z].p+1,val:B[a].p,pi}}
+function profChart(cs,vol,o={}){const from=o.from??0,to=o.to??cs.length-1,P=vprof(cs.slice(from,to+1),vol.slice(from,to+1)),W=o.w||640,pw=o.pw||130;
+ const f=fchart(cs.slice(0,o.upto??cs.length),{...o,w:W,rm:pw+16,span:o.span,levels:o.levels||[],zones:o.zones||[],ext:[]});
+ const mx=Math.max(...P.B.map(b=>b.v))||1,x0=W-pw-6;
+ let g=P.B.map((b,i)=>{const y1=f.sy(b.p+1),y2=f.sy(b.p),inVA=b.p>=P.val&&b.p<P.vah;return`<rect x="${x0}" y="${y1}" width="${b.v/mx*pw}" height="${Math.max(1,y2-y1-1)}" fill="${i===P.pi?'var(--accink)':inVA?'var(--mute)':'var(--line)'}"/>`}).join('');
+ if(o.va)g+=[[P.vah,'VAH'],[P.poc,'POC'],[P.val,'VAL']].map(([v,t])=>`<line x1="62" x2="${W-6}" y1="${f.sy(v)}" y2="${f.sy(v)}" stroke="var(--accink)" stroke-width="1.5" stroke-dasharray="5 4"/><text class="tk" x="${x0-4}" y="${f.sy(v)-4}" text-anchor="end">${t} ${fp(v)}</text>`).join('');
+ if(o.lines)g+=o.lines.map(([v,t])=>`<line x1="62" x2="${W-6}" y1="${f.sy(v)}" y2="${f.sy(v)}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 4"/><text class="ll" x="${x0-4}" y="${f.sy(v)-5}" text-anchor="end">${t}</text>`).join('');
+ return{svg:f.svg.replace('</svg>',g+'</svg>'),P,f}}
+/* designed 3-minute entry-model setup (long). Mirror it for the short; a third version fails. */
+const EMS=(()=>{const L=[[5020,5021,5017.5,5018],[5018,5019,5014.5,5015],[5015,5016.5,5012,5016],[5016,5017,5013,5013.5],[5013.5,5014,5009,5009.5],[5009.5,5011,5006.5,5007],[5007,5009.5,5006,5009],[5009,5009.5,5005.5,5006],[5006,5006.5,5003,5003.5],[5003.5,5006,5003.25,5005.5],[5005.5,5007.5,5004.75,5005],[5005,5005.5,5003.25,5003.75],[5003.75,5004,5001,5003.5],[5003.5,5004.25,5002.75,5004],[5004,5004.5,5003,5003.25],[5003.25,5007,5003,5006.75],[5006.75,5010,5006.5,5009.75],[5009.75,5011,5008.5,5009],[5009,5009.25,5006,5006.5],[5006.5,5007,5004,5004.75],[5004.75,5008,5004.5,5007.75],[5007.75,5011,5007.5,5010.5],[5010.5,5014,5010,5013.5],[5013.5,5017,5013,5016.5],[5016.5,5019.5,5015.5,5018.75],[5018.75,5022,5017.75,5021.5],[5021.5,5025.5,5021,5024.75],[5024.75,5026,5022.5,5023]];
+ const meta={side:'long',SW:12,CH:16,RT:19,CF:20,aoi:[5004,5000],lh:5007.5,zone:[5004,5002.75],tgt:5025,tl:'1H swing high'};
+ const mir=c=>[10020-c[0],10020-c[2],10020-c[1],10020-c[3]],S=L.map(mir);
+ const F=[...L.slice(0,14),[5004,5004.25,5000.5,5001],[5001,5001.5,4997,4997.5],[4997.5,4999,4994.5,4995],[4995,4997.5,4994,4997],[4997,4997.5,4992.5,4993],[4993,4994,4990,4990.75],[4990.75,4993,4990,4992.5],[4992.5,4993,4988.5,4989]];
+ return{long:{cs:L,...meta},short:{cs:S,side:'short',SW:12,CH:16,RT:19,CF:20,aoi:[10020-5004,10020-5000],lh:10020-5007.5,zone:[10020-5004,10020-5002.75],tgt:10020-5025,tl:'1H swing low'},fail:{cs:F,side:'none',SW:12,aoi:[5004,5000],lh:5007.5}}})();
+const emt=i=>{const m=10*60+i*3;return`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`};
+function ordering(el,T,seed,done,end){let ord=order(T.length,seed);if(ord.every((v,i)=>v===i))ord.reverse();
+ el.innerHTML=`<ol class="ordl" id="osl"></ol><div class="presets"><button id="osc">Check the order</button></div><p class="why" id="osw" aria-live="polite"></p>`;
+ const draw=chk=>{$('#osl').innerHTML=ord.map((t,i)=>`<li${chk?` class="${t===i?'ok':'no'}"`:''}><span>${T[t]}${chk?` <b class="sro">${t===i?'correct':'not yet'}</b>`:''}</span><span class="ordb"><button class="btn ghost sm" data-u="${i}" aria-label="Move up: ${T[t]}"${i?'':' disabled'}>Up</button><button class="btn ghost sm" data-d="${i}" aria-label="Move down: ${T[t]}"${i<T.length-1?'':' disabled'}>Down</button></span></li>`).join('')};
+ el.addEventListener('click',e=>{const u=e.target.closest('[data-u]'),d=e.target.closest('[data-d]');if(u||d){const i=+(u||d).dataset[u?'u':'d'],j=u?i-1:i+1;[ord[i],ord[j]]=[ord[j],ord[i]];draw(false);($('#osl').querySelector(`[data-${u?'u':'d'}="${j}"]:not([disabled])`)||$('#osl').querySelector(`[data-${u?'d':'u'}="${j}"]`))?.focus()}});
+ $('#osc').onclick=()=>{draw(true);const ok=ord.filter((t,i)=>t===i).length;if(ok===T.length){$('#osw').textContent=end;done()}else $('#osw').textContent=`${ok} of ${T.length} in the right place. Steps marked with a cross are not in place yet.`};draw(false)}
+Object.assign(LABS,{
+'vp-build'(el,done){
+ const cs=LIQ.cs;let n=0,asked=false;
+ el.innerHTML=`<div id="vbc"></div><div class="presets"><button id="vb1">Add the next candle</button><button class="btn ghost" id="vb5">Add 5 candles</button><button class="btn ghost" id="vba">Add all the rest</button></div><p class="rd" id="vbr" aria-live="polite"></p><div id="vbq"></div><p class="note">Synthetic prices and volumes. Each candle\u2019s volume is spread evenly over its high-to-low range.</p>`;
+ const draw=()=>{if(!n){$('#vbc').innerHTML=fchart(cs,{h:300,rm:146,aria:'Synthetic session with an empty volume profile'}).svg;$('#vbr').textContent='No candles added yet.';return}
+  const r=profChart(cs,LIQV,{h:300,to:n-1,span:[0,n-1],aria:`Synthetic session; volume profile built from the first ${n} candles`});$('#vbc').innerHTML=r.svg;
+  $('#vbr').textContent=`${n} of ${cs.length} candles added (${lqt(n-1)}). Total volume ${r.P.tot.toLocaleString('en-US',{maximumFractionDigits:0})} contracts. The longest bar so far, the point of control, is near ${fp(r.P.poc)}.`;
+  if(n===cs.length&&!asked){asked=true;['vb1','vb5','vba'].forEach(id=>$('#'+id).disabled=true);const P=r.P;
+   picks($('#vbq'),[{q:'The profile is complete. Where did the most trading happen?',o:[`Near ${fp(P.poc)}, where the longest bar is`,`At the session high, ${fp(Math.max(...cs.map(c=>c[1])))}`,`At the session low, ${fp(Math.min(...cs.map(c=>c[2])))}`].sort(),a:null,why:'The point of control is the longest bar.'}].map(x=>({...x,a:x.o.findIndex(t=>t.startsWith('Near'))})),done,'Built. Notice how quickly price passed through the prices with short bars.')}};
+ const add=k=>{n=Math.min(cs.length,n+k);draw()};$('#vb1').onclick=()=>add(1);$('#vb5').onclick=()=>add(5);$('#vba').onclick=()=>add(cs.length);draw();
+},
+'vp-label'(el,done){
+ const r0=profChart(LIQ.cs,LIQV,{h:300}),P=r0.P,L=[[P.val,'VAL'],[P.poc,'POC'],[P.vah,'VAH']],ord=order(3,'vpl');const sh=ord.map(i=>L[i]);
+ const r=profChart(LIQ.cs,LIQV,{h:300,lines:sh.map((l,k)=>[l[0],'Line '+(k+1)]),aria:'Synthetic session with its volume profile and three lines marked Line 1 to Line 3'});
+ el.innerHTML=`${r.svg}<p class="note">The highlighted bar is the longest. Grey bars make up the value area (70% of volume); pale bars lie outside it.</p><div id="vlq"></div>`;
+ const O=['POC','VAH','VAL'];
+ picks($('#vlq'),[...sh.map((l,k)=>({q:`Line ${k+1}, at ${fp(l[0])}`,o:O,a:O.indexOf(l[1]),why:{POC:'The price with the most volume.',VAH:'The top of the band holding 70% of the volume.',VAL:'The bottom of the band holding 70% of the volume.'}[l[1]]})),
+  {q:`Price later returns to ${fp(P.poc)}. How might it behave?`,o:['It may slow down and chop: a lot traded there before','It will certainly reverse','It will move through instantly'],a:0,why:'High-volume prices tend to slow price down.'},
+  {q:'Above the value area, near the session high, the bars are short. What does that suggest?',o:['A low-volume area that price passed through quickly, and may again','The strongest support','Nothing traded there at all'],a:0,why:'Low-volume areas tend to be travelled quickly.'}],done,`All five answered. Value area ${fp(P.val)} to ${fp(P.vah)}, POC ${fp(P.poc)}.`);
+},
+'vp-range'(el,done){
+ const cs=LIQ.cs,N=cs.length,T=[[0,N-1,'Task 1: profile the whole session (candles 1 to 28).'],[LIQ.SW,25,'Task 2: profile only the rally, from the sweep candle (18) to the candle that reached the previous session high (26).']];let k=0,res=[];
+ el.innerHTML=`<p class="k" id="vrt" aria-live="polite"></p><div class="lab"><div class="ctl">${slider('vrs','First candle',1,N,1,8)}${slider('vre','Last candle',1,N,1,14)}</div><div><p class="rd" id="vrr"></p></div></div><div id="vrc"></div><div id="vrq"></div><p class="note">Synthetic prices and volumes.</p>`;
+ const draw=user=>{let s=+$('#vrs').value,e=+$('#vre').value;if(e<s){e=s;$('#vre').value=s}$('#vrsv').textContent=s;$('#vrev').textContent=e;
+  const r=profChart(cs,LIQV,{h:290,from:s-1,to:e-1,span:[s-1,e-1],va:true,aria:`Fixed range profile over candles ${s} to ${e}`});$('#vrc').innerHTML=r.svg;
+  $('#vrr').textContent=`Range: candles ${s} to ${e}. POC ${fp(r.P.poc)}, value area ${fp(r.P.val)} to ${fp(r.P.vah)}.`;
+  if(k<2&&user&&s-1===T[k][0]&&e-1===T[k][1]){res.push(r.P);k++;$('#vrt').textContent=k<2?`Done. ${T[k][2]}`:'Both ranges set.';
+   if(k===2){const up=res[1].poc>res[0].poc;picks($('#vrq'),[{q:`The whole-session POC was ${fp(res[0].poc)}; the rally-only POC is ${fp(res[1].poc)}. Why the difference?`,o:['The rally profile only counts trading during the rally, so its POC sits where the rally paused','The data changed','POCs are random'],a:0,why:'A fixed range profile answers a question about the candles you chose.'},{q:'Which profile would you use to find where the rally found most agreement?',o:['The rally-only profile','The whole-session profile'],a:0,why:'Anchor the profile to the move you are studying.'}],done,'Both answered. Choose the range for the question you are asking.')}}};
+ $('#vrt').textContent=T[0][2];['vrs','vre'].forEach(id=>$('#'+id).oninput=()=>draw(true));draw(false);
+},
+'vp-sess'(el,done){
+ const S=[['Asia',bridgeCs([[0,5040],[8,5047],[16,5041.5],[24,5048],[32,5043]],11,1.2,.8),350,30],['London',bridgeCs([[0,5043],[10,5037.5],[20,5055],[32,5062]],12,2,1.2),800,60],['New York',bridgeCs([[0,5062],[6,5070],[14,5052],[26,5078]],13,3,1.6),1600,90]].map(([n,cs,b,k],i)=>{const v=synthVol(cs,20+i,b,k),P=vprof(cs,v);return{n,cs,v,P,hi:Math.max(...cs.map(c=>c[1])),lo:Math.min(...cs.map(c=>c[2]))}});
+ const most=S.reduce((m,s,i)=>s.P.tot>S[m].P.tot?i:m,0),narrow=S.reduce((m,s,i)=>s.P.vah-s.P.val<S[m].P.vah-S[m].P.val?i:m,0);
+ el.innerHTML=`<div class="mtl">${S.map(s=>`<div><p class="k">${s.n}</p>${profChart(s.cs,s.v,{w:420,h:240,pw:90,va:true,aria:`${s.n} session profile`}).svg}</div>`).join('')}</div><div class="scroll"><table class="stack"><thead><tr><th>Session</th><th>Range</th><th>Total volume</th><th>POC</th><th>Value area width</th></tr></thead><tbody>${S.map(s=>`<tr><td>${s.n}</td><td>${fp(s.lo)} to ${fp(s.hi)}</td><td>${Math.round(s.P.tot).toLocaleString('en-US')}</td><td>${fp(s.P.poc)}</td><td>${s.P.vah-s.P.val} points</td></tr>`).join('')}</tbody></table></div><p class="note">One synthetic day in 15-minute candles. Session times are approximate New York times. Not real market data.</p><div id="vsq"></div>`;
+ const N=S.map(s=>s.n);
+ picks($('#vsq'),[{q:'Which session traded the most volume?',o:N,a:most,why:`${N[most]}: ${Math.round(S[most].P.tot).toLocaleString('en-US')} contracts.`},
+  {q:'Which session had the narrowest value area?',o:N,a:narrow,why:`${N[narrow]}: ${S[narrow].P.vah-S[narrow].P.val} points.`},
+  {q:`London rose above the Asia high (${fp(S[0].hi)}). In Module 6 terms, what sat just above it?`,o:['Buy-side liquidity','Sell-side liquidity','Nothing'],a:0,why:'Session highs attract buy stops.'},
+  {q:`Early in New York, price fell back towards ${fp(S[2].lo)}. Which earlier level would a New York trader have watched below?`,o:[`The London POC near ${fp(S[1].P.poc)} and the London low`,'The Asia session open','No level at all'],a:0,why:'Earlier sessions\u2019 profile levels and extremes are areas of interest.'}],done,'All four answered. Each session leaves levels for the next to react to.');
+},
+'vp-react'(el,done){
+ const O=['Acceptance: look for continuation','Rejection: look for rotation back towards the POC','Not enough information yet'];
+ picks(el,[
+  {q:'Price opens above yesterday\u2019s VAH. Over the next hour, several candles close above it and volume builds there.',o:O,a:0,why:'Time and volume beyond value: acceptance.'},
+  {q:'Price spikes above yesterday\u2019s VAH with one wick, then closes back inside the value area.',o:O,a:1,why:'A quick return inside value: rejection.'},
+  {q:'Price has just touched yesterday\u2019s VAL. The candle is still open.',o:O,a:2,why:'Neither acceptance nor rejection has happened yet.'},
+  {q:'Price closes below yesterday\u2019s VAL for several candles, building volume there, and a retest of VAL from below fails.',o:O,a:0,why:'Accepted below value, then a failed retest: continuation lower is the idea to consider.'},
+  {q:'After poking below VAL, price closes back inside and makes a CHoCH up on the 5m.',o:O,a:1,why:'Rejected below value, with confirmation of a turn: rotation towards the POC.'}],done,'All five answered. Profile reactions are evidence; structure and confirmation still decide.');
+},
+'em-order'(el,done){
+ ordering(el,['Set the bias from the 4H and 1H (top-down analysis)','Mark the area of interest: a strong zone on a key level','Wait for price to arrive at the area of interest','See price sweep sell-side liquidity into the area','See a CHoCH up on the 5m or 3m chart','Mark the lower-timeframe demand zone the CHoCH came from','Wait for price to retest that zone','See a valid confirmation candle close in the zone','Check the target is at least 2R away at the next opposing liquidity','Enter at the close, stop one tick below the sweep low, target the liquidity'],'emorder',done,'All ten in order. Seven of the ten steps are waiting or checking; only the last is an action.');
+},
+'em-cand'(el,done){
+ const O=['Valid confirmation','Not a confirmation'],z={levels:[{v:5004,t:'LTF zone 5,002.75 to 5,004'},{v:5002.75,t:''}]},c=(cs,a)=>cmini(cs,{...z,aria:a});
+ picks(el,[
+  {q:c([[5006.5,5007,5004,5004.75],[5004.75,5008,5004.5,5007.75]],'A bullish candle closes at 5,007.75, near its high and above the previous high of 5,007')+'Candle 2',o:O,a:0,why:'Closes up, near its high, above the previous candle\u2019s high.'},
+  {q:c([[5006.5,5007,5004,5004.75],[5004.75,5005.5,5004,5004.75]],'A doji: open and close both 5,004.75')+'Candle 2',o:O,a:1,why:'A doji shows no decision.'},
+  {q:c([[5006.5,5007,5004.25,5004.75],[5004.75,5007.5,5002.75,5007.25]],'A candle with a long lower wick into the zone closes near its high at 5,007.25, above the previous high')+'Candle 2',o:O,a:0,why:'A long lower wick and a close near the high, above the previous high.'},
+  {q:c([[5006.5,5007,5004,5004.75],[5004.75,5006,5004.25,5005.5]],'A small bullish candle closes at 5,005.50, in the middle of its range, below the previous high')+'Candle 2',o:O,a:1,why:'Too weak: a mid-range close that does not clear the previous high.'},
+  {q:c([[5006.5,5007,5004,5004.75],[5004.75,5005,5000.5,5001]],'A bearish candle closes at 5,001, below the zone')+'Candle 2',o:O,a:1,why:'A close below the zone is invalidation, not confirmation.'},
+  {q:c([[5007,5007.5,5004.5,5005],[5005,5008.5,5004.25,5008.25]],'A bullish engulfing candle: its body covers the previous candle\u2019s body and it closes at 5,008.25')+'Candle 2',o:O,a:0,why:'A bullish engulfing candle closing near its high.'}],done,'All six judged. Direction, a strong close, and a break of the previous high.');
+},
+'em-ltf'(el,done){
+ const s=EMS.long,cs=s.cs.slice(0,18),ch=(z,a)=>fchart(cs,{w:460,h:220,levels:[[s.lh,'last lower high']],zones:[[z[0],z[1],'',z[2]]],aria:a}).svg;
+ el.innerHTML=`${fchart(cs,{h:280,levels:[[s.lh,'last lower high '+fp(s.lh)]],zones:[[s.aoi[0],s.aoi[1],'1H demand zone (AOI)']],marks:[[s.SW,'sweep',false],[s.CH,'CHoCH']],aria:'Synthetic 3-minute chart: a decline into the 1H demand zone, a sweep to 5,001, a small base, then a rally that closes above the last lower high'}).svg}<p class="note">Synthetic 3-minute candles.</p><div id="elq"></div><div id="eln"></div>`;
+ picks($('#elq'),[{q:`${ch([5007.5,5003.25,9],'Option A: zone around candles 10 and 11, before the sweep')}Option A`,o:['The LTF demand zone','Not the LTF demand zone'],a:1,why:'These candles came before the sweep; the CHoCH move did not start there.'},
+  {q:`${ch([s.zone[0],s.zone[1],13],'Option B: zone around candles 14 and 15, the small base just before the rally')}Option B`,o:['The LTF demand zone','Not the LTF demand zone'],a:0,why:'The small base the CHoCH rally started from.'},
+  {q:`${ch([5011,5008.5,16],'Option C: zone at the top of the rally')}Option C`,o:['The LTF demand zone','Not the LTF demand zone'],a:1,why:'That is the end of the rally, not where it started.'}],()=>{
+  numQs($('#eln'),[['Proximal line (highest body in the base, candles 14 and 15)','The higher of the bodies',s.zone[0],''],['Distal line (lowest wick in the base)','The lower of the two lows',s.zone[1],'']],done,`LTF demand zone: ${fp(s.zone[1])} to ${fp(s.zone[0])}. Next, wait for a retest of it.`,'pts')});
+ $('#eln').insertAdjacentHTML('beforebegin',`<p class="note">Base candles: ${s.cs.slice(13,15).map(ohlc).join('; ')}.</p>`);
+},
+'em-build'(el,done){
+ const L=EMS.long,S=EMS.short,trade=x=>{const e=x.cs[x.CF][3],sw=x.side==='long'?Math.min(...x.cs.slice(x.SW,x.CF+1).map(c=>c[2])):Math.max(...x.cs.slice(x.SW,x.CF+1).map(c=>c[1])),st=x.side==='long'?Math.min(sw,x.zone[1])-.25:Math.max(sw,x.zone[1])+.25,r=Math.abs(e-st);return{e,st,r,tg:x.tgt,rr:+(Math.abs(x.tgt-e)/r).toFixed(2),sw}};
+ const tl=trade(L),ts=trade(S);let k=0;const fin=()=>{k++;if(k===2)done()};
+ const sec=(x,t,id)=>`<section class="tdl"><h3>${x.side==='long'?'Long':'Short'} setup</h3>${fchart(x.cs.slice(0,x.CF+1),{w:560,h:240,levels:[[x.tgt,x.tl+' '+fp(x.tgt)]],zones:[[x.zone[0],x.zone[1],'LTF zone',13]],marks:[[x.SW,'sweep',x.side!=='long'],[x.CF,'confirmation',x.side==='long']],aria:`Synthetic ${x.side} setup up to the confirmation candle`}).svg}<p class="note">Confirmation close ${fp(t.e)}. Sweep ${x.side==='long'?'low':'high'} ${fp(t.sw)}. LTF zone ${fp(Math.min(...x.zone))} to ${fp(Math.max(...x.zone))}. Target: the ${x.tl} at ${fp(x.tgt)}.</p><div id="${id}"></div></section>`;
+ el.innerHTML=sec(L,tl,'ebl')+sec(S,ts,'ebs')+'<p class="note">Synthetic setups. The short is the long mirrored.</p>';
+ const rows=(x,t)=>[['Entry price','The confirmation close',t.e,''],[`Stop price (one tick ${x.side==='long'?'below':'above'} the ${x.side==='long'?'lower':'higher'} of the sweep and the zone\u2019s distal line)`,x.side==='long'?'Lowest point minus 0.25':'Highest point plus 0.25',t.st,''],['Risk (points)','The distance from entry to stop',t.r,''],['Reward-to-risk (R), to 2 decimals','Distance to target \u00f7 risk',t.rr,'',.011]];
+ numQs($('#ebl'),rows(L,tl),fin,`Long: entry ${fp(tl.e)}, stop ${fp(tl.st)}, risk ${tl.r} points, target ${fp(tl.tg)}: ${tl.rr}R. At least 2R, so the trade qualifies.`,'pts');
+ numQs($('#ebs'),rows(S,ts),fin,`Short: entry ${fp(ts.e)}, stop ${fp(ts.st)}, risk ${ts.r} points, target ${fp(ts.tg)}: ${ts.rr}R. A mirror image of the long.`,'pts');
+},
+'em-ant'(el,done){
+ const O=['Waited for the evidence','Anticipated'];
+ picks(el,[
+  {q:'Bought as soon as price touched the area of interest.',o:O,a:1,why:'No sweep, no CHoCH, no confirmation.'},
+  {q:'Bought after the sweep, the CHoCH, a retest of the LTF zone and a valid confirmation candle.',o:O,a:0,why:'Every step of the sequence.'},
+  {q:'Bought on the CHoCH candle itself, without waiting for a retest.',o:O,a:1,why:'The model waits for a retest and a confirmation candle in the LTF zone.'},
+  {q:'Placed a buy limit order at the LTF zone right after the CHoCH, without waiting for a confirmation candle.',o:O,a:1,why:'Resting orders in the zone enter before confirmation. Some traders do this deliberately, but it is not this model.'},
+  {q:'Shorted after a sweep of buy-side liquidity into a 1H supply zone, a CHoCH down, a retest of the LTF supply zone and a bearish confirmation candle.',o:O,a:0,why:'The full sequence, mirrored.'},
+  {q:'Skipped a setup where every step appeared but the target was only 1.5R away.',o:['Followed the model','Anticipated'],a:0,why:'Not enough room: skipping is the model working.'}],done,'All six judged. Every skipped step turns evidence into a guess.');
+},
+'em-replay'(el,done){
+ const R=[['A long setup',EMS.long],['A short setup',EMS.short],['A third setup',EMS.fail]];let r=0,i=6,over=false,shade=null;const ok=[];
+ el.innerHTML=`<p class="k" id="erh" aria-live="polite"></p><p class="why" id="erx"></p><div id="erc"></div><p class="rd" id="err"></p><div class="presets" id="erb"></div><p class="why" id="erw" aria-live="polite"></p><p class="note">Synthetic 3-minute candles, revealed one at a time. You are graded on decisions, never on profit.</p>`;
+ const x=()=>R[r][1];
+ const draw=lines=>{const s=x();$('#erh').textContent=`Replay ${r+1} of 3: ${R[r][0]}. ${over?'Finished.':`The ${emt(i)} candle has just closed.`}`;$('#erx').textContent=`Context: 4H bias ${s.side==='short'?'bearish':'bullish'}. Area of interest: a 1H ${s.side==='short'?'supply':'demand'} zone at ${fp(Math.min(...s.aoi))} to ${fp(Math.max(...s.aoi))}.`;
+  $('#erc').innerHTML=fchart(s.cs.slice(0,i+1),{h:280,levels:[[s.lh,'last '+(s.side==='short'?'higher low':'lower high')]],zones:[[s.aoi[0],s.aoi[1],'AOI'],...(lines||shade||[])],aria:'Replay: '+ohlc(s.cs[i])}).svg;$('#err').textContent=`${emt(i)} candle: ${ohlc(s.cs[i])}.`;
+  $('#erb').innerHTML=over?(ok[r]?(r<2?'<button data-e="n">Next replay</button>':''):'<button data-e="a">Try this replay again</button>'):'<button data-e="w">Wait (next candle)</button><button class="btn ghost" data-e="l">Enter long</button><button class="btn ghost" data-e="s">Enter short</button>'};
+ const why=s=>i<s.SW?'Price has not swept liquidity into the area yet.':i<s.CH?'There is a sweep, but no CHoCH yet.':i<s.RT?'There is a CHoCH, but price has not retested the lower-timeframe zone.':'Price is retesting the zone, but no confirmation candle has closed yet.';
+ const end=(good,msg)=>{over=true;ok[r]=good;$('#erw').textContent=msg;draw();if(ok.filter(Boolean).length===3)done()};
+ el.addEventListener('click',e=>{const a=e.target.closest('[data-e]')?.dataset.e;if(!a)return;const s=x();
+  if(a==='n'){r++;i=6;over=false;shade=null;$('#erw').textContent='';draw();return}if(a==='a'){i=6;over=false;shade=null;$('#erw').textContent='';draw();return}
+  if(a==='w'){if(s.side!=='none'&&i===s.CF){end(false,'That was the confirmation candle. Waiting past it means the planned entry has gone, and chasing later is off-plan. Try again.');return}
+   i++;if(i>=s.cs.length-1){i=s.cs.length-1;if(s.side==='none')end(true,`Correct: no trade. Price swept into the area at ${emt(s.SW)}, but then closed below the area of interest at ${emt(15)}: invalidated before any CHoCH. Not trading was the right decision.`);else end(false,'The replay ended without the planned entry. Try again.');return}draw();return}
+  const side=a==='l'?'long':'short';
+  if(s.side==='none'){end(false,i<15?`No trade yet: ${why({SW:12,CH:99,RT:99})} In fact, this setup never completed. Try again.`:'The area of interest was invalidated: price closed below it. There is no setup to take. Try again.');return}
+  if(side!==s.side){end(false,`That is against the ${s.side==='long'?'bullish':'bearish'} bias. Try again.`);return}
+  if(i<s.CF){end(false,`Too early. ${why(s)} Try again.`);return}if(i>s.CF){end(false,'Late: the confirmation candle has passed. Try again.');return}
+  const E=s.cs[i][3],sw=s.side==='long'?Math.min(...s.cs.slice(s.SW,s.CF+1).map(c=>c[2])):Math.max(...s.cs.slice(s.SW,s.CF+1).map(c=>c[1])),ST=s.side==='long'?Math.min(sw,s.zone[1])-.25:Math.max(sw,s.zone[1])+.25,k=s.cs.findIndex((c,j)=>j>i&&(s.side==='long'?c[1]>=s.tgt:c[2]<=s.tgt));
+  i=k;shade=[[E,ST,'',s.CF,'var(--red)'],[s.tgt,E,'',s.CF,'#5b6670']];end(true,`Correct timing: sweep at ${emt(s.SW)}, CHoCH at ${emt(s.CH)}, retest at ${emt(s.RT)}, confirmation at ${emt(s.CF)}. ${s.side==='long'?'Long':'Short'} at ${fp(E)}, stop ${fp(ST)}, target ${fp(s.tgt)} (red shading: risk; grey: distance to target). The target was reached at ${emt(k)}: +${(Math.abs(s.tgt-E)/Math.abs(E-ST)).toFixed(2)}R (not graded).`)});
+ draw();
 }
 });

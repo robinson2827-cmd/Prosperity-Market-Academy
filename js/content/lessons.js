@@ -1676,3 +1676,84 @@ Object.assign(LABINFO,{
  "lq-replay":{t:"Replay a sweep with confirmation",brief:"The synthetic session revealed one candle at a time. Wait, or go long when the model\u2019s confirmation appears. You are graded on the timing of the decision, not the outcome.",goal:"Enter on the confirmation candle."},
  "lq-early":{t:"Spot entries made before confirmation",brief:"Five entries after a sweep. Decide whether each waited for confirmation.",goal:"Judge all 5."}
 });
+
+/* ---------- Course 3 round 4: modules 7 and 8 ---------- */
+Object.assign(LESSONS,{
+ "an7-profile":{t:"Volume versus price, and the volume profile",min:7,body:[
+  "Ordinary volume bars, under a chart, show how much traded in each period of time. A volume profile turns that sideways: it shows how much traded at each price, as horizontal bars beside the chart. Long bars mark prices where a lot of trading happened; short bars mark prices the market passed through quickly.",
+  "A fixed range volume profile (FRVP) measures only the candles you choose: a single session, one swing, or a range. Choosing the range is part of the analysis: a profile of the whole week answers a different question from a profile of this morning.",
+  "Volume profiles in this course are calculated from synthetic candles, by spreading each candle\u2019s volume evenly across its high-to-low range. Real platforms use actual trades at each price, so their profiles are more detailed, but the ideas are the same."],
+  so:"A volume profile shows how much traded at each price. A fixed range profile measures only the candles you choose, so choose the range deliberately.",
+  quiz:[{q:"What does a volume profile show?",o:["How much traded at each price","How much traded in each hour","The future price","The spread"],a:0,w:"Volume by price, not by time."},
+   {q:"What is a fixed range volume profile?",o:["A profile measured over candles you choose","A profile that never changes","An indicator for options","A moving average"],a:0,w:"You anchor the range."},
+   {q:"A long horizontal bar at 5,050 means\u2026",o:["A lot of trading happened at 5,050","Price will return to 5,050","5,050 is the high","Nothing traded there"],a:0,w:"Long bars mark heavy trading."}]},
+ "an7-value":{t:"POC, value area, and high- and low-volume areas",min:7,body:[
+  "The point of control (POC) is the single price with the most volume: where the market spent the most effort. The value area is the band of prices around the POC that holds about 70% of the volume. Its top is the value area high (VAH) and its bottom the value area low (VAL).",
+  "High-volume nodes (HVNs) are prices with lots of trading. The market found them fair and tends to slow down and chop around them. Low-volume nodes (LVNs) are prices with little trading. The market moved through them quickly, and often does again.",
+  "These are areas of interest, like levels and zones. A POC or VAH that lines up with a 4H key level or a zone adds evidence; on its own it is just a place where a lot happened."],
+  so:"POC: most traded price. Value area: about 70% of volume, between VAL and VAH. HVNs slow price down; LVNs let it move fast.",
+  quiz:[{q:"What is the point of control?",o:["The price with the most volume","The highest price","The opening price","The value area high"],a:0,w:"Most traded price."},
+   {q:"About how much of the volume sits inside the value area?",o:["70%","10%","100%","30%"],a:0,w:"By the usual convention."},
+   {q:"How does price tend to behave at a low-volume node?",o:["It moves through quickly","It always stops","It reverses","It stays for hours"],a:0,w:"Little trading happened there before."}]},
+ "an7-accept":{t:"Acceptance and rejection",min:6,body:[
+  "Acceptance means the market spends time and trades volume at a new price: several candles close beyond the previous value area and stay there. It suggests the market now finds those prices fair, and value may be moving.",
+  "Rejection means price moves beyond the value area, or a key level, but quickly returns: a wick beyond VAH or VAL, followed by closes back inside. A rejected move often rotates back towards the POC.",
+  "A simple framework: if price opens outside yesterday\u2019s value area and is accepted there, look for continuation away from it. If it pokes outside and is rejected, look for a rotation back through value. Both ideas still need the structure and confirmation from earlier modules."],
+  so:"Acceptance: time and volume beyond value, so value may be moving. Rejection: a quick return inside, often rotating towards the POC.",
+  quiz:[{q:"Price closes above yesterday\u2019s VAH for several candles and trades heavy volume there. What is this?",o:["Acceptance above value","Rejection","A sweep","Nothing"],a:0,w:"Time and volume at the new price."},
+   {q:"Price wicks above VAH, then closes back inside. What is it?",o:["Rejection","Acceptance","A BOS","A gap"],a:0,w:"A quick return."},
+   {q:"After a rejection above VAH, where might price rotate?",o:["Back towards the POC","Always to a new high","Nowhere","To the previous week\u2019s open"],a:0,w:"Rotation through value."}]},
+ "an7-sessions":{t:"New York, London and Asia sessions",min:6,body:[
+  "Futures trade nearly 24 hours, but activity follows the world\u2019s trading centres. The Asia session (roughly 6 p.m. to 3 a.m. New York time) is usually quiet for US index futures, with narrow ranges and low volume. London (roughly 3 a.m. to 8 a.m. New York time) brings more volume and often the first real move. The New York session, especially from the 9:30 a.m. open, usually has the most volume.",
+  "Session highs and lows are liquidity levels (Module 6). A New York trader often watches the Asia high and low and the London high and low: price commonly sweeps one of them before the main move of the day.",
+  "Combining profile with key levels: mark the previous session\u2019s POC, VAH and VAL, the Asia and London highs and lows, and your 4H levels and zones. Where several line up, you have a strong area of interest. Where none do, you are likely mid-range."],
+  so:"Asia is usually quiet, London brings the first move, New York the most volume. Session highs and lows are liquidity; combine them with profile and 4H levels.",
+  quiz:[{q:"Which session usually has the most volume in US index futures?",o:["New York","Asia","None","It is always equal"],a:0,w:"Especially from the 9:30 open."},
+   {q:"Why does a New York trader watch the Asia high and low?",o:["They are liquidity levels often swept before the main move","They predict the close","They are always broken","They set the spread"],a:0,w:"Session extremes attract stops."},
+   {q:"A 4H demand zone, the previous VAL and the London low all sit at 5,040. What is it?",o:["A strong area of interest, with several kinds of evidence","Mid-range","Meaningless","A guaranteed bounce"],a:0,w:"Confluence of evidence, never a guarantee."}]},
+ "an8-context":{t:"Context and the area of interest",min:6,body:[
+  "The Course 3 entry model is a sequence of evidence. It begins before any entry chart: higher-timeframe context from your top-down analysis (Module 2) gives a bias, and an area of interest (AOI) gives a place. An AOI is a strong zone or level, ideally several aligned: a 4H or 1H zone on a key level, near a profile level, beyond a pool of liquidity.",
+  "Then comes the hardest step: waiting for price to arrive. Most of the time price is not at your AOI, and the model says do nothing. Trades taken away from the AOI are mid-range trades, whatever the 3-minute chart looks like.",
+  "Write the AOI and the bias down before the session. If price arrives, you look for the rest of the sequence. If it does not, there is no trade, and that is the model working."],
+  so:"Bias from the higher timeframe, an area of interest from zones and levels, then wait for price to arrive. No arrival, no trade.",
+  quiz:[{q:"What comes first in the entry model?",o:["Higher-timeframe context and bias","A 1-minute entry signal","The target","The confirmation candle"],a:0,w:"Context before detail."},
+   {q:"What is an area of interest?",o:["A strong zone or level where you will look for a setup","Any price on the chart","The middle of a range","A news headline"],a:0,w:"A planned place."},
+   {q:"Price never reaches your AOI today. What does the model say?",o:["No trade","Trade somewhere else on the chart","Move the AOI to the current price","Double up tomorrow"],a:0,w:"Waiting is part of the model."}]},
+ "an8-confirm":{t:"Sweep, CHoCH, lower-timeframe zone and retest",min:7,body:[
+  "When price reaches the AOI, the model looks for the lower-timeframe sequence. For a long: price sweeps some sell-side liquidity into the AOI (Module 6). Then the 5m or 3m chart makes a CHoCH: a close above its last lower high. That is the first evidence that buyers are stepping in.",
+  "The move that made the CHoCH started from a small base. That base is the lower-timeframe (LTF) demand zone: draw it with proximal and distal lines, exactly as in Module 4. A later BOS above the next high adds more evidence but is not required.",
+  "Then wait for a retest: price pulls back into the LTF zone. The retest gives a location close to the invalidation, so the stop can be small. If price closes below the LTF zone and the sweep low, the idea is invalidated."],
+  so:"At the AOI: sweep, then a lower-timeframe CHoCH, then mark the LTF zone the CHoCH came from, then wait for a retest of it.",
+  quiz:[{q:"After a sweep into the AOI, what is the next piece of evidence for a long?",o:["A lower-timeframe CHoCH upward","A 4H BOS","The target being hit","A gap"],a:0,w:"The first sign buyers stepped in."},
+   {q:"What is the lower-timeframe demand zone?",o:["The small base the CHoCH move started from","The top of the rally","The AOI itself","Any red candle"],a:0,w:"Drawn as in Module 4."},
+   {q:"Why wait for a retest of the LTF zone?",o:["It gives a location close to invalidation, so the stop is small","It guarantees a win","It removes the need for a stop","It is faster"],a:0,w:"Better location, smaller risk."}]},
+ "an8-candle":{t:"Confirmation candles",min:5,body:[
+  "The last piece of evidence is a confirmation candle in the LTF zone. For a long, a valid confirmation candle closes upward, in the upper part of its own range, and above the previous candle\u2019s high. Two common examples: a bullish engulfing candle, and a candle with a long lower wick that closes near its high.",
+  "Not valid: a doji (no decision), a small candle closing in the middle of its range, or a candle that closes below the LTF zone (that is invalidation, not confirmation). For a short, everything is mirrored.",
+  "The confirmation candle exists so you act on what the market has done, not on what you hope it will do. Entering before it is anticipation (Module 6)."],
+  so:"A valid long confirmation closes up, near its high, above the previous candle\u2019s high, inside the LTF zone. Dojis and weak closes do not count.",
+  quiz:[{q:"Which is a valid long confirmation candle?",o:["A bullish candle closing near its high, above the previous high","A doji","A bearish candle closing below the zone","A small candle closing mid-range"],a:0,w:"Direction, strength and a break of the prior high."},
+   {q:"A candle closes below the LTF zone and the sweep low. What is it?",o:["Invalidation","Confirmation","A retest","A BOS up"],a:0,w:"The idea is wrong."},
+   {q:"Why wait for the confirmation candle?",o:["To act on what the market has done, not on hope","To get a worse price","Because brokers require it","It never matters"],a:0,w:"Evidence, not anticipation."}]},
+ "an8-trade":{t:"Invalidation, stop, target and the full sequence",min:6,body:[
+  "Entry is at the confirmation candle\u2019s close. The stop goes one tick beyond the more extreme of the sweep\u2019s low and the LTF zone\u2019s distal line: below that price, the idea is invalid. Size comes from Course 2: contracts = risk limit \u00f7 (stop points \u00d7 point value), rounded down.",
+  "The target goes at the next significant opposing level or pool of liquidity: a 1H swing high, equal highs, or the previous session high. If that target is less than 2R away, there is not enough room, and the trade is skipped (Module 9).",
+  "The whole long sequence: 4H bias and context; AOI; wait for arrival; sweep; CHoCH; LTF zone; retest; confirmation candle; entry, stop, target. A short mirrors every step. Each step must be seen, in order. Skipping steps turns the model into guesswork."],
+  so:"Enter on the confirmation close, stop one tick beyond the sweep or zone, target the next opposing liquidity, and skip anything under 2R.",
+  quiz:[{q:"Where does the stop go for a long in this model?",o:["One tick below the lower of the sweep low and the LTF zone\u2019s distal line","At a round number","At the confirmation candle\u2019s open","No stop"],a:0,w:"Beyond the invalidation."},
+   {q:"The nearest opposing liquidity is 1.4R away. What does the model say?",o:["Skip: not enough room","Take it anyway","Double the size","Move the stop closer"],a:0,w:"At least 2R."},
+   {q:"How does the short version of the model work?",o:["Every step is mirrored","It is a completely different model","Shorts need no confirmation","Shorts need no stop"],a:0,w:"Same sequence, opposite direction."}]}
+});
+Object.assign(LABINFO,{
+ "vp-build":{t:"Construct a volume profile",brief:"The synthetic session from Module 6. Add each candle\u2019s volume to the profile and watch it grow beside the chart.",goal:"Build the whole profile and answer the question."},
+ "vp-label":{t:"Label POC, VAH and VAL",brief:"The finished profile with three lines drawn on it. Name each line, then answer two questions about the profile.",goal:"Answer all 5."},
+ "vp-range":{t:"Choose the profile range",brief:"A fixed range profile measures only the candles you pick. Anchor it twice, then compare.",goal:"Set both ranges and answer the question."},
+ "vp-sess":{t:"Compare session profiles",brief:"One synthetic day split into Asia, London and New York sessions, each with its own profile.",goal:"Answer all 4."},
+ "vp-react":{t:"Value-area reactions",brief:"Five situations at the previous session\u2019s value area. Decide what each reaction suggests.",goal:"Answer all 5."},
+ "em-order":{t:"Assemble the entry sequence",brief:"The ten steps of the long entry model are shuffled. Put them in order using the Up and Down buttons.",goal:"Put all 10 in order."},
+ "em-cand":{t:"Valid confirmation candles",brief:"Six candles in a lower-timeframe demand zone. Decide which are valid long confirmations.",goal:"Judge all 6."},
+ "em-ltf":{t:"Mark the lower-timeframe zone",brief:"A synthetic 3-minute chart after a sweep and a CHoCH. Choose the correct lower-timeframe demand zone, then set its lines.",goal:"Answer both."},
+ "em-build":{t:"Build long and short trades",brief:"Two complete synthetic setups, one long and one short. Work out the entry, stop, risk, target and reward-to-risk for each.",goal:"Complete both trades."},
+ "em-ant":{t:"Confirmation versus anticipation",brief:"Six entries at an area of interest. Decide whether each waited for the model\u2019s evidence.",goal:"Judge all 6."},
+ "em-replay":{t:"Replay full setups",brief:"Three synthetic 3-minute replays, one candle at a time: a long, a short, and one more. Wait, or enter when the whole sequence is complete. Graded on decisions, not outcomes.",goal:"Make the right decision on all 3."}
+});
