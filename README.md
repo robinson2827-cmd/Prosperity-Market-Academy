@@ -1,4 +1,4 @@
-# Ticker Academy
+# Prosperity Market Academy
 
 A financial markets academy for beginners. Three learning paths (The Independent Investor, The Strategic Trader, The Market Analyst) and a bonus course, 42 modules in all. Learners read short plain-language lessons, build ideas in interactive labs, practise on **real historical stock charts**, pass mastery checks and reflect, earning XP, levels, streaks and badges along the way. A student dashboard tracks progress and a financial dictionary is one tap away from every lesson.
 

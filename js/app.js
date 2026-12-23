@@ -1,4 +1,4 @@
-/* Ticker Academy app: state, progress, gamification, routing and views.
+/* Prosperity Market Academy app: state, progress, gamification, routing and views.
  Content lives in js/content/*, activities in js/engine/*. */
 
 const ICON={
@@ -109,10 +109,13 @@ function home(){
  const lv=level(S.xp),p=lv.next?(S.xp-lv.cur)/(lv.next-lv.cur):1,nx=nextItem(),st=streak();
  const pool=Object.entries(LESSONS).flatMap(([id,l])=>l.quiz.map(q=>({...q,c:(MODS.find(m=>m.built.lessons.includes(id))||{}).t||l.t})));
  const h=[...today()].reduce((a,ch)=>(a*31+ch.charCodeAt(0))%9973,7),dq=pool[h%pool.length],doneToday=S.daily===today();
- return `<section class="band hero"><div class="wrap">
+ return `<section class="band crest" aria-labelledby="crest-h"><div class="wrap"><svg class="sprout" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#d4af37" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 44V22"/><path d="M24 26c0-8-6-13-15-13 0 8 6 13 15 13z"/><path d="M24 21c0-8 6-14 15-14 0 9-6 14-15 14z"/></g></svg>
+  <h1 id="crest-h">Prosperity</h1><p class="sub">MARKET ACADEMY</p><p class="lines">INVESTING · TRADING · FINANCIAL EDUCATION</p><hr><p class="tag">Commit. Learn. Grow. Prosper.</p>
+  <blockquote><p>“Commit thy works unto the LORD, and thy thoughts shall be established.”</p><cite>PROVERBS 16:3</cite></blockquote></div></section>
+ <section class="band hero"><div class="wrap">
   <div class="readout"><p class="k">Your progress</p>
    <div class="ringwrap">${ring(p)}<div class="rv"><b>${S.xp}</b><span>XP earned</span></div></div>
-   <h1>${lv.name}</h1><p>${lv.next?`${lv.next-S.xp} XP to ${lv.nextName}`:'Top level reached.'}</p>
+   <h2 class="lvn">${lv.name}</h2><p>${lv.next?`${lv.next-S.xp} XP to ${lv.nextName}`:'Top level reached.'}</p>
    ${nx?`<button class="go" data-act="next" data-m="${nx.m.id}" data-i="${nx.i}">Continue: ${esc(nx.t)}</button>`:`<a class="go" href="#courses">Browse the course catalog</a>`}
    <div class="mini"><span>Streak <b>${st} ${st===1?'day':'days'}</b></span><span>Badges <b>${S.badges.length} of ${B.length}</b></span></div>
   </div>
@@ -246,7 +249,7 @@ function help(){
   ['Why do some modules say "Planned"?','The academy is being built in phases. Planned modules show what they will cover but have no lessons yet, so nothing unfinished is presented as ready.'],
   ['I am under 18. Can I use this?','Yes. All practice here is simulated. Real investing for minors needs an adult and a custodial account.'],
   ['Can I use a keyboard or screen reader?','Yes. Every activity works with taps or the keyboard as well as the mouse, and animations stop if your device asks for reduced motion.']];
- return `<section class="band chead"><div class="wrap"><h1>About and help</h1><p>Ticker Academy exists to make financial markets understandable for everyday people, without jargon, gatekeeping or hype. Students learn to think for themselves rather than follow signals or gurus.</p></div></section>
+ return `<section class="band chead"><div class="wrap"><h1>About and help</h1><p>Prosperity Market Academy exists to make financial markets understandable for everyday people, without jargon, gatekeeping or hype. Students learn to think for themselves rather than follow signals or gurus.</p></div></section>
  <section class="band"><div class="wrap faq">${F.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div></section>`;
 }
 
@@ -263,7 +266,7 @@ function render(){
  if(m){S.last=m.id;save()}
  const view=m?modulePage(m):c?coursePage(c):({courses:catalog,dashboard,dictionary,achievements,cohort,help}[r]||home)();
  $('#main').innerHTML=`<div class="view">${view}</div>`;
- document.title=(m?m.t:c?c.name:(NAV.find(n=>n[0]===r)||['','Home'])[1])+' · Ticker Academy';
+ document.title=(m?m.t:c?c.name:(NAV.find(n=>n[0]===r)||['','Home'])[1])+' · Prosperity Market Academy';
  if(m){const all=steps(m),st=all[Math.min(S.sel[m.id]??0,all.length-1)];
   if(st.k==='lab')LABS[st.id]($('#labroot'),()=>labDone(m,st.id));
   if(st.k==='ex'){if(MD||EXINFO[st.id].il)EX[st.id]($('#exroot'),()=>exDone(m,st.id));else $('#exroot').textContent='Market data did not load: the file market-data.js is missing or could not be read. It must sit next to index.html with exactly that name.'}

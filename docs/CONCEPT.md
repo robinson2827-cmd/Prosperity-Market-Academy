@@ -1,8 +1,8 @@
-# Ticker Academy: product concept
+# Prosperity Market Academy: product concept
 
 ## The idea
 
-Most people meet markets through headlines ("the market fell 2%"), apps that make trading feel like a game, and advice that assumes knowledge they never got. Ticker Academy teaches the reasoning underneath: what a price is telling you, why rates move everything, how to read a company, and how to keep your own instincts from costing you money.
+Most people meet markets through headlines ("the market fell 2%"), apps that make trading feel like a game, and advice that assumes knowledge they never got. Prosperity Market Academy teaches the reasoning underneath: what a price is telling you, why rates move everything, how to read a company, and how to keep your own instincts from costing you money.
 
 The model is a habit-forming learning app in the spirit of Duolingo or Khan Academy, aimed at finance. Short reads, instant feedback, hands-on labs and practice on real charts, held together by XP, levels, streaks and badges.
 

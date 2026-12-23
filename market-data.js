@@ -1,4 +1,4 @@
-/* Historical market data for Ticker Academy chart exercises. Education only.
+/* Historical market data for Prosperity Market Academy chart exercises. Education only.
  Apple daily OHLCV, Feb 2015 to Feb 2017: plotly/datasets finance-charts-apple.csv (originally Yahoo Finance).
  S&P 500 daily closes, 2007 to 2013: plotly/datasets stockdata.csv.
  S&P 500 monthly price, inflation-adjusted price (Dec 2026 dollars) and 10-year Treasury yield since 1950: Robert Shiller via datasets/s-and-p-500. */

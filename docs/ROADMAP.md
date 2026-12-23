@@ -1,6 +1,6 @@
 # Roadmap
 
-Where Ticker Academy goes from the clickable prototype in this repo. Phases are ordered; timings are indicative.
+Where Prosperity Market Academy goes from the clickable prototype in this repo. Phases are ordered; timings are indicative.
 
 ## Phase 0: Prototype (done)
 

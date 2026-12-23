@@ -13,7 +13,7 @@ This plan follows the blueprint's own rule: inspect the existing repository firs
 | Content | 4 short courses with 12 lessons in all. Each lesson has a 3-question check. |
 | Activities | 4 interactive labs (supply and demand, compounding, analyst desk, portfolio) and 9 chart exercises (8 on real Apple and S&P 500 prices, plus the "Label the chart" worksheet). |
 | Gamification | XP, 5 levels, streaks, badges, daily challenge, sample cohort board ranked by learning XP. |
-| Branding | "Ticker Academy": steel panels, black slab, signal red `#e8251a`, Inter and Inter Tight. |
+| Branding | "Prosperity Market Academy" (renamed from Ticker Academy). Tagline "Commit. Learn. Grow. Prosper."; founding scripture Proverbs 16:3; descriptor "Investing · Trading · Financial Education". Colours: black `#101010`, emerald `#005C45` (page headers), gold `#D4AF37` (accents and buttons), cream `#F5F0E6` (panels), white. Playfair Display for the brand name and tagline; Inter and Inter Tight for everything else. Red stays only where charts need it (bearish candles, stop-losses, wrong answers), because the lessons refer to it. The browser storage key and repository name are unchanged, so learners keep their progress. |
 | Accessibility | Keyboard focus styles, reduced-motion support, tap alternative to drag and drop in the worksheet. |
 
 ### Reusable components identified
