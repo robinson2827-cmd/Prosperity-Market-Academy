@@ -89,7 +89,7 @@ Courses 2 and 3 and the bonus course are fully described in the catalog and mark
 | Phase | Scope | Status |
 | --- | --- | --- |
 | 1 Academy foundation | Audit; curriculum architecture; course and module navigation; dashboard; progress tracking; reusable module template; dictionary | **Done** |
-| 2 Course 1 completion | Fill modules 1 to 12 lesson by lesson; candlestick builder; inflation and growth simulators; account explorer; capstone plan builder; first animated videos | **Courses 1 and 2 content complete; Course 3 in progress** (Modules 1 to 4 done; videos planned) |
+| 2 Course 1 completion | Fill modules 1 to 12 lesson by lesson; candlestick builder; inflation and growth simulators; account explorer; capstone plan builder; first animated videos | **Courses 1 and 2 content complete; Course 3 in progress** (Modules 1 to 6 done; videos planned) |
 | 3 Course 2 | ORB course and the chart-replay simulator (one candle at a time, no future candles) | Later |
 | 4 Course 3 | Supply and demand, multi-timeframe charts, volume profile | Later |
 | 5 Bonus and simulators | Investing and trading simulators, prop-firm rule calculator, readiness plans | Later |
@@ -190,10 +190,18 @@ Courses 2 and 3 and the bonus course are fully described in the catalog and mark
 - Module 4 (Supply and demand foundations): 4 lessons on buying and selling pressure and zones; the four formations and how to draw a zone (proximal and distal lines); imbalances and impulsive departures; and zones versus support and resistance, with their limits. Activities: Label the zone chart (drag a label, or tap a label and then a place), Identify the formations, Draw zone rectangles (typed or arrow-key prices, checked tick by tick), Match formations to scenarios, and Spot badly drawn zones. Formations come from a designed builder (`form`), and `fchart` now draws zones.
 - Dictionary: 265 terms.
 
+### Course 3, round 3 (done)
+
+- Module 5 (Evaluating and refining zones): 4 lessons on fresh versus tested zones; departure strength, width and time at base; structure, 4H alignment and invalidation; and refining, nesting and choosing zones. Activities: Rank zones with a rubric (five criteria, each scored 0 to 2, for three hypothetical zones), Refine a broad zone (stop and MES size compared at a $100 limit), Fresh, tested or invalidated?, and Compare fresh and tested zones (a synthetic zone whose bounces shrink until it breaks, labelled as an illustration, not a statistic).
+- Module 6 (Liquidity and liquidity sweeps): 4 lessons on liquidity and stop areas; equal highs and lows and session levels; sweeps versus genuine breakouts; and confirmation after a sweep. Activities: Label liquidity areas, Spot equal highs and lows (select swing points on the chart), Sweep or breakout? (including candles that have not closed), Replay a sweep with confirmation (graded on timing, with specific feedback for entering on the sweep, before the CHoCH, or late), and Spot entries made before confirmation. One hand-designed synthetic 15-minute session (`LIQ`) holds every level.
+- An `ext` helper extends any synthetic chart with planned candles.
+- Dictionary: 273 terms.
+- The full regression test now takes about 7 minutes.
+
 ### Next steps, in order
 
-1. Course 3, round 3: Modules 5 and 6 (evaluating and refining zones; liquidity and liquidity sweeps).
-2. Course 3, rounds 4 to 6: Modules 7 to 12.
+1. Course 3, round 4: Modules 7 and 8 (volume profile and sessions; the advanced supply and demand entry model).
+2. Course 3, rounds 5 and 6: Modules 9 to 12.
 3. Animated videos for Courses 1 to 3, then the bonus course.
 
 ## 4. Guardrails kept in every phase
