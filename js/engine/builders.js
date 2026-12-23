@@ -417,3 +417,116 @@ Object.assign(EX,{
   {q:'4. To describe the long-term trend, which chart should you check first?',o:['A one-minute chart','The monthly or weekly chart','The daily chart only','Any chart, they all look the same'],a:1,why:'Longer timeframes show the big picture first; then zoom in for detail.'}],done,'Described without predicting. Start wide, then zoom in, and keep every level as a question, not a promise.');
 }
 });
+
+/* ---------- round 5: Course 1 modules 10 and 11 ---------- */
+function donut(parts){let a=-Math.PI/2,g='';const R=80,r=48,tot=parts.reduce((s,p)=>s+p.v,0)||1;
+ parts.forEach(p=>{if(!p.v)return;const b=a+p.v/tot*Math.PI*2,big=b-a>Math.PI?1:0,pt=(rr,t)=>`${100+rr*Math.cos(t)} ${100+rr*Math.sin(t)}`;
+  g+=b-a>=Math.PI*2-1e-6?`<circle cx="100" cy="100" r="${(R+r)/2}" fill="none" stroke="${p.c}" stroke-width="${R-r}"/>`:`<path d="M${pt(R,a)} A${R} ${R} 0 ${big} 1 ${pt(R,b)} L${pt(r,b)} A${r} ${r} 0 ${big} 0 ${pt(r,a)}Z" fill="${p.c}" stroke="var(--card)" stroke-width="2"/>`;a=b});
+ return `<svg viewBox="0 0 200 200" class="dn" role="img" aria-label="Allocation chart: ${parts.filter(p=>p.v).map(p=>p.n+' '+p.v+'%').join(', ')||'empty'}">${g||'<circle cx="100" cy="100" r="64" fill="none" stroke="var(--line)" stroke-width="32"/>'}</svg>`}
+const DC=['#0b0d0f','#e8251a','#5b6670','#9aa5ae','#f08a84','#2f3a44','#c9d0d6'];
+Object.assign(LABS,{
+builder(el,done){
+ const H=[['us','US total market index fund',1,0],['intl','International index fund',1,1],['bond','US bond index fund',0,0],['cash','Cash and savings',0,0],['td','Target-date 2060 fund (about 90% stocks, a third of them international)',.9,.3],['single','Orbit Software shares (one company)',1,0],['crypto','Cryptocurrency',0,0]];
+ const w={};
+ el.innerHTML=`<div class="pb"><div><h3>Investments</h3><ul class="tray" id="pbT"></ul></div><div><h3>Jamie\u2019s portfolio</h3><div class="drop" id="pbD" aria-label="Portfolio: drop investments here"><p class="note" id="pbE">Drag an investment here, or use its Add button.</p><ul id="pbL"></ul></div>
+  <div class="pbc"><div id="pbC"></div><ul class="checks" id="pbK"></ul></div></div></div><p class="why" id="pbW" aria-live="polite"></p><p class="note">Practice for a made-up person. Not a recommendation for anyone\u2019s real money.</p>`;
+ const rules=()=>{const t=Object.values(w).reduce((a,b)=>a+b,0),st=H.reduce((a,h)=>a+(w[h[0]]||0)*h[2],0),intl=H.reduce((a,h)=>a+(w[h[0]]||0)*h[3],0),spec=(w.single||0)+(w.crypto||0),n=Object.values(w).filter(v=>v>0).length;
+  return[[t===100,`Weights add up to 100% (now ${t}%)`],[st>=60&&st<=90,`Stocks between 60% and 90% (now ${Math.round(st)}%)`],[intl>=15,`At least 15% outside the US (now ${Math.round(intl)}%)`],[spec<=10,`No more than 10% in one company and crypto combined (now ${spec}%)`],[n>=3||(w.td||0)>=50,'Well diversified: at least 3 holdings, or a target-date fund as the core']]};
+ const draw=user=>{$('#pbT').innerHTML=H.filter(h=>!(h[0] in w)).map(h=>`<li draggable="true" data-h="${h[0]}"><span>${h[1]}</span><button class="btn ghost sm" data-add="${h[0]}" aria-label="Add ${h[1]}">Add</button></li>`).join('')||'<li class="note">All investments added.</li>';
+  $('#pbE').hidden=Object.keys(w).length>0;
+  $('#pbL').innerHTML=H.filter(h=>h[0] in w).map(h=>`<li><label for="pw_${h[0]}"><span class="sw" style="background:${DC[H.indexOf(h)]}"></span>${h[1]} <b>${w[h[0]]}%</b></label><input type="range" id="pw_${h[0]}" data-w="${h[0]}" min="0" max="100" step="5" value="${w[h[0]]}"><button class="btn ghost sm" data-rm="${h[0]}" aria-label="Remove ${h[1]}">Remove</button></li>`).join('');
+  drawC(user)};
+ const drawC=user=>{$('#pbC').innerHTML=donut(H.filter(h=>h[0] in w).map(h=>({n:h[1].split(' (')[0],v:w[h[0]],c:DC[H.indexOf(h)]})));const R=rules();
+  $('#pbK').innerHTML=R.map(r=>`<li class="${r[0]?'y':''}">${r[1]}</li>`).join('');
+  if(R.every(r=>r[0])){$('#pbW').textContent='All five rules met. There is more than one right answer: a single target-date fund, or a mix of US, international and bond index funds, can both fit Jamie.';if(user)done()}else $('#pbW').textContent=''};
+ const add=id=>{if(!(id in w)){w[id]=0;draw(true);$('#pw_'+id)?.focus()}};
+ el.addEventListener('click',e=>{const a=e.target.closest('[data-add]'),r=e.target.closest('[data-rm]');if(a)add(a.dataset.add);if(r){delete w[r.dataset.rm];draw(true)}});
+ el.addEventListener('input',e=>{const s=e.target.closest('[data-w]');if(!s)return;w[s.dataset.w]=+s.value;s.previousElementSibling.querySelector('b').textContent=s.value+'%';drawC(true)});
+ el.addEventListener('dragstart',e=>{const li=e.target.closest('[data-h]');if(li)e.dataTransfer.setData('text/plain',li.dataset.h)});
+ const D=$('#pbD');D.addEventListener('dragover',e=>{e.preventDefault();D.classList.add('over')});D.addEventListener('dragleave',()=>D.classList.remove('over'));
+ D.addEventListener('drop',e=>{e.preventDefault();D.classList.remove('over');const id=e.dataTransfer.getData('text/plain');if(H.some(h=>h[0]===id))add(id)});
+ draw(false);
+},
+'risk-levels'(el,done){
+ const M=[['Conservative',30,'roughly 5% to 6%','roughly \u221210% to \u221215%',15],['Moderate',60,'roughly 7% to 8%','roughly \u221220% to \u221230%',30],['Aggressive',90,'roughly 8% to 10%','roughly \u221235% to \u221245%',45]];
+ el.innerHTML=`<div class="rl">${M.map(m=>`<div><b>${m[0]}</b><small>${m[1]}% stocks, ${100-m[1]}% bonds</small><div class="mbar" aria-hidden="true"><i style="width:${m[1]}%"></i><i style="width:${100-m[1]}%"></i></div><dl><dt>Long-run yearly average</dt><dd>${m[2]}</dd><dt>A bad year</dt><dd>${m[3]}</dd></dl><div class="wy" aria-hidden="true"><i style="width:${m[4]/45*100}%"></i></div></div>`).join('')}</div>
+  <p class="note">Illustrative ranges based on long periods of US history. Exact figures depend on the years and data used, and are not forecasts. The bar under each mix shows how deep a bad year can go.</p><div id="rlq"></div>`;
+ const O=M.map(m=>m[0]);
+ picks($('#rlq'),[
+  {who:'Leah, 62.',q:'Retiring in 3 years. A big fall now would upset her plans, and she wants steadier value.',o:O,a:0,why:'A short time horizon and low tolerance point to a conservative mix.'},
+  {who:'Marcus, 45.',q:'Investing for 20 years. Can sit through some falls, but a very deep one would worry him.',o:O,a:1,why:'A long horizon with medium tolerance fits a moderate mix.'},
+  {who:'Tia, 24.',q:'Investing for 40 years, has an emergency fund, and plans to keep investing through falls.',o:O,a:2,why:'Decades of time and high tolerance can support an aggressive mix.'}],done,'All three matched. The right mix depends on time and on how much of a fall you can live through without selling.');
+},
+concentrate(el,done){
+ const P=[['Portfolio 1',[['Helio Chips shares (the owner\u2019s employer)',70],['S&P 500 index fund',20],['Cash',10]]],['Portfolio 2',[['S&P 500 index fund',40],['US large-company growth fund',30],['US technology fund',30]]],['Portfolio 3',[['US total market index fund',50],['International index fund',25],['US bond index fund',25]]]];
+ el.innerHTML=`<div class="funds">${P.map(p=>`<div><b>${p[0]}</b><ol>${p[1].map(h=>`<li>${h[0]} <span>${h[1]}%</span></li>`).join('')}</ol></div>`).join('')}</div><p class="note">Made-up portfolios.</p><div id="coq"></div>`;
+ const O=P.map(p=>p[0]);
+ picks($('#coq'),[
+  {q:'1. Which portfolio has the biggest concentration risk?',o:O,a:0,why:'70% in one company, and the same company pays the owner\u2019s wages.'},
+  {q:'2. Which portfolio looks spread out but has a lot of hidden overlap?',o:O,a:1,why:'All three funds are full of the same large US companies, especially technology.',hint:'Think about which companies each of the three funds would hold.'},
+  {q:'3. Which portfolio is the best diversified?',o:O,a:2,why:'US and international shares plus bonds: different companies, countries and kinds of investment.'}],done,'Concentration and overlap spotted. Count what you really own, not how many fund names you have.');
+},
+returns(el,done){
+ const L=[['Price return','Change in value \u00f7 starting value',6],['Total return','(Change in value + dividends) \u00f7 starting value',8],['Compared with the benchmark','Your total return minus the benchmark\u2019s return, in percentage points',-1]];
+ el.innerHTML=`<article class="stmt"><header><b>A year for a made-up portfolio</b><span>No money was added or taken out during the year</span></header><div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Amount</th></tr></thead><tbody>
+  <tr><td>Value at the start of the year</td><td>$20,000</td></tr><tr><td>Value at the end of the year</td><td>$21,200</td></tr><tr><td>Dividends received in cash</td><td>$400</td></tr><tr><td>Benchmark return for the year</td><td>9%</td></tr></tbody></table></div></article>
+  <div class="ibl">${L.map((l,i)=>`<label for="rt${i}"><b>${l[0]} (%)</b><small>${l[1]}</small><input id="rt${i}" class="num" inputmode="decimal" placeholder="%"></label><small class="fb" id="rtf${i}" aria-live="polite"></small>`).join('')}</div>
+  <div class="presets"><button id="rtc">Check my answers</button></div><p class="why" id="rtw" aria-live="polite"></p>`;
+ $('#rtc').onclick=()=>{let ok=0;L.forEach((l,i)=>{const raw=($('#rt'+i).value||'').replace(/[%\s+]/g,'').replace('\u2212','-'),v=parseFloat(raw),f=$('#rtf'+i);if(raw!==''&&Math.abs(v-l[2])<.05){ok++;f.textContent='\u2713 '+(l[2]>0?'':'')+l[2]+(i===2?' points':'%')}else f.textContent=raw?`Not yet. ${l[1]}.`:''});
+  const w=$('#rtw');if(ok===3){w.textContent='All three right. The portfolio made 8% in total, but trailed its 9% benchmark by 1 point. Making money and doing well against a fair yardstick are different questions.';done()}else w.textContent=`${ok} of 3 correct.${ok<3?' For the benchmark comparison, a result below the benchmark is a negative number.':''}`};
+},
+rebalance(el,done){
+ el.innerHTML=`<div class="lab"><div><div class="rb"><div><small>Stocks</small><div class="rtb"><i id="rbS"></i></div><b id="rbSv"></b></div><div><small>Bonds</small><div class="rtb"><i id="rbB"></i></div><b id="rbBv"></b></div></div><p class="why" id="rbW" aria-live="polite"></p></div>
+  <div class="ctl">${slider('rbm','Move from stocks to bonds',0,20000,500,0)}<ul class="checks"><li id="rbk">Exactly 60% stocks and 40% bonds</li></ul><p class="note">Target: 60/40. Total value: $120,000.</p></div></div>
+  <p class="note">In a taxable account, selling can create a tax bill. Another way to rebalance is to send new contributions to whatever is below target until the mix is back.</p>`;
+ const m=$('#rbm');const draw=user=>{const x=+m.value,s=78000-x,b=42000+x;$('#rbmv').textContent=money(x);
+  $('#rbS').style.width=s/1200+'%';$('#rbB').style.width=b/1200+'%';$('#rbSv').textContent=`${money(s)} \u00b7 ${(s/1200).toFixed(1)}%`;$('#rbBv').textContent=`${money(b)} \u00b7 ${(b/1200).toFixed(1)}%`;
+  const ok=s===72000;$('#rbk').className=ok?'y':'';$('#rbW').textContent=ok?'Back to 60/40: $6,000 moved from stocks to bonds. You sold some of what had grown most, which also means selling high and buying what is relatively cheaper.':x===0?'Stocks had a strong year, so the mix has drifted to 65/35: more risk than planned.':s>72000?'Still too much in stocks. Keep going.':'Too far: now there is too much in bonds.';
+  if(ok&&user)done()};m.oninput=()=>draw(true);draw(false);
+},
+downturn(el,done){
+ const P=[100,97,90,88,82,76,70,66,68,72,75,78,80,83,86,88,91,93,96,98,100,102,104,105,107];
+ const DP={2:'Month 2. Headlines: \u201cStocks slide as recession fears grow.\u201d Your portfolio is down about 10%.',6:'Month 6. Headlines: \u201cWorst six months in years. Experts warn of more pain.\u201d You are down about 30%.',9:'Month 9. Headlines: \u201cA shaky rally, but is it real?\u201d Prices have started to recover.',13:'Month 13. Headlines: \u201cMarkets claw back losses as the economy steadies.\u201d',18:'Month 18. Headlines: \u201cStocks near their old highs.\u201d'};
+ let m=0,sh=500,cash=0,inv=true,con=true;const mine=[[0,50000]],plan=[[0,50000]];let psh=500;const log=[];
+ el.innerHTML=`<svg class="ch2" id="dtc" role="img" aria-label="Your portfolio value and the stay-the-course value over the simulated months"></svg><div class="dtp"><p id="dtn" aria-live="polite"></p><div class="choice" id="dto"></div></div><p class="why" id="dtw" aria-live="polite"></p><p class="note">A synthetic price path for practice. It is shaped like real downturns but is not real data, and real recoveries can take much longer.</p>`;
+ const val=()=>sh*P[m]+cash,pv=()=>psh*P[m];
+ const chart=()=>{const svg=el.querySelector('#dtc');if(!svg||!svg.isConnected)return;const mx=Math.max(...mine.map(p=>p[1]),...plan.map(p=>p[1])),t=axis(mx*1.08);plot(svg,{x:[0,24],y:[0,t.top],xt:[0,6,12,18,24],yt:t.t,fx:v=>v,fy:kfmt,xl:'Month',yl:'Value',lines:[{p:plan,c:'mut',label:'Stay the course',dy:18},{p:mine,c:'red',label:'You'}]})};
+ const step=()=>{while(m<24){m++;if(con){if(inv)sh+=500/P[m];else cash+=500}psh+=500/P[m];mine.push([m,val()]);plan.push([m,pv()]);if(DP[m])break}chart();
+  if(m>=24){const y=val(),p=pv();$('#dtn').textContent=`Month 24. The simulation is over.`;$('#dto').innerHTML='';
+   $('#dtw').textContent=`You finished with ${money(y)}. Staying the course with every contribution would have reached ${money(p)}.${Math.abs(y-p)<1?' You kept to the plan through the scary months: that is the hardest part of investing.':y>p?' This time your timing worked: you got out early and back in lower. Be careful drawing a lesson from that. In real markets almost nobody manages both steps reliably, and getting either one wrong usually costs more than staying put.':y<p?` The gap, ${money(p-y)}, came from ${log.includes('sell')?'selling when prices were low and missing part of the recovery':'pausing contributions while prices were low, when each $500 bought the most'}.`:''} Recoveries are not guaranteed, but selling in a panic turns a temporary fall into a permanent loss.`;done();return}
+  $('#dtn').textContent=DP[m];
+  $('#dto').innerHTML=(inv?[['stay','Keep to my plan'],['pause','Keep my investments, but stop adding money'],['sell','Sell everything to stop the pain']]:[['buy','Buy back in and restart my contributions'],['wait','Stay in cash for now']]).map(o=>`<button class="opt" data-d="${o[0]}">${o[1]}</button>`).join('')};
+ $('#dto').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const d=b.dataset.d;log.push(d);
+  if(d==='stay')con=true;if(d==='pause')con=false;if(d==='sell'){cash+=sh*P[m];sh=0;inv=false}if(d==='buy'){sh+=cash/P[m];cash=0;inv=true;con=true}
+  $('#dtw').textContent={stay:'You kept investing. Each $500 now buys more shares than before.',pause:'Your money stays invested, but new $500 payments sit in savings.',sell:`You sold at ${P[m]}% of the starting price and now hold ${money(cash)} in cash.`,buy:`You bought back in at ${P[m]}% of the starting price.`,wait:'You stay in cash. Your contributions are not invested.'}[d];step()});
+ new ResizeObserver(chart).observe(el.querySelector('#dtc'));step();
+},
+emotions(el,done){
+ const O=['Plan-based','Emotional'];
+ picks(el,[
+  {q:'\u201cEveryone online is buying this coin. I have to get in today.\u201d',o:O,a:1,why:'Fear of missing out, driven by the crowd.'},
+  {q:'\u201cEvery January I rebalance back to 70% stocks and 30% bonds.\u201d',o:O,a:0,why:'A rule decided in advance, followed on a schedule.'},
+  {q:'\u201cThe market is down 15%. I\u2019m selling everything before it gets worse.\u201d',o:O,a:1,why:'Panic selling, a reaction to fear rather than to a change in goals.'},
+  {q:'\u201cMy goal is three years away, so I\u2019m moving that money into bonds and cash as planned.\u201d',o:O,a:0,why:'A change driven by the time horizon, written into the plan.'},
+  {q:'\u201cI lost money on this stock, so I\u2019ll put in more to win it back fast.\u201d',o:O,a:1,why:'Trying to win back a loss quickly often makes it bigger.'},
+  {q:'\u201cMy fund raised its fees, so I\u2019m comparing cheaper alternatives.\u201d',o:O,a:0,why:'A reasoned review triggered by a real change to the investment.'}],done,'All six sorted. A useful test: would you have made the same decision if you had not seen today\u2019s news or prices?');
+},
+checklist(el,done){
+ const G=['Check my goals and their dates','Compare my mix with my target, and rebalance if it is more than 5 points off','Check the fees I am paying','Look for money sitting uninvested','Confirm my emergency fund still covers 3 to 6 months of costs','Check my account beneficiaries are up to date','Note any big life changes, such as a new job or a move','Write down any decision I make, and why'];
+ const Bd=[['Check prices every hour','Checking constantly makes calm decisions much harder.'],['Sell anything that fell this month','A short-term fall is not a reason on its own.'],['Buy whatever is trending on social media','That is the crowd, not your plan.'],['Move everything to cash after bad news','Headlines are not your goals.']];
+ const Fq=[['day','Every day',0],['q','Every 3 months',1],['h','Every 6 months',1],['y','Once a year',1]];
+ const all=[...G.map(t=>[t,1]),...Bd.map(b=>[b[0],0,b[1]])].sort((a,b)=>a[0].localeCompare(b[0]));
+ S.check=S.check||{items:[],f:''};const C=S.check;
+ el.innerHTML=`<fieldset class="ckl"><legend>What goes on your checklist?</legend>${all.map((x,i)=>`<label><input type="checkbox" data-c="${i}"${C.items.includes(x[0])?' checked':''}> ${x[0]}</label>`).join('')}</fieldset>
+  <fieldset class="ckl"><legend>How often will you review?</legend><div class="seg" role="group" aria-label="How often">${Fq.map(f=>`<button data-f="${f[0]}" aria-pressed="${C.f===f[0]}">${f[1]}</button>`).join('')}</div></fieldset>
+  <ul class="checks"><li id="ck0">At least 5 useful items</li><li id="ck1">No harmful items</li><li id="ck2">A calm, regular schedule</li></ul><p class="why" id="ckw" aria-live="polite"></p><div class="presets"><button id="ckd">Download my checklist</button></div>`;
+ const chk=user=>{const sel=all.filter(x=>C.items.includes(x[0])),g=sel.filter(x=>x[1]).length,bad=sel.filter(x=>!x[1]),f=Fq.find(x=>x[0]===C.f),r=[g>=5,!bad.length,!!(f&&f[2])];
+  r.forEach((v,i)=>$('#ck'+i).className=v?'y':'');$('#ckw').textContent=bad.length?`Think again about \u201c${bad[0][0]}\u201d: ${bad[0][2]}`:C.f==='day'?'Daily reviews tend to turn into daily worrying. Try a longer gap.':r.every(Boolean)?'A calm, useful checklist. Saved in this browser.':'';
+  save();if(user&&r.every(Boolean))done()};
+ el.addEventListener('change',e=>{const c=e.target.closest('[data-c]');if(!c)return;const t=all[+c.dataset.c][0];C.items=c.checked?[...new Set([...C.items,t])]:C.items.filter(x=>x!==t);chk(true)});
+ el.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;C.f=b.dataset.f;$$('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));chk(true)});
+ $('#ckd').onclick=()=>{const f=Fq.find(x=>x[0]===C.f);const t=`My portfolio review checklist\nHow often: ${f?f[1]:'not chosen yet'}\n\n${C.items.filter(i=>G.includes(i)).map(i=>'[ ] '+i).join('\n')||'(no items chosen yet)'}\n\nThen decide: is any action needed? Often the answer is no.\nMade in Ticker Academy. Not financial advice.\n`;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'}));a.download='review-checklist.txt';document.body.appendChild(a);a.click();a.remove()};
+ chk(false);
+}
+});

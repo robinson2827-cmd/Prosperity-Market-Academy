@@ -84,16 +84,16 @@ const COURSES=[
   lessons:['Financial goals','Time horizons','Risk tolerance and risk capacity','Asset allocation','Diversification','Correlation','Concentration risk','Domestic and international exposure','Stocks versus bonds','Dollar-cost averaging','Lump-sum investing','Target-date funds'],
   acts:['Drag investments into a virtual portfolio','Allocate with sliders','Interactive allocation chart','Spot concentration and overlap','Compare conservative, moderate and aggressive portfolios','Stress-test portfolios','Build a portfolio for a fictional investor'],
   vids:['Why diversification matters','How asset allocation changes portfolio behaviour'],
-  built:{lessons:['risk-0','risk-1'],labs:['risk'],ex:[]},
-  cov:{lessons:['Time horizons','Risk tolerance and risk capacity','Asset allocation','Diversification','Correlation','Stocks versus bonds'],acts:['Allocate with sliders','Stress-test portfolios']}},
+  built:{lessons:['inv10-goals','risk-0','risk-1','inv10-dca'],labs:['risk','risk-levels','concentrate','builder'],ex:[]},
+  cov:{lessons:'all',acts:'all'}},
  {n:11,t:'Managing and monitoring investments',eq:'What should I do after building my portfolio?',
   why:'The hardest part of investing often comes after you buy: sitting through a fall without letting fear make the decision.',
   obj:['Measure a real drawdown from peak to low','Name the biases behind panic selling and chasing','Describe a rule that protects you from your own mood'],
   lessons:['Portfolio performance','Total return','Dividends and reinvestment','Benchmark comparisons','Rebalancing','Investment fees','Basic tax considerations','Drawdowns','Behavioural biases','Panic selling','FOMO','When to reassess an investment','Creating a review schedule'],
   acts:['Calculate portfolio returns','Rebalance a portfolio','Compare fees over time','Navigate a simulated downturn','Spot emotional decisions','Build a review checklist'],
   vids:['How portfolios drift','Why emotional decisions damage long-term plans'],
-  built:{lessons:['risk-2'],labs:[],ex:['risk-0']},
-  cov:{lessons:['Drawdowns','Behavioural biases','Panic selling','FOMO'],acts:[]}},
+  built:{lessons:['inv11-perf','inv11-rebal','risk-2','inv11-review'],labs:['returns','rebalance','fees','downturn','emotions','checklist'],ex:['risk-0']},
+  cov:{lessons:'all',acts:'all'}},
  {n:12,t:'Investor capstone: build your investment plan',eq:'Can I explain and defend my own investment plan?',
   lessons:['Financial goals and time horizon','Risk tolerance and capacity','Account and investment selection','Asset allocation with research and justification','Contribution and rebalancing schedule','Downturn response and review schedule'],
   acts:['Complete hypothetical investment plan','Final assessment','Personal Investment Plan and Portfolio Workbook (download)'],vids:[]}
@@ -141,6 +141,6 @@ const COURSES=[
  {n:6,t:'Personal market readiness plan',eq:'Am I actually ready, and what would make me wait?',lessons:['Financial readiness','Knowledge check','Goals and risk limits','Account choice and written rules','Practice requirements','Performance review and continuing education','Conditions for delaying or avoiding real money','Rules for minors: simulations and custodial accounts'],acts:['Investing readiness plan','Trading readiness plan'],vids:[]}
  ]}
 ];
-COURSES.forEach(c=>c.mods.forEach(m=>{m.id=c.id+'-'+m.n;m.c=c;m.built=m.built||{lessons:[],labs:[],ex:[]};const cv=m.cov||{};m.covL=cv.lessons==='all'?[...m.lessons]:cv.lessons||[];m.covA=cv.acts||[]}));
+COURSES.forEach(c=>c.mods.forEach(m=>{m.id=c.id+'-'+m.n;m.c=c;m.built=m.built||{lessons:[],labs:[],ex:[]};const cv=m.cov||{};m.covL=cv.lessons==='all'?[...m.lessons]:cv.lessons||[];m.covA=cv.acts==='all'?[...m.acts]:cv.acts||[]}));
 const MODS=COURSES.flatMap(c=>c.mods);
 const modById=id=>MODS.find(m=>m.id===id);

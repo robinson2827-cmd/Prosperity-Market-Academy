@@ -240,3 +240,24 @@ Object.assign(SIMPLE,{
  'inv9-cycle':'The economy goes up and down like a wave: growing, getting too hot, shrinking, then bottoming out. Different companies do better at different parts of the wave.',
  'inv9-expect':'Markets care about surprises. If everyone already expected the news, the price may hardly move. If the news is a surprise, it can move a lot, sometimes in an odd direction.'
 });
+
+/* Phase 2 round 5 additions */
+GLOSSARY.push(
+ {t:'Concentration risk',d:'Having too much money riding on one company, industry or country, so one bad outcome hurts a lot.'},
+ {t:'Target-date fund',a:['target-date funds'],d:'A single fund for people retiring around a set year. It slowly shifts from stocks towards bonds as that year gets closer.'},
+ {t:'Glide path',d:'The planned schedule a target-date fund follows as it moves from stocks towards bonds over time.'},
+ {t:'Lump sum',d:'A large amount of money received or invested all at once, such as an inheritance or a bonus.'},
+ {t:'Total return',d:'The full gain or loss on an investment: price change plus dividends or interest, as a percentage of what you started with.'},
+ {t:'Benchmark',a:['benchmarks'],d:'A fair yardstick, usually an index, used to judge how well an investment or portfolio has done.'},
+ {t:'Capital gain',a:['capital gains'],d:'The profit from selling an investment for more than you paid. It can be taxed in a taxable account.'},
+ {t:'Panic selling',d:'Selling investments in a rush because of fear during a fall, often locking in losses.'},
+ {t:'Beneficiary',a:['beneficiaries'],d:'The person you name to receive an account if you die.'}
+);
+GLOSSARY.forEach(g=>g.id=g.id||g.t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));
+Object.assign(SIMPLE,{
+ 'inv10-goals':'Start with what the money is for, how much you need and when. Then make sure no single company, or single country, can wreck the plan if it goes badly.',
+ 'inv10-dca':'Putting in the same amount every month means you buy more when prices are low. A target-date fund does the mixing for you and slowly gets safer as your retirement year gets closer.',
+ 'inv11-perf':'To see how you really did, add the dividends to the price change. Then compare with a fair yardstick, like an index, over years, not days.',
+ 'inv11-rebal':'If one part of your mix grows a lot, you end up taking more risk than you planned. Rebalancing puts the mix back. Watch out for fees and taxes when you do it.',
+ 'inv11-review':'Check your plan once or twice a year, using a short list. Change it when your life changes, not when the news is scary.'
+});
