@@ -1845,3 +1845,117 @@ Object.assign(LABS,{
  draw();
 }
 });
+
+/* ---------- Course 3 round 5: confluence and trade management ---------- */
+/* three synthetic 15-minute paths after the same long entry at 5,000 with a stop at 4,995 (1R = 5 points) */
+const MGP=(()=>{const P={trend:[[0,5000],[4,5006],[7,5002.5],[14,5016],[17,5011.5],[26,5022],[30,5019]],chop:[[0,5000],[3,5005.5],[6,4999],[10,5006.5],[14,5001],[18,5007],[22,4997.5],[26,5004],[30,5002]],reversal:[[0,5000],[4,5007.5],[8,4999],[11,4994],[30,4990]]};
+ const o={};Object.entries(P).forEach(([k,A],i)=>{o[k]=bridgeCs(A,40+i,1.1,.8)});return o})();
+const MGM=[['fixed2','Fixed target at 2R'],['fixed3','Fixed target at 3R'],['be3','Break-even at +1R, target 3R'],['part','Half off at +1R, then break-even, rest at 3R'],['trail','Trailing stop 1R below the highest high, no target']];
+function manage(cs,m,E=5000,R=5){let st=E-R,hh=E,half=0,be=false;const tg={fixed2:E+2*R,fixed3:E+3*R,be3:E+3*R,part:E+3*R,trail:Infinity}[m];
+ for(let k=0;k<cs.length;k++){const[,h,l,c]=cs[k];
+  if(l<=st){const x=st,r=(x-E)/R;return{k,x,r:half?(half+r)/2:r,why:st===E?'stopped at break-even':st>E-R?'trailing stop hit':'stopped out'}}
+  if(h>=tg){const r=(tg-E)/R;return{k,x:tg,r:half?(half+r)/2:r,why:'target reached'}}
+  if(m==='part'&&!half&&h>=E+R){half=1}
+  if((m==='be3'||m==='part')&&!be&&h>=E+R){be=true;st=Math.max(st,E)}
+  if(m==='trail'){hh=Math.max(hh,h);st=Math.max(st,hh-R)}}
+ const c=cs[cs.length-1][3],r=(c-E)/R;return{k:cs.length-1,x:c,r:half?(half+r)/2:r,why:'still open at the end: closed at the last price'}}
+function rubricLab(el,C,Z,pre,end,qs,done,note){
+ el.innerHTML=`<dl class="tkd rub">${C.map(c=>`<dt>${c[0]}</dt><dd>${c[1]}</dd>`).join('')}</dl>${Z.map((z,i)=>`<section class="tdl"><h3>${z[0]}</h3><p>${z[1]}</p><div class="rubg">${C.map((c,k)=>`<label class="pf" for="${pre}${i}${k}"><b>${c[0]}</b><select id="${pre}${i}${k}"><option value="">Score</option><option>2</option><option>1</option><option>0</option></select></label>`).join('')}</div><p class="rd" id="${pre}t${i}"></p></section>`).join('')}<div class="presets"><button id="${pre}c">Check scores</button></div><p class="why" id="${pre}w" aria-live="polite"></p><div id="${pre}q"></div><p class="note">${note}</p>`;
+ $(`#${pre}c`).onclick=()=>{let bad=[],blank=0;Z.forEach((z,i)=>{let t=0;C.forEach((c,k)=>{const s=$(`#${pre}${i}${k}`),v=s.value;if(v==='')blank++;else{t+=+v;if(+v!==z[2][k])bad.push(`${z[0]}, ${c[0]}`)}s.classList.toggle('bad',v!==''&&+v!==z[2][k])});$(`#${pre}t${i}`).textContent=`Total: ${t} of ${C.length*2}`});
+  const w=$(`#${pre}w`);if(blank){w.textContent=`${blank} boxes still empty.`;return}if(bad.length){w.textContent=`${bad.length} to check: ${bad.slice(0,3).join('; ')}${bad.length>3?'\u2026':''}. Reread each description against the rubric.`;return}
+  w.textContent=end;$(`#${pre}c`).disabled=true;picks($(`#${pre}q`),qs,done,'Graded. A rubric ranks evidence; it never removes risk.')}}
+Object.assign(LABS,{
+'cf-matrix'(el,done){
+ const F=[['tr','4H and 1H trends agree with the trade'],['lv','At a 4H or 1H key level'],['zn','At a fresh, high-quality zone'],['vp','At a volume profile level (POC, VAH or VAL)'],['lq','Liquidity swept into the area'],['ny','During the first three hours of the New York session'],['em','On the right side of the 1H 200 EMA']];
+ const Sc=[['Setup 1','Long at a fresh 1H demand zone on a 4H level, in a 4H and 1H uptrend, after a sweep of equal lows at 10:15 a.m. Price is below the 1H 200 EMA. No news today. The next 1H high is 2.8R away.',['tr','lv','zn','lq','ny'],true],
+  ['Setup 2','Long at a zone tested twice, in a 4H downtrend, at 1:30 p.m. It sits on yesterday\u2019s VAL. No sweep. No news. The target is 2.2R away.',['vp'],true],
+  ['Setup 3','Short at a fresh 1H supply zone on a 4H level and yesterday\u2019s VAH, in a 4H and 1H downtrend, after a sweep of the Asia high at 9:55 a.m., below the 200 EMA. An inflation report is due at 10:00 a.m.',['tr','lv','zn','vp','lq','ny','em'],false]];
+ S.confl3=S.confl3||{w:{tr:2,lv:1,zn:1,vp:1,lq:1,ny:1,em:0},min:5};const M=S.confl3;
+ el.innerHTML=`<div class="scroll"><table class="stack"><thead><tr><th>Evidence</th><th>Weight</th></tr></thead><tbody>${F.map(f=>`<tr><td><label for="cmw${f[0]}">${f[1]}</label></td><td><select id="cmw${f[0]}">${[2,1,0].map(v=>`<option${M.w[f[0]]===v?' selected':''}>${v}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div><label class="pf" for="cmm"><b>Minimum score to trade</b><input id="cmm" class="num" inputmode="numeric" value="${M.min}"></label><p class="note">Two filters always apply, whatever the score: the target must be at least 2R away, and no trade within 15 minutes of a high-impact release.</p><div class="presets"><button id="cmc">Save and apply my matrix</button></div><p class="why" id="cmx" aria-live="polite"></p><div id="cmq"></div>`;
+ $('#cmc').onclick=()=>{F.forEach(f=>M.w[f[0]]=+$('#cmw'+f[0]).value);const tot=F.reduce((a,f)=>a+M.w[f[0]],0),used=F.filter(f=>M.w[f[0]]>0).length,mn=Math.round(pnum($('#cmm').value));
+  if(used<3){$('#cmx').textContent='Give at least three kinds of evidence a weight above 0.';return}if(!(mn>=1&&mn<=tot)){$('#cmx').textContent=`Choose a minimum between 1 and ${tot}, your maximum possible score.`;return}
+  M.min=mn;save();const sc=Sc.map(s=>s[2].reduce((a,k)=>a+M.w[k],0));$('#cmx').textContent=`Saved. Maximum score ${tot}, minimum ${mn}. Scores: ${Sc.map((s,i)=>`${s[0]} ${sc[i]}`).join(', ')}.`;
+  picks($('#cmq'),Sc.map((s,i)=>{const pass=s[3],t=pass&&sc[i]>=mn;return{q:`<b>${s[0]}</b> (your score ${sc[i]} of ${tot}). ${s[1]}`,o:['Trade','Skip'],a:t?0:1,why:!pass?'The news filter vetoes it, whatever the score.':t?`${sc[i]} meets your minimum of ${mn}, and both filters pass.`:`${sc[i]} is below your minimum of ${mn}.`}}),done,'All three decided by your own matrix. Your matrix is saved with your progress.')};
+},
+'cf-compare'(el,done){
+ const O=['Setup A','Setup B'];
+ picks(el,[
+  {q:'<b>A:</b> long at a fresh 1H demand zone in a 4H uptrend, after a sweep of equal lows. <b>B:</b> long at the same kind of zone in a 4H uptrend, with no sweep, at midday.',o:O,a:0,why:'A adds liquidity and timing evidence.'},
+  {q:'<b>A:</b> short at a 4H supply zone, in a 4H uptrend, target 3R. <b>B:</b> short at a 4H supply zone that lines up with yesterday\u2019s VAH, in a 4H downtrend, target 2.5R.',o:O,a:1,why:'B is trend-following with profile confluence. A is countertrend; a bigger target does not add evidence.'},
+  {q:'<b>A:</b> long ORB breakout running out of a 4H demand zone in a 4H uptrend. <b>B:</b> long ORB breakout running straight into a 4H supply zone 4 points away.',o:O,a:0,why:'B has no room and runs into opposing supply.'}],done,'All three compared. Different kinds of evidence beat a bigger target.');
+},
+'cf-conflict'(el,done){
+ picks(el,[
+  {q:'A long setup: (1) 4H uptrend; (2) fresh 1H demand zone; (3) sweep of the Asia low; (4) price below a falling 1H 200 EMA. Which conflicts?',o:['1','2','3','4'],a:3,why:'Below a falling 200 EMA points down.'},
+  {q:'A short setup: (1) 4H downtrend; (2) at yesterday\u2019s VAH; (3) a CHoCH up on the 5m; (4) sweep of equal highs. Which conflicts?',o:['1','2','3','4'],a:2,why:'A CHoCH up is evidence for buyers, against a short.'},
+  {q:'A long setup: (1) at a 4H key level; (2) the zone has been tested three times; (3) 1H uptrend; (4) 10:05 a.m. New York. Which conflicts?',o:['1','2','3','4'],a:1,why:'A worn-out zone is weak evidence.'},
+  {q:'A short setup: (1) 1H supply zone; (2) 4H downtrend; (3) bearish confirmation candle; (4) the next opposing level is 1.2R away. Which conflicts?',o:['1','2','3','4'],a:3,why:'Not enough room: the 2R filter vetoes it.'}],done,'All four found. Conflicts are normal; weigh them against your matrix.');
+},
+'cf-rubric'(el,done){
+ rubricLab(el,[['Alignment','2: 4H, 1H and entry signal agree \u00b7 1: 4H neutral \u00b7 0: against the 4H'],['Location','2: fresh zone on a key level \u00b7 1: one of the two \u00b7 0: neither'],['Liquidity','2: swept a clear pool \u00b7 1: a minor swing \u00b7 0: no sweep'],['Confirmation','2: full sequence with a valid candle \u00b7 1: CHoCH but weak candle \u00b7 0: no confirmation'],['Room','2: 3R or more \u00b7 1: 2R to 3R \u00b7 0: under 2R']],
+  [['Setup A','In a 4H, 1H and 3m uptrend. A fresh zone on a 4H key level. Swept equal lows. Full sequence with a bullish engulfing confirmation. The next level is 3.4R away.',[2,2,2,2,2]],
+   ['Setup B','The 4H is ranging; the 1H and 3m point up. A fresh zone, but on no key level. Swept a minor swing low. CHoCH, then a small mid-range confirmation candle. The target is 2.3R away.',[1,1,1,1,1]],
+   ['Setup C','Against a 4H downtrend. A zone tested twice, on a 4H key level. No sweep. Full sequence with a valid confirmation candle. The target is 1.6R away.',[0,1,0,2,0]]],
+  'cf','All 15 scores correct: A 10, B 5, C 3.',
+  [{q:'Your plan grades 9 to 10 as A (take), 6 to 8 as B (take at half size), under 6 as C (skip). Grade Setup B.',o:['A','B','C'],a:2,why:'5 is under 6: skip.'},{q:'Setup C scores 2 on confirmation. Can it still be taken?',o:['No: room is under 2R, which vetoes it anyway','Yes, confirmation is all that matters'],a:0,why:'A filter vetoes it whatever the score.'}],done,'Hypothetical setups for practice. A higher score means more evidence, never a guarantee.');
+},
+'cf-room'(el,done){
+ const T=[['Long','5,010','5,006','5,021 (1H swing high)',2.75],['Long','5,010','5,004','5,017 (equal highs)',1.17],['Short','4,980','4,985','4,968 (previous day low)',2.4],['Short','4,980','4,983.50','4,975 (yesterday\u2019s VAL)',1.43]];
+ el.innerHTML=`<div class="scroll"><table class="stack"><thead><tr><th>Setup</th><th>Side</th><th>Entry</th><th>Stop</th><th>Next opposing level</th></tr></thead><tbody>${T.map((t,i)=>`<tr><td>${i+1}</td><td>${t[0]}</td><td>${t[1]}</td><td>${t[2]}</td><td>${t[3]}</td></tr>`).join('')}</tbody></table></div><p class="note">Hypothetical setups.</p><div id="crn"></div><div id="crq"></div>`;
+ numQs($('#crn'),T.map((t,i)=>[`Setup ${i+1}: R to the next level, to 2 decimals`,'Distance to the level \u00f7 distance to the stop',t[4],'Divide the distance to the level by the distance to the stop.',.011]),()=>{
+  picks($('#crq'),T.map((t,i)=>({q:`Setup ${i+1}: ${t[4]}R of room.`,o:['Take it (if the rest of the evidence agrees)','Skip: under 2R'],a:t[4]>=2?0:1,why:t[4]>=2?'At least 2R of room.':'Price is likely to react at the level before reaching 2R.'})),done,'All four decided. Room is a filter: no room, no trade.')},'Calculated.','R');
+},
+'mg-sim'(el,done){
+ const TR=[['Trade 1',MGP.trend],['Trade 2',MGP.reversal]],E=5000,R=5;let t=0,k=0,st=E-R,half=false,be=false,res=[],over=false;
+ el.innerHTML=`<p class="mplan"><b>Written plan.</b> Long 2 MES at 5,000.00, stop 4,995.00 (1R = 5 points), target 5,015.00 (3R). When a candle reaches +1R (5,005.00): take half off at 5,005.00 and move the stop on the rest to break-even.</p><p class="k" id="msh" aria-live="polite"></p><div id="msc"></div><p class="rd" id="msr"></p><div class="presets" id="msb"></div><p class="why" id="msw" aria-live="polite"></p><p class="note">Synthetic 15-minute candles. Graded on following the plan, not on profit.</p>`;
+ const cs=()=>TR[t][1],due=()=>!over&&cs().slice(0,k+1).some(c=>c[1]>=E+R);
+ const draw=()=>{const c=cs();$('#msh').textContent=`${TR[t][0]} of 2. ${over?'Closed.':`Candle ${k+1} has closed.`} Open: ${half?'1 contract':'2 contracts'}. Stop: ${fp(st)}.`;
+  $('#msc').innerHTML=fchart(c.slice(0,k+1),{h:innerWidth<600?380:260,levels:[...(st===E?[[E,'entry and stop 5,000']]:[[E,'entry 5,000'],[st,'stop '+fp(st)]]),[E+3*R,'target 5,015']],aria:'Trade replay: '+ohlc(c[k])}).svg;$('#msr').textContent=`Candle ${k+1}: ${ohlc(c[k])}.`;
+  $('#msb').innerHTML=over?(t<1?'<button data-m="n">Next trade</button>':''):'<button data-m="w">Next candle</button><button class="btn ghost" data-m="h"'+(half?' disabled':'')+'>Take half off at 5,005</button><button class="btn ghost" data-m="b"'+(be?' disabled':'')+'>Move stop to break-even</button>'};
+ const fin=(r,msg)=>{over=true;res[t]=r;$('#msw').textContent=msg;draw();if(res.length===2&&res.every(x=>x!=null))done()};
+ el.addEventListener('click',e=>{const a=e.target.closest('[data-m]')?.dataset.m;if(!a)return;const w=$('#msw');
+  if(a==='n'){t=1;k=0;st=E-R;half=be=over=false;w.textContent='';draw();return}
+  if(a==='h'||a==='b'){if(!due()){w.textContent='Not yet: price has not reached +1R. The plan acts only at +1R.';return}if(a==='h')half=true;else{be=true;st=E}w.textContent=a==='h'?'Half off at 5,005.00: +1R banked on one contract.':'Stop moved to 5,000.00.';draw();return}
+  if(due()&&!(half&&be)){w.textContent=`The plan says act now: ${[!half&&'take half off',!be&&'move the stop to break-even'].filter(Boolean).join(' and ')}.`;return}
+  k++;const c=cs()[k],h1=half?.5:0;w.textContent='';
+  if(c[2]<=st){const r=h1*1+(1-h1)*((st-E)/R);fin(r,`Stopped at ${fp(st)}. Result: ${r>=0?'+':''}${r.toFixed(2)}R${st===E?': the half taken at +1R is the whole result, and the trade could no longer lose':''}. You followed the plan.`);return}
+  if(c[1]>=E+3*R){const r=h1*1+(1-h1)*3;fin(r,`Target reached at 5,015.00. Result: +${r.toFixed(2)}R (half at +1R, half at +3R). You followed the plan.`);return}
+  if(k>=cs().length-1){const r=h1+(1-h1)*((c[3]-E)/R);fin(r,`Closed at the end at ${fp(c[3])}: ${r.toFixed(2)}R.`);return}draw()});
+ draw();
+},
+'mg-part'(el,done){
+ numQs(el,[['Half at +1R, the other half at +3R','Average the two halves',2,''],['Half at +1R, the rest stopped at break-even','One half +1R, one half 0R',.5,''],['Half at +1R, the rest stopped at the original stop (stop never moved)','One half +1R, one half \u22121R',0,''],['A third at +1R, a third at +2R, the last third stopped at break-even','Average the three thirds',1,'']],()=>{
+  const q=document.createElement('div');el.appendChild(q);picks(q,[{q:'Without a partial or a break-even stop, how would the second trade (stopped at break-even) have ended?',o:['At \u22121R or 0R, depending on the stop','At +3R','At +1R'],a:0,why:'The partial is what turned it into a small win.'},{q:'What is the cost of taking half at +1R?',o:['Full winners pay less: +2R instead of +3R','There is no cost','It increases risk'],a:0,why:'Smoother results, smaller wins.'}],done,'Partials trade some upside for steadier results.')},'All four calculated.','R');
+},
+'mg-trail'(el,done){
+ const N={trend:'Trend',chop:'Chop',reversal:'Reversal'},K=Object.keys(MGP),res=K.map(p=>({p,f:manage(MGP[p],'fixed2'),t:manage(MGP[p],'trail')})),better=res.filter(x=>x.t.r>x.f.r).map(x=>N[x.p]);
+ el.innerHTML=`<div class="mtl">${res.map(x=>`<div><p class="k">${N[x.p]}</p>${fchart(MGP[x.p],{w:420,h:200,levels:[[5000,'entry'],[4995,'stop'],[5010,'2R']],marks:[[x.t.k,'trail exit',false]],aria:`${N[x.p]} path; the trailing stop exits at candle ${x.t.k+1}`}).svg}<p class="rd">Fixed 2R: ${x.f.r>=0?'+':''}${x.f.r.toFixed(2)}R (${x.f.why}). Trailing: ${x.t.r>=0?'+':''}${x.t.r.toFixed(2)}R (${x.t.why}).</p></div>`).join('')}</div><p class="note">Synthetic 15-minute paths after the same long entry. The trailing stop stays 1R below the highest high.</p><div id="mtq"></div>`;
+ const opts=['Trend only','Trend and reversal','Chop and reversal','All three'],ans=opts.findIndex(o=>o.toLowerCase()===(better.length===3?'all three':better.length===1?better[0].toLowerCase()+' only':better.join(' and ').toLowerCase()));
+ picks($('#mtq'),[{q:'On which paths did the trailing stop beat the fixed 2R target?',o:opts,a:ans,why:`${better.join(' and ')}.`},
+  {q:'Why did the trailing stop end positive on the reversal path?',o:['Price rose first; the stop followed it up and exited before the drop','It moved the stop down','It took a partial'],a:0,why:'A trailing stop never moves down.'},
+  {q:'Why did the trailing stop do worse in chop?',o:['Small swings hit it early, before price drifted higher','It has a fixed target','Chop always loses'],a:0,why:'Trails give some back on every swing.'}],done,'All three answered. Each exit suits some paths and not others.');
+},
+'mg-expo'(el,done){
+ const O=['Within the limits','Excess exposure'];
+ el.innerHTML=`<p class="mplan"><b>Exposure rule.</b> At most $100 of risk per trade. At most $150 of open risk across all positions. Treat MES, MNQ and MYM as one market: they usually move together.</p><div id="meq"></div>`;
+ picks($('#meq'),[
+  {q:'Long 1 MES risking $100 and long 1 MNQ risking $100, at the same time.',o:O,a:1,why:'$200 of open risk on what is really one bet.'},
+  {q:'Long 1 MES risking $60 and long 1 MNQ risking $60.',o:O,a:0,why:'$120 combined, under $150.'},
+  {q:'Long 1 MES risking $100. Price falls, and you add a second MES at a lower price with the same stop, raising the risk to $175.',o:O,a:1,why:'Averaging down: $175 of open risk on a losing idea.'},
+  {q:'Long 1 MES risking $100. At +1R you add a second MES and move both stops so total open risk is $90.',o:O,a:0,why:'Scaling into a winner, with open risk still under $100.'},
+  {q:'Long 1 MES risking $80 and long 1 MYM risking $80.',o:O,a:1,why:'$160 on correlated markets is over the $150 limit.'}],done,'All five judged. Count correlated positions together.');
+},
+'mg-cmp'(el,done){
+ const N={trend:'Trend',chop:'Chop',reversal:'Reversal'},K=Object.keys(MGP),got={};let p='trend',m='fixed2',asked=false;
+ el.innerHTML=`<div class="lab"><div class="ctl"><label class="pf" for="mcp"><b>Price path</b><select id="mcp">${K.map(k=>`<option value="${k}">${N[k]}</option>`).join('')}</select></label><label class="pf" for="mcm"><b>Method</b><select id="mcm">${MGM.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')}</select></label><div class="presets"><button id="mcr">Run this method</button><button class="btn ghost" id="mca">Run every method on this path</button></div></div><div><p class="rd" id="mcx" aria-live="polite"></p></div></div><div id="mcc"></div><div class="scroll"><table class="stack" id="mct"></table></div><p class="note">Synthetic 15-minute paths. Every method enters long at 5,000 with a stop at 4,995 (1R = 5 points). A trade still open at the end is closed at the last price.</p><div id="mcq"></div>`;
+ const fr=r=>r==null?'\u2013':(r>=0?'+':'')+r.toFixed(2)+'R';
+ const tab=()=>{$('#mct').innerHTML=`<thead><tr><th>Method</th>${K.map(k=>`<th>${N[k]}</th>`).join('')}<th>Total</th></tr></thead><tbody>${MGM.map(([id,t])=>{const v=K.map(k=>got[k+id]);return`<tr><td>${t}</td>${v.map(x=>`<td>${fr(x?.r)}</td>`).join('')}<td>${v.every(Boolean)?fr(v.reduce((a,x)=>a+x.r,0)):'\u2013'}</td></tr>`}).join('')}</tbody>`};
+ const run=(pp,mm)=>{const r=manage(MGP[pp],mm);got[pp+mm]=r;return r};
+ const show=r=>{const t={fixed2:5010,fixed3:5015,be3:5015,part:5015,trail:null}[m];$('#mcc').innerHTML=fchart(MGP[p],{h:innerWidth<600?420:260,levels:[[5000,'entry'],[4995,'stop'],...(t?[[t,'target']]:[])],marks:[[r.k,'exit',r.x<5000]],aria:`${N[p]} path, exit at candle ${r.k+1}`}).svg;$('#mcx').textContent=`${N[p]}, ${MGM.find(x=>x[0]===m)[1]}: exit at ${fp(r.x)}, candle ${r.k+1} (${r.why}). Result ${fr(r.r)}.`};
+ const check=()=>{tab();if(asked||Object.keys(got).length<15)return;asked=true;const tot=MGM.map(([id])=>[id,K.reduce((a,k)=>a+got[k+id].r,0)]),worst=tot.reduce((a,b)=>b[1]<a[1]?b:a),bestOn=K.map(k=>Math.max(...MGM.map(([id])=>got[k+id].r))),all=MGM.some(([id])=>K.every((k,i)=>got[k+id].r===bestOn[i]));
+  picks($('#mcq'),[{q:'Did any single method do best on all three paths?',o:['No','Yes'],a:all?1:0,why:'Each method suits some prices and not others.'},{q:'Which method had the lowest total?',o:MGM.map(x=>x[1]),a:MGM.findIndex(x=>x[0]===worst[0]),why:`${MGM.find(x=>x[0]===worst[0])[1]}: ${fr(worst[1])}.`},{q:'Three of the methods finish within about 0.05R of each other. What would you need before choosing one?',o:['Many backtested trades of your own setup, compared on identical prices','Nothing: pick the top total','One more trade'],a:0,why:'Three paths show how methods differ, not which is better.'}],done,'Compared. Management changes outcomes as much as entries do.')};
+ $('#mcp').onchange=e=>p=e.target.value;$('#mcm').onchange=e=>m=e.target.value;
+ $('#mcr').onclick=()=>{show(run(p,m));check()};$('#mca').onclick=()=>{MGM.forEach(([id])=>run(p,id));show(got[p+m]);check()};
+ tab();
+}
+});

@@ -532,3 +532,27 @@ Object.assign(SIMPLE,{
  'an8-candle':'The last clue is a strong candle closing in your direction, above the last candle\u2019s high. A doji or weak candle does not count.',
  'an8-trade':'Enter on that candle\u2019s close. Put the stop just past the sweep. Aim at the next pool of stops. If that is less than 2R away, skip it.'
 });
+
+/* Course 3 round 5 additions */
+GLOSSARY.push(
+ {t:'Countertrend trade',a:['countertrend','countertrend trades'],d:'A trade against the higher-timeframe trend, such as buying in a downtrend.'},
+ {t:'Trend-following trade',a:['trend-following','trend-following trades'],d:'A trade in the direction of the higher-timeframe trend, such as buying a pullback in an uptrend.'},
+ {t:'Structure-based stop',a:['structure-based stops','structure stop'],d:'A stop placed just beyond the price that proves the trade idea wrong, such as a swing or sweep low.'},
+ {t:'Dynamic exit',a:['dynamic exits'],d:'An exit that changes during the trade by rule, such as a trailing stop.'},
+ {t:'Exposure',a:['combined exposure','open risk'],d:'The total amount you could lose across all open positions at once.'},
+ {t:'Scaling in',a:['scale in'],d:'Adding to a position that is already in profit, while keeping total risk within limits.'},
+ {t:'Averaging down',d:'Adding to a losing position. It increases risk on an idea that is already going wrong.'},
+ {t:'Confluence matrix',d:'A written list of the evidence you count, how much each is worth, and the minimum score you need to trade.'},
+ {t:'High-impact release',a:['high-impact releases','high-impact news'],d:'A scheduled economic report, such as jobs or inflation data, that can move prices sharply.'}
+);
+GLOSSARY.forEach(g=>g.id=g.id||g.t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));
+Object.assign(SIMPLE,{
+ 'an9-align':'Look for different clues that agree: the big charts trending the same way, and an important level. Copies of the same clue only count once.',
+ 'an9-zones':'A good place has several things lined up: a fresh zone, a busy-price level, a key level. Even better if stops were swept there, early in the New York day.',
+ 'an9-events':'Check the news calendar. Do not trade right around big reports. Some rules, like needing 2R of room, can cancel any trade.',
+ 'an9-conflict':'Trading against the big trend starts with a clue against you. Clues often disagree, so write your rules down before the day starts.',
+ 'an10-stops':'Put the stop where your idea is proven wrong, and the target at the next important level. A wider stop means fewer contracts.',
+ 'an10-partials':'Taking half early and moving the stop to entry means fewer big losses but smaller big wins. A trailing stop follows price up.',
+ 'an10-exits':'Planned exits are simple. Moving exits need rules. Test them on the same trades, lots of them, before choosing.',
+ 'an10-expo':'Count all your open risk together. Markets that move together are one bet. Only add to winners, never to losers.'
+});

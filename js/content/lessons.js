@@ -1757,3 +1757,83 @@ Object.assign(LABINFO,{
  "em-ant":{t:"Confirmation versus anticipation",brief:"Six entries at an area of interest. Decide whether each waited for the model\u2019s evidence.",goal:"Judge all 6."},
  "em-replay":{t:"Replay full setups",brief:"Three synthetic 3-minute replays, one candle at a time: a long, a short, and one more. Wait, or enter when the whole sequence is complete. Graded on decisions, not outcomes.",goal:"Make the right decision on all 3."}
 });
+
+/* ---------- Course 3 round 5: modules 9 and 10 ---------- */
+Object.assign(LESSONS,{
+ "an9-align":{t:"Trend alignment, higher-timeframe levels and the 200 EMA",min:7,body:[
+  "Confluence means several independent pieces of evidence pointing the same way at the same place. The first piece is trend alignment: is the 4H trend, the 1H trend and the entry-timeframe signal all in one direction? A long with all three rising has more support than a long against a falling 4H.",
+  "Higher-timeframe levels are the second piece: a 4H key level, a 1H swing, the previous day\u2019s high or low. Many traders also watch the 200-period exponential moving average (200 EMA) on the 1H or 4H chart. Price above a rising 200 EMA is one more sign of an uptrend; price near it is one more possible area of interest.",
+  "Evidence is only useful if each piece is different. Three moving averages that all say \u201cuptrend\u201d are one idea counted three times. A trend, a level and a sweep are three different ideas."],
+  so:"Confluence is several different pieces of evidence agreeing. Check trend alignment across timeframes, then higher-timeframe levels such as a 4H level or the 200 EMA.",
+  quiz:[{q:"What is confluence?",o:["Several different pieces of evidence agreeing at one place","Using as many indicators as possible","A guarantee","A type of order"],a:0,w:"Independent evidence, together."},
+   {q:"The 4H and 1H are falling, but the 3m shows a long signal. Is the trend aligned?",o:["No: it is against the higher timeframes","Yes","It does not matter"],a:0,w:"Alignment means all in one direction."},
+   {q:"Why do three moving averages pointing up not count as three pieces of evidence?",o:["They are all the same idea: the trend","They always disagree","Moving averages are banned"],a:0,w:"Count different ideas, not copies."}]},
+ "an9-zones":{t:"Zone and profile alignment, sweeps and session timing",min:6,body:[
+  "The third and fourth pieces are location: a fresh, high-quality zone (Module 5) and a volume profile level such as the previous VAL or POC (Module 7). When a demand zone, a VAL and a 4H level all sit within a few points, the area is stronger than any one of them alone.",
+  "The fifth is liquidity: did price sweep a pool of stops (equal lows, the Asia low, the previous day\u2019s low) into the area before turning (Module 6)? A sweep into a strong zone is a classic high-quality pattern.",
+  "Timing matters too. For US index futures, the most volume and the cleanest moves usually come in the first hours of the New York session. A perfect-looking setup at 1 p.m., in the quiet middle of the day, deserves more caution."],
+  so:"Location evidence: a fresh zone, a profile level, a key level together. Liquidity: a sweep into the area. Timing: the active New York hours.",
+  quiz:[{q:"A demand zone, yesterday\u2019s VAL and a 4H level all sit at 5,040. What is that?",o:["Strong location confluence","Three conflicting signals","Mid-range"],a:0,w:"Several kinds of location evidence together."},
+   {q:"Which adds liquidity evidence to a long at a demand zone?",o:["A sweep of equal lows into the zone","A 200 EMA above price","A doji"],a:0,w:"Stops taken first."},
+   {q:"When do US index futures usually move most cleanly?",o:["The first hours of the New York session","Midday","The Asia session"],a:0,w:"Most volume."}]},
+ "an9-events":{t:"Economic events and the ORB inside higher-timeframe zones",min:6,body:[
+  "Scheduled economic releases, such as jobs reports, inflation data or central bank decisions, can move prices sharply in seconds, ignore levels completely and cause slippage. Many plans have a simple filter: no new trades from 15 minutes before a high-impact release to 15 minutes after. Check the economic calendar before every session.",
+  "The ORB setup from Course 2 can be combined with Course 3 context. An opening range breakout that runs out of a 4H demand zone, in the direction of the 4H trend, has more evidence behind it than one that breaks straight into a 4H supply zone.",
+  "Filters are not evidence for a trade; they are reasons not to trade. Room to the next level (at least 2R) and no news nearby are filters. A setup can have plenty of confluence and still be skipped because it fails a filter."],
+  so:"Check the economic calendar and avoid trading around high-impact releases. An ORB is stronger out of a higher-timeframe zone. Filters can veto any setup.",
+  quiz:[{q:"A high-impact release is due in 5 minutes. Your setup looks perfect. What does a typical filter say?",o:["Do not enter","Enter with double size","Remove the stop"],a:0,w:"Filters veto."},
+   {q:"Which ORB has more evidence?",o:["A long breakout out of a 4H demand zone in a 4H uptrend","A long breakout into a 4H supply zone","They are the same"],a:0,w:"Context helps the ORB."},
+   {q:"Is \u201cat least 2R to the next level\u201d evidence or a filter?",o:["A filter","Evidence","Neither"],a:0,w:"It can only veto."}]},
+ "an9-conflict":{t:"Trend-following versus countertrend, and conflicting evidence",min:6,body:[
+  "A trend-following trade goes with the higher-timeframe trend: buying a pullback in an uptrend. A countertrend trade goes against it: buying in a downtrend, hoping for a reversal. Countertrend trades can work, but they start with one big piece of evidence against them, so most plans demand more confluence, a smaller size or a closer target for them, or skip them entirely.",
+  "Conflicting evidence is normal. A zone may be fresh but sit under a falling 200 EMA; a sweep may happen during midday. The question is not \u201cis everything perfect?\u201d but \u201cdoes the evidence for outweigh the evidence against, by the standard I wrote down?\u201d",
+  "That is why you write your own confluence matrix in advance: which evidence counts, how much, and what minimum is required. Deciding before the session protects you from talking yourself into a trade."],
+  so:"Countertrend trades start with evidence against them, so most plans demand more. Weigh conflicting evidence against a standard you wrote in advance.",
+  quiz:[{q:"Buying in a 4H downtrend is\u2026",o:["Countertrend","Trend-following","Neutral"],a:0,w:"Against the higher timeframe."},
+   {q:"How do many plans treat countertrend setups?",o:["They demand more evidence, smaller size or skip them","They double size","They ignore stops"],a:0,w:"They start a step behind."},
+   {q:"Why write a confluence matrix before the session?",o:["So you cannot talk yourself into a trade in the moment","It is required by law","To trade more"],a:0,w:"Decide calmly, in advance."}]},
+ "an10-stops":{t:"Structure-based stops and targets at significant levels",min:6,body:[
+  "A structure-based stop goes beyond the price that proves the idea wrong: one tick past the sweep low, the zone\u2019s distal line, or the last swing. A fixed-distance stop (say, always 4 points) ignores structure and is often either too tight, so normal noise hits it, or wider than it needs to be.",
+  "Targets work the same way. Aim for the next significant opposing level: a swing high or low, equal highs or lows, the previous day\u2019s high or low, a profile level, or a higher-timeframe zone. Price often reacts there, so it is a sensible place to take profit.",
+  "Size always follows the stop: contracts = risk limit \u00f7 (stop points \u00d7 point value), rounded down. A wider structure stop means fewer contracts, so the dollar risk stays the same."],
+  so:"Put the stop beyond the structure that proves you wrong, and the target at the next significant opposing level. Size follows the stop.",
+  quiz:[{q:"Where does a structure-based stop go for a long?",o:["One tick below the low that proves the idea wrong","Always 4 points below entry","At the target"],a:0,w:"Beyond the invalidation."},
+   {q:"Why target the next significant opposing level?",o:["Price often reacts there","It is always 10 points away","It guarantees a fill"],a:0,w:"Reactions happen at levels."},
+   {q:"The structure stop is wider than usual. What happens to size?",o:["Fewer contracts, so the dollar risk is unchanged","More contracts","Size does not change"],a:0,w:"Size follows the stop."}]},
+ "an10-partials":{t:"Partials, break-even and trailing stops",min:7,body:[
+  "Taking a partial means closing part of a position early, for example half at +1R, and leaving the rest running to a further target. Moving the stop to break-even means moving it to the entry price, so the rest of the trade can no longer lose (apart from costs and slippage).",
+  "Both make results smoother: fewer full losses, but also smaller full wins. Half at +1R and half at +3R averages +2R, not +3R. A trade moved to break-even is often stopped out at zero before it reaches the target.",
+  "A trailing stop follows price: for example, it stays 1R below the highest high since entry and never moves down. It has no fixed target; it lets strong trends run, but gives back part of every move before it exits, and in choppy prices it exits early."],
+  so:"Partials and break-even stops cut full losses and full wins. Trailing stops let trends run but give some back, and exit early in chop.",
+  quiz:[{q:"Half at +1R, half at +3R. What is the result?",o:["+2R","+3R","+4R","+1R"],a:0,w:"(1 + 3) \u00f7 2."},
+   {q:"What does moving the stop to break-even do?",o:["The rest of the trade can no longer lose, apart from costs","It removes the stop","It doubles the target"],a:0,w:"The stop is at entry."},
+   {q:"When does a trailing stop struggle?",o:["In choppy prices","In strong trends","Never"],a:0,w:"Chop hits it early."}]},
+ "an10-exits":{t:"Fixed versus dynamic exits, and testing management rules",min:6,body:[
+  "A fixed exit is decided before entry: a target at 2R, or at a level. A dynamic exit changes with the trade: a trailing stop, or exiting on a CHoCH against you. Fixed exits are simple and easy to test. Dynamic exits can capture more in trends but need clear rules, or they become guesses made in the moment.",
+  "No management method is best on every chart. A fixed 3R target wins big in a trend and never fills in chop; a break-even stop saves a reversal but cuts some winners. The only way to choose is to test methods on the same trades, as you did with backtesting in Course 2.",
+  "Change one rule at a time and compare on identical prices, over many trades. Three trades can only show how methods differ, never which is better."],
+  so:"Fixed exits are planned in advance; dynamic ones follow the trade by rules. Compare methods on the same trades, many of them, one rule change at a time.",
+  quiz:[{q:"Which is a dynamic exit?",o:["A trailing stop","A target at 2R","A stop at the sweep low"],a:0,w:"It moves with the trade."},
+   {q:"How should you compare two management methods?",o:["On the same trades, many of them","On different weeks","By how a trade felt"],a:0,w:"Identical prices, large sample."},
+   {q:"Three trades show method A beating method B. What can you conclude?",o:["Very little: the sample is far too small","A is better","B is broken"],a:0,w:"Small samples mislead."}]},
+ "an10-expo":{t:"Scaling, correlated positions and exposure",min:6,body:[
+  "Exposure is the total amount you could lose across everything open at once. Two positions in markets that move together, such as MES (S&P 500) and MNQ (Nasdaq 100), are close to one bigger bet. If each risks $100, the combined risk is close to $200 on one idea.",
+  "Scaling in means adding to a winning position. A safe version adds only after the first part is in profit and moves the first part\u2019s stop so total open risk never exceeds the per-trade limit. Adding to a losing position (averaging down) increases risk on an idea that is already going wrong, and most plans forbid it.",
+  "Set limits for exposure as well as per trade: for example, at most $150 of open risk across all positions, and treat correlated markets as one position."],
+  so:"Exposure is total open risk. Correlated positions are one bigger bet. Scale in only with winners and within limits; never average down.",
+  quiz:[{q:"Long MES risking $100 and long MNQ risking $100. What is the real exposure?",o:["Close to $200 on one idea","$100","Zero, they cancel"],a:0,w:"They move together."},
+   {q:"What is averaging down?",o:["Adding to a losing position","Adding to a winner","Lowering the target"],a:0,w:"Most plans forbid it."},
+   {q:"Safe scaling in keeps\u2026",o:["Total open risk within the per-trade limit","Adding at every candle","No stop on the added part"],a:0,w:"Risk stays capped."}]}
+});
+Object.assign(LABINFO,{
+ "cf-matrix":{t:"Personal confluence matrix",brief:"Decide which evidence counts and how much, and the minimum score you need. Then apply your own matrix to three setups.",goal:"Save a matrix and decide all 3 setups by it."},
+ "cf-compare":{t:"Compare scenarios",brief:"Three pairs of setups. Choose the one with stronger evidence in each pair.",goal:"Answer all 3."},
+ "cf-conflict":{t:"Spot conflicting signals",brief:"Each setup lists four pieces of evidence. Find the one that points the other way.",goal:"Answer all 4."},
+ "cf-rubric":{t:"Setup-quality rubric",brief:"Score three hypothetical setups on five points, then grade them.",goal:"Score all 15 boxes correctly."},
+ "cf-room":{t:"Reject trades with no room to the next level",brief:"Four setups. Work out how many R lie between entry and the next opposing level, then decide.",goal:"Calculate and decide all 4."},
+ "mg-sim":{t:"Manage simulated trades",brief:"Two synthetic trades, revealed one 15-minute candle at a time. Follow the written plan: take half and move the stop at +1R.",goal:"Manage both trades by the plan."},
+ "mg-part":{t:"Partial-profit outcomes",brief:"Work out the result in R of four ways a trade can be split.",goal:"Calculate all 4."},
+ "mg-trail":{t:"Fixed versus trailing exits",brief:"The same entry on three synthetic price paths, exited with a fixed 2R target and with a trailing stop.",goal:"Answer all 3."},
+ "mg-expo":{t:"Spot excess combined exposure",brief:"Five combinations of open positions, judged against a written exposure rule.",goal:"Judge all 5."},
+ "mg-cmp":{t:"Compare methods on identical prices",brief:"Run five management methods on the same three synthetic price paths and compare the results.",goal:"Fill the table and answer the questions."}
+});
