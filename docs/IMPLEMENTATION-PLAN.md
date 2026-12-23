@@ -89,7 +89,7 @@ Courses 2 and 3 and the bonus course are fully described in the catalog and mark
 | Phase | Scope | Status |
 | --- | --- | --- |
 | 1 Academy foundation | Audit; curriculum architecture; course and module navigation; dashboard; progress tracking; reusable module template; dictionary | **Done** |
-| 2 Course 1 completion | Fill modules 1 to 12 lesson by lesson; candlestick builder; inflation and growth simulators; account explorer; capstone plan builder; first animated videos | **Courses 1 and 2 content complete** (videos planned) |
+| 2 Course 1 completion | Fill modules 1 to 12 lesson by lesson; candlestick builder; inflation and growth simulators; account explorer; capstone plan builder; first animated videos | **Courses 1 and 2 content complete; Course 3 in progress** (Modules 1 and 2 done; videos planned) |
 | 3 Course 2 | ORB course and the chart-replay simulator (one candle at a time, no future candles) | Later |
 | 4 Course 3 | Supply and demand, multi-timeframe charts, volume profile | Later |
 | 5 Bonus and simulators | Investing and trading simulators, prop-firm rule calculator, readiness plans | Later |
@@ -177,10 +177,18 @@ Courses 2 and 3 and the bonus course are fully described in the catalog and mark
 - Module 12 (ORB trading capstone): 2 lessons on writing a plan. Your Personal ORB Trading Plan has 7 sections and pre-fills the confluence checklist from Module 7 and the stopping rules from Module 10. It downloads as a printable plan with the journal, a pre-trade checklist and a weekly review table. The final assessment replays six unseen mornings one candle at a time and scores 3 points per morning for decisions, sizing and rule-following, never profit. One morning tests the daily loss limit. Only waiting scores 50%; 80% passes, and a certificate states that it is based on simulated trading only.
 - Dictionary: 243 terms.
 
+### Course 3, round 1 (done)
+
+- One designed synthetic market (`MTF`): 384 fifteen-minute candles, combined into 96 one-hour and 24 four-hour candles, so all three timeframes always agree. On the 4H it trends up in higher highs and higher lows, then pulls back to the old 5,095 high, where the 15-minute chart makes a change of character back up. A fitted candlestick chart (`fchart`) draws any number of candles in a fixed width, and a swing filter (`swingsOf`) labels HH, HL, LH and LL at a chosen minimum reversal size.
+- Module 1 (Advanced market structure): 4 lessons on internal and external structure; impulse, correction and displacement; BOS, CHoCH, continuation and reversal; and structural invalidation. Activities: Label internal and external structure, Identify BOS and CHoCH (including a wick that is not a break), Separate structure from noise (the swing filter), and Continuation or reversal?
+- Module 2 (Multi-timeframe analysis): 4 lessons on why higher timeframes matter, the default 4H/1H/15m/5m or 3m/1m framework, top-down analysis and bias, and conflicting timeframes. Activities: Synchronised charts (select a 4H candle to see the same hours on 1H and 15m; works with taps or arrow keys), Match timeframes with purposes, Build a top-down analysis (saved for Modules 8 and 12), and Resolve conflicting timeframes.
+- Dictionary: 252 terms.
+
 ### Next steps, in order
 
-1. Animated videos for Courses 1 and 2. None are shown until they exist.
-2. Course 3 (The Market Analyst), then the bonus course.
+1. Course 3, round 2: Modules 3 and 4 (higher-timeframe support and resistance; supply and demand foundations).
+2. Course 3, rounds 3 to 6: Modules 5 to 12.
+3. Animated videos for Courses 1 to 3, then the bonus course.
 
 ## 4. Guardrails kept in every phase
 
