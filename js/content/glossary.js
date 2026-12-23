@@ -261,3 +261,14 @@ Object.assign(SIMPLE,{
  'inv11-rebal':'If one part of your mix grows a lot, you end up taking more risk than you planned. Rebalancing puts the mix back. Watch out for fees and taxes when you do it.',
  'inv11-review':'Check your plan once or twice a year, using a short list. Change it when your life changes, not when the news is scary.'
 });
+
+/* Phase 2 round 6 additions */
+GLOSSARY.push(
+ {t:'Investment plan',a:['investment plans'],d:'A short written plan that says what you are investing for, how much risk you will take, what you will hold, and what you will do when markets fall.'},
+ {t:'Risk capacity',d:'How much risk your situation can afford, based on how soon you need the money, your emergency fund and how steady your income is.'}
+);
+GLOSSARY.forEach(g=>g.id=g.id||g.t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));
+Object.assign(SIMPLE,{
+ 'inv12-plan':'Write down three things: what the money is for and when, how much risk you can take (go with the safer of what you feel and what you can afford), and which account it goes in.',
+ 'inv12-keep':'Then write down what you will own and why, how much you will add and when, and what you will do if prices drop a lot. Deciding now makes the hard days easier.'
+});

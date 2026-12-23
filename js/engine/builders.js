@@ -530,3 +530,83 @@ checklist(el,done){
  chk(false);
 }
 });
+
+/* ---------- round 6: Course 1 module 12 (capstone) ---------- */
+const PLV=[['Conservative',20,45],['Moderate',45,75],['Aggressive',75,95]];
+const ACC=['Workplace plan, such as a 401(k), with an employer match','Roth IRA','Traditional IRA','Health savings account (HSA)','Taxable brokerage account','Custodial account (for someone under 18)','High-yield savings account'];
+function planLevel(P){const y=+P.years||0,tol=+P.tol,cap=y<3||P.ef!=='y'?0:y<10||P.inc!=='y'?1:2;return{cap,lvl:Math.min(isNaN(tol)?2:tol,cap)}}
+Object.assign(LABS,{
+plan(el,done){
+ S.plan=S.plan||{us:50,intl:20,bond:25,cash:5};const P=S.plan;
+ const seg=(k,opts)=>`<div class="seg" role="group">${opts.map(o=>`<button type="button" data-seg="${k}" data-v="${o[0]}" aria-pressed="${P[k]===o[0]}">${o[1]}</button>`).join('')}</div>`;
+ const txt=(k,label,ph,rows)=>`<label class="pf" for="pl_${k}"><b>${label}</b>${rows?`<textarea id="pl_${k}" data-k="${k}" rows="${rows}" placeholder="${ph}">${esc(P[k]||'')}</textarea>`:`<input id="pl_${k}" data-k="${k}" placeholder="${ph}" value="${esc(P[k]||'')}">`}</label>`;
+ const num=(k,label,ph)=>`<label class="pf" for="pl_${k}"><b>${label}</b><input id="pl_${k}" class="num" data-k="${k}" inputmode="decimal" placeholder="${ph}" value="${esc(P[k]||'')}"></label>`;
+ const sec=(i,t,body)=>`<section class="pls" id="ps${i}"><h3><span class="pnum" aria-hidden="true">${i}</span>${t} <small class="pst" id="pst${i}"></small></h3>${body}</section>`;
+ el.innerHTML=`<p class="note">Hypothetical practice. Use a real goal or a made-up one; there is no right plan, and nothing here is financial advice. Do not enter account numbers or passwords.</p>
+ ${sec(1,'Goal and time horizon',txt('goal','What is the money for?','For example: a deposit for a first home')+`<div class="pf2">${num('amount','How much do you need? ($)','40000')}${num('years','In how many years?','8')}</div>`)}
+ ${sec(2,'Risk tolerance and capacity',`<p class="k">If your investments fell 25% in a year, what would you most likely do?</p>${seg('tol',[['0','Sell to stop the loss'],['1','Feel uneasy, but wait'],['2','Stay calm, or buy more']])}
+  <p class="k">Do you have an emergency fund of 3 to 6 months of costs?</p>${seg('ef',[['y','Yes'],['n','Not yet']])}<p class="k">Is your income (or the income supporting you) fairly steady?</p>${seg('inc',[['y','Yes'],['n','Not really']])}<p class="why" id="plr" aria-live="polite"></p>`)}
+ ${sec(3,'Account',`<label class="pf" for="pl_acct"><b>Which account will hold this money?</b><select id="pl_acct" data-k="acct"><option value="">Choose an account</option>${ACC.map(a=>`<option${P.acct===a?' selected':''}>${a}</option>`).join('')}</select></label>${txt('acctWhy','Why this account? (one sentence)','For example: it has a match, which is free money',2)}`)}
+ ${sec(4,'Asset allocation',`<div class="lab"><div>${[['us','US stock index fund'],['intl','International stock index fund'],['bond','Bond index fund'],['cash','Cash and savings']].map(h=>slider('pa_'+h[0],h[1]+' (%)',0,100,5,P[h[0]])).join('')}</div><div><div id="plc"></div><ul class="checks"><li id="pk4a">Adds up to 100%</li><li id="pk4b"></li></ul></div></div>
+  ${txt('allocWhy','Why this mix? Use at least one idea from the course.','For example: my goal is 30 years away, so I can hold mostly stocks, and some international spreads country risk',3)}`)}
+ ${sec(5,'Contributions and rebalancing',`<div class="pf2">${num('start','Amount to start with ($)','500')}${num('contrib','Amount you will add ($)','100')}</div>${seg('freq',[['week','Each week'],['2wk','Every 2 weeks'],['month','Each month']])}
+  <label class="pc"><input type="checkbox" data-k="auto"${P.auto?' checked':''}> I will make contributions automatic</label><p class="k">When will you rebalance?</p>${seg('reb',[['year','Once a year'],['drift','When any part drifts 5 points'],['both','Once a year, or sooner on a 5-point drift']])}`)}
+ ${sec(6,'Downturn plan and review',`<p class="k">If my portfolio fell 30%, I would\u2026</p>${seg('down',[['keep','Keep to my plan and keep contributing'],['reb','Rebalance back to my target'],['sell','Sell to stop the loss']])}
+  ${txt('remind','What will you remind yourself on that day?','For example: I planned for this, and my goal is years away',2)}<p class="k">How often will you review the plan?</p>${seg('rev',[['6m','Every 6 months'],['y','Once a year']])}${txt('change','What would make you change the plan?','For example: a new job, a new goal, or the goal date getting close',2)}`)}
+ <div class="plend"><ul class="checks" id="plk"></ul><div class="presets"><button id="pld">Download my plan and workbook</button></div><p class="why" id="plw" aria-live="polite"></p></div>`;
+ const L=()=>planLevel(P),f=v=>(v||'').trim();
+ const status=()=>{const{lvl}=L(),st=(+P.us||0)+(+P.intl||0),tot=st+(+P.bond||0)+(+P.cash||0),[nm,lo,hi]=PLV[lvl];
+  return[f(P.goal).length>=3&&+P.amount>0&&+P.years>0, P.tol!=null&&!!P.ef&&!!P.inc, !!P.acct&&f(P.acctWhy).length>=15, tot===100&&st>=lo&&st<=hi&&f(P.allocWhy).length>=40, +P.contrib>0&&!!P.freq&&!!P.reb, !!P.down&&P.down!=='sell'&&f(P.remind).length>=10&&!!P.rev&&f(P.change).length>=10]};
+ const draw=user=>{const{cap,lvl}=L(),st=(+P.us||0)+(+P.intl||0),tot=st+(+P.bond||0)+(+P.cash||0),[nm,lo,hi]=PLV[lvl];
+  $('#plr').textContent=P.tol==null||!P.ef||!P.inc?'':`Your risk tolerance: ${PLV[+P.tol][0].toLowerCase()}. Your risk capacity: ${PLV[cap][0].toLowerCase()}${cap<2?(+P.years<3?', because the money is needed within 3 years':P.ef!=='y'?', because there is no emergency fund yet':', because the time horizon or income limits it'):''}. Your plan uses the lower one: ${nm.toLowerCase()}, about ${lo}% to ${hi}% in stocks.${cap===0&&+P.years<3?' For money needed this soon, many people simply use savings.':''}`;
+  $('#plc').innerHTML=donut([['US stocks','us'],['International stocks','intl'],['Bonds','bond'],['Cash','cash']].map((h,i)=>({n:h[0],v:+P[h[1]]||0,c:DC[[0,1,2,3][i]]})));
+  $('#pk4a').className=tot===100?'y':'';$('#pk4a').textContent=`Adds up to 100% (now ${tot}%)`;$('#pk4b').className=st>=lo&&st<=hi?'y':'';$('#pk4b').textContent=`Stocks fit your ${nm.toLowerCase()} risk level: ${lo}% to ${hi}% (now ${st}%)`;
+  const s=status();s.forEach((v,i)=>{$('#pst'+(i+1)).textContent=v?'\u2713 Complete':'';$('#ps'+(i+1)).classList.toggle('ok',v)});
+  $('#plk').innerHTML=s.map((v,i)=>`<li class="${v?'y':''}">Section ${i+1}</li>`).join('');
+  $('#plw').textContent=P.down==='sell'?'Selling after a 30% fall usually turns a temporary loss into a permanent one. Choose a response you could stick to, and write down why.':s.every(Boolean)?'Your plan is complete and saved in this browser. Download it to keep a copy, and read it again before any big decision.':`${s.filter(Boolean).length} of 6 sections complete.`;
+  save();if(user&&s.every(Boolean))done()};
+ el.addEventListener('input',e=>{const t=e.target;if(t.dataset.k){P[t.dataset.k]=t.type==='checkbox'?t.checked:t.value;draw(true)}else if(t.id?.startsWith('pa_')){P[t.id.slice(3)]=+t.value;$('#'+t.id+'v').textContent=t.value;draw(true)}});
+ el.addEventListener('change',e=>{if(e.target.dataset.k){P[e.target.dataset.k]=e.target.type==='checkbox'?e.target.checked:e.target.value;draw(true)}});
+ el.addEventListener('click',e=>{const b=e.target.closest('[data-seg]');if(!b)return;P[b.dataset.seg]=b.dataset.v;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(true)});
+ $('#pld').onclick=()=>{const{lvl}=L(),e=v=>esc(String(v??'')).replace(/\n/g,'<br>')||'<i>Not filled in yet</i>',lab=(k,o)=>(o.find(x=>x[0]===P[k])||[,'Not chosen yet'])[1],start=+P.start||0;
+  const H=[['US stock index fund','us'],['International stock index fund','intl'],['Bond index fund','bond'],['Cash and savings','cash']];
+  const fq={week:'each week','2wk':'every 2 weeks',month:'each month'}[P.freq]||'';
+  const html=`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>My Personal Investment Plan</title><style>body{font:15px/1.55 system-ui,sans-serif;max-width:760px;margin:30px auto;padding:0 20px;color:#0b0d0f}h1{font-size:26px;margin:0}h2{font-size:18px;border-bottom:3px solid #e8251a;padding-bottom:4px;margin-top:28px}table{border-collapse:collapse;width:100%;margin:8px 0}td,th{border:1px solid #9aa5ae;padding:6px 8px;text-align:left}th{background:#eef1f3}.n{color:#5b6670;font-size:13px}.blank td{height:26px}@media print{h2{break-after:avoid}table{break-inside:avoid}}</style></head><body>
+<h1>My Personal Investment Plan</h1><p class="n">Made in Ticker Academy on ${new Date().toLocaleDateString()}. A hypothetical practice plan for learning. Not financial advice.</p>
+<h2>1. Goal and time horizon</h2><p><b>What it is for:</b> ${e(P.goal)}<br><b>Amount:</b> ${P.amount?money(+P.amount):e('')}<br><b>When:</b> ${P.years?`in ${e(P.years)} years`:e('')}</p>
+<h2>2. Risk</h2><p><b>If my investments fell 25%:</b> ${e(lab('tol',[['0','I would want to sell'],['1','I would feel uneasy, but wait'],['2','I would stay calm, or buy more']]))}<br><b>Emergency fund:</b> ${e(lab('ef',[['y','Yes'],['n','Not yet']]))}<br><b>Steady income:</b> ${e(lab('inc',[['y','Yes'],['n','Not really']]))}<br><b>Risk level used:</b> ${PLV[lvl][0]} (${PLV[lvl][1]}% to ${PLV[lvl][2]}% in stocks)</p>
+<h2>3. Account</h2><p><b>Account:</b> ${e(P.acct)}<br><b>Why:</b> ${e(P.acctWhy)}</p>
+<h2>4. Asset allocation</h2><table><tr><th>Holding</th><th>Target</th><th>Starting amount</th></tr>${H.map(h=>`<tr><td>${h[0]}</td><td>${+P[h[1]]||0}%</td><td>${money(start*(+P[h[1]]||0)/100)}</td></tr>`).join('')}</table><p><b>Why this mix:</b> ${e(P.allocWhy)}</p>
+<h2>5. Contributions and rebalancing</h2><p><b>Start with:</b> ${money(start)}<br><b>Add:</b> ${P.contrib?money(+P.contrib)+' '+fq:e('')}${P.auto?' (automatic)':''}<br><b>Rebalance:</b> ${e(lab('reb',[['year','Once a year'],['drift','When any part drifts 5 percentage points'],['both','Once a year, or sooner on a 5-point drift']]))}</p>
+<h2>6. Downturn plan and review</h2><p><b>If my portfolio fell 30%, I would:</b> ${e(lab('down',[['keep','Keep to my plan and keep contributing'],['reb','Rebalance back to my target'],['sell','Sell to stop the loss']]))}<br><b>I will remind myself:</b> ${e(P.remind)}<br><b>Review:</b> ${e(lab('rev',[['6m','Every 6 months'],['y','Once a year']]))}<br><b>I would change the plan if:</b> ${e(P.change)}</p>
+<h2>Portfolio workbook</h2><p class="n">Fill in a row at each review. Actual % = value of each part \u00f7 total value. If any part is more than 5 points from target, note what you did.</p>
+<table><tr><th>Date</th><th>Total value</th><th>US %</th><th>Intl %</th><th>Bonds %</th><th>Cash %</th><th>Action taken</th></tr><tr><td><i>Target</i></td><td></td>${H.map(h=>`<td>${+P[h[1]]||0}%</td>`).join('')}<td></td></tr>${'<tr class="blank">'+'<td></td>'.repeat(7)+'</tr>'.repeat(1)}${('<tr class="blank">'+'<td></td>'.repeat(7)+'</tr>').repeat(7)}</table>
+<h2>Review checklist</h2><p>[ ] Goals and dates still right &nbsp; [ ] Mix within 5 points of target &nbsp; [ ] Fees checked &nbsp; [ ] No cash sitting uninvested by accident &nbsp; [ ] Emergency fund still covers 3 to 6 months &nbsp; [ ] Beneficiaries up to date &nbsp; [ ] Decision written down, with the reason</p>
+<p class="n">Investing involves risk, including the loss of money. Past results do not guarantee future results.</p></body></html>`;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='personal-investment-plan.html';document.body.appendChild(a);a.click();a.remove()};
+ draw(false);
+},
+final(el,done){
+ const C=COURSES[0],ids=C.mods.filter(m=>m.n<12).flatMap(m=>m.built.lessons);
+ const pool=ids.flatMap(id=>LESSONS[id].quiz.map((q,i)=>({...q,lid:id,mod:C.mods.find(m=>m.built.lessons.includes(id)).n,key:id+i})));
+ S.final=S.final||{best:null,tries:0};const F=S.final;
+ const start=()=>{const seed='f'+F.tries+Date.now();const byMod={};order(pool.length,seed).forEach(i=>{const q=pool[i];(byMod[q.mod]=byMod[q.mod]||[]).push(q)});
+  const qs=[];let r=0;while(qs.length<20&&Object.values(byMod).some(a=>a.length>r)){Object.keys(byMod).forEach(k=>{if(qs.length<20&&byMod[k][r])qs.push(byMod[k][r])});r++}
+  const ans={};
+  el.innerHTML=`<p class="k">${qs.length} questions from Modules 1 to 11${F.best!=null?` \u00b7 best so far ${F.best}%`:''}. Pass with 16 or more (80%).</p><div class="fq">${qs.map((q,qi)=>`<fieldset id="fq${qi}"><legend>${qi+1}. ${q.q} <small class="k">Module ${q.mod}</small></legend>${order(q.o.length,seed+qi).map(oi=>`<button class="opt" data-fq="${qi}" data-o="${oi}">${q.o[oi]}</button>`).join('')}<p class="why" hidden></p></fieldset>`).join('')}</div><div id="fres" aria-live="polite"></div>`;
+  el.querySelector('.fq').addEventListener('click',e=>{const b=e.target.closest('[data-fq]');if(!b)return;const qi=+b.dataset.fq,q=qs[qi];if(qi in ans)return;const o=+b.dataset.o,fs=b.closest('fieldset');ans[qi]=o===q.a;
+   fs.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.o===q.a)x.classList.add('right')});if(o!==q.a)b.classList.add('wrong');
+   const w=fs.querySelector('.why');w.hidden=false;w.textContent=(o===q.a?'Correct. ':`The answer is \u201c${q.o[q.a]}\u201d. `)+q.w+(o===q.a?'':` Review: ${LESSONS[q.lid].t} (Module ${q.mod}).`);
+   if(Object.keys(ans).length<qs.length)return;
+   const sc=Object.values(ans).filter(Boolean).length,pc=Math.round(sc/qs.length*100),pass=pc>=80;F.tries++;F.best=Math.max(F.best??0,pc);save();
+   const miss=[...new Set(qs.filter((q,i)=>!ans[i]).map(q=>q.mod))].sort((a,b)=>a-b);
+   $('#fres').innerHTML=`<div class="fres ${pass?'ok':''}"><b>${sc} of ${qs.length} (${pc}%)</b><p>${pass?'You passed the Course 1 final assessment.':'Not yet. You need 16 or more to pass.'}${miss.length?` Modules worth reviewing: ${miss.join(', ')}.`:''}</p>
+    ${pass?`<label class="pf" for="fnm"><b>Name for your certificate (optional)</b><input id="fnm" value="${esc(S.certName||'')}" placeholder="Your first name" maxlength="40"></label><div class="presets"><button id="fct">Download certificate</button><button id="fre" class="btn ghost">Try a new set</button></div>`:'<div class="presets"><button id="fre">Try a new set of questions</button></div>'}</div>`;
+   $('#fre').onclick=start;
+   if(pass){$('#fct').onclick=()=>{S.certName=$('#fnm').value.trim().slice(0,40);save();const nm=esc(S.certName||'Ticker Academy learner');
+     const html=`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Certificate of completion</title><style>body{font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:95vh;margin:0;color:#0b0d0f}main{border:10px solid #0b0d0f;outline:3px solid #e8251a;outline-offset:-22px;padding:60px 70px;text-align:center;max-width:720px}h1{font-size:30px;margin:0 0 8px}h2{font-size:34px;margin:18px 0}p{font-size:17px;line-height:1.5}.n{font-size:13px;color:#5b6670}</style></head><body><main><p class="n">TICKER ACADEMY</p><h1>Certificate of completion</h1><p>This certifies that</p><h2>${nm}</h2><p>passed the final assessment of<br><b>Course 1: The Independent Investor</b><br>with a score of ${F.best}%</p><p class="n">${new Date().toLocaleDateString()}<br>A practice learning certificate. It is not an accredited qualification or a licence to give financial advice.</p></main></body></html>`;
+     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='ticker-academy-certificate.html';document.body.appendChild(a);a.click();a.remove()};done()}});
+ };
+ start();
+}
+});

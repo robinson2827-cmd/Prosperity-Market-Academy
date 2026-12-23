@@ -953,3 +953,27 @@ Object.assign(LABINFO,{
  "emotions":{t:"Plan or emotion?",brief:"Six things investors say. Decide whether each is a plan-based decision or an emotional one.",goal:"Sort all 6 statements."},
  "checklist":{t:"Build your review checklist",brief:"Choose what goes on your own portfolio review checklist and how often you will use it. It saves in this browser and you can download it.",goal:"Choose at least 5 useful items, no harmful ones, and a sensible schedule."}
 });
+
+/* ---------- Phase 2 round 6: Course 1 module 12 (capstone) ---------- */
+Object.assign(LESSONS,{
+ "inv12-plan":{t:"Writing your plan: goal, risk and account",min:6,body:[
+  "An investment plan is a short document you write before you invest, and read again whenever you are tempted to change course. The first half answers three questions. What is the money for, how much do you need, and when? How much risk can you take? And which account will hold it?",
+  "Risk has two sides. Risk tolerance is how much ups and downs you can live with emotionally without selling in a panic. Risk capacity is how much risk your situation can actually afford: how long until you need the money, whether you have an emergency fund, and how steady your income is. Someone may feel brave but have little capacity, for example if the money is needed in two years. A sensible plan uses whichever of the two is lower.",
+  "Then choose the account that fits the goal and your situation: a workplace plan with a match, an IRA, an HSA, a taxable account, a custodial account for someone under 18, or simply a savings account for a short-term goal. Write down why, in a sentence."],
+  so:"Goal first, then risk (the lower of tolerance and capacity), then the account. Write each answer down in plain words.",
+  quiz:[{q:"Alex feels comfortable with big swings but needs the money for college in 18 months. What should the plan follow?",o:["Risk capacity, which is low because the money is needed soon","Risk tolerance, which is high","Whatever is rising fastest","Neither: plans do not need risk"],a:0,w:"Use the lower of tolerance and capacity. A short horizon limits capacity."},
+   {q:"What is risk capacity?",o:["How much risk your situation can afford, based on time, savings and income","How brave you feel","The most money you could ever make","A type of account"],a:0,w:"Capacity is about your circumstances, not your feelings."},
+   {q:"Why write the plan down before investing?",o:["So you have something calm to return to when markets are scary","Because brokers require it","To guarantee returns","So you never have to look at it again"],a:0,w:"A written plan protects you from decisions made in the heat of the moment."}]},
+ "inv12-keep":{t:"Writing your plan: mix, habits and the hard days",min:6,body:[
+  "The second half of the plan says what you will hold and how you will look after it. Choose an asset allocation that matches your risk level and explain why in a sentence or two, using what you have learned: diversification, time horizon, costs, overlap and international exposure.",
+  "Then set your habits. How much will you contribute, and how often? Will it be automatic? When will you rebalance: once a year, when a part drifts more than about 5 percentage points, or both? Habits written in advance remove most of the day-to-day decisions where mistakes happen.",
+  "Finally, write what you will do on the hard days. If your portfolio fell 30%, what would you do, and what would you remind yourself? When will you review the plan, and what would make you change it? Changes in your life or goals are good reasons. Scary headlines are not."],
+  so:"A good plan decides the mix, the habits and the hard-day response in advance, so future you does not have to decide under pressure.",
+  quiz:[{q:"Which is the best explanation of an allocation in a plan?",o:["80% stocks because my goal is 30 years away and I can sit through falls; a fifth of that is international to spread country risk","80% stocks because stocks went up last year","Whatever my friend has","No explanation needed"],a:0,w:"A good reason links the mix to the goal, the time horizon and diversification."},
+   {q:"Which rebalancing rule is clear enough to follow?",o:["Every January, or sooner if any part drifts more than 5 points","Whenever I feel like it","When the news says so","Never look at it"],a:0,w:"A rule with a date or a threshold removes guesswork."},
+   {q:"What belongs in the downturn part of a plan?",o:["What you will do and remind yourself if the portfolio falls a lot","A promise that it will never fall","A list of hot stocks","Nothing: downturns cannot be planned for"],a:0,w:"Deciding in advance makes the hard days easier."}]}
+});
+Object.assign(LABINFO,{
+ "plan":{t:"Your Personal Investment Plan",brief:"Build a complete plan in six short sections. Use a real goal of your own or a made-up one: either is fine, and nothing here is advice. It saves in this browser as you go, and you can download it as a printable Personal Investment Plan and Portfolio Workbook.",goal:"Complete all 6 sections."},
+ "final":{t:"Course 1 final assessment",brief:"Twenty questions drawn from every lesson in The Independent Investor. Answer each one; you will see the explanation straight away. Score 80% or more to pass. Each attempt draws a new set.",goal:"Score 80% or more."}
+});

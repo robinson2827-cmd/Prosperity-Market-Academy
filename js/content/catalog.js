@@ -96,7 +96,11 @@ const COURSES=[
   cov:{lessons:'all',acts:'all'}},
  {n:12,t:'Investor capstone: build your investment plan',eq:'Can I explain and defend my own investment plan?',
   lessons:['Financial goals and time horizon','Risk tolerance and capacity','Account and investment selection','Asset allocation with research and justification','Contribution and rebalancing schedule','Downturn response and review schedule'],
-  acts:['Complete hypothetical investment plan','Final assessment','Personal Investment Plan and Portfolio Workbook (download)'],vids:[]}
+  acts:['Complete hypothetical investment plan','Final assessment','Personal Investment Plan and Portfolio Workbook (download)'],vids:[],
+  why:'Everything in this course comes together here. You will write a plan you could actually follow, explain your choices, and show what you know in a final assessment.',
+  obj:['Write a goal with an amount and a date','Choose a risk level using both tolerance and capacity','Choose and justify an account and an asset allocation','Set contribution, rebalancing, downturn and review rules','Pass the Course 1 final assessment at 80%'],
+  built:{lessons:['inv12-plan','inv12-keep'],labs:['plan','final'],ex:[]},
+  cov:{lessons:'all',acts:'all'}}
  ]},
 {id:'trader',n:2,name:'The Strategic Trader',sub:'Learn to trade with structure, rules and discipline.',level:'Beginner',
  purpose:'One structured model, the Opening Range Breakout (ORB), learned properly: trade confirmation rather than anticipation, manage risk, execute consistently.',
