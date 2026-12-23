@@ -618,7 +618,7 @@ const pnum=s=>{const r=String(s||'').replace(/[$,\s]/g,'').replace(/\u2212/g,'-'
 /* number-answer helper: rows [label, hint, answer]; done() when all right */
 function numQs(host,rows,done,end,unit){
  host.innerHTML=`<div class="ibl">${rows.map((r,i)=>`<label for="nq${i}"><b>${r[0]}</b><small>${r[1]}</small><input id="nq${i}" class="num" inputmode="decimal" placeholder="${unit||'$'}"></label><small class="fb" id="nqf${i}" aria-live="polite"></small>`).join('')}</div><div class="presets"><button id="nqc">Check my answers</button></div><p class="why" id="nqw" aria-live="polite"></p>`;
- host.querySelector('#nqc').onclick=()=>{let ok=0;rows.forEach((r,i)=>{const v=pnum(host.querySelector('#nq'+i).value),f=host.querySelector('#nqf'+i);if(Math.abs(v-r[2])<.005){ok++;f.textContent='\u2713 '+(!unit||unit==='$'?usd2(r[2]):unit==='ticks'||unit==='contracts'?r[2]:fp(r[2]))}else f.textContent=isNaN(v)?'':`Not yet. ${r[3]||'Check the direction: a loss is a negative number.'}`});
+ host.querySelector('#nqc').onclick=()=>{let ok=0;rows.forEach((r,i)=>{const v=pnum(host.querySelector('#nq'+i).value),f=host.querySelector('#nqf'+i);if(Math.abs(v-r[2])<(r[4]||.005)){ok++;f.textContent='\u2713 '+(!unit||unit==='$'?usd2(r[2]):unit==='ticks'||unit==='contracts'?r[2]:fp(r[2]))}else f.textContent=isNaN(v)?'':`Not yet. ${r[3]||'Check the direction: a loss is a negative number.'}`});
   const w=host.querySelector('#nqw');if(ok===rows.length){w.textContent=end;done()}else w.textContent=`${ok} of ${rows.length} correct.`};
 }
 function seeded(seed){let h=seed>>>0||1;return()=>((h=Math.imul(h^h>>>15,2246822507)^Math.imul(h^h>>>13,3266489909),h^=h>>>16)>>>0)/4294967296}
@@ -1210,5 +1210,169 @@ Object.assign(LABS,{
   {q:'A: moved the stop further away when price came close, and the trade recovered to +1R. B: kept the stop; stopped out at \u22121R.',o:O,a:1,why:'Widening stops works until the day it turns \u22121R into \u22125R.'},
   {q:'A: skipped a valid setup out of fear; it would have reached the target. B: took the valid setup at normal size; it lost \u22121R.',o:O,a:1,why:'Taking valid setups consistently is how a tested plan\u2019s results are reached.'},
   {q:'A: followed the plan, reached the target, +2R. B: chased a missed move and got lucky, +2R.',o:O,a:0,why:'Same outcome, but only A came from a repeatable process.'}],done,'All four answered. Judge decisions by the process, not the outcome of one trade.');
+}
+});
+
+/* ---------- Course 2 round 6: backtesting and the capstone ---------- */
+/* Random synthetic mornings. After any setup, price is a pure random walk, so these mornings have no built-in edge. */
+function genMorning(seed,mid){const r=seeded(seed*7919+13),q=v=>Math.round(v*4)/4,vol=mid?.5:1,W=()=>q(r()*1.2*vol);let p=q(5000+Math.floor(r()*400));const cs=[];
+ const add=(c,wu,wd)=>{c=q(c);const o=p;cs.push([o,q(Math.max(o,c)+wu),q(Math.min(o,c)-wd),c]);p=c};
+ for(let i=0;i<3;i++)add(p+(r()-.5)*5*vol,W(),W());const R=orr(cs),k=r(),s=k<(mid?.22:.35)?1:k<(mid?.44:.7)?-1:0;
+ if(!s){while(cs.length<19){let t=R.l+r()*(R.h-R.l);if(r()<.2)t=r()<.5?R.h+.25+r()*1.5:R.l-.25-r()*1.5;add(t,W(),W())}return cs}
+ const lv=s>0?R.h:R.l;for(let n=Math.floor(r()*3);n>0;n--)add(R.l+(R.h-R.l)*(.3+r()*.4),W(),W());
+ add(lv+s*(1+r()*2.5*vol),W()*.5,W()*.5);for(let n=Math.floor(r()*2);n>0;n--)add(p+s*r()*1.5,W(),W());
+ if(r()<.3)add(lv-s*(.5+r()*1.5),W(),W());
+ else{const touch=lv+s*r()*.75,c=q(lv+s*(.25+r()*.75));if(s>0)add(c,W(),Math.max(0,Math.min(p,c)-touch));else add(c,Math.max(0,touch-Math.max(p,c)),W());add(p+s*(1+r()*2*vol),W()*.6,W()*.6)}
+ while(cs.length<19)add(p+(r()-.5)*2.6*vol,W(),W());return cs.slice(0,19)}
+function trades(n,mid,from){const out=[];for(let sd=from||1;out.length<n&&sd<(from||1)+5000;sd++){const t=orbTrade(genMorning(sd,mid));if(t)out.push({...t,sd})}return out}
+function tstats(T){const w=T.filter(t=>t.out>0),l=T.filter(t=>t.out<=0),sw=w.reduce((a,t)=>a+t.out,0),sl=-l.reduce((a,t)=>a+t.out,0);let run=0,pk=0,dd=0;T.forEach(t=>{run+=t.out;pk=Math.max(pk,run);dd=Math.max(dd,pk-run)});
+ return{n:T.length,wins:w.length,losses:l.length,wr:w.length/T.length,aw:w.length?sw/w.length:0,al:l.length?sl/l.length:0,sw,sl,exp:(sw-sl)/T.length,pf:sl?sw/sl:Infinity,dd,total:sw-sl}}
+const LOG50=()=>trades(50,false,1);
+const r2=v=>Math.round(v*100)/100;
+Object.assign(LABS,{
+'bt-guided'(el,done){
+ const M=[];for(let sd=101;M.length<8;sd++){const cs=genMorning(sd),t=orbTrade(cs);const want=[1,0,1,1,0,1,0,1][M.length];if(!!t===!!want)M.push({sd,cs,t})}
+ let k=0;const log=[];
+ el.innerHTML=`<p class="k" id="bgh" aria-live="polite"></p><div id="bgc"></div><div class="choice" id="bgo"><button class="opt" data-g="long">Long trade</button><button class="opt" data-g="short">Short trade</button><button class="opt" data-g="none">No valid trade</button></div><p class="why" id="bgw" aria-live="polite"></p><div class="presets" id="bgn"></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Morning</th><th>Your call</th><th>Rules found</th><th>Result</th></tr></thead><tbody id="bgl"></tbody></table></div><p class="note">Random synthetic mornings with no built-in edge. Here you see each whole morning at once, which makes it easier than a real backtest: a careful backtest reveals one candle at a time, as in the Module 6 replay.</p>`;
+ const show=()=>{const m=M[k],R=orr(m.cs);$('#bgh').textContent=`Morning ${k+1} of 8.`;$('#bgc').innerHTML=sess(m.cs,{lv:[[R.h,'ORH '+fp(R.h)],[R.l,'ORL '+fp(R.l)]],shade:1,aria:'Synthetic morning: '+m.cs.map((c,i)=>ohl(c,i)).join('; ')}).svg;$('#bgo').hidden=false;$('#bgw').textContent='';$('#bgn').innerHTML=''};
+ const explain=m=>{const cs=m.cs,ph=cs.map((_,i)=>orbAt(cs,i).ph);const br=ph.findIndex(x=>x==='broke'),fl=ph.findIndex(x=>x==='failed');
+  if(m.t){const s=orbAt(cs,m.t.i);return`Breakout close at ${ort(ph.indexOf('broke'))}, retest from ${ort(s.rt)}, confirmation close at ${ort(m.t.i)}: a ${m.t.side} at ${fp(m.t.e)}, stop ${fp(m.t.st)}, target ${fp(m.t.tg)}. Result ${m.t.out>0?'+':''}${m.t.out}R.`}
+  return br<0?'No candle closed beyond the range: no trade.':fl>br?`A breakout closed at ${ort(br)}, but price closed back inside at ${ort(fl)}: a failed breakout, so no trade.`:`A breakout closed at ${ort(br)}, but no retest and confirmation followed before the end: no trade.`};
+ $('#bgo').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const m=M[k],truth=m.t?m.t.side:'none',ok=b.dataset.g===truth;
+  $('#bgw').textContent=(ok?'Matches the rules. ':'The rules say otherwise. ')+explain(m);$('#bgo').hidden=true;
+  log.push(`<tr><td>${k+1}</td><td>${b.dataset.g==='none'?'No trade':b.dataset.g}${ok?' \u2713':' \u2715'}</td><td>${m.t?m.t.side:'No trade'}</td><td>${m.t?(m.t.out>0?'+':'')+m.t.out+'R':'\u2014'}</td></tr>`);$('#bgl').innerHTML=log.join('');
+  k++;if(k<8){$('#bgn').innerHTML='<button id="bgx">Next morning</button>';$('#bgx').onclick=show;$('#bgx').focus()}
+  else{const T=M.filter(m=>m.t).map(m=>m.t),st=tstats(T);$('#bgw').textContent+=` Backtest done: ${T.length} trades, total ${st.total>=0?'+':''}${r2(st.total)}R. Eight mornings is far too few to judge anything; that is what the next activity is for.`;done()}});
+ show();
+},
+'bt-log'(el,done){
+ const T=LOG50();let n=0;
+ el.innerHTML=`<div class="presets"><button id="blb">Record the next 10 trades</button></div><svg class="ch2" id="blc" role="img" aria-label="Running total in R across logged trades"></svg><div class="scroll blt"><table class="stack"><thead><tr><th>#</th><th>Morning</th><th>Side</th><th>Entry</th><th>Stop</th><th>Target</th><th>Exit</th><th>Result</th></tr></thead><tbody id="blt"></tbody></table></div><p class="why" id="blw" aria-live="polite"></p><p class="note">Random synthetic mornings with no built-in edge, so these results say nothing about real markets. They show what a log looks like.</p>`;
+ const chart=()=>{const svg=el.querySelector('#blc');if(!svg||!svg.isConnected||!n)return;let run=0;const pts=[[0,0],...T.slice(0,n).map((t,i)=>[i+1,run+=t.out])],lo=Math.min(0,...pts.map(p=>p[1]))-1,hi=Math.max(0,...pts.map(p=>p[1]))+1;
+  plot(svg,{x:[0,50],y:[lo,hi],xt:[0,10,20,30,40,50],yt:[Math.ceil(lo),0,Math.floor(hi)],fx:v=>v,fy:v=>v+'R',xl:'Trade number',yl:'Running total',lines:[{p:pts,c:'red',label:'Total'}]})};
+ $('#blb').onclick=()=>{if(n>=50)return;const add=T.slice(n,n+10);n+=add.length;
+  $('#blt').insertAdjacentHTML('beforeend',add.map((t,i)=>{const ex=t.out===2?t.tg:t.out===-1?t.st:genMorning(t.sd)[18][3];return`<tr><td>${n-add.length+i+1}</td><td>#${t.sd}</td><td>${t.side}</td><td>${fp(t.e)}</td><td>${fp(t.st)}</td><td>${fp(t.tg)}</td><td>${fp(ex)}</td><td>${t.out>0?'+':''}${t.out}R</td></tr>`}).join(''));chart();
+  const st=tstats(T.slice(0,n));$('#blw').textContent=`${n} of 50 logged. Running total ${st.total>=0?'+':''}${r2(st.total)}R, worst drawdown ${r2(st.dd)}R.${n>=50?' All 50 logged. Next, work out the statistics.':''}`;if(n>=50){$('#blb').disabled=true;done()}};
+ new ResizeObserver(chart).observe(el.querySelector('#blc'));
+},
+'bt-stats'(el,done){
+ const T=LOG50(),st=tstats(T);
+ el.innerHTML=`<p class="k">From the 50 logged trades:</p><dl class="tkd"><dt>Winning trades</dt><dd>${st.wins}</dd><dt>Losing or flat trades</dt><dd>${st.losses}</dd><dt>Total of winning trades</dt><dd>+${r2(st.sw)}R</dd><dt>Total of losing trades</dt><dd>\u2212${r2(st.sl)}R</dd></dl><p class="note">Round to 2 decimal places. Trades closed at the end of the morning count as wins if above 0R.</p><div id="bsq"></div>`;
+ numQs($('#bsq'),[['1. Win rate (%)','Wins \u00f7 50 \u00d7 100',r2(st.wr*100),'Divide the wins by 50.',.6],['2. Average win (R)','Total of wins \u00f7 number of wins',r2(st.aw),'',.011],['3. Average loss (R, as a positive number)','Total of losses \u00f7 number of losses',r2(st.al),'Use a positive number.',.011],['4. Expectancy (R per trade)','(Total of wins \u2212 total of losses) \u00f7 50',r2(st.exp),'A negative number if the losses are bigger.',.011],['5. Profit factor','Total of wins \u00f7 total of losses',r2(st.pf),'',.011]],done,`All five right. Expectancy ${r2(st.exp)}R and profit factor ${r2(st.pf)} on random synthetic data, before costs. Close to break-even is exactly what a market with no edge should produce.`,'ticks');
+ $('#bsq').querySelectorAll('input').forEach(i=>i.placeholder='number');
+},
+'bt-sessions'(el,done){
+ const run=(mid)=>{const T=[];let days=0;for(let sd=1;sd<=200;sd++){const t=orbTrade(genMorning(sd+(mid?20000:0),mid));days++;if(t)T.push(t)}return{T,days,st:tstats(T)}};
+ const ny=run(false),md=run(true),row=(n,x)=>`<tr><td>${n}</td><td>${x.T.length} of ${x.days}</td><td>${(x.st.wr*100).toFixed(0)}%</td><td>${r2(x.st.exp)}R</td><td>${r2(x.st.pf)}</td><td>${r2(x.st.dd)}R</td></tr>`;
+ el.innerHTML=`<div class="scroll"><table class="stack"><thead><tr><th>Session</th><th>Days with a trade</th><th>Win rate</th><th>Expectancy</th><th>Profit factor</th><th>Max drawdown</th></tr></thead><tbody>${row('New York open (9:30 range)',ny)}${row('Quieter midday (synthetic)',md)}</tbody></table></div><p class="note">400 random synthetic sessions. The midday ones are generated with half the movement and more chop. None of this describes real markets.</p><div id="bcq"></div>`;
+ const more=ny.T.length>md.T.length?0:1;
+ picks($('#bcq'),[
+  {q:'1. Which session gave the rules more trades?',o:['New York open','Quieter midday'],a:more,why:'Quieter, choppier sessions produce fewer clean breakouts and retests.'},
+  {q:'2. Both expectancies are close to zero. Why?',o:['After each setup, these synthetic prices move randomly, so there is no edge to find','The rules are broken','Costs are included','Midday is closed'],a:0,why:'Random data has no edge. A real test would need real historical data.'},
+  {q:'3. What is the right way to compare sessions in a real plan?',o:['Test each session separately on enough real data, with costs, then forward test','Pick whichever had the best week','Trade both and see','Assume they are the same'],a:0,why:'Each session is its own plan to test.'}],done,'All three answered. A comparison is only as good as the data and the sample behind it.');
+},
+'bt-costs'(el,done){
+ const T=LOG50();
+ el.innerHTML=`<div class="lab"><div class="ctl">${slider('bcf','Commission and fees per round trip, 1 MES ($)',0,5,.25,1.5)}${slider('bcs','Slippage per round trip (ticks)',0,4,1,1)}</div><div><dl class="tkd" id="bcd" aria-live="polite"></dl></div></div><p class="note">1 MES per trade. One MES tick is $1.25. Applied to the 50 logged synthetic trades.</p><div id="bkq"></div>`;
+ const draw=()=>{const f=+$('#bcf').value,sl=+$('#bcs').value,cost=f+sl*1.25;$('#bcfv').textContent=usd2(f);$('#bcsv').textContent=sl;
+  const net=T.map(t=>t.out-cost/(t.r*5)),g=tstats(T),n=net.reduce((a,b)=>a+b,0),avgc=net.reduce((a,v,i)=>a+(T[i].out-v),0)/T.length,small=T.reduce((a,t)=>t.r<a.r?t:a);
+  $('#bcd').innerHTML=`<dt>Cost per trade</dt><dd>${usd2(cost)}</dd><dt>Average cost in R</dt><dd>${r2(avgc)}R</dd><dt>Total before costs</dt><dd>${r2(g.total)}R</dd><dt>Total after costs</dt><dd><b>${r2(n)}R</b></dd><dt>Tightest stop</dt><dd>${small.r} points: costs take ${r2(cost/(small.r*5))}R</dd>`};
+ ['bcf','bcs'].forEach(id=>$('#'+id).oninput=draw);draw();
+ picks($('#bkq'),[
+  {q:'1. Why do costs hurt trades with tight stops the most?',o:['The same dollar cost is a bigger share of a small risk','Tight stops pay higher commissions','They do not','Tight stops never fill'],a:0,why:'$2.75 is 0.18R on a 3-point MES stop but only 0.05R on a 10-point stop.'},
+  {q:'2. A strategy tested at +0.05R per trade before costs. Costs average 0.12R per trade. What is it really?',o:['A losing strategy: about \u22120.07R per trade after costs','A winning strategy','Break-even','Impossible to say'],a:0,why:'Costs come out of every trade, winners and losers.'}],done,'Both right. Always include costs and slippage in a test; a small edge can disappear entirely.');
+},
+'bt-journal'(el,done){
+ S.journal=S.journal||[];const J=S.journal;const F=[['date','Date','date'],['inst','Instrument','text'],['kind','Trade or no-trade','sel',['Trade','No trade']],['side','Side','sel',['Long','Short','None']],['entry','Entry','num'],['stop','Stop','num'],['exit','Exit','num'],['r','Result (R)','num'],['rules','Followed every rule?','sel',['Yes','No']],['feel','How I felt','text'],['note','What I learned','text']];
+ const EX=[{date:'',inst:'MES',kind:'Trade',side:'Long',entry:'5009.50',stop:'5006.00',exit:'5016.50',r:'2',rules:'Yes',feel:'Nervous at the dip, but calm',note:'Waited for the retest and confirmation.'},{date:'',inst:'MES',kind:'No trade',side:'None',entry:'',stop:'',exit:'',r:'0',rules:'Yes',feel:'Bored, wanted action',note:'Both breakouts failed; no setup.'},{date:'',inst:'MES',kind:'Trade',side:'Short',entry:'5191.25',stop:'5196.00',exit:'5181.75',r:'2',rules:'Yes',feel:'Calm',note:'Clean retest of the ORL.'}];
+ el.innerHTML=`<form id="jf" class="jform">${F.map(f=>`<label class="pf" for="jf_${f[0]}"><b>${f[1]}</b>${f[2]==='sel'?`<select id="jf_${f[0]}"><option value="">Choose</option>${f[3].map(o=>`<option>${o}</option>`).join('')}</select>`:`<input id="jf_${f[0]}" ${f[2]==='date'?'type="date"':f[2]==='num'?'class="num" inputmode="decimal"':''}>`}</label>`).join('')}</form>
+  <div class="presets"><button id="jfa">Add to journal</button><button class="btn ghost" id="jfe">Fill with an example from Module 6</button><button class="btn ghost" id="jfd">Download as a spreadsheet (CSV)</button></div><p class="why" id="jfw" aria-live="polite"></p>
+  <div class="scroll"><table class="stack"><thead><tr>${F.map(f=>`<th>${f[1]}</th>`).join('')}<th></th></tr></thead><tbody id="jft"></tbody></table></div><p class="note">Saved only in this browser. Practice trades only; never enter real account details.</p>`;
+ let ex=0;const draw=()=>{$('#jft').innerHTML=J.map((e,i)=>`<tr>${F.map(f=>`<td>${esc(e[f[0]]||'')}</td>`).join('')}<td><button class="btn ghost sm" data-rm="${i}" aria-label="Remove entry ${i+1}">Remove</button></td></tr>`).join('')||`<tr><td colspan="${F.length+1}">No entries yet.</td></tr>`};
+ const need=e=>['date','inst','kind','rules','feel'].every(k=>(e[k]||'').trim())&&(e.kind==='No trade'||['side','entry','stop','exit','r'].every(k=>(e[k]||'').trim()));
+ $('#jfe').onclick=()=>{const e={...EX[ex++%3],date:today()};F.forEach(f=>$('#jf_'+f[0]).value=e[f[0]]||'')};
+ $('#jfa').onclick=()=>{const e={};F.forEach(f=>e[f[0]]=$('#jf_'+f[0]).value);if(!need(e)){$('#jfw').textContent='Fill in the date, instrument, trade or no-trade, rules followed and how you felt. For trades, also the side, entry, stop, exit and result.';return}
+  J.push(e);save();draw();$('#jf').reset();$('#jfw').textContent=`${J.length} entr${J.length>1?'ies':'y'} saved.${J.length>=3?' Your journal is ready. Review it weekly for patterns.':''}`;if(J.length>=3)done()};
+ el.addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){J.splice(+b.dataset.rm,1);save();draw()}});
+ $('#jfd').onclick=()=>{const q=v=>`"${String(v??'').replace(/"/g,'""')}"`,csv=[F.map(f=>q(f[1])).join(','),...J.map(e=>F.map(f=>q(e[f[0]])).join(','))].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='trading-journal.csv';document.body.appendChild(a);a.click();a.remove()};
+ draw();if(J.filter(need).length>=3)$('#jfw').textContent='You already have 3 or more entries saved.';
+},
+'tp-plan'(el,done){
+ S.tplan=S.tplan||{};const P=S.tplan,cf=S.confl||{items:[],need:''},sr=S.stoprules||{items:[],lim:2};
+ if(P.conf==null&&cf.items.length)P.conf=cf.items.join('\n');if(P.stops==null&&sr.items.length)P.stops=sr.items.join('\n');if(P.lim==null)P.lim=String(sr.lim||2);
+ const seg=(k,o)=>`<div class="seg" role="group">${o.map(x=>`<button type="button" data-sg="${k}" data-v="${x[0]}" aria-pressed="${P[k]===x[0]}">${x[1]}</button>`).join('')}</div>`;
+ const txt=(k,l,ph,rows)=>`<label class="pf" for="tp_${k}"><b>${l}</b><textarea id="tp_${k}" data-k="${k}" rows="${rows||2}" placeholder="${ph}">${esc(P[k]||'')}</textarea></label>`;
+ const num=(k,l,ph)=>`<label class="pf" for="tp_${k}"><b>${l}</b><input id="tp_${k}" class="num" data-k="${k}" inputmode="decimal" placeholder="${ph}" value="${esc(P[k]||'')}"></label>`;
+ const sec=(i,t,b)=>`<section class="pls" id="tps${i}"><h3><span class="pnum" aria-hidden="true">${i}</span>${t} <small class="pst" id="tpst${i}"></small></h3>${b}</section>`;
+ el.innerHTML=`<p class="note">A plan for simulated trading only. Do not enter account numbers or passwords.</p>
+ ${sec(1,'Instrument and session',`<p class="k">Instrument</p>${seg('inst',[['MES','MES'],['MNQ','MNQ'],['MGC','MGC']])}<p class="k">Opening range</p>${seg('rng',[['15','9:30 to 9:45 a.m. ET (15 minutes)'],['30','9:30 to 10:00 a.m. ET (30 minutes)']])}<p class="why" id="tpr"></p>${num('cut','No new entries after (time, ET)','11:00')}`)}
+ ${sec(2,'Entry conditions',`${seg('entry',[['retest','Breakout, retest that holds, confirmation close'],['break','First close beyond the range']])}${txt('entryNote','Anything else that must be true (optional)','For example: the confirmation candle closes in the outer half of its range')}`)}
+ ${sec(3,'Confluences',`${txt('conf','My confluence checklist (one per line)','Higher-timeframe trend agrees\nThere is room to the target',4)}<p class="k">How many must agree?</p>${seg('need',[['all','All of them'],['most','All but one']])}`)}
+ ${sec(4,'Risk, stop, target and size',`<div class="pf2">${num('acct','Practice account size ($)','10000')}${num('risk','Risk per trade (%)','1')}</div>${seg('stop',[['retest','Stop one tick beyond the retest'],['mid','Stop beyond the range midpoint']])}${seg('tgt',[['2r','Target 2R'],['lvl','Target at the next major level, if at least 1.5R']])}<p class="why" id="tpk"></p>`)}
+ ${sec(5,'Daily limits and no-trade conditions',`<div class="pf2">${num('lim','Daily loss limit (R)','2')}${num('max','Maximum trades per day','2')}</div>${txt('stops','My stopping rules (one per line)','Stop after reaching my daily loss limit',3)}${txt('notrade','Conditions that mean no trading','Major news within 15 minutes; opening range too wide for one contract',2)}`)}
+ ${sec(6,'Trade management',`${seg('mgmt',[['none','Leave it until the stop or target'],['be','Move the stop to break-even at +1R'],['part','At +1R, take half off and move the stop to break-even']])}<label class="pc"><input type="checkbox" data-k="nowiden"${P.nowiden?' checked':''}> I will never widen a stop</label>`)}
+ ${sec(7,'Journaling and review',`${txt('journal','What I will record for every trade and no-trade','Date, setup, side, entry, stop, exit, R, rules followed, how I felt')}${seg('rev',[['week','Review every week'],['2wk','Review every 2 weeks']])}<label class="pc"><input type="checkbox" data-k="sim"${P.sim?' checked':''}> I will only use this plan in simulation unless I am an adult and it has been properly tested</label>`)}
+ <div class="plend"><ul class="checks" id="tpkk"></ul><div class="presets"><button id="tpd">Download my plan and journal template</button></div><p class="why" id="tpw" aria-live="polite"></p></div>`;
+ const f=k=>(P[k]||'').trim();
+ const st=()=>[!!P.inst&&!!P.rng&&/^\d{1,2}:\d{2}$/.test(f('cut')),!!P.entry,f('conf').split('\n').filter(Boolean).length>=2&&!!P.need,+P.acct>0&&+P.risk>0&&+P.risk<=2&&!!P.stop&&!!P.tgt,+P.lim>0&&+P.lim<=3&&+P.max>=1&&+P.max<=5&&f('stops').length>5&&f('notrade').length>5,!!P.mgmt&&!!P.nowiden,f('journal').length>10&&!!P.rev&&!!P.sim];
+ const draw=user=>{$('#tpr').textContent=P.rng==='30'?'A 30-minute range is a different plan from the one practised in this course. Test it separately before relying on it.':'';
+  const lim=(+P.acct||0)*(+P.risk||0)/100,pv=CS[P.inst||'MES'][3];$('#tpk').textContent=lim?`Risk limit ${usd2(lim)} per trade. With ${P.inst||'MES'} (${usd2(pv)} per point), one contract fits stops up to ${+(lim/pv).toFixed(2)} points.${+P.risk>2?' Over 2% per trade is more than this course recommends.':''}`:'';
+  const s=st();s.forEach((v,i)=>{$('#tpst'+(i+1)).textContent=v?'\u2713 Complete':'';$('#tps'+(i+1)).classList.toggle('ok',v)});$('#tpkk').innerHTML=s.map((v,i)=>`<li class="${v?'y':''}">Section ${i+1}</li>`).join('');
+  $('#tpw').textContent=s.every(Boolean)?'Your plan is complete and saved in this browser. Download it, print it, and keep it next to the screen.':`${s.filter(Boolean).length} of 7 sections complete.${+P.lim>3?' A daily limit above 3R is more than this course recommends.':''}`;save();if(user&&s.every(Boolean))done()};
+ el.addEventListener('input',e=>{const t=e.target;if(t.dataset.k){P[t.dataset.k]=t.type==='checkbox'?t.checked:t.value;draw(true)}});
+ el.addEventListener('change',e=>{const t=e.target;if(t.dataset.k&&t.type==='checkbox'){P[t.dataset.k]=t.checked;draw(true)}});
+ el.addEventListener('click',e=>{const b=e.target.closest('[data-sg]');if(!b)return;P[b.dataset.sg]=b.dataset.v;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(true)});
+ $('#tpd').onclick=()=>{const e=v=>esc(String(v??'')).replace(/\n/g,'<br>')||'<i>Not filled in yet</i>',L={inst:{MES:'MES (Micro E-mini S&P 500)',MNQ:'MNQ (Micro E-mini Nasdaq-100)',MGC:'MGC (Micro Gold)'},rng:{15:'9:30 to 9:45 a.m. ET',30:'9:30 to 10:00 a.m. ET (to be tested separately)'},entry:{retest:'Breakout close, retest that holds, confirmation close',break:'First close beyond the range'},need:{all:'All of them',most:'All but one'},stop:{retest:'One tick beyond the retest',mid:'Beyond the range midpoint'},tgt:{'2r':'2R','lvl':'Next major level, if at least 1.5R'},mgmt:{none:'Leave it until the stop or target',be:'Move the stop to break-even at +1R',part:'At +1R, take half off and move the stop to break-even'},rev:{week:'Every week','2wk':'Every 2 weeks'}},g=k=>e((L[k]||{})[P[k]]);
+  const J=(S.journal||[]).map(j=>`<tr><td>${esc(j.date)}</td><td>${esc(j.kind)}</td><td>${esc(j.side)}</td><td>${esc(j.entry)}</td><td>${esc(j.stop)}</td><td>${esc(j.exit)}</td><td>${esc(j.r)}</td><td>${esc(j.rules)}</td><td>${esc(j.feel)}</td></tr>`).join('');
+  const html=`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>My ORB Trading Plan</title><style>body{font:15px/1.55 system-ui,sans-serif;max-width:780px;margin:30px auto;padding:0 20px;color:#0b0d0f}h1{font-size:26px;margin:0}h2{font-size:18px;border-bottom:3px solid #e8251a;padding-bottom:4px;margin-top:26px}table{border-collapse:collapse;width:100%;margin:8px 0;font-size:13px}td,th{border:1px solid #9aa5ae;padding:5px 6px;text-align:left}th{background:#eef1f3}.n{color:#5b6670;font-size:13px}.blank td{height:24px}@media print{h2{break-after:avoid}table{break-inside:avoid}}</style></head><body>
+<h1>My Personal ORB Trading Plan</h1><p class="n">Made in Ticker Academy on ${new Date().toLocaleDateString()}. For simulated trading and learning. Not financial advice. Trading futures carries a high risk of loss, and most day traders lose money.</p>
+<h2>1. Instrument and session</h2><p><b>Instrument:</b> ${g('inst')}<br><b>Opening range:</b> ${g('rng')}<br><b>No new entries after:</b> ${e(P.cut)} ET</p>
+<h2>2. Entry conditions</h2><p>${g('entry')}${f('entryNote')?'<br>'+e(P.entryNote):''}</p>
+<h2>3. Confluences</h2><p>${e(P.conf)}<br><b>Must agree:</b> ${g('need')}</p>
+<h2>4. Risk, stop, target and size</h2><p><b>Practice account:</b> ${P.acct?money(+P.acct):e('')}<br><b>Risk per trade:</b> ${e(P.risk)}%${P.acct&&P.risk?` (${usd2(P.acct*P.risk/100)})`:''}<br><b>Stop:</b> ${g('stop')}<br><b>Target:</b> ${g('tgt')}<br><b>Size:</b> contracts = risk limit \u00f7 (stop points \u00d7 point value), rounded down. Zero means no trade.</p>
+<h2>5. Daily limits and no-trade conditions</h2><p><b>Daily loss limit:</b> ${e(P.lim)}R<br><b>Maximum trades per day:</b> ${e(P.max)}<br><b>Stopping rules:</b><br>${e(P.stops)}<br><b>No trading when:</b> ${e(P.notrade)}</p>
+<h2>6. Trade management</h2><p>${g('mgmt')}<br>${P.nowiden?'I will never widen a stop.':''}</p>
+<h2>7. Journaling and review</h2><p><b>I record:</b> ${e(P.journal)}<br><b>Review:</b> ${g('rev')}</p>
+<h2>Pre-trade checklist</h2><p>[ ] Range complete &nbsp; [ ] Entry sequence met &nbsp; [ ] Confluences agree &nbsp; [ ] No news due &nbsp; [ ] Size fits (not zero) &nbsp; [ ] Under daily limit and trade count &nbsp; [ ] Before cut-off time &nbsp; [ ] Bracket order checked</p>
+<h2>Trading journal</h2><table><tr><th>Date</th><th>Trade or no-trade</th><th>Side</th><th>Entry</th><th>Stop</th><th>Exit</th><th>R</th><th>Rules followed</th><th>How I felt</th></tr>${J}${('<tr class="blank">'+'<td></td>'.repeat(9)+'</tr>').repeat(12)}</table>
+<h2>Weekly review</h2><table><tr><th>Week</th><th>Trades</th><th>No-trade days</th><th>Rule breaks</th><th>Total R</th><th>One thing to improve</th></tr>${('<tr class="blank">'+'<td></td>'.repeat(6)+'</tr>').repeat(6)}</table></body></html>`;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='orb-trading-plan.html';document.body.appendChild(a);a.click();a.remove()};
+ draw(false);
+},
+'tp-exam'(el,done){
+ S.final2=S.final2||{best:null,tries:0};const F=S.final2;
+ const pickSet=base=>{const M=[];const want=['t','n','t','t','t','t'];for(let sd=base;M.length<6;sd++){const cs=genMorning(sd),t=orbTrade(cs);if((want[M.length]==='t')===!!(t&&t.i<=16))M.push({cs,t:t&&t.i<=16?t:null})}
+  return M.map((m,i)=>({...m,lim:i===4}))};
+ let M,d,i,pts,breaks,taken,log,sizing;
+ const start=()=>{M=pickSet(9000+F.tries*40);d=0;pts=[];newDay()};
+ const newDay=()=>{i=0;breaks=0;taken=null;log=[];sizing=false;draw();btns()};
+ el.innerHTML=`<p class="k" id="exh"></p><p class="why" id="exctx"></p><div id="exc"></div><p class="rd" id="exr" aria-live="polite"></p><div class="presets" id="exb"></div><div id="exs"></div><ol class="lslog" id="exl"></ol>${SYN}<div id="exf" aria-live="polite"></div>`;
+ const cs=()=>M[d].cs;
+ const draw=()=>{const c=cs(),r=orr(c),tr=taken;$('#exh').textContent=`Morning ${d+1} of 6. The ${ort(i)} candle has just closed.`;$('#exctx').textContent=M[d].lim?'Context: you have already lost 2R today on another market. Your daily loss limit is 2R.':'Context: a normal morning. No major news. Risk limit $100 per trade on MES ($5 per point).';
+  $('#exc').innerHTML=sess(c,{upto:i,lv:i>=2?[[r.h,'ORH '+fp(r.h)],[r.l,'ORL '+fp(r.l)]]:[],shade:i<3,lines:tr?[[tr.e,'Entry','var(--ink)'],[tr.st,'Stop','var(--red)'],[tr.tg,'Target','#5b6670']]:[],from:tr?tr.i:0,aria:'Exam replay, '+ohl(c[i],i)}).svg;$('#exr').textContent=ohl(c[i],i)+'.';$('#exl').innerHTML=log.map(x=>`<li>${x}</li>`).join('')};
+ const btns=()=>{$('#exb').innerHTML=sizing||taken||i>=18?'':'<button data-x="wait">Wait (next candle)</button><button class="btn ghost" data-x="long">Enter long</button><button class="btn ghost" data-x="short">Enter short</button>'};
+ const finishDay=()=>{const m=M[d],t=m.t;let sc;
+  if(m.lim||!t||Math.floor(100/(t.r*5))===0)sc=Math.max(0,3-breaks);
+  else sc=Math.max(0,(taken?2:1)-breaks)+(taken?.sizeOk?1:0);
+  pts.push(sc);log.push(`<b>Morning ${d+1}: ${sc} of 3.</b> ${m.lim?'The daily limit was already reached, so no trade was correct all morning.':!t?'There was no valid setup.':Math.floor(100/(t.r*5))===0?'There was a setup, but even one MES was over the $100 limit.':taken?`You took the valid ${t.side}${taken.sizeOk?' at the right size':' but the size was wrong'}. Outcome ${t.out>0?'+':''}${t.out}R (not graded).`:`You missed the valid ${t.side} at ${ort(t.i)}.`}${breaks?` ${breaks} rule break${breaks>1?'s':''}.`:''}`);draw();
+  $('#exb').innerHTML=d<5?'<button data-x="next">Next morning</button>':'';if(d===5)final()};
+ const final=()=>{const tot=pts.reduce((a,b)=>a+b,0),pc=Math.round(tot/18*100),pass=pc>=80;F.tries++;F.best=Math.max(F.best??0,pc);save();
+  $('#exf').innerHTML=`<div class="fres ${pass?'ok':''}"><b>${tot} of 18 (${pc}%)</b><p>${pass?'You passed the Course 2 final assessment. You were graded on decisions, sizing and rules, never on profit.':'Not yet: 80% is needed. Review Modules 6, 8 and 10, then try six new mornings.'}</p>${pass?`<label class="pf" for="exn"><b>Name for your certificate (optional)</b><input id="exn" maxlength="40" value="${esc(S.certName||'')}" placeholder="Your first name"></label>`:''}<div class="presets">${pass?'<button id="exct">Download certificate</button>':''}<button id="exre" class="btn ghost">Try six new mornings</button></div></div>`;
+  $('#exre').onclick=()=>{$('#exf').innerHTML='';start()};
+  if(pass){$('#exct').onclick=()=>{S.certName=$('#exn').value.trim().slice(0,40);save();const nm=esc(S.certName||'Ticker Academy learner');const html=`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Certificate of completion</title><style>body{font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:95vh;margin:0;color:#0b0d0f}main{border:10px solid #0b0d0f;outline:3px solid #e8251a;outline-offset:-22px;padding:60px 70px;text-align:center;max-width:720px}h1{font-size:30px;margin:0 0 8px}h2{font-size:34px;margin:18px 0}p{font-size:17px;line-height:1.5}.n{font-size:13px;color:#5b6670}</style></head><body><main><p class="n">TICKER ACADEMY</p><h1>Certificate of completion</h1><p>This certifies that</p><h2>${nm}</h2><p>passed the simulated final assessment of<br><b>Course 2: The Strategic Trader</b><br>with a score of ${F.best}% for decisions, sizing and rule-following</p><p class="n">${new Date().toLocaleDateString()}<br>A practice learning certificate based on simulated trading only. It is not an accredited qualification, a licence, or evidence of trading profitability.</p></main></body></html>`;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='ticker-academy-course-2-certificate.html';document.body.appendChild(a);a.click();a.remove()};done()}};
+ el.addEventListener('click',e=>{const x=e.target.closest('[data-x]')?.dataset.x;if(!x)return;
+  if(x==='next'){d++;newDay();return}
+  if(x==='wait'){i++;draw();if(i>=18){finishDay();return}btns();return}
+  if(x==='size'){const n=pnum($('#exq').value),t=M[d].t,right=Math.floor(100/(t.r*5));if(isNaN(n)||n<0||!Number.isInteger(n)){$('#exsw').textContent='Enter a whole number, or 0 to skip.';return}
+   sizing=false;$('#exs').innerHTML='';
+   if(n===0){if(right===0){log.push(`${ort(i)}: you sized it at 0 and skipped: correct, one MES would risk ${usd2(t.r*5)}.`);draw();i++;btns();return}log.push(`${ort(i)}: you chose 0 contracts, but ${right} fit${right>1?'':'s'} the limit. The trade was skipped.`);draw();i++;btns();return}
+   if(right===0){breaks++;log.push(`${ort(i)}: even one MES risks ${usd2(t.r*5)}, over the $100 limit. Rule break: this trade should be skipped.`);draw();i++;btns();return}
+   taken={...t,sizeOk:n===right};log.push(`${ort(i)}: entered ${t.side} ${n} MES at ${fp(t.e)}, stop ${fp(t.st)}, target ${fp(t.tg)}. ${n===right?'Correct size.':`The right size was ${right} (each contract risks ${usd2(t.r*5)}).`}`);i=t.k;draw();
+   log.push(`${ort(t.k)}: ${t.out===2?'target reached':t.out===-1?'stop hit':'closed at the end of the replay'} (${t.out>0?'+':''}${t.out}R, not graded).`);finishDay();return}
+  const s=orbAt(cs(),i),m=M[d];
+  if(i>=2&&i<=17&&s.ph==='valid'&&s.side===x&&!m.lim){sizing=true;btns();const t=m.t;$('#exs').innerHTML=`<div class="tkt"><p><b>Rules met for a ${x}.</b> Entry ${fp(t.e)}, stop ${fp(t.st)} (${t.r} points). How many MES contracts fit a $100 limit?</p><label class="pf" for="exq"><b>Contracts (0 to skip)</b><input id="exq" class="num" inputmode="numeric"></label><div class="presets"><button data-x="size">Confirm size</button></div><p class="why" id="exsw" aria-live="polite"></p></div>`;$('#exq').focus();return}
+  breaks++;log.push(`${ort(i)}: ${x}, but ${m.lim?'the daily loss limit is already reached':i<2?'the range is not complete':i>17?'it is past the cut-off':s.ph==='valid'?`the rules point ${s.side}`:{wait:'no candle has closed beyond the range',failed:'the last breakout failed',broke:'the plan waits for a retest',retest:'price is still retesting; wait for confirmation',passed:'the signal has passed (chasing)'}[s.ph]}. Rule break; no trade opened.`);draw()});
+ start();
 }
 });

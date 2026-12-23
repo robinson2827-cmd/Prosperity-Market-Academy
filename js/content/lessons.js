@@ -1377,3 +1377,65 @@ Object.assign(LABINFO,{
  "ps-rules":{t:"Build your stopping rules",brief:"Choose the rules that will end your trading day, and set a daily loss limit. Saved in this browser for your Module 12 plan.",goal:"Choose at least 3 sound rules and a sensible limit."},
  "ps-win":{t:"Rule-breaking win or rule-following loss?",brief:"Four pairs of trades. Decide which trade in each pair was the better decision.",goal:"Answer all 4."}
 });
+
+/* ---------- Course 2 round 6: modules 11 and 12 ---------- */
+Object.assign(LESSONS,{
+ "tr11-test":{t:"Backtesting, forward testing and look-ahead bias",min:7,body:[
+  "Backtesting means applying your exact rules to past charts and recording every trade they would have taken. Forward testing means applying the same rules to new charts as they happen, in a simulator or on paper, without real money. A plan should pass both before it is trusted.",
+  "Chart replay is the honest way to backtest by hand: the chart is hidden to the right, and you reveal one candle at a time, deciding as you go, exactly like the Module 6 replay. Looking at a finished chart and spotting the trades is much easier and much less honest.",
+  "Look-ahead bias is using information you could not have had at the time. Examples: knowing a breakout will fail before it does, skipping a trade because you can see it lost, or choosing settings after seeing the results. Every one of these makes a backtest look better than reality. Write the rules first, then test, and record every trade the rules take, including the ugly ones."],
+  so:"Backtest on past charts with replay, forward test on new ones, and never use information you would not have had at the time.",
+  quiz:[{q:"What is forward testing?",o:["Applying the rules to new charts as they happen, without real money","Testing on charts from last year","Changing the rules after each loss","Trading with a bigger account"],a:0,w:"It checks the rules on data they were not built on."},
+   {q:"A trader skips a backtest trade because they can see it hit the stop. What is this?",o:["Look-ahead bias","Good risk management","Forward testing","Position sizing"],a:0,w:"They used information they could not have had."},
+   {q:"Why use chart replay for a manual backtest?",o:["It hides the future, so decisions are made with only the information available","It is faster","It makes results better","It is required by law"],a:0,w:"Honest decisions, one candle at a time."}]},
+ "tr11-sample":{t:"Sample size and the limits of past results",min:6,body:[
+  "Ten trades tell you almost nothing. With a win rate around 40%, a run of ten can easily produce two wins or seven by chance alone. Many traders want at least 50 to 100 trades, and preferably more, from different kinds of market days before judging a set of rules.",
+  "Past results have limits even with a big sample. Markets change: a rule that worked in calm years may struggle in volatile ones. Overfitting is tuning rules until they fit the past perfectly, such as choosing a 13-minute range because it happened to test best; such rules often fail on new data.",
+  "The honest conclusion from a good test is never \u201cthis will make money\u201d. It is \u201cthese rules behaved like this on this data, with these costs\u201d. Forward testing on new charts is the next check. Past performance never guarantees future results."],
+  so:"Judge rules on many trades from different conditions, beware of overfitting, and remember that past results never guarantee the future.",
+  quiz:[{q:"A strategy won 8 of its first 10 test trades. What can you conclude?",o:["Very little: 10 trades is far too small a sample","It will win 80% of the time","It cannot lose","It should be traded with real money immediately"],a:0,w:"Chance alone can produce that."},
+   {q:"What is overfitting?",o:["Tuning rules until they fit past data so closely that they fail on new data","Using a stop-loss","Taking too few trades","Forward testing"],a:0,w:"Perfect on the past, poor on the future."},
+   {q:"What is an honest conclusion from a backtest?",o:["These rules behaved like this on this data, with these costs","This will make money","This can never lose","The future will match the past"],a:0,w:"A description, not a promise."}]},
+ "tr11-stats":{t:"Win rate, expectancy, profit factor and drawdown",min:7,body:[
+  "Win rate is wins divided by all trades. Average win and average loss are measured in R. Together they give expectancy: (win rate \u00d7 average win) \u2212 (loss rate \u00d7 average loss), the average result per trade in R.",
+  "Profit factor is the total of all winning trades divided by the total of all losing trades (as a positive number). Above 1 means the winners added up to more than the losers; below 1 means the opposite. A profit factor of 1.3 means $1.30 won for every $1.00 lost, before costs if costs were not included.",
+  "Maximum drawdown is the biggest fall from a peak to a later low in the running total, also measured in R. It tells you how bad the worst stretch was, which matters more for whether you could actually stick with the rules than the final total does."],
+  so:"Expectancy is the average result per trade in R. Profit factor is total wins \u00f7 total losses. Maximum drawdown is the worst peak-to-low fall.",
+  quiz:[{q:"20 wins and 30 losses. What is the win rate?",o:["40%","20%","60%","66%"],a:0,w:"20 \u00f7 50."},
+   {q:"Winners total +40R and losers total \u221230R. What is the profit factor?",o:["1.33","10","0.75","70"],a:0,w:"40 \u00f7 30."},
+   {q:"Win rate 40%, average win 2R, average loss 1R. What is the expectancy?",o:["+0.2R","+0.8R","\u22120.2R","+2R"],a:0,w:"0.4 \u00d7 2 \u2212 0.6 \u00d7 1 = 0.2."}]},
+ "tr11-journal":{t:"Keeping a trading journal",min:5,body:[
+  "A trading journal records every trade and every no-trade decision. For each trade: date, instrument, setup, side, entry, stop, target, exit, result in R, whether every rule was followed, and how you felt before and during the trade.",
+  "The point of a journal is not the profit figure. It is the patterns: which mistakes keep happening, on which kinds of days, and after which emotions. A trader who finds that most rule breaks happen after a loss has learned something no backtest can show.",
+  "Review the journal on a schedule, such as every Friday: count rule breaks, compare rule-following trades with rule-breaking ones, and write one thing to improve next week. Change a rule only after enough new evidence, never because of one trade."],
+  so:"Record every trade and no-trade with rules followed and emotions, then review weekly for patterns, not profits.",
+  quiz:[{q:"What is the main purpose of a trading journal?",o:["Finding patterns in decisions and mistakes","Showing off profits","Predicting tomorrow","Replacing the stop-loss"],a:0,w:"Patterns lead to improvement."},
+   {q:"Which field is most useful for finding emotional mistakes?",o:["Whether every rule was followed, and how you felt","The weather","Your broker\u2019s name","The colour of the chart"],a:0,w:"Rules and emotions show where decisions went wrong."},
+   {q:"When should you change a rule?",o:["After enough new evidence from many trades","After one losing trade","Whenever you feel like it","Never, under any circumstances"],a:0,w:"One trade is noise."}]},
+ "tr12-plan1":{t:"Your plan: market, session, entries and confluences",min:6,body:[
+  "A written trading plan turns everything in this course into rules you can follow without deciding in the moment. The first half says what you trade and when you will trade it.",
+  "Instrument: which contract, such as MES or MNQ, chosen so that one contract fits your risk limit on a normal stop. Session and range: this course uses the New York open with the 9:30 to 9:45 a.m. range; a different range length is a different plan that needs its own testing. Time window: when you stop looking for new entries, such as 11:00 a.m.",
+  "Entry conditions: the exact sequence, such as breakout close, retest that holds, confirmation close. Confluences: the short checklist from Module 7, and how many items must agree. Write each one so that someone else could look at a chart and agree whether it was met."],
+  so:"Write down the instrument, session, range, time window, exact entry sequence and confluence checklist, clearly enough for someone else to check.",
+  quiz:[{q:"How should entry conditions be written?",o:["Clearly enough that someone else could check them on a chart","As a general feeling","Only in your head","As \u201cbuy when it looks good\u201d"],a:0,w:"Checkable rules remove guesswork."},
+   {q:"You want to try a 30-minute opening range. What does that mean for your plan?",o:["It is a different plan that needs its own testing","Nothing changes","It is guaranteed to work better","You no longer need a stop"],a:0,w:"Each version must be tested separately."},
+   {q:"Why choose an instrument as part of the plan?",o:["So one contract fits your risk limit on a normal stop","Because the name sounds good","To trade as big as possible","It does not matter"],a:0,w:"Size must fit the risk."}]},
+ "tr12-plan2":{t:"Your plan: risk, limits, management and review",min:6,body:[
+  "The second half says how you protect the account. Risk per trade (for example, 1% of a practice account), the stop rule (one tick beyond the retest), the target rule (2R), and the sizing formula from Module 8, including the rule that a size of zero means no trade.",
+  "Daily limits and no-trade conditions: the daily loss limit and stopping rules from Module 10, the maximum number of trades per day, and conditions that mean no trading at all, such as major news or a range too wide for your risk. Management rules from Module 9: what you may do once in a trade, and the rule that a stop is never widened.",
+  "Journaling and review from Module 11: what you record and when you review. A plan is a living document, but it changes only at reviews, with evidence, never in the middle of a trading day. In this course, the plan is for simulated trading only."],
+  so:"Write down risk per trade, stop, target, sizing, daily limits, no-trade conditions, management rules and your review routine.",
+  quiz:[{q:"When should a trading plan be changed?",o:["At a scheduled review, with evidence","In the middle of a trade","After every loss","Whenever the market feels different"],a:0,w:"Changes need evidence and calm."},
+   {q:"Which is a no-trade condition?",o:["A major news release is due","The range completed at 9:45","Your stop fits your risk limit","The setup confirmed"],a:0,w:"News can make prices jump."},
+   {q:"The sizing formula gives 0 contracts. What does the plan say?",o:["No trade","Trade 1 anyway","Move the stop","Use a bigger contract"],a:0,w:"Zero means skip."}]}
+});
+Object.assign(LABINFO,{
+ "bt-guided":{t:"Guided backtest",brief:"Eight random synthetic mornings. For each, decide whether the breakout-and-retest rules gave a long, a short or no trade. Then see what the rules found and log the result.",goal:"Backtest all 8 mornings."},
+ "bt-log":{t:"Log 50 simulated trades",brief:"The same rules run across many random synthetic mornings until they have taken 50 trades. Record them in batches of 10 and watch the running total.",goal:"Log all 50 trades."},
+ "bt-stats":{t:"Strategy statistics",brief:"Work out the win rate, average win, average loss, expectancy and profit factor for the 50 logged trades.",goal:"Get all 5 statistics right."},
+ "bt-sessions":{t:"Compare sessions",brief:"Run the same rules on 200 synthetic New York-open mornings and 200 quieter synthetic midday sessions, and compare the statistics.",goal:"Answer all 3 questions."},
+ "bt-costs":{t:"The effect of commissions and slippage",brief:"Add realistic costs to the 50 logged trades and see how much of each result they take.",goal:"Answer both questions."},
+ "bt-journal":{t:"Build your trading journal",brief:"Record at least three trades or no-trade decisions with the fields a useful journal needs. Saved in this browser, and downloadable as a spreadsheet file.",goal:"Record 3 complete entries."},
+ "tp-plan":{t:"Your Personal ORB Trading Plan",brief:"Write your complete trading plan in seven sections. Your confluence checklist and stopping rules from earlier modules are filled in where you saved them. Download it as a printable plan with a journal template.",goal:"Complete all 7 sections."},
+ "tp-exam":{t:"Course 2 final assessment: six unseen mornings",brief:"Six new synthetic mornings replayed one candle at a time, with a $100 risk limit on MES. You are graded on decisions, sizing and rule-following, never on profit. Score 80% or more to pass.",goal:"Score 80% or more."}
+});

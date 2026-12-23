@@ -408,3 +408,24 @@ Object.assign(SIMPLE,{
  'tr10-bias':'We tend to see only what agrees with us, and to trust the last few results too much. A loss that followed the rules is still a good trade.',
  'tr10-stop':'Decide before the day starts when you will stop. When a rule says stop, stop. A day with no trades can be a good day.'
 });
+
+/* Course 2 round 6 additions */
+GLOSSARY.push(
+ {t:'Backtesting',a:['backtest','backtests'],d:'Applying exact rules to past charts and recording every trade they would have taken.'},
+ {t:'Forward testing',a:['forward test'],d:'Applying the same rules to new charts as they happen, in a simulator or on paper.'},
+ {t:'Look-ahead bias',d:'Using information in a test that you could not have had at the time, which makes results look better than reality.'},
+ {t:'Sample size',d:'How many trades or days a result is based on. Small samples can be produced by chance alone.'},
+ {t:'Overfitting',d:'Tuning rules until they fit past data so closely that they fail on new data.'},
+ {t:'Profit factor',d:'The total of all winning trades divided by the total of all losing trades.'},
+ {t:'Trading journal',a:['journal','journaling'],d:'A record of every trade and no-trade decision, including whether rules were followed and how you felt.'},
+ {t:'Trading plan',a:['trading plans'],d:'A written set of rules for what, when and how you trade, how you size and protect trades, and when you stop.'}
+);
+GLOSSARY.forEach(g=>g.id=g.id||g.t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));
+Object.assign(SIMPLE,{
+ 'tr11-test':'Test your rules on old charts by showing one candle at a time, then on new charts as they happen. Never use what you could not have known then.',
+ 'tr11-sample':'A few trades prove nothing. You need lots, from different kinds of days. Even then, the past is not a promise.',
+ 'tr11-stats':'Count how often you win, how big wins and losses are, and the average result per trade. Profit factor is wins divided by losses.',
+ 'tr11-journal':'Write down every trade and every day you chose not to trade, whether you followed the rules, and how you felt. Look for patterns each week.',
+ 'tr12-plan1':'Write down what you trade, when, the exact steps for getting in, and your short checklist of clues.',
+ 'tr12-plan2':'Write down how much you risk, where the stop and target go, when you stop for the day, what you may do during a trade, and when you review.'
+});
