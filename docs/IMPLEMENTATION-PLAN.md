@@ -89,7 +89,7 @@ Courses 2 and 3 and the bonus course are fully described in the catalog and mark
 | Phase | Scope | Status |
 | --- | --- | --- |
 | 1 Academy foundation | Audit; curriculum architecture; course and module navigation; dashboard; progress tracking; reusable module template; dictionary | **Done** |
-| 2 Course 1 completion | Fill modules 1 to 12 lesson by lesson; candlestick builder; inflation and growth simulators; account explorer; capstone plan builder; first animated videos | **Course 1 content complete; Course 2 in progress** (Modules 1 to 6 done; videos planned) |
+| 2 Course 1 completion | Fill modules 1 to 12 lesson by lesson; candlestick builder; inflation and growth simulators; account explorer; capstone plan builder; first animated videos | **Course 1 content complete; Course 2 in progress** (Modules 1 to 8 done; videos planned) |
 | 3 Course 2 | ORB course and the chart-replay simulator (one candle at a time, no future candles) | Later |
 | 4 Course 3 | Supply and demand, multi-timeframe charts, volume profile | Later |
 | 5 Bonus and simulators | Investing and trading simulators, prop-firm rule calculator, readiness plans | Later |
@@ -157,10 +157,17 @@ Courses 2 and 3 and the bonus course are fully described in the catalog and mark
 - Module 6 (The ORB entry model): 4 lessons. Activities: Put the entry steps in order, Find the valid entry, Mark the entry, stop and target, Premature or rules met?, Breakout-only versus breakout-and-retest, and Replay three mornings one candle at a time (graded on rule-following, not profit).
 - Dictionary: 206 terms.
 
+### Course 2, round 4 (done)
+
+- Module 7 (ORB confluences and filters): 4 lessons on confluence, bias and higher-timeframe trend; the 200 EMA, VWAP and volume; yesterday's and overnight levels and gaps; and news, conflicting signals and indicator overload. Activities: Match confluences, Toggle the indicators (synthetic VWAP, 200 EMA, volume and previous-day levels on the Module 6 long morning), Clean or conflicting?, Build your confluence checklist (saved for the Module 12 plan), and Is there room to the target?
+- Module 8 (Risk management and position sizing): 4 lessons on risk per trade and stop distance, position sizing, risk-to-reward and R-multiples, and daily limits, drawdowns, streaks and slippage. Activities: Dollar risk calculator, Contract quantity calculator, Risk-to-reward and win rate, Simulate losing streaks, Spot the oversized position, and Trade it or reject it?
+- Safeguard: the losing-streak simulation defaults to a strategy with no edge, and every run that assumes an edge says the edge is an assumption, so higher risk is never presented as a route to higher profit.
+- Dictionary: 222 terms. The full-site regression test now takes about 5 minutes.
+
 ### Next steps, in order
 
-1. Course 2, round 4: Modules 7 and 8 (confluences and filters; risk management and position sizing).
-2. Course 2, later rounds: Modules 9 to 12, ending with the ORB capstone graded on decisions and rules, not profit.
+1. Course 2, round 5: Modules 9 and 10 (executing and managing a trade; trading psychology and no-trade decisions).
+2. Course 2, round 6: Modules 11 and 12 (backtesting and journaling; the ORB capstone graded on decisions and rules, not profit).
 3. Animated videos for Courses 1 and 2. None are shown until they exist.
 4. Course 3 (The Market Analyst), then the bonus course.
 
