@@ -829,7 +829,7 @@ function orbTrade(cs){for(let i=3;i<cs.length;i++){const s=orbAt(cs,i);if(s.ph==
   if(out==null){k=cs.length-1;out=+(((s.side==='long'?cs[k][3]-e:e-cs[k][3])/r).toFixed(2))}return{i,side:s.side,e,st,tg,r,out,k}}}return null}
 /* draw a session: candles 0..upto, with optional levels, marks, shading and trade lines */
 function sess(cs,o={}){const n=19,W=o.w||640,VB=o.vol?62:0,H=(o.h||300)+VB,L=74,Rm=14,T=14,B=34,upto=o.upto??cs.length-1,vis=cs.slice(0,upto+1),R=orr(cs);
- const vals=[...vis.flat(),...(o.lv||[]).map(x=>x[0]),...(o.lines||[]).map(x=>x[0]),...(o.paths||[]).flatMap(x=>x[0].slice(0,upto+1))],lo=Math.min(...vals)-.5,hi=Math.max(...vals)+.5,sx=i=>L+(i+.5)/n*(W-L-Rm),sy=v=>T+(1-(v-lo)/(hi-lo))*(H-T-B-VB),cw=(W-L-Rm)/n;
+ const vals=[...vis.flat(),...(o.lv||[]).map(x=>x[0]),...(o.lines||[]).map(x=>x[0]),...(o.paths||[]).flatMap(x=>x[0].slice(0,upto+1)),...(o.ext||[])],lo=Math.min(...vals)-.5,hi=Math.max(...vals)+.5,sx=i=>L+(i+.5)/n*(W-L-Rm),sy=v=>T+(1-(v-lo)/(hi-lo))*(H-T-B-VB),cw=(W-L-Rm)/n;
  let g='';const yt=axis(hi-lo).t.map(t=>t+lo);
  [lo+(hi-lo)*.15,lo+(hi-lo)*.5,lo+(hi-lo)*.85].forEach(v=>{v=Math.round(v*4)/4;g+=`<line class="grid" x1="${L}" x2="${W-Rm}" y1="${sy(v)}" y2="${sy(v)}"/><text class="tk" x="${L-6}" y="${sy(v)+4}" text-anchor="end">${fp(v)}</text>`});
  [0,3,6,9,12,15,18].forEach(i=>g+=`<text class="tk" x="${sx(i)}" y="${H-12}" text-anchor="middle">${ort(i)}</text>`);
@@ -841,7 +841,7 @@ function sess(cs,o={}){const n=19,W=o.w||640,VB=o.vol?62:0,H=(o.h||300)+VB,L=74,
  vis.forEach(([op,h,l,c],i)=>{const x=sx(i),w=Math.max(5,cw*.55),up=c>=op,y1=sy(Math.max(op,c)),y2=sy(Math.min(op,c));g+=`<line x1="${x}" x2="${x}" y1="${sy(h)}" y2="${sy(l)}" stroke="var(--ink)" stroke-width="1.5"/><rect class="${up?'cu':'cd'}" x="${x-w/2}" y="${y1}" width="${w}" height="${Math.max(1.5,y2-y1)}"/>`});
  (o.lines||[]).forEach(([v,t,cl])=>g+=`<line x1="${sx(o.from??0)-cw/2}" x2="${W-Rm}" y1="${sy(v)}" y2="${sy(v)}" stroke="${cl}" stroke-width="2.5"/><text class="ll" x="${sx(o.from??0)+cw*1.5}" y="${sy(v)-6}">${t} ${fp(v)}</text>`);
  (o.marks||[]).forEach(([i,t,top])=>{const c=cs[i],y=top===false?sy(c[2])+20:sy(c[1])-10;g+=`<text class="ll" x="${sx(i)}" y="${y}" text-anchor="middle" fill="var(--red)">${t}</text>`});
- return{svg:`<svg viewBox="0 0 ${W} ${H}" class="ses" role="img" aria-label="${esc(o.aria||'Synthetic 5-minute chart of a New York morning')}">${g}</svg>`,sx,W,H,cw}}
+ return{svg:`<svg viewBox="0 0 ${W} ${H}" class="ses" role="img" aria-label="${esc(o.aria||'Synthetic 5-minute chart of a New York morning')}">${g}</svg>`,sx,sy,W,H,cw,inv:y=>lo+(1-(y-T)/(H-T-B-VB))*(hi-lo)}}
 const ohl=(c,i)=>`${ort(i)} candle: open ${fp(c[0])}, high ${fp(c[1])}, low ${fp(c[2])}, close ${fp(c[3])}`;
 const SYN='<p class="note">Synthetic prices shaped like S&amp;P 500 futures (ES). Not real market data.</p>';
 Object.assign(LABS,{
@@ -1074,5 +1074,141 @@ Object.assign(LABS,{
   {q:'Limit $100. MES, stop 22 points.',o:O,a:0,why:'Even one MES risks $110. Reject it.'},
   {q:'Limit $60. MNQ, stop 14 points.',o:O,a:2,why:'Each risks $28, so two contracts ($56) fit.'},
   {q:'Limit $50. MNQ, stop 30 points.',o:O,a:0,why:'One MNQ risks $60. MNQ is already the smallest Nasdaq contract, so the trade is rejected.'}],done,'All four right. When the smallest contract is too big, the plan has already decided: no trade.');
+}
+});
+
+/* ---------- Course 2 round 5: execution and psychology ---------- */
+Object.assign(LABS,{
+'ex-orders'(el,done){
+ const BID=5008.25,ASK=5008.5;
+ const T=[['Buy 1 MES right now, whatever the exact price.','buy','mkt',null,`Filled at the ask, ${fp(ASK)}. A market order takes the best available price.`],
+  ['Buy 1 MES only if price dips back to 5,006.00.','buy','lmt',5006,'Working: a buy limit below the market fills only if price comes down to it.'],
+  ['Buy 1 MES only if price breaks up through 5,012.00.','buy','stp',5012,'Working: a buy stop above the market triggers only if price rises to it.'],
+  ['You are long 1 MES from 5,009.50. Protect it with a stop-loss at 5,006.00.','sell','stp',5006,'Working: a sell stop below the market closes the long if price falls to it.'],
+  ['Take profit on that long at 5,016.50.','sell','lmt',5016.5,'Working: a sell limit above the market fills at 5,016.50 or better.']];
+ let k=0,side='',type='';
+ el.innerHTML=`<div class="tkt"><div class="tkq"><small>Simulated market, MES</small><b>Bid ${fp(BID)} \u00b7 Ask ${fp(ASK)}</b></div><p class="k" id="otk" aria-live="polite"></p>
+  <div class="pf"><b>Side</b><div class="seg" role="group" aria-label="Side">${[['buy','Buy'],['sell','Sell']].map(x=>`<button data-sd="${x[0]}" aria-pressed="false">${x[1]}</button>`).join('')}</div></div>
+  <div class="pf"><b>Order type</b><div class="seg" role="group" aria-label="Order type">${[['mkt','Market'],['lmt','Limit'],['stp','Stop']].map(x=>`<button data-ty="${x[0]}" aria-pressed="false">${x[1]}</button>`).join('')}</div></div>
+  <label class="pf" for="otp"><b>Price</b><input id="otp" class="num" inputmode="decimal" placeholder="Not needed for market orders"></label><div class="presets"><button id="ots">Send order (simulated)</button></div><p class="why" id="otw" aria-live="polite"></p></div><ol class="lslog" id="otl"></ol>`;
+ const show=()=>{$('#otk').innerHTML=k<T.length?`<b>Task ${k+1} of ${T.length}:</b> ${T[k][0]}`:'All five orders placed.';side='';type='';el.querySelectorAll('[data-sd],[data-ty]').forEach(b=>b.setAttribute('aria-pressed','false'));$('#otp').value='';$('#otp').disabled=false};
+ el.addEventListener('click',e=>{const s=e.target.closest('[data-sd]'),t=e.target.closest('[data-ty]');if(s){side=s.dataset.sd;el.querySelectorAll('[data-sd]').forEach(b=>b.setAttribute('aria-pressed',b===s))}if(t){type=t.dataset.ty;el.querySelectorAll('[data-ty]').forEach(b=>b.setAttribute('aria-pressed',b===t));$('#otp').disabled=type==='mkt';if(type==='mkt')$('#otp').value=''}});
+ $('#ots').onclick=()=>{if(k>=T.length)return;const[q,sd,ty,px,ok]=T[k],v=pnum($('#otp').value),w=$('#otw');
+  if(!side||!type){w.textContent='Choose a side and an order type first.';return}
+  if(side!==sd){w.textContent=sd==='buy'?'This task needs a buy.':'To exit or protect a long, you sell.';return}
+  if(type!==ty){w.textContent={mkt:'You want to buy now, whatever the price: that is a market order.',lmt:px>ASK?'You want a price at or better than a level above the market when selling: that is a sell limit.':'You want a better price than now, waiting for the market to come to you: that is a limit order.',stp:'You want the order to trigger only when price reaches a level and then fill: that is a stop order.'}[ty]+(type==='lmt'&&ty==='stp'&&sd==='buy'?' A buy limit above the market would fill straight away.':'')+(type==='lmt'&&ty==='stp'&&sd==='sell'?' A sell limit below the market would fill straight away and close your trade now.':'');return}
+  if(ty!=='mkt'&&Math.abs(v-px)>.001){w.textContent=isNaN(v)?'Enter the price from the task.':`Check the price: the task says ${fp(px)}.`;return}
+  $('#otl').insertAdjacentHTML('beforeend',`<li>${ok}</li>`);w.textContent='Correct. '+ok;k++;show();if(k===T.length)done()};
+ show();
+},
+'ex-drag'(el,done){
+ const cs=ORS.A,t=orbTrade(cs),R=orr(cs),L=[['entry','Entry',t.e,5012],['stop','Stop',t.st,5002.5],['target','Target',t.tg,5018.5]];const v={};L.forEach(l=>v[l[0]]=l[3]);
+ el.innerHTML=`<p class="k">The plan: long at the 10:10 confirmation close, stop one tick below the retest low (5,006.25), target at 2R.</p><div class="dgw" id="dgw"></div>
+  <div class="pf2">${L.map(l=>`<label class="pf" for="dgi_${l[0]}"><b>${l[1]} price</b><input id="dgi_${l[0]}" class="num" data-l="${l[0]}" inputmode="decimal"></label>`).join('')}</div><ul class="checks">${L.map(l=>`<li id="dgk_${l[0]}">${l[1]} line in place</li>`).join('')}</ul><p class="rd" id="dgr" aria-live="polite"></p>${SYN}`;
+ let geo,drag=null;
+ const draw=(user,skip)=>{const nw=el.clientWidth&&el.clientWidth<520,s=sess(cs,{upto:8,w:nw?420:640,h:nw?460:300,lv:[[R.h,'ORH']],marks:[[7,'retest',false],[8,'entry candle']],ext:[5019,5002],aria:'Synthetic long setup with entry, stop and target lines'});geo=s;
+  $('#dgw').innerHTML=s.svg+L.map(l=>`<div class="dgl dg-${l[0]}" style="top:${s.sy(v[l[0]])/s.H*100}%"><button class="dgh" data-l="${l[0]}" role="slider" aria-label="${l[1]} line" aria-valuenow="${v[l[0]]}" aria-valuetext="${fp(v[l[0]])}">${l[1]} ${fp(v[l[0]])}</button></div>`).join('');
+  L.forEach(l=>{if(skip!==l[0])$('#dgi_'+l[0]).value=fp(v[l[0]]).replace(/,/g,'');const ok=Math.abs(v[l[0]]-l[2])<.001;$('#dgk_'+l[0]).className=ok?'y':''});
+  const r=v.entry-v.stop,rw=v.target-v.entry;$('#dgr').textContent=r>0?`Risk ${+r.toFixed(2)} points, reward ${+rw.toFixed(2)} points: 1:${(rw/r).toFixed(2)}.`:'The stop must be below the entry for a long.';
+  if(user&&L.every(l=>Math.abs(v[l[0]]-l[2])<.001)){$('#dgr').textContent+=' All three lines are in place: entry 5,009.50, stop 5,006.00, target 5,016.50.';done()}};
+ const set=(k,x,user)=>{v[k]=Math.round(x*4)/4;draw(user)};
+ el.addEventListener('keydown',e=>{const h=e.target.closest('.dgh');if(!h)return;const k=h.dataset.l,st=e.shiftKey?1:.25;if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();set(k,v[k]+(e.key==='ArrowUp'?st:-st),true);el.querySelector(`.dgh[data-l="${k}"]`).focus()}});
+ el.addEventListener('pointerdown',e=>{const h=e.target.closest('.dgh');if(!h)return;drag=h.dataset.l;h.setPointerCapture(e.pointerId);e.preventDefault()});
+ el.addEventListener('pointermove',e=>{if(!drag)return;const r=$('#dgw').getBoundingClientRect(),y=(e.clientY-r.top)/r.height*geo.H;v[drag]=Math.round(geo.inv(y)*4)/4;const d=el.querySelector(`.dg-${drag}`);d.style.top=geo.sy(v[drag])/geo.H*100+'%';d.querySelector('button').textContent=`${L.find(l=>l[0]===drag)[1]} ${fp(v[drag])}`});
+ el.addEventListener('pointerup',()=>{if(drag){const k=drag;drag=null;draw(true);el.querySelector(`.dgh[data-l="${k}"]`)?.focus()}});
+ el.addEventListener('change',e=>{const i=e.target.closest('[data-l]');if(i&&i.tagName==='INPUT'){const x=pnum(i.value);if(!isNaN(x)){v[i.dataset.l]=Math.round(x*4)/4;draw(true,i.dataset.l)}}});
+ draw(false);
+},
+'ex-bracket'(el,done){
+ const cs=ORS.C,t=orbTrade(cs);let side='';
+ el.innerHTML=`<p class="k">The plan from Module 6: short at the 10:00 confirmation close (${fp(t.e)}), stop one tick above the retest high, target at 2R. Risk limit $50. Contract: MES ($5 per point).</p>
+  <div class="tkt"><div class="pf"><b>Entry side</b><div class="seg" role="group" aria-label="Entry side"><button data-bs="buy" aria-pressed="false">Buy</button><button data-bs="sell" aria-pressed="false">Sell</button></div></div>
+  <div class="pf2"><label class="pf" for="brq"><b>Quantity (MES)</b><input id="brq" class="num" inputmode="numeric"></label><label class="pf" for="brs"><b>Stop-loss price</b><input id="brs" class="num" inputmode="decimal"></label><label class="pf" for="brt"><b>Take-profit price</b><input id="brt" class="num" inputmode="decimal"></label></div>
+  <div class="presets"><button id="brgo">Send bracket (simulated)</button></div><p class="why" id="brw" aria-live="polite"></p></div><div id="brc"></div>${SYN}`;
+ el.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('[data-bs]');if(!b)return;side=b.dataset.bs;el.querySelectorAll('[data-bs]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ $('#brgo').onclick=()=>{const q=pnum($('#brq').value),st=pnum($('#brs').value),tg=pnum($('#brt').value),w=$('#brw');
+  const err=side!=='sell'?'A short entry is a sell.':!(q>=1&&Number.isInteger(q))?'Enter a whole number of contracts.':q*(st-t.e)*5>50?`${q} MES with that stop risks ${usd2(q*(st-t.e)*5)}, over the $50 limit.`:Math.abs(st-t.st)>.001?(st<t.e?'For a short, the stop goes above the entry.':`The stop goes one tick above the retest high of ${fp(t.st-.25)}.`):Math.abs(tg-t.tg)>.001?(tg>t.e?'For a short, the target is below the entry.':`2R is twice the risk (${t.r} points) below the entry.`):q!==2?`${q} contract${q>1?'s':''} fits, but 2 is the largest size within $50 (each risks ${usd2(t.r*5)}).`:'';
+  if(err){w.textContent=err;return}
+  $('#brc').innerHTML=sess(cs,{upto:t.k,lines:[[t.e,'Entry','var(--ink)'],[t.st,'Stop','var(--red)'],[t.tg,'Target','#5b6670']],from:t.i,aria:'Bracket order on the synthetic short morning'}).svg;
+  w.textContent=`Bracket sent: sell 2 MES, stop ${fp(t.st)}, target ${fp(t.tg)}, risk ${usd2(2*t.r*5)}. At ${ort(t.k)} the target filled for +2R (${usd2(2*t.r*2*5)} before costs), and the stop order was cancelled automatically: one cancels the other. Without OCO, a forgotten stop could later open a new long.`;done()};
+},
+'ex-manage'(el,done){
+ const E=5009.5,ST=5006,TG=5016.5,R=3.5;
+ const D=[{p:5007.75,t:'10:20. Price has dipped to 5,007.75, about \u22120.5R. Your stop has not been touched.',o:[['leave','Leave it',1,'The plan says leave it: the stop is there for this.'],['widen','Move the stop to 5,003.00 to give it more room',0,'Widening a stop is never allowed: it raises the risk beyond what you sized for.'],['close','Close now before it gets worse',0,'An exit the plan does not include. Many dips like this recover.'],['be','Move the stop to break-even',0,'Break-even (5,009.50) is above the current price, and the plan only allows it at +1R.']]},
+  {p:5013.25,t:'10:35. Price has risen to 5,013.25, just over +1R.',o:[['leave','Leave it',1,'Allowed: the plan does not require any change.'],['be','Move the stop to break-even',1,'Allowed: the plan permits break-even at +1R.'],['part','Take 1 contract off and move the stop to break-even',1,'Allowed: the plan permits one partial at +1R.'],['far','Move the target out to 5,025.00 because it is going well',0,'Changing the target mid-trade because of excitement is off-plan.']]},
+  {p:5011.5,t:'10:45. Price has pulled back to 5,011.50.',o:[['leave','Leave it',1,'Correct: the stop and target are doing their job.'],['close','Close now to protect the profit',0,'An exit the plan does not include.'],['tight','Move the stop up to 5,011.25, just under price',0,'Tightening the stop right under price is not in the plan and is likely to be hit by normal noise.'],['add','Add 2 more contracts',0,'Adding size mid-trade is not in the plan and raises the risk.']]}];
+ let k=0,ok=0,ch=[];
+ el.innerHTML=`<div class="stmt"><header><b>Your written management plan</b><span>Long 2 MES at ${fp(E)}, stop ${fp(ST)}, target ${fp(TG)} (2R)</span></header><ol class="mplan"><li>Never widen the stop.</li><li>At +1R or more, you may move the stop to break-even, and you may take 1 contract off.</li><li>Otherwise, leave the trade alone until the stop or the target is hit.</li></ol></div><p class="k" id="mgt" aria-live="polite"></p><div class="choice" id="mgo"></div><p class="why" id="mgw" aria-live="polite"></p><div id="mgr"></div><p class="note">A synthetic price path for practice.</p>`;
+ const show=()=>{const d=D[k];$('#mgt').innerHTML=`<b>Moment ${k+1} of 3.</b> ${d.t} (${((d.p-E)/R>=0?'+':'')}${((d.p-E)/R).toFixed(2)}R)`;$('#mgo').innerHTML=d.o.map((o,i)=>`<button class="opt" data-m="${i}">${o[1]}</button>`).join('')};
+ $('#mgo').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const o=D[k].o[+b.dataset.m];ok+=o[2];ch.push(o[0]);$('#mgw').textContent=(o[2]?'Follows the plan. ':'Off-plan. ')+o[3];k++;
+  if(k<3){show();return}$('#mgo').innerHTML='';$('#mgt').textContent='10:55. Price reaches 5,016.50: the target fills.';
+  const part=ch[1]==='part',res=part?((5013.25-E)/R+2)/2:2;
+  $('#mgr').innerHTML=`<div class="fres ${ok===3?'ok':''}"><b>${ok} of 3 decisions followed the plan</b><p>Result: ${part?`1 contract at +${((5013.25-E)/R).toFixed(2)}R and 1 at +2R, an average of +${res.toFixed(2)}R`:'both contracts at +2R'} (${usd2((part?(5013.25-E)+(TG-E):2*(TG-E))*5)} before costs).${part?' The partial protected some profit and gave up some when the target filled.':''} ${ok<3?'Off-plan choices often look harmless on the day they work out; repeated over many trades, they change the results the plan was tested on.':'Following the plan when it is uncomfortable is the skill.'}</p></div>`;done()});
+ show();
+},
+'ex-stops'(el,done){
+ const O=['Follows a sound plan','Improper move'];
+ picks(el,[
+  {q:'Long, down 0.7R. The trader moves the stop 4 points further away \u201cto give it room\u201d.',o:O,a:1,why:'Widening the stop increases risk beyond what was sized.'},
+  {q:'Long, at +1R. The plan allows break-even at +1R, so the trader moves the stop to the entry price.',o:O,a:0,why:'A written rule, applied at the written moment.'},
+  {q:'Short, at +0.2R. The trader feels nervous and moves the stop to break-even.',o:O,a:1,why:'Too early: the plan only allows this at +1R.'},
+  {q:'Long. The plan trails the stop below each new higher low on the 5-minute chart. A new higher low forms, so the stop moves up below it.',o:O,a:0,why:'A trailing rule based on structure, decided in advance.'},
+  {q:'Long, near the stop. The trader cancels the stop because \u201cit always comes back\u201d.',o:O,a:1,why:'Removing a stop leaves the risk unlimited.'},
+  {q:'Before entry, the trader sets the stop one tick beyond the retest, as the plan says, and does not touch it.',o:O,a:0,why:'The stop came from structure and the plan.'}],done,'All six judged. A stop can move towards safety by a written rule. It never moves away from the entry.');
+},
+'ps-tnt'(el,done){
+ const O=['Trade','Wait','No more trades today'];
+ picks(el,[
+  {q:'9:42 a.m. Price is surging above the 9:30 high.',o:O,a:1,why:'The range is not complete until 9:45.'},
+  {q:'10:10 a.m. A breakout, a retest that held, and a confirmation close. Trend agrees, room to the target, no news, stop fits your limit.',o:O,a:0,why:'Every condition in the plan is met.'},
+  {q:'10:05 a.m. A breakout candle has closed above ORH. No retest yet.',o:O,a:1,why:'This plan waits for a retest and confirmation.'},
+  {q:'10:25 a.m. Your second trade just hit its stop. Your daily limit is 2R and you are now at \u22122R.',o:O,a:2,why:'The daily loss limit has been reached.'},
+  {q:'9:58 a.m. A confirmation close appears, but the Federal Reserve announcement is at 10:00.',o:O,a:1,why:'Stay flat into major news; the setup is not valid in that window.'},
+  {q:'10:40 a.m. You broke one of your rules on the last trade, even though it made money.',o:O,a:2,why:'Many plans stop for the day after any broken rule, win or lose.'}],done,'All six answered. Waiting and stopping are decisions too.');
+},
+'ps-emo'(el,done){
+ const O=['FOMO','Revenge trading','Fear of losing','Recency bias','Following the plan'];
+ picks(el,[
+  {q:'\u201cIt had already run 20 points but I couldn\u2019t stand watching, so I bought.\u201d',o:O,a:0,why:'Chasing a move out of fear of missing it.'},
+  {q:'\u201cI lost 1R, so I took the next setup with three times the size to make it back.\u201d',o:O,a:1,why:'Trying to win back a loss quickly, bigger than planned.'},
+  {q:'\u201cAfter yesterday\u2019s loss I skipped today\u2019s valid setup. It hit the target.\u201d',o:O,a:2,why:'Fear of another loss made a valid setup feel unsafe.'},
+  {q:'\u201cFour wins this week. This strategy can\u2019t lose, so I doubled my size.\u201d',o:O,a:3,why:'Four results are far too few to judge a strategy.'},
+  {q:'\u201cThe setup confirmed, I placed the bracket as planned, and it stopped out for \u22121R. I closed the platform for the day as my rules say.\u201d',o:O,a:4,why:'A rule-following loss: a good trade with a bad outcome.'},
+  {q:'\u201cI couldn\u2019t bear the red number, so I closed the trade at the first dip.\u201d',o:O,a:2,why:'Fear of the loss growing closed a trade that was still within plan.'}],done,'All six named. Naming the emotion is the first step to not acting on it.');
+},
+'ps-20'(el,done){
+ const base={A:['A breakout above the range, a retest that held, and a confirmation close.',1],B:['A close above the range, then a close back inside. Later a close below, then back inside again.',0],C:['A breakout below the range, a retest that held, and a confirmation close.',1],E:['Price is pushing above the range at 9:41 a.m.',0],W:['A breakout candle closed beyond the range a minute ago. No retest yet.',0]};
+ const ctx=[['Trend agrees, room to the target, no news due, the stop fits your limit.',1,''],['A major jobs report is due in 5 minutes.',0,'Major news is due.'],['Yesterday\u2019s high sits 1 point beyond the entry, with the target 7 points away.',0,'No room to the target.'],['Even one MES would risk more than your limit.',0,'The smallest contract is too big.'],['You have already hit your daily loss limit.',0,'The daily limit has been hit.'],['It is 11:20 a.m., after your cut-off for new trades.',0,'After the cut-off time.'],['The 1-hour trend agrees and there is room. You lost your last trade and feel like making it back.',1,'']];
+ const all=[];['A','C'].forEach(b=>ctx.forEach((c,ci)=>all.push([b,ci])));['B','E','W'].forEach(b=>[0,0,3].forEach((ci,j)=>all.push([b,j===2?1:0])));
+ let set,ix,score,res;const start=()=>{set=order(all.length,'ps20'+Date.now()).slice(0,20).map(i=>all[i]);ix=0;score=0;res=[];card()};
+ const ans=([b,ci])=>base[b][1]&&ctx[ci][1];
+ el.innerHTML=`<p class="k" id="p2h" aria-live="polite"></p><div class="p2c" id="p2c"></div><div class="choice" id="p2o"><button class="opt" data-p="1">Trade</button><button class="opt" data-p="0">No trade</button></div><p class="why" id="p2w" aria-live="polite"></p><div class="presets" id="p2n"></div>`;
+ const card=()=>{const[b,ci]=set[ix];$('#p2h').textContent=`Situation ${ix+1} of 20 \u00b7 score ${score}`;$('#p2c').innerHTML=`<p><b>Chart:</b> ${base[b][0]}</p><p><b>Context:</b> ${ctx[ci][0]}</p>`;$('#p2o').hidden=false;$('#p2w').textContent='';$('#p2n').innerHTML=''};
+ $('#p2o').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const s=set[ix],a=ans(s),ok=(+b.dataset.p===1)===!!a;score+=ok;$('#p2o').hidden=true;
+  $('#p2w').textContent=(ok?'Right. ':'Not this time. ')+(a?'The setup is valid and every filter passes.'+(s[1]===6?' The feeling about the last loss is not a rule; the setup itself is valid, so the plan says trade at normal size.':''):!base[s[0]][1]?'The chart does not show a valid setup.':ctx[s[1]][2]);
+  ix++;$('#p2n').innerHTML=ix<20?'<button id="p2x">Next situation</button>':'';if(ix<20){$('#p2x').onclick=card;$('#p2x').focus();return}
+  $('#p2h').textContent=`Finished: ${score} of 20.`;$('#p2n').innerHTML=score>=16?'':'<button id="p2r">Try a new set</button>';
+  $('#p2w').textContent+=score>=16?` You scored ${score} of 20. Most situations had a reason not to trade: on many days, no trade is the right answer.`:` You scored ${score} of 20; 16 is needed. Check the filters and try a new set.`;if(score>=16)done();else $('#p2r').onclick=start});
+ start();
+},
+'ps-rules'(el,done){
+ const G=['Stop after reaching my daily loss limit','Stop after 3 losing trades in a row','Stop after my maximum number of trades for the day','Stop for the day after breaking any rule','Stop taking new trades at 11:00 a.m.','After any loss, step away for 10 minutes before the next trade'];
+ const Bd=[['Keep trading until I am back to even','This is revenge trading written as a rule.'],['Double my size after a loss to recover faster','Raising size after losses is how small drawdowns become large ones.'],['Stop only when I feel tired','A feeling is not a rule you can check.']];
+ const all=[...G.map(t=>[t,1]),...Bd.map(b=>[b[0],0,b[1]])].sort((a,b)=>a[0].localeCompare(b[0]));
+ S.stoprules=S.stoprules||{items:[],lim:2};const C=S.stoprules;
+ el.innerHTML=`<fieldset class="ckl"><legend>Choose the rules that end your trading day</legend>${all.map((x,i)=>`<label><input type="checkbox" data-c="${i}"${C.items.includes(x[0])?' checked':''}> ${x[0]}</label>`).join('')}</fieldset><div class="ctl">${slider('psl','Daily loss limit (R)',.5,6,.5,C.lim)}</div>
+  <ul class="checks"><li id="pr0">At least 3 sound rules</li><li id="pr1">No rules that encourage chasing losses</li><li id="pr2">A daily loss limit of 3R or less</li></ul><p class="why" id="prw" aria-live="polite"></p>`;
+ const chk=user=>{$('#pslv').textContent=C.lim+'R';const sel=all.filter(x=>C.items.includes(x[0])),g=sel.filter(x=>x[1]).length,bad=sel.filter(x=>!x[1]),r=[g>=3,!bad.length,C.lim<=3];
+  r.forEach((v,i)=>$('#pr'+i).className=v?'y':'');$('#prw').textContent=bad.length?`Think again about \u201c${bad[0][0]}\u201d: ${bad[0][2]}`:C.lim>3?'A limit above 3R lets one bad day undo weeks of work.':r.every(Boolean)?`Saved in this browser: ${g} rules and a ${C.lim}R daily limit. You will use them in the Module 12 plan.`:'';save();if(user&&r.every(Boolean))done()};
+ el.addEventListener('change',e=>{const c=e.target.closest('[data-c]');if(!c)return;const t=all[+c.dataset.c][0];C.items=c.checked?[...new Set([...C.items,t])]:C.items.filter(x=>x!==t);chk(true)});
+ $('#psl').oninput=()=>{C.lim=+$('#psl').value;chk(true)};chk(false);
+},
+'ps-win'(el,done){
+ const O=['Trade A','Trade B'];
+ picks(el,[
+  {q:'A: entered at 9:41 before the range was complete; hit the target, +2R. B: followed every rule; stopped out, \u22121R.',o:O,a:1,why:'B was the better decision. A rewarded a habit that will cost money over many trades.'},
+  {q:'A: moved the stop further away when price came close, and the trade recovered to +1R. B: kept the stop; stopped out at \u22121R.',o:O,a:1,why:'Widening stops works until the day it turns \u22121R into \u22125R.'},
+  {q:'A: skipped a valid setup out of fear; it would have reached the target. B: took the valid setup at normal size; it lost \u22121R.',o:O,a:1,why:'Taking valid setups consistently is how a tested plan\u2019s results are reached.'},
+  {q:'A: followed the plan, reached the target, +2R. B: chased a missed move and got lucky, +2R.',o:O,a:0,why:'Same outcome, but only A came from a repeatable process.'}],done,'All four answered. Judge decisions by the process, not the outcome of one trade.');
 }
 });

@@ -1297,3 +1297,83 @@ Object.assign(LABINFO,{
  "rk-over":{t:"Spot the oversized position",brief:"Six simulated trades with a $100 risk limit. Decide whether each fits or is oversized.",goal:"Judge all 6."},
  "rk-reject":{t:"Trade it or reject it?",brief:"Four setups where the smallest contract may already be too big. Decide the correct size, including zero.",goal:"Answer all 4."}
 });
+
+/* ---------- Course 2 round 5: modules 9 and 10 ---------- */
+Object.assign(LESSONS,{
+ "tr9-orders":{t:"Market, limit and stop orders",min:7,body:[
+  "A market order buys or sells straight away at the best price available: you buy at the ask and sell at the bid. It almost always fills, but you do not control the exact price. In a fast or thin market, the fill can be worse than the last price you saw. That difference is slippage.",
+  "A limit order sets the worst price you will accept: a buy limit fills at that price or lower, a sell limit at that price or higher. It controls price but may never fill if the market does not come to you. Buy limits sit below the current price; sell limits sit above it.",
+  "A stop order waits until price reaches a trigger, then becomes a market order. A buy stop sits above the current price (for example, to buy a breakout); a sell stop sits below it (for example, to protect a long position). Because it becomes a market order, a stop can fill past its trigger in a fast move. A stop-limit order becomes a limit order instead, which controls price but may not fill at all, so it is risky as a protective stop."],
+  so:"Market: fills now, price not controlled. Limit: price controlled, may not fill. Stop: triggers at a price, then fills at market, so it can slip.",
+  quiz:[{q:"You want to buy only if price dips to 5,006, and it is now 5,008.50. Which order?",o:["Buy limit at 5,006","Buy stop at 5,006","Market buy","Sell stop at 5,006"],a:0,w:"Buy limits sit below the current price."},
+   {q:"You are long and want to exit automatically if price falls to 5,000. Which order?",o:["Sell stop at 5,000","Sell limit at 5,000","Buy stop at 5,000","Buy limit at 5,000"],a:0,w:"A sell stop below the price protects a long."},
+   {q:"Why can a stop order fill worse than its trigger?",o:["It becomes a market order once triggered","Stops never fill","The exchange adds a fee","It waits until the next day"],a:0,w:"Market orders take the best available price."}]},
+ "tr9-bracket":{t:"Bracket and OCO orders",min:6,body:[
+  "A bracket order sends three orders at once: the entry, a protective stop-loss and a take-profit target. As soon as the entry fills, the stop and target are working, so the trade is never left unprotected while you type.",
+  "The stop and target in a bracket are linked as OCO: one cancels the other. If the target fills, the stop is cancelled automatically, and if the stop fills, the target is cancelled. Without OCO, a forgotten order could later open a new position you never intended.",
+  "Execution means getting these orders in correctly and calmly. Before you click, check the side (buy or sell), the quantity, the contract month and the three prices against your written plan. Most platforms let you practise in simulation mode, which is the only kind of trading this course uses."],
+  so:"A bracket sends entry, stop and target together. OCO means when one exit fills, the other cancels. Check side, size and prices before sending.",
+  quiz:[{q:"What does OCO stand for?",o:["One cancels the other","Open, close, open","Only close once","Order cash out"],a:0,w:"When one exit fills, the other is cancelled."},
+   {q:"Why use a bracket order?",o:["So the stop and target are working as soon as the entry fills","To trade without a stop","To guarantee the target fills","To double the size"],a:0,w:"The trade is protected from the first moment."},
+   {q:"Your target fills on a bracket order. What happens to the stop?",o:["It is cancelled automatically","It stays open","It moves to break-even","It doubles"],a:0,w:"That is the OCO link."}]},
+ "tr9-manage":{t:"Partials, break-even and trailing stops",min:7,body:[
+  "Trade management is what you do after entry. Three common tools: partial profits (closing part of the position at a first target), moving the stop to break-even (the entry price, so a winner cannot become a full loser), and trailing stops (moving the stop behind price as it moves in your favour).",
+  "Each has a cost. Taking partials or moving to break-even early protects some trades but also turns some future winners into small wins or scratches when price dips and then reaches the full target. A trailing stop can catch long moves but gives back some profit when it is finally hit.",
+  "A fixed target is set before entry (such as 2R). A dynamic target depends on what price does later, such as trailing until structure breaks. Neither is better by default. What matters is that the rule is written before the trade and tested (Module 11), not invented during it."],
+  so:"Partials, break-even and trailing stops all trade some profit for some protection. Write the management rules before entry, and follow them.",
+  quiz:[{q:"What does moving a stop to break-even mean?",o:["Moving it to the entry price","Removing the stop","Moving it further away","Closing the trade"],a:0,w:"A winner can then no longer become a full loss."},
+   {q:"What is a cost of moving to break-even too early?",o:["Some trades get stopped at entry before reaching the target","It increases the risk","It makes fees disappear","There is no cost"],a:0,w:"Normal dips can tag the stop."},
+   {q:"When should management rules be decided?",o:["Before entry, in the written plan","During the trade, based on feelings","After the trade","Never"],a:0,w:"Rules made in the moment are usually emotional."}]},
+ "tr9-alone":{t:"When to leave a trade alone",min:5,body:[
+  "Once a trade is placed with a planned stop and target, the hardest skill is often doing nothing. Price will move against you at times. That is normal and is exactly what the stop is for. Closing early in fear turns many future winners into small losses.",
+  "One move is never allowed: widening the stop, moving it further from the entry so the trade has \u201cmore room\u201d. It increases the risk beyond what you sized for and usually comes from hoping rather than planning. If the planned stop is hit, the trade idea was wrong; accept the \u22121R.",
+  "Other unplanned moves are risky too: pushing the target further out because the trade is going well, or tightening the stop right under the current price to \u201cprotect\u201d profit before the plan says so. If your plan allows break-even at +1R, do it at +1R, not at +0.3R because you feel nervous."],
+  so:"Let the stop and target do their job. Never widen a stop. Change the trade only where the written plan says you may.",
+  quiz:[{q:"Your long is down 0.5R but has not reached the stop. The plan says leave it. What do you do?",o:["Leave it","Widen the stop","Close in panic","Double the size"],a:0,w:"The stop is there for this."},
+   {q:"Why is widening a stop never allowed?",o:["It increases risk beyond what the trade was sized for","It reduces fees","It guarantees a win","Brokers ban it"],a:0,w:"It turns a planned \u22121R into a bigger loss."},
+   {q:"The plan allows break-even at +1R. Price is at +0.3R and you feel nervous. What does the plan say?",o:["Not yet: wait for +1R","Move to break-even now","Close the trade","Move the target further"],a:0,w:"Follow the rule, not the nerves."}]},
+ "tr10-emotion":{t:"FOMO, fear and revenge trading",min:6,body:[
+  "Fear of missing out (FOMO) is the urge to jump into a move because it is already running and you might miss it. It leads to chasing: entering late, far from the planned price, with a stop that does not make sense.",
+  "Fear of losing works the other way: skipping valid setups after a loss, or closing trades early at the first dip. Both fears are normal. The plan exists so that you can act the same way whether you feel brave or scared.",
+  "Revenge trading is trading to win back a loss straight away, often bigger and faster than the plan allows. It is one of the quickest ways to turn a normal \u22121R day into a disaster. A useful habit: after any loss, step away from the screen for a few minutes before considering another trade."],
+  so:"FOMO makes you chase; fear makes you freeze or exit early; revenge makes you trade bigger after a loss. The plan is your answer to all three.",
+  quiz:[{q:"Price has run 15 points without you and you feel you must get in. What is this?",o:["FOMO","Discipline","A confirmed setup","Risk management"],a:0,w:"Chasing a move that has already gone."},
+   {q:"After a loss, a trader immediately doubles their size to win it back. What is this?",o:["Revenge trading","Position sizing","A bracket order","Rebalancing"],a:0,w:"Trying to undo a loss in a hurry."},
+   {q:"What is a useful habit after any loss?",o:["Step away for a few minutes before another trade","Trade again immediately","Double the size","Remove your stop"],a:0,w:"Give the emotion time to settle."}]},
+ "tr10-over":{t:"Overtrading, choppy markets and news",min:6,body:[
+  "Overtrading means taking more trades than your plan allows, often low-quality ones, out of boredom or a wish for action. Every extra trade adds costs and chances to make mistakes. Many ORB plans allow one or two trades a day at most.",
+  "Choppy markets swing back and forth inside a tight area, with breakouts that keep failing. They are where breakout strategies struggle most. Recognising chop (overlapping candles, failed breakouts both ways, price circling VWAP) and stepping aside is a skill.",
+  "Trading during major news means trading when prices can jump several points in a second and spreads widen. Unless a plan is specifically built and tested for news, it is usually wiser to be flat (out of the market) before major releases and wait for things to settle."],
+  so:"Take only the trades your plan allows, step aside in chop, and stay flat through major news.",
+  quiz:[{q:"A plan allows 2 trades a day. The trader takes 7 because the market is \u201cmoving\u201d. What is this?",o:["Overtrading","Diversification","A bracket order","Patience"],a:0,w:"More trades than the plan allows."},
+   {q:"Which is a sign of a choppy market?",o:["Overlapping candles and failed breakouts both ways","A clean trend of higher highs","A single strong breakout that holds","A market holiday"],a:0,w:"Breakout rules struggle in chop."},
+   {q:"What do many plans say about major news releases?",o:["Be flat before them and let things settle","Trade the biggest size","Remove stops","Trade only during them"],a:0,w:"Prices can jump and spreads widen."}]},
+ "tr10-bias":{t:"Biases, losses and missed trades",min:6,body:[
+  "Confirmation bias is noticing only the evidence that agrees with what you already think. A trader who is sure the market will rise sees every green candle and ignores the break below support. Writing down the evidence for and against before deciding helps.",
+  "Recency bias is giving too much weight to the last few results. After three wins, the strategy feels perfect and size creeps up; after three losses, it feels broken and good setups are skipped. A handful of trades says almost nothing; dozens or hundreds do (Module 11).",
+  "Losses are a cost of doing business, not a verdict on you. A rule-following loss is a good trade with a bad outcome. Missed trades are fine too: there will be another setup tomorrow. What damages accounts is not the planned \u22121R, but what people do afterwards."],
+  so:"Look for evidence on both sides, judge strategies on many trades, and accept planned losses and missed trades calmly.",
+  quiz:[{q:"After three wins in a row, a trader doubles their size because the strategy \u201ccan\u2019t lose\u201d. What bias is this?",o:["Recency bias","Confirmation bias","No bias","Diversification"],a:0,w:"Three results are far too few to judge."},
+   {q:"A trader sure of a rise ignores a clear break below support. What bias is this?",o:["Confirmation bias","Recency bias","Loss aversion","Anchoring to fees"],a:0,w:"Only seeing what agrees."},
+   {q:"How should you view a loss that followed every rule?",o:["A good trade with a bad outcome","Proof the plan is broken","A reason to double up","A reason to quit"],a:0,w:"Process over outcome."}]},
+ "tr10-stop":{t:"Daily stopping rules and no-trade days",min:5,body:[
+  "Daily stopping rules decide in advance when you stop for the day: after hitting your daily loss limit (for example 2R), after a set number of trades, after any broken rule, or at a set time. When a rule says stop, the platform is closed for the day.",
+  "No-trade decisions are part of trading. On some days the setup never forms, the market is chopping, news is due or you are tired or upset. Choosing not to trade on those days is the plan working. Many traders track their no-trade days as carefully as their trades.",
+  "Write your rules down, keep them short, and keep them where you can see them. If you find yourself arguing with your own stopping rule, that is usually the clearest sign it should be followed."],
+  so:"Decide your stopping rules before the day starts and follow them. A no-trade day can be a good day.",
+  quiz:[{q:"You hit your daily loss limit of 2R at 10:20. A great-looking setup appears at 10:40. What do you do?",o:["Nothing: the day is over","Take it with half size","Take it with double size","Move the limit to 3R"],a:0,w:"The limit exists for exactly this moment."},
+   {q:"Which is a good daily stopping rule?",o:["Stop for the day after breaking any rule","Keep trading until I am back to even","Stop only when I feel tired","Never stop on a Friday"],a:0,w:"Breaking a rule is a sign to stop."},
+   {q:"Is a day with no trades a failure?",o:["No: if no valid setup formed, not trading was correct","Yes, always","Only on Mondays","Only if others traded"],a:0,w:"Not trading can be the plan working."}]}
+});
+Object.assign(LABINFO,{
+ "ex-orders":{t:"Place simulated orders",brief:"A practice order ticket for 1 MES. Five tasks: choose the side, order type and price for each, then send it.",goal:"Complete all 5 orders."},
+ "ex-drag":{t:"Place the entry, stop and target lines",brief:"Drag the three lines to the planned prices, or select a line and use the arrow keys, or type the prices.",goal:"Place all 3 lines exactly."},
+ "ex-bracket":{t:"Build a bracket order",brief:"Set up the short trade from Module 6 as a bracket order, then watch what OCO does when an exit fills.",goal:"Send a correct bracket order."},
+ "ex-manage":{t:"Manage a developing trade",brief:"You are long 2 MES with a written management plan. At three moments, choose what to do. You are graded on following the plan.",goal:"Make all 3 decisions."},
+ "ex-stops":{t:"Proper or improper stop move?",brief:"Six things traders did with their stops. Decide whether each one followed a sound plan.",goal:"Judge all 6."},
+ "ps-tnt":{t:"Trade, wait or no trade?",brief:"Six moments from a trading morning. Decide whether the right action is to trade, to wait, or to stop for the day.",goal:"Answer all 6."},
+ "ps-emo":{t:"Spot emotional trading",brief:"Six journal entries. Name what was driving each decision.",goal:"Name all 6."},
+ "ps-20":{t:"20-chart decision lab",brief:"Twenty quick synthetic situations, one at a time. Decide Trade or No trade for each using the breakout-and-retest rules and your filters. Score 16 or more to pass.",goal:"Score at least 16 of 20."},
+ "ps-rules":{t:"Build your stopping rules",brief:"Choose the rules that will end your trading day, and set a daily loss limit. Saved in this browser for your Module 12 plan.",goal:"Choose at least 3 sound rules and a sensible limit."},
+ "ps-win":{t:"Rule-breaking win or rule-following loss?",brief:"Four pairs of trades. Decide which trade in each pair was the better decision.",goal:"Answer all 4."}
+});

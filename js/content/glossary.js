@@ -380,3 +380,31 @@ Object.assign(SIMPLE,{
  'tr8-rr':'R is one unit of risk. Winning 2R means making twice what you risked. Bigger wins mean you can lose more often and still break even.',
  'tr8-limits':'Have a daily limit and stop when you hit it. Everyone has losing streaks. Stops can slip in fast markets.'
 });
+
+/* Course 2 round 5 additions */
+GLOSSARY.push(
+ {t:'Stop order',a:['stop orders','buy stop','sell stop'],d:'An order that waits until price reaches a trigger, then becomes a market order. It can fill past the trigger in a fast move.'},
+ {t:'Stop-limit order',a:['stop-limit'],d:'An order that becomes a limit order at its trigger. It controls price but may not fill at all.'},
+ {t:'Bracket order',a:['bracket orders'],d:'An entry sent together with a stop-loss and a take-profit, so the trade is protected as soon as it fills.'},
+ {t:'OCO',a:['one cancels the other'],d:'One cancels the other: two linked orders where filling one cancels the other automatically.'},
+ {t:'Partial profit',a:['partial profits','partials'],d:'Closing part of a position at a first target while the rest stays open.'},
+ {t:'Break-even stop',a:['break-even stops','stop to break-even'],d:'A stop moved to the entry price, so the trade can no longer become a full loss.'},
+ {t:'Trailing stop',a:['trailing stops'],d:'A stop moved behind price as the trade moves in your favour, by a rule set in advance.'},
+ {t:'Fill price',a:['fill prices'],d:'When an order is executed. The fill price is the price you actually got.'},
+ {t:'Revenge trading',d:'Trading to win back a loss straight away, often bigger and faster than the plan allows.'},
+ {t:'Overtrading',d:'Taking more trades than the plan allows, often low-quality ones.'},
+ {t:'Confirmation bias',d:'Noticing only the evidence that agrees with what you already think.'},
+ {t:'Recency bias',d:'Giving too much weight to the last few results.'},
+ {t:'Choppy market',a:['choppy markets','chop'],d:'A market swinging back and forth in a tight area, with breakouts that keep failing.'}
+);
+GLOSSARY.forEach(g=>g.id=g.id||g.t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));
+Object.assign(SIMPLE,{
+ 'tr9-orders':'A market order buys or sells right now. A limit order waits for your price or better. A stop order waits for a price and then buys or sells at whatever is available.',
+ 'tr9-bracket':'A bracket sends the entry, the stop and the target all at once. When one exit happens, the other is cancelled for you.',
+ 'tr9-manage':'After you enter, you can take some profit early, move the stop to your entry price, or move it along behind price. Decide which before the trade starts.',
+ 'tr9-alone':'Once the trade is set up, let it work. Never move the stop further away. Only change things the plan says you can.',
+ 'tr10-emotion':'Wanting to jump in late, being scared after a loss, and trying to win money back fast are all normal feelings. The plan stops them from making the decisions.',
+ 'tr10-over':'Don\u2019t take extra trades out of boredom. Stay out when the market is messy or big news is coming.',
+ 'tr10-bias':'We tend to see only what agrees with us, and to trust the last few results too much. A loss that followed the rules is still a good trade.',
+ 'tr10-stop':'Decide before the day starts when you will stop. When a rule says stop, stop. A day with no trades can be a good day.'
+});
