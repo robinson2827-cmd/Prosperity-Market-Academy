@@ -223,10 +223,18 @@ Courses 2 and 3 and the bonus course are fully described in the catalog and mark
 - Dictionary: 299 terms.
 - **Course 3 content is complete** apart from its videos.
 
+### Bonus course, round 1 (done)
+
+- Module 1 (Choosing and setting up a brokerage account): 5 lessons on account types and cash versus margin; regulation (FINRA BrokerCheck, NFA BASIC) and what SIPC does and does not cover; identity checks, funding, withdrawals and permissions; security and fees; and scams. Activities: Compare hypothetical brokers (Broker A, B and C, with a year of fees for one situation), Simulated account application (choices only, made-up people), Fund a demo account (third-party and scam sources are rejected; ACH settles after two business days), Spot suspicious offers, and Broker-selection checklist (saved as `S.bkcheck`, with a download).
+- Module 2 (Setting up a trading platform): 3 lessons. Activities all run on one simulated platform, `WS(el,cfg)`, using five synthetic instruments (`WSD`: MES-SIM and four others built with `bridgeCs`). It has a symbol menu, timeframes (15m, 1H and 4H by aggregation), a two-chart layout, a 20 EMA, a 200 EMA and volume, a watchlist (`S.wsWatch`), saved levels (`S.wsLevels`; tap the chart or type a price), price alerts, and a paper-trading ticket with a bracket order, hypothetical commission ($0.85 per side) and 0.25-point slippage on market and stop orders. Activities: Simulated chart workspace, Add indicators, Create a watchlist, Draw and save levels, Paper trades (then calculate gross, costs and net), and Price alerts.
+- No activity asks for real personal details, passwords or brokerage credentials, and no real broker is named.
+- Dictionary: 322 terms.
+
 ### Next steps, in order
 
-1. Animated videos for Courses 1 to 3 (scripts, storyboards, then production), replacing the "planned" markers only when each video really exists.
-2. The bonus course, From Education to Execution (6 modules).
+1. Bonus course, round 2: Module 3 (prop firms) and Module 4 (the investing simulator).
+2. Bonus course, round 3: Module 5 (the trading simulator) and Module 6 (the personal market readiness plan).
+3. Animated videos for Courses 1 to 3.
 
 ## 4. Guardrails kept in every phase
 
