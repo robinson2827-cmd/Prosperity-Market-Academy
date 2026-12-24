@@ -361,3 +361,4 @@ footer .verse{font-family:var(--serif);font-style:italic;color:var(--gold);font-
 .rubg{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0 10px}.rubg select.bad{border-color:var(--red)}.rub dd{margin-bottom:6px}
 .pvb{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:3px solid var(--ink);background:var(--card);padding:0;cursor:pointer}.pvb[aria-pressed=true]{background:var(--acc);border-color:var(--acc)}.pvb:focus-visible{outline:3px solid var(--accink);outline-offset:2px}
 @media(max-width:520px){.pvb{width:22px;height:22px;margin:-11px 0 0 -11px}}
+.wsl{list-style:none;padding:0;margin:6px 0}.wsl li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0}.cklist{list-style:none;padding:0}.cklist li{margin:6px 0}

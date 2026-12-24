@@ -573,3 +573,41 @@ Object.assign(SIMPLE,{
  'an12-analysis':'Start with the big chart to choose a side. Mark one or two areas. Check room and the news before anything else.',
  'an12-execute':'Enter only when every step is done, with the right size. Saying no is often the right answer. Review every day.'
 });
+
+/* Bonus course round 1 additions */
+GLOSSARY.push(
+ {t:'Individual account',a:['individual accounts','individual taxable account'],d:'A brokerage account owned by one adult, with no special tax treatment.'},
+ {t:'Joint account',a:['joint accounts'],d:'A brokerage account shared by two adults.'},
+ {t:'UTMA and UGMA',a:['utma','ugma'],d:'US laws under which an adult manages a custodial account for a minor until the age set by their state.'},
+ {t:'Cash account',a:['cash accounts'],d:'An account where you can buy only with money you have deposited; no borrowing.'},
+ {t:'Settlement',a:['t+1'],d:'When a trade is finalised and money and shares actually change hands. US stocks settle one business day after the trade (T+1).'},
+ {t:'SIPC',d:'The Securities Investor Protection Corporation. It protects customers of failed member securities firms, up to $500,000 including $250,000 in cash. It does not cover market losses or futures.'},
+ {t:'FINRA',a:['brokercheck','finra brokercheck'],d:'The organisation that oversees US securities brokers. Its free BrokerCheck tool lets you look up firms and brokers.'},
+ {t:'CFTC',a:['commodity futures trading commission'],d:'The US government regulator for futures markets.'},
+ {t:'NFA',a:['nfa basic','national futures association'],d:'The organisation that oversees US futures firms. Its free NFA BASIC tool lets you look up firms.'},
+ {t:'Segregated funds',a:['segregated accounts'],d:'Customer money a futures firm must keep separate from its own money.'},
+ {t:'KYC',a:['know your customer'],d:'Identity checks a regulated firm must carry out before opening an account.'},
+ {t:'ACH transfer',a:['ach','ach transfers'],d:'A US bank-to-bank transfer, usually free and taking one to three business days.'},
+ {t:'Wire transfer',a:['wire transfers'],d:'A fast bank transfer, usually same day, that often carries a fee.'},
+ {t:'Trading permissions',a:['trading permission'],d:'Separate approvals a broker grants for margin, options and futures, after asking about experience and finances.'},
+ {t:'Two-factor authentication',a:['2fa'],d:'A second check, such as a code from an authenticator app, needed as well as your password to log in.'},
+ {t:'Phishing',d:'Fake messages or websites designed to steal passwords or codes, often copying real firms.'},
+ {t:'Inactivity fee',a:['inactivity fees'],d:'A fee some brokers charge when an account has few trades or a small balance.'},
+ {t:'Transfer-out fee',a:['transfer-out fees'],d:'A fee charged for moving your account to another broker.'},
+ {t:'Paper trading',a:['paper trade','paper trades','paper-trading'],d:'Practising trades with pretend money on real or replayed prices.'},
+ {t:'Watchlist',a:['watchlists'],d:'A short list of instruments you follow on your platform.'},
+ {t:'Price alert',a:['price alerts'],d:'A notification that fires when price reaches a level you set.'},
+ {t:'Delayed data',a:['delayed market data'],d:'Prices shown 10 to 15 minutes late, often free. Not suitable for day trading.'},
+ {t:'Real-time data',a:['real-time market data'],d:'Prices shown as they happen, usually for a monthly exchange fee.'}
+);
+GLOSSARY.forEach(g=>g.id=g.id||g.t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));
+Object.assign(SIMPLE,{
+ 'bx1-types':'There are accounts for one adult, two adults, retirement, and for kids (run by an adult). A cash account uses only your own money. Margin means borrowing.',
+ 'bx1-reg':'Check that a broker is on the official lists. SIPC helps if the firm fails, not if prices fall. Unlisted platforms give you no protection.',
+ 'bx1-open':'Opening an account means proving who you are, to the firm only. Money comes from and goes back to your own bank. Ask only for what you need.',
+ 'bx1-safe':'Use a strong, unique password and an app for codes. Never share codes. Add up every fee before choosing.',
+ 'bx1-scam':'Promises of sure profits, rush, crypto-only deposits or fees to get your money out mean scam. Check firms yourself.',
+ 'bx2-chart':'A platform shows charts, tools and orders. Keep the screen simple and the watchlist short.',
+ 'bx2-tools':'Draw only the lines you use, add only a few indicators, and let alerts tell you when price arrives.',
+ 'bx2-paper':'Practice money is easier than real money. Always check if you are in SIM or LIVE, and whether prices are delayed.'
+});

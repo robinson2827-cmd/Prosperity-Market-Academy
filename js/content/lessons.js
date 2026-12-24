@@ -1898,3 +1898,84 @@ Object.assign(LABINFO,{
  "cp-play":{t:"Personal trading playbook",brief:"Write your own advanced playbook in seven sections, using what you saved in earlier modules. Download it with a pre-trade checklist, a performance dashboard and a journal.",goal:"Complete all 7 sections."},
  "cp-exam":{t:"Final assessment: unseen scenarios",brief:"Six synthetic scenarios you have not seen. For each, analyse the context, then replay the 3-minute chart and execute or reject. 3 points each, graded on decisions, sizing and rules, never profit. 80% passes.",goal:"Score at least 80%."}
 });
+
+/* ---------- Bonus course round 1: modules 1 and 2 ---------- */
+Object.assign(LESSONS,{
+ "bx1-types":{t:"Account types, and cash versus margin",min:6,body:[
+  "A brokerage account is an account at a firm that buys and sells investments for you. The main types in the US are: an individual taxable account (any adult, no special tax treatment); joint accounts (shared by two adults); retirement accounts such as a traditional or Roth IRA (tax benefits, with rules about contributions and withdrawals); and custodial accounts (UTMA or UGMA), where an adult manages the account for a minor until the minor reaches the age set by their state.",
+  "A cash account lets you buy only with money you have deposited. US stock trades settle one business day after the trade (T+1), so money from a sale is not fully yours to move until it settles. A margin account lets you borrow from the broker against your investments. Borrowing magnifies gains and losses, charges interest, and can force sales at the worst time.",
+  "For beginners and long-term investors, a cash account is usually the right start. Margin, options and futures permissions are separate approvals that brokers grant only after asking about experience, income and goals."],
+  so:"Individual, joint, retirement and custodial accounts serve different people. Cash accounts use only your money; margin borrows, magnifying gains and losses.",
+  quiz:[{q:"A 15-year-old wants to start investing with a parent. Which account fits?",o:["A custodial account managed by the parent","An individual margin account","A joint account with a friend"],a:0,w:"An adult manages it until the minor comes of age."},
+   {q:"What does a margin account let you do?",o:["Borrow from the broker against your investments","Avoid all fees","Never lose money"],a:0,w:"Borrowing magnifies both gains and losses."},
+   {q:"US stock trades settle\u2026",o:["One business day after the trade (T+1)","Instantly","After a month"],a:0,w:"T+1 since 2024."}]},
+ "bx1-reg":{t:"Regulated platforms and the limits of account protection",min:7,body:[
+  "In the US, firms that handle stocks and ETFs for customers must register with the SEC and be members of FINRA. Firms that handle futures must register with the CFTC and be members of the NFA. You can check a firm and its people yourself, for free: FINRA BrokerCheck for securities firms, and NFA BASIC for futures firms. If a platform is not listed, treat it as unregulated.",
+  "SIPC protects customers of member securities firms if the firm itself fails: up to $500,000 per customer, including up to $250,000 in cash. It does not protect you from investment losses when prices fall, and it does not cover futures accounts. Futures firms must instead keep customer money in segregated accounts, separate from the firm\u2019s own money.",
+  "Unregulated or offshore platforms may offer huge leverage, deposit bonuses or crypto-only deposits. If something goes wrong there, you may have no regulator to complain to and no protection at all."],
+  so:"Check every firm on FINRA BrokerCheck or NFA BASIC. SIPC covers a failed firm, not market losses, and not futures. Unregulated platforms offer no protection.",
+  quiz:[{q:"Where can you check a US securities broker\u2019s registration?",o:["FINRA BrokerCheck","The broker\u2019s own adverts","A social media group"],a:0,w:"Free and independent."},
+   {q:"Does SIPC protect you when your shares fall in price?",o:["No: it covers a failed firm, not market losses","Yes, fully","Yes, up to half"],a:0,w:"Market risk is always yours."},
+   {q:"An offshore platform not listed with any US regulator offers 100x leverage. What is the main risk?",o:["No regulator and no protection if something goes wrong","Too little leverage","High commissions"],a:0,w:"Unregulated means unprotected."}]},
+ "bx1-open":{t:"Identity checks, funding, withdrawals and permissions",min:6,body:[
+  "Opening a real account requires identity checks (often called KYC, know your customer): your legal name, date of birth, address, a government ID and, in the US, a tax number. You must normally be 18 or older to open an account in your own name. These details go only to a regulated firm\u2019s own secure application, never to a person who messages you, and never into a practice tool like this one.",
+  "Funding usually comes from a bank account in your own name. Bank transfers (ACH) often take one to three business days; wires are faster but usually cost a fee. Withdrawals go back to an account in your name. A request to send money from someone else\u2019s account, or to a personal wallet, is a warning sign.",
+  "Trading permissions are separate approvals: margin, options (often in levels) and futures. A broker asks about your experience and finances before granting them. Asking only for the permissions you need keeps mistakes smaller."],
+  so:"Real accounts need identity checks and an adult account holder. Fund from and withdraw to your own bank account. Ask only for the permissions you need.",
+  quiz:[{q:"Who should receive your ID and tax number?",o:["Only a regulated firm\u2019s own secure application","Anyone who messages you about an account","A practice website"],a:0,w:"Never share them elsewhere."},
+   {q:"Someone offers to fund your account from their bank. What is it?",o:["A warning sign","A normal favour","Required by law"],a:0,w:"Funds should come from your own account."},
+   {q:"You only plan to buy ETFs. Which permissions do you need?",o:["None beyond a cash account","Margin, options and futures","Options level 4"],a:0,w:"Keep it minimal."}]},
+ "bx1-safe":{t:"Account security and fees",min:6,body:[
+  "Protect every financial account with a unique, long password and two-factor authentication (2FA), preferably an authenticator app or a security key rather than text messages. Nobody from a real broker will ask for your password or a 2FA code. Log in only by typing the address yourself or using the official app, never through a link in a message.",
+  "Fees add up. Common ones: commissions per trade or per contract; exchange and regulatory fees; market data subscriptions; margin interest; inactivity fees when your balance is small; and transfer-out fees when you move to another broker. A \u201c$0 commission\u201d broker can still be expensive for your situation.",
+  "Before choosing, write down how you will actually use the account (trades per month, data you need, likely balance) and add up a year of fees for each option."],
+  so:"Use unique passwords and app-based 2FA; never share codes. Add up a year of all fees for how you will really use the account.",
+  quiz:[{q:"Someone claiming to be your broker asks for your 2FA code. What do you do?",o:["Refuse: real brokers never ask for it","Send it quickly","Send half of it"],a:0,w:"Codes are yours alone."},
+   {q:"Which is usually the safest 2FA?",o:["An authenticator app or security key","Text messages","No 2FA"],a:0,w:"Harder to intercept."},
+   {q:"Why can a $0-commission broker still cost more?",o:["Data, inactivity and other fees","It cannot","Because commissions are hidden in prices"],a:0,w:"Add up every fee."}]},
+ "bx1-scam":{t:"Recognising brokerage and trading scams",min:6,body:[
+  "Common scam signs: guaranteed or very high returns; pressure to act now; an \u201caccount manager\u201d who trades for you; deposits only in crypto or gift cards; deposit bonuses that lock your money; a platform that shows big profits but charges a \u201cfee\u201d or \u201ctax\u201d before you can withdraw; and contact that starts on social media or a messaging app.",
+  "Impersonation scams copy the names and logos of real firms. Check the firm on BrokerCheck or NFA BASIC, and contact it only through details you find yourself on its official website.",
+  "If you suspect a scam, stop sending money, keep records, and report it: in the US to the SEC, the CFTC, FINRA or the FTC, and to your bank if money has left your account. Being careful is not rude."],
+  so:"Guarantees, pressure, crypto-only deposits, account managers and withdrawal fees are warning signs. Verify firms yourself, and report suspected scams.",
+  quiz:[{q:"A platform shows you a big profit but asks for a \u201cwithdrawal tax\u201d first. What is it?",o:["A classic scam sign","Normal","A government rule"],a:0,w:"Real brokers do not hold profits for ransom."},
+   {q:"A new contact on a messaging app offers to manage your trades for guaranteed returns. What do you do?",o:["Decline and report it","Accept","Send a small test deposit"],a:0,w:"Guarantees are a red flag."},
+   {q:"How should you contact a firm you want to check?",o:["Through details you find yourself on its official website","Through the link in the message","By replying to the sender"],a:0,w:"Avoid impersonators."}]},
+ "bx2-chart":{t:"Charting platforms, layouts and watchlists",min:6,body:[
+  "A charting platform displays prices, charts and tools. Some come with your broker; others are separate products that can connect to a broker. Either way, the basics are the same: a symbol menu, a timeframe menu, indicator and drawing tools, and an area for orders.",
+  "A layout is how the screen is arranged: for example, one large chart, or two charts side by side showing a higher and a lower timeframe for top-down analysis. A clean layout shows only what your plan uses.",
+  "A watchlist is a short list of instruments you follow. Keep it small: a few instruments you know well are easier to watch and less tempting than fifty."],
+  so:"Every platform has symbols, timeframes, tools and orders. Arrange a clean layout, and keep a short watchlist.",
+  quiz:[{q:"Why use two charts side by side?",o:["To see a higher and a lower timeframe together","To trade twice as much","It is required"],a:0,w:"Top-down analysis at a glance."},
+   {q:"What makes a good watchlist?",o:["A few instruments you know well","Every market available","Whatever is trending online"],a:0,w:"Small and familiar."},
+   {q:"What should a layout show?",o:["Only what your plan uses","Every indicator","News feeds only"],a:0,w:"Clean beats cluttered."}]},
+ "bx2-tools":{t:"Drawing tools, indicators, timeframes and alerts",min:6,body:[
+  "Drawing tools let you mark levels and zones on the chart; most platforms save them per instrument, so they are there next session. Mark only the levels your plan uses, and delete old ones.",
+  "Indicators are calculations drawn on the chart, such as moving averages or volume. Add only the few your plan uses: more indicators rarely mean more information, because most are calculated from the same prices.",
+  "Alerts notify you when price reaches a level, so you do not have to stare at the screen. A good routine: mark your areas of interest before the session, set alerts on them, and look closely only when an alert fires."],
+  so:"Draw and save only the levels you use; add only the indicators your plan uses; set alerts on your areas of interest instead of watching every candle.",
+  quiz:[{q:"Why set price alerts?",o:["So you are notified at your levels without watching every candle","To place trades automatically","To predict price"],a:0,w:"Patience made easier."},
+   {q:"You add 12 indicators. What usually happens?",o:["Clutter: most repeat the same price information","Much better decisions","Guaranteed signals"],a:0,w:"Keep it simple."},
+   {q:"Where do drawn levels usually stay?",o:["Saved on that instrument\u2019s chart","They vanish each minute","On every chart at once"],a:0,w:"Per instrument."}]},
+ "bx2-paper":{t:"Paper trading, broker connections and data",min:6,body:[
+  "Paper trading (simulated trading) uses pretend money with real or replayed prices. It is how every practical activity in this academy works. Simulated fills are usually kinder than real ones: no waiting in line at your price, less slippage, and no fear. Treat a good paper record as a first step, not proof.",
+  "When a platform connects to a real broker, you sign in through the broker\u2019s own official login, never by giving your password to anyone else. Many platforms show a SIM or LIVE account selector: check it before every order, because the same buttons send real orders in a live account.",
+  "Market data can be delayed (often by 10 to 15 minutes) or real-time. Real-time futures data usually costs a monthly exchange fee. Never trade from delayed data, and check which you are seeing."],
+  so:"Paper trading is practice with kinder fills. Check SIM versus LIVE before every order, sign in only through official logins, and know whether your data is delayed.",
+  quiz:[{q:"Why are paper-trading results often better than live results?",o:["Simulated fills are kinder: less slippage, no queue, no fear","Paper trading uses better charts","They are not"],a:0,w:"A first step, not proof."},
+   {q:"What should you check before every order?",o:["Whether the account selector says SIM or LIVE","The weather","Nothing"],a:0,w:"Same buttons, real money."},
+   {q:"Your data is delayed by 15 minutes. Should you day trade from it?",o:["No","Yes","Only on Mondays"],a:0,w:"Delayed data is not the current price."}]}
+});
+Object.assign(LABINFO,{
+ "bx-cmp":{t:"Compare hypothetical brokers",brief:"Three made-up brokers with different rules and fees. Check which can be considered, then add up a year of fees for one learner\u2019s situation.",goal:"Answer all the questions."},
+ "bx-app":{t:"Simulated account application",brief:"Walk through an account application for made-up people. Choices only: never type real personal details into practice tools.",goal:"Complete every step correctly."},
+ "bx-fund":{t:"Fund a demo account",brief:"A demo account with pretend money. Start a deposit, wait for it to settle, then answer two questions.",goal:"Fund the account and answer both."},
+ "bx-scam":{t:"Spot suspicious offers",brief:"Seven messages and offers. Decide which are warning signs.",goal:"Judge all 7."},
+ "bx-check":{t:"Broker-selection checklist",brief:"Choose the items that belong on a checklist for choosing a broker, then download it.",goal:"Build the checklist."},
+ "ws-setup":{t:"Simulated chart workspace",brief:"A practice charting platform with synthetic instruments. Set up a symbol, a timeframe and a two-chart layout.",goal:"Complete all 3 tasks and the question."},
+ "ws-ind":{t:"Add indicators",brief:"Turn on a 20 EMA, a 200 EMA and volume, then read what they show.",goal:"Complete the tasks and answer the questions."},
+ "ws-wl":{t:"Create a watchlist",brief:"Build a short watchlist of three synthetic instruments, then compare them.",goal:"Build the watchlist and answer the question."},
+ "ws-draw":{t:"Draw and save levels",brief:"Mark the highest high and lowest low on the chart, by tapping the chart or typing a price, then save them.",goal:"Draw and save both levels."},
+ "ws-paper":{t:"Paper trades",brief:"Place a simulated bracket order on a synthetic replay, step through the candles, then work out the result after commissions.",goal:"Complete a paper trade and calculate the result."},
+ "ws-alert":{t:"Price alerts",brief:"Set an alert at the recent high on a synthetic replay, then step forward until it fires.",goal:"Set the alert and see it fire."}
+});

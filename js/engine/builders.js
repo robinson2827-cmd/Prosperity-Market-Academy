@@ -1386,7 +1386,7 @@ const MTF=(()=>{const A=[[0,5000],[40,5052],[64,5028],[112,5094],[136,5066],[184
  const agg=k=>{const out=[];for(let i=0;i<m15.length;i+=k){const g=m15.slice(i,i+k);out.push([g[0][0],Math.max(...g.map(c=>c[1])),Math.min(...g.map(c=>c[2])),g[g.length-1][3]])}return out};
  return{m15,h1:agg(4),h4:agg(16)}})();
 /* fitted candlestick chart: any number of candles in a fixed width */
-function fchart(cs,o={}){const W=o.w||640,H=o.h||260,L=62,Rm=o.rm||12,T=12,B=o.xl?30:14,lv=(o.levels||[]).map(l=>l[0]),all=[...cs.flat(),...lv],lo=Math.min(...all)-.5,hi=Math.max(...all)+.5,n=cs.length,cw=(W-L-Rm)/n,sx=i=>L+(i+.5)*cw,sy=v=>T+(1-(v-lo)/(hi-lo))*(H-T-B),bw=Math.max(1.5,Math.min(14,cw*.62));
+function fchart(cs,o={}){const W=o.w||640,H=o.h||260,L=62,Rm=o.rm||12,T=12,B=o.xl?30:14,lv=(o.levels||[]).map(l=>l[0]),all=[...cs.flat(),...lv,...(o.rng||[])],lo=Math.min(...all)-.5,hi=Math.max(...all)+.5,n=cs.length,cw=(W-L-Rm)/n,sx=i=>L+(i+.5)*cw,sy=v=>T+(1-(v-lo)/(hi-lo))*(H-T-B),bw=Math.max(1.5,Math.min(14,cw*.62));
  let g=axis(hi-lo).t.map(t=>t+lo).filter(v=>v>=lo&&v<=hi).map(v=>`<line x1="${L}" x2="${W-Rm}" y1="${sy(v)}" y2="${sy(v)}" stroke="var(--line)" stroke-width="1"/><text class="tk" x="${L-6}" y="${sy(v)+4}" text-anchor="end">${fp(v)}</text>`).join('');
  if(o.span)g+=`<rect x="${sx(o.span[0])-cw/2}" y="${T}" width="${(o.span[1]-o.span[0]+1)*cw}" height="${H-T-B}" fill="var(--panel)" opacity=".85"/>`;
  g+=(o.zones||[]).map(z=>`<rect x="${z[3]!=null?sx(z[3])-cw/2:L}" y="${sy(Math.max(z[0],z[1]))}" width="${z[3]!=null?W-Rm-sx(z[3])+cw/2:W-L-Rm}" height="${Math.max(1.5,Math.abs(sy(z[0])-sy(z[1])))}" fill="${z[4]||'var(--accink)'}" opacity=".22" stroke="${z[4]||'var(--accink)'}" stroke-width="1.5"/>${z[2]?`<text class="tk" x="${W-Rm-4}" y="${sy(Math.max(z[0],z[1]))+14}" text-anchor="end">${z[2]}</text>`:''}`).join('');
@@ -2100,5 +2100,155 @@ Object.assign(LABS,{
   if(x.valid&&c===x.side&&i===x.CF){ph='sz';$('#cxb').innerHTML='';$('#cxs').innerHTML=`<div class="tkt"><p><b>Full sequence complete.</b> Entry ${fp(x.E)}, stop ${fp(x.st)} (${x.D} points). How many ${x.inst} contracts fit a $100 limit?</p><label class="pf" for="cxq"><b>Contracts</b><input id="cxq" class="num" inputmode="numeric"></label><div class="presets"><button id="cxsz">Confirm size</button></div><p class="why" id="cxsw" aria-live="polite"></p></div>`;$('#cxq').focus();return}
   fin(0,`${emt(i)}: entered ${c}, but ${!x.valid?why(x):c!==x.side?'that is against your bias':i<x.CF?'the full sequence was not complete yet':'the confirmation candle had passed'}. Rule break.`)});
  start();
+}
+});
+
+/* ---------- Bonus course round 1: brokerage accounts and the practice platform ---------- */
+const agg=(cs,k)=>{const o=[];for(let i=0;i+k<=cs.length;i+=k){const g=cs.slice(i,i+k);o.push([g[0][0],Math.max(...g.map(c=>c[1])),Math.min(...g.map(c=>c[2])),g[k-1][3]])}return o};
+const emaA=(v,n)=>{const k=2/(n+1),m=Math.min(20,v.length-1),sl=(v[m]-v[0])/m;let e=v[0]-sl*n/2;for(let i=n;i>0;i--)e=(v[0]-sl*i)*k+e*(1-k);return v.map(x=>e=x*k+e*(1-k))};
+/* synthetic instruments for the practice platform */
+const WSD=(()=>{const mk=(n,pv,A,seed,nz,wk)=>{const m=bridgeCs(A,seed,nz,wk);return{n,pv,'15m':m,'1H':agg(m,4),'4H':agg(m,16)}};
+ return{'MES-SIM':{n:'Micro S&P 500, synthetic',pv:5,'15m':MTF.m15,'1H':agg(MTF.m15,4),'4H':agg(MTF.m15,16)},
+  'MNQ-SIM':mk('Micro Nasdaq-100, synthetic',2,[[0,17800],[90,17960],[180,17720],[290,18090],[384,18010]],61,4,3),
+  'MGC-SIM':mk('Micro gold, synthetic',10,[[0,2350],[120,2318],[250,2372],[384,2390]],62,.9,.6),
+  'M2K-SIM':mk('Micro Russell 2000, synthetic',5,[[0,2050],[150,2082],[260,2031],[384,2044]],63,.9,.7),
+  'MYM-SIM':mk('Micro Dow, synthetic',.5,[[0,39000],[110,39180],[230,38890],[384,39320]],64,9,6)}})();
+const WSYM=Object.keys(WSD);
+function WS(el,cfg){const st=cfg.st,F=new Set(cfg.show),N=innerWidth<600?40:60,NW=innerWidth<600?400:640;
+ const ser=(s,tf)=>WSD[s][tf],up={'15m':'1H','1H':'4H','4H':'4H'};
+ const chart=(s,tf,main)=>{const full=ser(s,tf),end=st.idx!=null&&tf==='15m'?st.idx+1:full.length,a=Math.max(0,end-N),cs=full.slice(a,end),cl=full.map(c=>c[3]);
+  const lines=[];if(st.ind.e20)lines.push([emaA(cl,20).slice(a,end),'#b8860b','20 EMA']);if(st.ind.e200)lines.push([emaA(cl,200).slice(a,end),'var(--ink)','200 EMA']);
+  const lv=(st.lv[s]||[]).map(v=>[v,'level '+fp(v)]);if(st.alert!=null&&s===cfg.st.sym)lv.push([st.alert,'alert '+fp(st.alert)]);const P=st.pos;if(P&&P.e!=null&&main){lv.push([P.sl,'stop '+fp(P.sl)],[P.tg,'target '+fp(P.tg)])}
+  const lo0=Math.min(...cs.map(c=>c[2])),hi0=Math.max(...cs.map(c=>c[1])),rg=lines.flatMap(l=>[Math.floor(Math.min(...l[0])),Math.ceil(Math.max(...l[0]))]);if(st.ind.vol)rg.push(Math.floor(Math.min(lo0,...rg)-(hi0-lo0)*.35));
+  const f=fchart(cs,{h:main?300:220,w:main?NW:520,levels:lv,rng:rg,aria:`${s} ${tf} synthetic chart, last ${cs.length} candles${lines.length?', with '+lines.map(l=>l[2]).join(' and '):''}`});
+  let g=lines.map(l=>`<polyline fill="none" stroke="${l[1]}" stroke-width="${l[2]==='20 EMA'?2:2.5}" ${l[2]==='200 EMA'?'stroke-dasharray="7 4"':''} points="${l[0].map((v,i)=>`${f.sx(i)},${f.sy(v)}`).join(' ')}"/>`).join('');
+  if(st.ind.vol){const v=synthVol(full,WSYM.indexOf(s)+7,500,40).slice(a,end),mx=Math.max(...v);g+=v.map((x,i)=>`<rect x="${f.sx(i)-f.cw*.3}" y="${f.H-14-x/mx*40}" width="${f.cw*.6}" height="${x/mx*40}" fill="var(--mute)" opacity=".45"/>`).join('')}
+  return{svg:f.svg.replace('</svg>',g+'</svg>'),f,cs}};
+ const draw=()=>{const s=st.sym,tf=st.tf,m=chart(s,tf,true);st._f=m.f;st._cs=m.cs;
+  $('#wsch').innerHTML=`<div class="${st.lay==='2'?'mtl':''}"><div><p class="k">${s} \u00b7 ${tf}${st.idx!=null?' \u00b7 replay':''}</p>${m.svg}</div>${st.lay==='2'?`<div><p class="k">${s} \u00b7 ${up[tf]}</p>${chart(s,up[tf],false).svg}</div>`:''}</div>`;
+  if(F.has('draw'))$('#wsch svg').classList.add('pc');
+  const last=m.cs[m.cs.length-1];$('#wsq').textContent=`${s} (${WSD[s].n}): last ${fp(last[3])}. ${ohlc(last)}.`;
+  if(F.has('wl'))$('#wswl').innerHTML=st.wl.map(x=>{const c=WSD[x]['15m'],L=c[c.length-1][3],P0=c[c.length-27][3],ch=(L-P0)/P0*100;return`<li><button class="btn ghost sm" data-wo="${x}">${x}</button> <span>${fp(L)} (${ch>=0?'+':''}${ch.toFixed(2)}%)</span> <button class="btn ghost sm" data-wr="${x}" aria-label="Remove ${x}">Remove</button></li>`}).join('')||'<li>Empty</li>';
+  if(F.has('draw'))$('#wsll').innerHTML=(st.lv[s]||[]).map((v,i)=>`<li>${fp(v)} <button class="btn ghost sm" data-lr="${i}" aria-label="Remove level ${fp(v)}">Remove</button></li>`).join('')||'<li>No levels yet</li>';
+  if(F.has('paper')){const P=st.pos;$('#wspp').textContent=!P?'No open position.':P.e==null?`Order waiting: ${P.side} ${P.qty} at market, filling at the next candle\u2019s open.`:`Open: ${P.side} ${P.qty} MES-SIM from ${fp(P.e)}, stop ${fp(P.sl)}, target ${fp(P.tg)}.`}
+  el.querySelectorAll('[data-sg]').forEach(b=>b.setAttribute('aria-pressed',String(({tf:st.tf,lay:st.lay})[b.dataset.sg]===b.dataset.v)));el.querySelectorAll('[data-in]').forEach(b=>b.setAttribute('aria-pressed',String(!!st.ind[b.dataset.in])));
+  const T=cfg.task(st);$('#wstk').innerHTML=T.map(t=>`<li class="${t[1]?'y':''}">${t[0]}</li>`).join('');if(T.every(t=>t[1])&&!st._done){st._done=true;cfg.after()}};
+ el.innerHTML=`<p class="tag2">SIMULATED PLATFORM \u00b7 synthetic data \u00b7 no real orders</p><ul class="checks" id="wstk"></ul>
+ <div class="presets">${F.has('sym')?`<label class="pf" for="wss"><b>Symbol</b><select id="wss">${WSYM.map(x=>`<option${x===st.sym?' selected':''}>${x}</option>`).join('')}</select></label>`:''}</div>
+ ${F.has('tf')?`<p class="k">Timeframe</p>${SEG('tf',[['15m','15 minutes'],['1H','1 hour'],['4H','4 hours']],st.tf)}`:''}${F.has('lay')?`<p class="k">Layout</p>${SEG('lay',[['1','One chart'],['2','Two charts']],st.lay)}`:''}
+ ${F.has('ind')?`<p class="k">Indicators</p><div class="seg" role="group">${[['e20','20 EMA'],['e200','200 EMA'],['vol','Volume']].map(x=>`<button type="button" data-in="${x[0]}" aria-pressed="false">${x[1]}</button>`).join('')}</div>`:''}
+ <div id="wsch"></div><p class="rd" id="wsq" aria-live="polite"></p>
+ ${F.has('wl')?`<section class="tdl"><h3>Watchlist</h3><ul class="wsl" id="wswl"></ul><div class="presets"><label class="pf" for="wsa"><b>Add a symbol</b><select id="wsa">${WSYM.map(x=>`<option>${x}</option>`).join('')}</select></label><button id="wsab">Add to watchlist</button></div></section>`:''}
+ ${F.has('replay')?'<div class="presets"><button id="wsadv">Next candle</button></div>':''}${F.has('draw')?`<section class="tdl"><h3>Levels</h3><p class="note">Tap the chart to add a level at that price, or type a price.</p><div class="presets"><label class="pf" for="wslp"><b>Price</b><input id="wslp" class="num" inputmode="decimal"></label><button id="wslb">Add level</button><button class="btn ghost" id="wsls">Save levels</button></div><ul class="wsl" id="wsll"></ul></section>`:''}
+ ${F.has('alert')?`<section class="tdl"><h3>Alert</h3><div class="presets"><label class="pf" for="wsap"><b>Alert when price reaches</b><input id="wsap" class="num" inputmode="decimal"></label><button id="wsalb">Set alert</button></div></section>`:''}
+ ${F.has('paper')?`<section class="tdl"><h3>Order ticket (simulated)</h3><p class="k">Side</p>${SEG('side',[['buy','Buy'],['sell','Sell']],st.side)}<div class="pf2"><label class="pf" for="wsqq"><b>Contracts</b><input id="wsqq" class="num" inputmode="numeric" value="1"></label><label class="pf" for="wsst"><b>Stop distance (points)</b><input id="wsst" class="num" inputmode="decimal" value=""></label><label class="pf" for="wstg"><b>Target distance (points)</b><input id="wstg" class="num" inputmode="decimal" value=""></label></div><div class="presets"><button id="wsgo">Place market order with bracket</button></div><p class="rd" id="wspp"></p><p class="note">Hypothetical costs: commission and fees $0.85 per contract per side; market and stop orders fill 0.25 points worse than the price shown (slippage); targets fill at the target price.</p></section>`:''}
+ <p class="why" id="wsw" aria-live="polite"></p><ol class="lslog" id="wslog"></ol>`;
+ const w=t=>$('#wsw').textContent=t,log=t=>$('#wslog').insertAdjacentHTML('beforeend',`<li>${t}</li>`);
+ const addLv=v=>{if(isNaN(v)){w('Enter a price.');return}v=Math.round(v*4)/4;(st.lv[st.sym]=st.lv[st.sym]||[]).push(v);st.saved=false;w(`Level added at ${fp(v)}. Save to keep it.`);draw()};
+ el.addEventListener('click',e=>{const t=e.target,b=t.closest('[data-sg]');
+  if(b){st[b.dataset.sg]=b.dataset.v;el.querySelectorAll(`[data-sg="${b.dataset.sg}"]`).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));if(b.dataset.sg!=='side')draw();return}
+  const ib=t.closest('[data-in]');if(ib){st.ind[ib.dataset.in]=!st.ind[ib.dataset.in];draw();return}
+  const wo=t.closest('[data-wo]');if(wo){st.sym=wo.dataset.wo;if($('#wss'))$('#wss').value=st.sym;draw();return}
+  const wr=t.closest('[data-wr]');if(wr){st.wl=st.wl.filter(x=>x!==wr.dataset.wr);draw();return}
+  const lr=t.closest('[data-lr]');if(lr){st.lv[st.sym].splice(+lr.dataset.lr,1);st.saved=false;draw();return}
+  if(t.id==='wsab'){const x=$('#wsa').value;if(st.wl.includes(x)){w(`${x} is already on the watchlist.`);return}st.wl.push(x);draw();return}
+  if(t.id==='wslb'){addLv(pnum($('#wslp').value));return}
+  if(t.id==='wsls'){st.saved=true;cfg.save&&cfg.save(st);w('Levels saved for '+st.sym+'.');draw();return}
+  if(t.closest('#wsch svg')&&F.has('draw')){const sv=t.closest('svg'),r=sv.getBoundingClientRect(),y=(e.clientY-r.top)*st._f.H/r.height;addLv(st._f.inv(y));return}
+  if(t.id==='wsalb'){const v=pnum($('#wsap').value),c=st._cs[st._cs.length-1][3];if(isNaN(v)){w('Enter a price.');return}if(v<=c){w(`Set the alert above the last price, ${fp(c)}.`);return}st.alert=Math.round(v*4)/4;st.fired=false;w(`Alert set at ${fp(st.alert)}.`);draw();return}
+  if(t.id==='wsgo'){if(st.pos){w('You already have a position or order.');return}if(!st.side){w('Choose buy or sell.');return}const q=pnum($('#wsqq').value),sd=pnum($('#wsst').value),tg=pnum($('#wstg').value);
+   if(!(Number.isInteger(q)&&q>=1&&q<=3)){w('Contracts: a whole number from 1 to 3.');return}if(!(sd>0&&tg>0)){w('Enter a stop and a target distance in points.');return}
+   st.pos={side:st.side,qty:q,sd:Math.round(sd*4)/4,td:Math.round(tg*4)/4,e:null};log(`${emtW(st.idx)}: market ${st.side} order for ${q} MES-SIM, bracket stop ${st.pos.sd} points, target ${st.pos.td} points.`);w('Order sent (simulated). Press Next candle.');draw();return}
+  if(t.id==='wsadv'){const full=ser(st.sym,'15m');if(st.idx>=full.length-1){w('End of the replay.');return}st.idx++;const c=full[st.idx],P=st.pos;
+   if(st.alert!=null&&!st.fired&&c[1]>=st.alert){st.fired=true;log(`${emtW(st.idx)}: ALERT \u2014 price reached ${fp(st.alert)} (high ${fp(c[1])}).`);w('Your alert fired.')}
+   if(P&&P.e==null){const d=P.side==='buy'?1:-1;P.e=c[0]+d*.25;P.sl=P.e-d*P.sd;P.tg=P.e+d*P.td;log(`${emtW(st.idx)}: filled ${P.side} ${P.qty} at ${fp(P.e)} (open ${fp(c[0])} plus 0.25 slippage). Stop ${fp(P.sl)}, target ${fp(P.tg)}.`)}
+   if(P&&P.e!=null&&P.x==null){const d=P.side==='buy'?1:-1,hs=d>0?c[2]<=P.sl:c[1]>=P.sl,ht=d>0?c[1]>=P.tg:c[2]<=P.tg;let x=null,why='';if(hs){x=P.sl-d*.25;why='stop hit (0.25 slippage)'}else if(ht){x=P.tg;why='target reached'}else if(st.idx>=full.length-1){x=c[3];why='closed at the end of the replay'}
+    if(x!=null){P.x=x;P.gross=+((x-P.e)*d*5*P.qty).toFixed(2);P.comm=+(1.7*P.qty).toFixed(2);P.net=+(P.gross-P.comm).toFixed(2);log(`${emtW(st.idx)}: exit at ${fp(x)}, ${why}.`);st.done=P;st.pos=null;w('Trade closed.')}}
+   draw()}});
+ el.addEventListener('change',e=>{if(e.target.id==='wss'){st.sym=e.target.value;draw()}});
+ draw()}
+const emtW=i=>{if(i==null)return'';const m=(9*60+30+(i%26)*15);return`Candle ${i+1} (${Math.floor(m/60)}:${String(m%60).padStart(2,'0')})`};
+const wsState=o=>({sym:'MES-SIM',tf:'15m',lay:'1',ind:{},lv:{},wl:['MES-SIM'],alert:null,idx:null,pos:null,...o});
+Object.assign(LABS,{
+'bx-cmp'(el,done){
+ const B=[['Broker A','Registered broker-dealer; FINRA and SIPC member; registered futures firm and NFA member','$0','$0.85','None','$10 a month','Yes, app or key'],
+  ['Broker B','Registered broker-dealer; FINRA and SIPC member; registered futures firm and NFA member','$0','$0.50','$20 a month if the balance is under $2,000','$10 a month','Yes, app or key'],
+  ['Broker C','Offshore; not listed on BrokerCheck or NFA BASIC. Offers 100x leverage and a 50% deposit bonus; deposits in crypto only','$0','$0.20','None','Free','No']];
+ el.innerHTML=`<div class="scroll"><table class="stack"><thead><tr><th>Broker</th><th>Registration</th><th>Stock commission</th><th>Futures fee per contract per side</th><th>Inactivity fee</th><th>Real-time futures data</th><th>2FA</th></tr></thead><tbody>${B.map(b=>`<tr>${b.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="note">Hypothetical brokers with made-up fees, for practice. Not real firms.</p><div id="bcq"></div><div id="bcn"></div><div id="bcz"></div>`;
+ picks($('#bcq'),[{q:'Which broker should not be considered at all?',o:['Broker A','Broker B','Broker C'],a:2,why:'Unregistered, crypto-only deposits, a deposit bonus, huge leverage and no 2FA: no protection and many warning signs.'}],()=>{
+  $('#bcn').insertAdjacentHTML('beforebegin','<p class="mplan"><b>Alex\u2019s situation (practice account, adult).</b> 10 MES round trips a month (20 contract sides), real-time futures data every month, and a balance of about $1,500. Add up 12 months of fees.</p>');
+  numQs($('#bcn'),[['Broker A: 12 months of fees ($)','Fees per side \u00d7 20 \u00d7 12, plus data \u00d7 12',264,'0.85 \u00d7 20 \u00d7 12 = 204, plus 10 \u00d7 12 = 120.'],['Broker B: 12 months of fees ($)','Remember the inactivity fee',480,'0.50 \u00d7 20 \u00d7 12 = 120, data 120, inactivity 20 \u00d7 12 = 240.']],()=>{
+   picks($('#bcz'),[{q:'Which is cheaper for Alex?',o:['Broker A ($264)','Broker B ($480)'],a:0,why:'The inactivity fee makes B expensive at this balance.'},{q:'If Alex kept $5,000 in the account instead, which would be cheaper?',o:['Broker A ($264)','Broker B ($240)'],a:1,why:'Without the inactivity fee, B costs $240.'}],done,'Compared. The cheapest broker depends on how you will actually use it.')},'Both totals correct.')},'');
+},
+'bx-app'(el,done){
+ el.innerHTML=`<p class="tag2">SIMULATED APPLICATION \u00b7 choices only \u00b7 never type real personal details or passwords into practice tools</p><p class="mplan"><b>Sam (made up):</b> 24 years old, a beginner, wants to buy ETFs every month for long-term goals. Has a bank account in their own name and a government photo ID.</p><div id="baq"></div>`;
+ picks($('#baq'),[
+  {q:'Step 1. Account type for Sam.',o:['Individual account','Custodial account','Joint account with a co-worker'],a:0,why:'An adult opening an account for themselves.'},
+  {q:'Step 2. Cash or margin?',o:['Cash account','Margin account'],a:0,why:'A beginner buying ETFs needs no borrowing.'},
+  {q:'Step 3. Trading permissions to request.',o:['None beyond stocks and ETFs','Options level 4 and futures','Margin and short selling'],a:0,why:'Only what the plan needs.'},
+  {q:'Step 4. Which document verifies identity?',o:['A government photo ID','A gym membership card','A screenshot of a social media profile'],a:0,why:'Regulated firms need government ID.'},
+  {q:'Step 5. Funding source.',o:['A bank account in Sam\u2019s own name','A friend\u2019s bank account','Gift cards'],a:0,why:'Funds come from, and go back to, your own account.'},
+  {q:'Step 6. Account security.',o:['A unique password and 2FA with an authenticator app','The same password as email','No 2FA, to log in faster'],a:0,why:'Unique password plus app-based 2FA.'},
+  {q:'A second person, Maya, is 15 and wants to invest with her parent. What account fits her?',o:['A custodial account managed by the parent','An individual account in Maya\u2019s name','A margin account'],a:0,why:'Minors cannot open accounts in their own name; a custodial account is managed by an adult.'}],done,'Application complete (simulated). In real life, these details go only into a regulated firm\u2019s own secure application.');
+},
+'bx-fund'(el,done){
+ let day=0,pend=null,set=0,ok=false;
+ el.innerHTML=`<p class="tag2">DEMO ACCOUNT \u00b7 pretend money</p><p class="k">Task: deposit $2,000 by bank transfer (ACH) from an account in your own name, then wait for it to settle.</p><div class="pf2"><label class="pf" for="bfs"><b>Funding source</b><select id="bfs"><option value="">Choose</option><option value="own">My checking account (in my name)</option><option value="friend">A friend\u2019s bank account</option><option value="wallet">A crypto wallet an \u201caccount manager\u201d sent me</option></select></label><label class="pf" for="bfa"><b>Amount ($)</b><input id="bfa" class="num" inputmode="decimal"></label></div><p class="k">Method</p>${SEG('m',[['ach','ACH bank transfer (free, settles in 2 business days here)'],['wire','Wire ($25 fee, same day)']],'')}<div class="presets"><button id="bfg">Start deposit</button><button class="btn ghost" id="bfd">Advance one business day</button></div><p class="rd" id="bfr" aria-live="polite"></p><p class="why" id="bfw"></p><div id="bfq"></div><p class="note">Hypothetical timings and fees. Real brokers differ.</p>`;
+ let m='';const show=()=>$('#bfr').textContent=`Business day ${day}. Settled cash: ${money(set)}. Pending: ${pend?money(pend.a)+` (settles on day ${pend.d})`:'none'}.`;
+ el.addEventListener('click',e=>{const b=e.target.closest('[data-sg]');if(b){m=b.dataset.v;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));return}
+  if(e.target.id==='bfg'){const s=$('#bfs').value,a=pnum($('#bfa').value),w=$('#bfw');if(pend){w.textContent='A deposit is already pending.';return}
+   if(s==='friend'){w.textContent='Rejected: brokers do not accept third-party deposits. Money must come from an account in your own name.';return}if(s==='wallet'){w.textContent='Stop: a stranger asking you to send crypto to their wallet is a classic scam. A real broker never does this.';return}
+   if(s!=='own'){w.textContent='Choose a funding source.';return}if(!(a>0)){w.textContent='Enter an amount.';return}if(!m){w.textContent='Choose a method.';return}
+   if(m==='wire'){set+=a-25;w.textContent=`Wire received today: ${money(a)} minus the $25 fee. The task asks for an ACH transfer; try again with ACH to see settlement.`;show();return}
+   pend={a,d:day+2};w.textContent='ACH deposit started. It is pending until it settles.';show();return}
+  if(e.target.id==='bfd'){day++;if(pend&&day>=pend.d){set+=pend.a;const a=pend.a;pend=null;$('#bfw').textContent=`${money(a)} has settled.`;if(a===2000&&!ok){ok=true;picks($('#bfq'),[{q:'On day 1, while the deposit was pending, could you have withdrawn the $2,000?',o:['No: it had not settled yet','Yes, at once'],a:0,why:'Pending money is not yet available to withdraw.'},{q:'Later you withdraw. Where does the money go?',o:['Back to a bank account in your own name','To any account you choose','To the account manager'],a:0,why:'Withdrawals go to your own account.'}],done,'Funded. Deposits come from, and withdrawals go to, your own account.')}else if(a!==2000)$('#bfw').textContent+=' The task asked for $2,000; deposit that amount to continue.'}show()}});
+ show();
+},
+'bx-scam'(el,done){
+ const O=['Warning sign','Reasonable'];
+ picks(el,[
+  {q:'\u201cJoin our VIP group. Our expert account manager trades for you. 30% a month, guaranteed.\u201d',o:O,a:0,why:'Guaranteed high returns and someone else trading your money.'},
+  {q:'Your broker\u2019s official app reminds you to turn on two-factor authentication.',o:O,a:1,why:'A normal security reminder; no codes or passwords requested.'},
+  {q:'\u201cYour profit is $18,000! Pay a 10% withdrawal tax in crypto to release it.\u201d',o:O,a:0,why:'Fees to unlock withdrawals are a classic scam.'},
+  {q:'\u201cDeposit today and get a 100% bonus. Offer ends in 1 hour.\u201d',o:O,a:0,why:'Pressure and bonuses that usually lock your money.'},
+  {q:'A broker\u2019s fee schedule lists commissions, data fees and a transfer-out fee on its official website.',o:O,a:1,why:'Clear, published fees.'},
+  {q:'A text with a link: \u201cYour brokerage account is locked. Log in here to verify.\u201d',o:O,a:0,why:'Phishing: never log in through a link in a message.'},
+  {q:'A firm you found online is not on BrokerCheck or NFA BASIC, but its website says it is \u201cfully regulated\u201d.',o:O,a:0,why:'Check the registers yourself; claims are not proof.'}],done,'All seven judged. When in doubt, stop, verify independently and report.');
+},
+'bx-check'(el,done){
+ const I=[['Registered with US regulators: I checked it myself on FINRA BrokerCheck or NFA BASIC',1],['SIPC member for securities, and I know SIPC does not cover market losses or futures',1],['A clear, published fee schedule, added up for how I will use it',1],['Two-factor authentication with an app or security key',1],['Deposits and withdrawals only to accounts in my own name',1],['A paper-trading or demo mode to practise first',1],['I request only the permissions my plan needs',1],['Customer support I can reach through its official website',1],['Promises of guaranteed returns',0],['The biggest deposit bonus',0],['The highest leverage available',0],['An account manager who trades for me',0]],ord=order(I.length,'bxck');
+ S.bkcheck=S.bkcheck||[];
+ el.innerHTML=`<p class="k">Tick the items that belong on a safe broker-selection checklist.</p><ul class="cklist">${ord.map(k=>`<li><label class="pc"><input type="checkbox" data-ck="${k}"${S.bkcheck.includes(k)?' checked':''}> ${I[k][0]}</label></li>`).join('')}</ul><div class="presets"><button id="bkc">Check my checklist</button><button class="btn ghost" id="bkd" disabled>Download my checklist</button></div><p class="why" id="bkw" aria-live="polite"></p>`;
+ $('#bkc').onclick=()=>{const sel=[...el.querySelectorAll('[data-ck]')].filter(x=>x.checked).map(x=>+x.dataset.ck),miss=I.map((x,k)=>k).filter(k=>I[k][1]&&!sel.includes(k)),bad=sel.filter(k=>!I[k][1]);S.bkcheck=sel;save();
+  if(bad.length){$('#bkw').textContent=`${bad.length} ticked item${bad.length>1?'s are warning signs':' is a warning sign'}, not a reason to choose a broker: ${I[bad[0]][0].toLowerCase()}.`;return}
+  if(miss.length){$('#bkw').textContent=`${miss.length} safe item${miss.length>1?'s':''} still missing.`;return}$('#bkw').textContent='All 8 safe items, and none of the warning signs. Download it for when you are ready.';$('#bkd').disabled=false;done()};
+ $('#bkd').onclick=()=>{const html=`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Broker-selection checklist</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:700px;margin:30px auto;padding:0 20px;color:#101010}h1{font-family:Georgia,serif}li{margin:6px 0}.n{color:#5b6670;font-size:13px}</style></head><body><h1>My broker-selection checklist</h1><p class="n">Made in Prosperity Market Academy. Educational only; not financial advice. Adults only for real accounts; minors use custodial accounts managed by an adult.</p><ul>${I.filter(x=>x[1]).map(x=>`<li>[ ] ${esc(x[0])}</li>`).join('')}</ul><h2>Walk away if you see</h2><ul><li>Guaranteed returns or pressure to act now</li><li>Deposit bonuses, crypto-only deposits, or fees to unlock withdrawals</li><li>Someone offering to trade for you, or asking for passwords or 2FA codes</li></ul></body></html>`;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='broker-selection-checklist.html';document.body.appendChild(a);a.click();a.remove()};
+},
+'ws-setup'(el,done){
+ const st=wsState({});WS(el,{st,show:['sym','tf','lay'],task:s=>[['Open MNQ-SIM from the symbol menu',s.sym==='MNQ-SIM'],['Switch to the 1-hour timeframe',s.tf==='1H'],['Choose the two-chart layout',s.lay==='2']],after:()=>{const q=document.createElement('div');el.appendChild(q);picks(q,[{q:'With the 1-hour chart on the left, what does the second chart show?',o:['The 4-hour chart: one timeframe higher','The 1-minute chart','A different instrument'],a:0,why:'A higher timeframe beside the trading timeframe, for top-down analysis.'}],done,'Workspace set up.')}});
+},
+'ws-ind'(el,done){
+ const st=wsState({});WS(el,{st,show:['tf','ind'],task:s=>[['Turn on the 20 EMA',!!s.ind.e20],['Turn on the 200 EMA',!!s.ind.e200],['Turn on volume',!!s.ind.vol]],after:()=>{const cs=WSD['MES-SIM']['15m'],c=cs.map(x=>x[3]),e2=emaA(c,200).pop(),L=c[c.length-1],q=document.createElement('div');el.appendChild(q);
+  picks(q,[{q:'Which line reacts faster to recent prices?',o:['The 20 EMA (solid)','The 200 EMA (dashed)'],a:0,why:'Fewer periods, so it follows price more closely.'},{q:`On the 15-minute chart, the last price is ${fp(L)} and the 200 EMA is ${fp(Math.round(e2*4)/4)}. Where is price?`,o:['Above the 200 EMA','Below the 200 EMA'],a:L>e2?0:1,why:'Compare the two numbers.'},{q:'Would adding ten more indicators give much more information?',o:['No: most are calculated from the same prices','Yes, always'],a:0,why:'Keep only what your plan uses.'}],done,'Indicators added and read.')}});
+},
+'ws-wl'(el,done){
+ const st=wsState({wl:['MES-SIM','MYM-SIM']});const want=['MES-SIM','MNQ-SIM','MGC-SIM'];
+ WS(el,{st,show:['wl','sym'],task:s=>[['Add MNQ-SIM and MGC-SIM',s.wl.includes('MNQ-SIM')&&s.wl.includes('MGC-SIM')],['Remove MYM-SIM',!s.wl.includes('MYM-SIM')],['Finish with exactly MES-SIM, MNQ-SIM and MGC-SIM',s.wl.length===3&&want.every(x=>s.wl.includes(x))]],after:()=>{S.wsWatch=[...st.wl];save();
+  const ch=want.map(x=>{const c=WSD[x]['15m'];return(c[c.length-1][3]-c[c.length-27][3])/c[c.length-27][3]*100}),mx=ch.reduce((m,v,i)=>Math.abs(v)>Math.abs(ch[m])?i:m,0),q=document.createElement('div');el.appendChild(q);
+  picks(q,[{q:'Over the last session, which instrument on your watchlist moved the most, in percentage terms?',o:want,a:mx,why:`${want[mx]}: ${ch[mx]>=0?'+':''}${ch[mx].toFixed(2)}%.`},{q:'Why compare percentages rather than points?',o:['The instruments have very different prices','Points are always wrong'],a:0,why:'100 points means different things at 2,000 and at 18,000.'}],done,'Watchlist built and saved.')}});
+},
+'ws-draw'(el,done){
+ const st=wsState({lv:JSON.parse(JSON.stringify((S.wsLevels)||{}))});delete st.lv['MES-SIM'];const cs=WSD['MES-SIM']['15m'].slice(innerWidth<600?-40:-60),H=Math.max(...cs.map(c=>c[1])),L=Math.min(...cs.map(c=>c[2])),near=(s,v)=>(s.lv['MES-SIM']||[]).some(x=>Math.abs(x-v)<=1);
+ WS(el,{st,show:['draw'],save:s=>{S.wsLevels=s.lv;save()},task:s=>[['Add a level within 1 point of the highest high on the chart',near(s,H)],['Add a level within 1 point of the lowest low',near(s,L)],['Save the levels',!!s.saved&&near(s,H)&&near(s,L)]],after:()=>{$('#wsw').textContent=`Saved. The highest high is ${fp(H)} and the lowest low ${fp(L)}. Saved levels are kept with your progress for this instrument.`;done()}});
+},
+'ws-paper'(el,done){
+ const st=wsState({idx:300});let asked=false;
+ WS(el,{st,show:['paper','replay'],task:s=>[['Place a market order with a stop of 2 to 6 points and a target at least twice the stop',!!(s.pos||s.done)&&((s.pos||s.done).sd>=2&&(s.pos||s.done).sd<=6&&(s.pos||s.done).td>=2*(s.pos||s.done).sd)],['Step forward until the trade closes',!!s.done]],after:()=>{if(asked)return;asked=true;const P=st.done,q=document.createElement('div');el.appendChild(q);
+  numQs(q,[['Gross result ($): (exit \u2212 entry) \u00d7 direction \u00d7 $5 \u00d7 contracts',`Entry ${fp(P.e)}, exit ${fp(P.x)}, ${P.qty} contract${P.qty>1?'s':''}, ${P.side}`,P.gross,'For a sell, direction is \u22121.'],['Commissions and fees ($)','$0.85 per contract per side, two sides',P.comm,''],['Net result ($)','Gross minus commissions',P.net,'']],done,`Net ${usd2(P.net)}. Costs and slippage come off every trade, even in simulation.`)}});
+ if(!st.pos&&!st.done)$('#wsw').textContent='Choose a side, fill in the ticket and place the order.';
+},
+'ws-alert'(el,done){
+ const st=wsState({idx:300});const cs=WSD['MES-SIM']['15m'].slice(301-20,301),RH=Math.max(...cs.map(c=>c[1]));
+ WS(el,{st,show:['alert','replay'],task:s=>[[`Set an alert at the recent high of the last 20 candles, ${fp(RH)} (within 0.5 points)`,s.alert!=null&&Math.abs(s.alert-RH)<=.5],['Step forward until the alert fires',!!s.fired&&s.alert!=null&&Math.abs(s.alert-RH)<=.5]],after:()=>{const q=document.createElement('div');el.appendChild(q);picks(q,[{q:'The alert fired. What does the plan say to do now?',o:['Look closely: check the rest of the plan at this level','Buy immediately','Nothing, ever'],a:0,why:'An alert is a reason to look, not a trade signal.'}],done,'Alert set and fired.')}});
 }
 });
