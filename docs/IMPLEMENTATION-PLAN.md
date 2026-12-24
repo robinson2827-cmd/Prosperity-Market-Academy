@@ -230,11 +230,17 @@ Courses 2 and 3 and the bonus course are fully described in the catalog and mark
 - No activity asks for real personal details, passwords or brokerage credentials, and no real broker is named.
 - Dictionary: 322 terms.
 
+### Bonus course, round 2 (done)
+
+- Module 3 (Understanding prop firms): 4 lessons on what retail prop firms are (many evaluation and funded accounts are simulated; firms are generally not regulated like brokers; adults only); targets, trailing and static drawdowns, daily limits and consistency rules; payouts, fees, termination and counterparty risk; and why a $25,000 account is not $25,000 of usable risk. Activities: Compare hypothetical rules (Firms X, Y and Z), Simulate a trailing drawdown (`PFD`: 12 hypothetical days; the account closes on day 10 while only $350 down, but a static floor would survive), Calculate available risk, Total evaluation costs (with break-even profit after the split), Spot rule violations, and Evaluation plan (`S.pfplan`, personal limits inside the firm's).
+- Module 4 (The investing simulator): 3 lessons. One activity, `iv-sim`: the learner sets a goal, an account and a stock, bond and cash mix (clear mismatches are refused with an explanation), then manages $10,000 of virtual money through four historical four-year eras from the Shiller monthly data: Oct 2007 (crash), Jan 2013 (bull market), Jan 1976 (high inflation) and Jan 1966 (flat). There are 12 yearly decisions on contributions, rebalancing, mix and reason, each graded on following the plan (5-point drift rule, no panic or chasing). 80% passes. Results, a "plan alone" comparison and inflation-adjusted values are shown but not graded. The simplifications are stated on screen: an assumed 2% dividend, bonds estimated from the 10-year yield, and cash at the yield minus 2 points.
+- Shared helpers: `lineSvg` and `keyL`.
+- Dictionary: 331 terms.
+
 ### Next steps, in order
 
-1. Bonus course, round 2: Module 3 (prop firms) and Module 4 (the investing simulator).
-2. Bonus course, round 3: Module 5 (the trading simulator) and Module 6 (the personal market readiness plan).
-3. Animated videos for Courses 1 to 3.
+1. Bonus course, round 3: Module 5 (the trading simulator) and Module 6 (the personal market readiness plan).
+2. Animated videos for Courses 1 to 3.
 
 ## 4. Guardrails kept in every phase
 
