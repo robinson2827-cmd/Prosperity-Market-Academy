@@ -611,3 +611,26 @@ Object.assign(SIMPLE,{
  'bx2-tools':'Draw only the lines you use, add only a few indicators, and let alerts tell you when price arrives.',
  'bx2-paper':'Practice money is easier than real money. Always check if you are in SIM or LIVE, and whether prices are delayed.'
 });
+
+/* Bonus course round 2 additions */
+GLOSSARY.push(
+ {t:'Prop firm',a:['prop firms','proprietary trading firm','proprietary trading firms','retail prop firm'],d:'A company that sells rule-based trading evaluations and may share profits from accounts it funds. Many evaluation and funded accounts are simulated.'},
+ {t:'Funded account',a:['funded accounts'],d:'A prop firm account offered after passing an evaluation. Often simulated, with payouts from the firm\u2019s own money.'},
+ {t:'Profit target',a:['profit targets'],d:'The profit you must reach to pass an evaluation.'},
+ {t:'Trailing drawdown',a:['trailing drawdowns'],d:'A loss limit whose floor follows your highest balance upwards, so gains can reduce your room.'},
+ {t:'Static drawdown',a:['static drawdowns'],d:'A loss limit with a fixed floor that never moves.'},
+ {t:'Consistency rule',a:['consistency rules'],d:'A rule limiting how much of your total profit may come from a single day.'},
+ {t:'Profit split',d:'The share of profits a prop firm pays you, for example 80%.'},
+ {t:'Counterparty risk',d:'The risk that the other side of a deal cannot or will not pay what it owes.'},
+ {t:'Risk tolerance',d:'How much loss and ups and downs you can accept, financially and emotionally.'}
+);
+GLOSSARY.forEach(g=>g.id=g.id||g.t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));
+Object.assign(SIMPLE,{
+ 'bx3-what':'A prop firm sells you a test. Pass it and you may trade their account for a share of profits. Many of these accounts are pretend, and the firms are not checked like brokers.',
+ 'bx3-rules':'You must hit a profit goal without losing too much in a day or overall. A trailing limit moves up as you win, so you have less room.',
+ 'bx3-money':'Add up all the fees for the tries you will likely need. The firm might change rules or not pay.',
+ 'bx3-real':'A "$25,000 account" might only let you lose $1,500. Plan your trades around that number.',
+ 'bx4-goal':'Your goal and how soon you need the money decide where to save it and how much to put in stocks.',
+ 'bx4-markets':'Keep adding money on a schedule. Markets crash, boom, lose value to rising prices, or go nowhere. Stick to your plan.',
+ 'bx4-rebal':'When your mix drifts too far, put it back. Write down why you made each choice.'
+});

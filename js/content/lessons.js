@@ -1979,3 +1979,72 @@ Object.assign(LABINFO,{
  "ws-paper":{t:"Paper trades",brief:"Place a simulated bracket order on a synthetic replay, step through the candles, then work out the result after commissions.",goal:"Complete a paper trade and calculate the result."},
  "ws-alert":{t:"Price alerts",brief:"Set an alert at the recent high on a synthetic replay, then step forward until it fires.",goal:"Set the alert and see it fire."}
 });
+
+/* ---------- Bonus course round 2: modules 3 and 4 ---------- */
+Object.assign(LESSONS,{
+ "bx3-what":{t:"What retail prop firms are, and their account types",min:7,body:[
+  "A retail proprietary trading firm (prop firm) sells evaluations: you pay a fee to trade an account under strict rules, and if you reach a profit target without breaking a rule, you may be offered a \u201cfunded\u201d account and a share of its profits. You must be an adult to take part.",
+  "Read the account types carefully. An evaluation is a test, usually in a simulated account. Many \u201cfunded\u201d accounts are also simulated: your trades may not reach a real market at all, and payouts come from the firm\u2019s own money. Only some firms move traders to accounts that trade live with the firm\u2019s capital.",
+  "This matters because the firm\u2019s income can come largely from evaluation fees, and many traders fail evaluations. Retail prop firms are generally not regulated like brokers, so the protections from Module 1 may not apply."],
+  so:"A retail prop firm sells rule-based evaluations. Many evaluation and funded accounts are simulated, payouts come from the firm, and firms are generally not regulated like brokers.",
+  quiz:[{q:"What do you usually pay a retail prop firm for?",o:["An evaluation with strict rules","A bank account","A broker licence"],a:0,w:"You buy a test."},
+   {q:"Is a \u201cfunded\u201d account always trading real money in a real market?",o:["No: many are simulated","Yes, always","Only on weekends"],a:0,w:"Read the terms."},
+   {q:"Who can take part in real prop firm evaluations?",o:["Adults","Anyone, any age","Only students"],a:0,w:"Minors can learn the ideas in simulation only."}]},
+ "bx3-rules":{t:"Profit targets, drawdowns, daily limits and consistency rules",min:8,body:[
+  "A profit target is how much you must make to pass, for example $3,000 on a $50,000 evaluation. A daily loss limit closes trading for the day (or fails the account) if you lose more than a set amount in one day.",
+  "The maximum drawdown sets how far the balance may fall. A static drawdown is a fixed floor: on a $50,000 account with a $2,000 static drawdown, the floor stays at $48,000. A trailing drawdown follows your highest balance upwards: after you reach $51,900, a $2,000 trailing drawdown moves the floor to $49,900. Many trailing drawdowns stop rising once the floor reaches the starting balance. Some trail at the end of each day; others trail with every tick of open profit, which is stricter still.",
+  "Consistency rules limit how much of your profit can come from one day, for example no single day above 40% of total profit, before a payout is allowed. Other common rules: no trading around major news, a maximum number of contracts, and being flat by a set time."],
+  so:"Targets, daily limits and drawdowns set the test. A trailing drawdown follows your peak upwards, so gains can shrink your room. Consistency and news rules can block payouts.",
+  quiz:[{q:"$50,000 account, $2,000 trailing drawdown, highest balance $51,900. Where is the floor?",o:["$49,900","$48,000","$50,000"],a:0,w:"51,900 \u2212 2,000."},
+   {q:"Which drawdown never moves?",o:["Static","Trailing","Neither"],a:0,w:"A fixed floor."},
+   {q:"Total profit $3,000, best day $1,500. Rule: no day above 40%. Is a payout allowed?",o:["Not yet: the best day is 50%","Yes"],a:0,w:"1,500 \u00f7 3,000 = 50%."}]},
+ "bx3-money":{t:"Payouts, fees, termination and counterparty risk",min:7,body:[
+  "Costs add up: monthly or one-time evaluation fees, reset fees after a failure, activation fees for a funded account, and sometimes data fees. A trader who needs three attempts pays three times. Work out the total, and the profit you would need just to break even after the profit split.",
+  "Payouts have their own rules: minimum trading days, minimum balances, consistency checks, and maximum amounts per payout. Accounts can be closed for breaking any rule, and firms can usually change rules or refuse payouts under their terms.",
+  "Counterparty risk is the risk that the other side of the deal cannot or will not pay: the firm may change its rules, run out of money or shut down. Read the terms, check the firm\u2019s history, and never pay more in fees than you could afford to lose entirely."],
+  so:"Add up fees across realistic attempts, and the profit needed to break even. Payout rules and counterparty risk mean money shown on screen is not money in your bank.",
+  quiz:[{q:"Fee $150 a month; you pass in month 3. What did the evaluation cost?",o:["$450","$150","$0"],a:0,w:"Three months."},
+   {q:"What is counterparty risk here?",o:["The firm may not or cannot pay","Price moving against you","High commissions"],a:0,w:"The other side of the deal."},
+   {q:"How much should you spend on fees?",o:["No more than you could afford to lose entirely","As much as needed","Whatever a coach suggests"],a:0,w:"Assume fees are gone."}]},
+ "bx3-real":{t:"Why a $25,000 account is not $25,000 of usable risk",min:6,body:[
+  "The account size is a label, not money you can lose. On a $25,000 evaluation with a $1,500 drawdown, you can lose at most $1,500 in total before the account closes, and perhaps $500 in a day. That is the real risk budget.",
+  "Size every trade from the drawdown and the daily limit, not from the account label. If you risk $500 per trade on a $1,500 drawdown, three losses in a row end the evaluation. Risking $125 per trade gives you twelve.",
+  "Your own limits should sit inside the firm\u2019s: a personal daily stop below the firm\u2019s daily limit, a small risk per trade, and a maximum number of attempts and fees you will pay. The trading itself is the same as in Course 2: the same setup, the same rules, the same journal."],
+  so:"Your real risk budget is the drawdown and daily limit, not the account size. Size from them, keep your own limits inside the firm\u2019s, and cap attempts and fees.",
+  quiz:[{q:"$25,000 evaluation, $1,500 drawdown. How much can you lose in total?",o:["$1,500","$25,000","$12,500"],a:0,w:"The drawdown is the budget."},
+   {q:"Risking $500 per trade on a $1,500 drawdown means\u2026",o:["Three losses in a row end it","You can never fail","Twelve losses are allowed"],a:0,w:"1,500 \u00f7 500."},
+   {q:"Where should your personal daily stop sit?",o:["Below the firm\u2019s daily limit","Above it","Nowhere"],a:0,w:"Inside the firm\u2019s rules."}]},
+ "bx4-goal":{t:"Goals, account type and building a portfolio",min:7,body:[
+  "An investing plan starts with the goal and its time horizon: retirement in 30 years, a house deposit in 5, or an emergency fund you might need tomorrow. The horizon decides how much short-term risk you can accept.",
+  "The account follows the goal: a retirement account such as a Roth IRA for long-term retirement saving; a taxable brokerage account for medium-term goals; a savings account for an emergency fund, which needs safety and quick access more than growth.",
+  "The portfolio follows both. Long horizons can hold more stocks, which have grown most over long periods but can fall sharply. Shorter horizons hold more bonds and cash. Research the funds you use (what they hold, their costs) and write down why your mix suits your goal: \u201cit went up last year\u201d is not a reason."],
+  so:"Goal and time horizon choose the account and the mix. Long horizons can hold more stocks; short horizons and emergency funds need safety. Write down your reasons.",
+  quiz:[{q:"Which suits an emergency fund?",o:["Mostly cash in a savings account","100% stocks","A retirement account"],a:0,w:"Safe and easy to reach."},
+   {q:"Why can a 30-year goal hold more stocks?",o:["There is time to recover from falls","Stocks never fall","It is required"],a:0,w:"Time horizon."},
+   {q:"Which is a good reason for a portfolio mix?",o:["It matches my time horizon and risk tolerance","It went up last year","A friend said so"],a:0,w:"Goal-based reasons."}]},
+ "bx4-markets":{t:"Contributions, monitoring and different markets",min:7,body:[
+  "Regular contributions, such as the same amount every month, buy more shares when prices are low and fewer when they are high. Monitor the portfolio on a schedule (for example once a quarter), not every hour.",
+  "Every kind of market tests the plan. In a recession and crash, stocks can fall by half, and selling after the fall locks in the loss. In a bull market, it is tempting to put everything into stocks just as they are expensive. In high inflation, cash and bonds can lose buying power even when their balances rise. In a flat market, years can pass with little progress.",
+  "History cannot tell you what comes next. A plan written in advance, with reasons, is what helps you act calmly in all four."],
+  so:"Contribute regularly and check on a schedule. Crashes tempt you to sell, bull markets to chase, inflation erodes cash, and flat markets test patience: follow the written plan.",
+  quiz:[{q:"What do regular contributions do when prices fall?",o:["Buy more shares for the same money","Stop working","Lose everything"],a:0,w:"Lower prices, more shares."},
+   {q:"Selling everything after a 40% fall usually\u2026",o:["Locks in the loss and can miss the recovery","Guarantees safety forever","Is required"],a:0,w:"Panic selling hurts."},
+   {q:"In high inflation, a cash balance that grows 3% while prices rise 9% has\u2026",o:["Lost buying power","Gained buying power","Stayed the same"],a:0,w:"Real value fell."}]},
+ "bx4-rebal":{t:"Rebalancing and explaining decisions",min:6,body:[
+  "Over time, the parts of a portfolio drift: after a strong year for stocks, a 60% stock target might become 68%. Rebalancing means selling some of what grew and buying what lagged, to return to the target. It keeps risk where you planned it.",
+  "A simple rule: check once a year, and rebalance when any part has drifted more than 5 percentage points from its target. Contributions can also be directed to whatever is below target.",
+  "Write a one-line reason for every decision. \u201cFollowing my plan: rebalanced because stocks drifted to 68%\u201d is a good reason. \u201cPrices fell and I was scared\u201d is a feeling, and worth noticing before you act on it."],
+  so:"Rebalance back to your target when drift passes about 5 points. Write a reason for each decision, and notice when the reason is a feeling.",
+  quiz:[{q:"Target 60% stocks; now 68%. With a 5-point rule, what do you do?",o:["Rebalance: sell some stocks, buy bonds or cash","Buy more stocks","Nothing ever"],a:0,w:"8 points of drift."},
+   {q:"What does rebalancing keep in check?",o:["Risk, relative to your plan","Taxes only","Nothing"],a:0,w:"Back to target."},
+   {q:"Which is a plan-based reason?",o:["Rebalanced because stocks drifted past 5 points","I was scared","Everyone was buying"],a:0,w:"Process, not feelings."}]}
+});
+Object.assign(LABINFO,{
+ "pf-cmp":{t:"Compare hypothetical rules",brief:"Three made-up prop firms with different rules and fees. Compare their terms.",goal:"Answer all the questions."},
+ "pf-trail":{t:"Simulate a trailing drawdown",brief:"Twelve days of hypothetical results on a $50,000 evaluation. Step through them and watch a trailing floor and a static floor.",goal:"Step through and answer the questions."},
+ "pf-avail":{t:"Calculate available risk",brief:"A $25,000 evaluation part-way through. Work out how much you can really risk.",goal:"Calculate all 5."},
+ "pf-cost":{t:"Total evaluation costs",brief:"Two learners, two hypothetical firms, several attempts. Add up the real cost and the profit needed to break even.",goal:"Calculate all 4."},
+ "pf-viol":{t:"Spot rule violations",brief:"Seven situations judged against a hypothetical firm\u2019s rules.",goal:"Judge all 7."},
+ "pf-plan":{t:"Evaluation plan",brief:"Write your own limits for a hypothetical evaluation, inside the firm\u2019s rules, with a cap on attempts and fees.",goal:"Complete the plan."},
+ "iv-sim":{t:"Virtual-money investing simulator",brief:"Set a goal, an account and a portfolio, then manage it year by year through four real historical eras, with virtual money. Graded on following your plan, not on returns.",goal:"Follow your plan in at least 80% of decisions."}
+});
