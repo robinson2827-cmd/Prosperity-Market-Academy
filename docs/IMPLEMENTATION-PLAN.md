@@ -89,7 +89,7 @@ Courses 2 and 3 and the bonus course are fully described in the catalog and mark
 | Phase | Scope | Status |
 | --- | --- | --- |
 | 1 Academy foundation | Audit; curriculum architecture; course and module navigation; dashboard; progress tracking; reusable module template; dictionary | **Done** |
-| 2 Course 1 completion | Fill modules 1 to 12 lesson by lesson; candlestick builder; inflation and growth simulators; account explorer; capstone plan builder; first animated videos | **Courses 1, 2 and 3 content complete** (videos planned) |
+| 2 Course 1 completion | Fill modules 1 to 12 lesson by lesson; candlestick builder; inflation and growth simulators; account explorer; capstone plan builder; first animated videos | **All four courses' content complete** (videos planned for Courses 1 to 3) |
 | 3 Course 2 | ORB course and the chart-replay simulator (one candle at a time, no future candles) | Later |
 | 4 Course 3 | Supply and demand, multi-timeframe charts, volume profile | Later |
 | 5 Bonus and simulators | Investing and trading simulators, prop-firm rule calculator, readiness plans | Later |
@@ -237,10 +237,22 @@ Courses 2 and 3 and the bonus course are fully described in the catalog and mark
 - Shared helpers: `lineSvg` and `keyL`.
 - Dictionary: 331 terms.
 
+### Bonus course, round 3 (done)
+
+- Module 5 (The trading simulator): 3 lessons. One activity, `ts-sim`:
+  - Two labelled data sources. Synthetic MES-SIM 5-minute sessions (`tsSession`, random walks with no edge built in, $0.85 per contract per side, 0.25-point slippage). Historical Apple daily prices from 2015 to 2017, a random 110-day window with dates hidden until the end ($1 per order, $0.02 slippage per share).
+  - Only closed candles are shown. Market and limit orders with a bracket, a cancel button, a break-even stop and close at market (filled at the next open). A 20 EMA, volume, levels and a risk-with-costs preview. Positions close at the end of the session.
+  - Every trade or no-trade session must be journaled (`S.tsj`, with a CSV download) before continuing. After 3 entries, a review shows stats and rule-following, and completes when the learner picks rule-following over profit and writes one thing to practise.
+- Module 6 (Personal market readiness plan): 4 lessons. Two activities share `rdPlan`:
+  - Investing readiness plan (`S.rdinv`): age, foundations, goal and account (custodial path for under-18s), rules pre-filled from the investing simulator, practice status from completed activities, review, and wait conditions.
+  - Trading readiness plan (`S.rdtrd`): age (under 18 becomes a simulation-only plan), risk capital, knowledge from the Course 2 and 3 assessment scores, written rules from the Course 2 plan and Course 3 playbook, practice requirements checked against the simulator journal, review, and stop and wait conditions.
+  - Each shows a verdict that treats waiting as a valid decision and never recommends real trading, then downloads as HTML.
+- Dictionary: 334 terms.
+- **All written content for Courses 1 to 3 and the bonus course is complete.**
+
 ### Next steps, in order
 
-1. Bonus course, round 3: Module 5 (the trading simulator) and Module 6 (the personal market readiness plan).
-2. Animated videos for Courses 1 to 3.
+1. Animated videos for Courses 1 to 3 (scripts, storyboards, then production). Each video replaces its "planned" marker only when it really exists.
 
 ## 4. Guardrails kept in every phase
 
