@@ -254,8 +254,8 @@ Courses 2 and 3 and the bonus course are fully described in the catalog and mark
 
 1. Animated videos for Courses 1 to 3. Production guide in `docs/videos/README.md`, all 59 videos with keys in `docs/videos/VIDEO-LIST.md`, scripts and storyboards in `docs/videos/scripts/`.
    - Done: the player. A video listed in `js/content/videos.js` (YouTube id, or a file with a required `.vtt` caption file) adds a "Watch it" step after the lessons and is marked ready in the module plan; anything not listed stays "planned".
-   - Done: scripts for Course 1, Modules 1 to 4 (9 videos).
-   - Next: scripts for the remaining 50 videos, in batches; then production, outside this codebase.
+   - Done: scripts for all 22 Course 1 videos (batches 1 and 2).
+   - Next: scripts for the 37 Course 2 and 3 videos, in batches; then production, outside this codebase.
 
 ## 4. Guardrails kept in every phase
 
