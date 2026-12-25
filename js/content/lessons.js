@@ -2048,3 +2048,68 @@ Object.assign(LABINFO,{
  "pf-plan":{t:"Evaluation plan",brief:"Write your own limits for a hypothetical evaluation, inside the firm\u2019s rules, with a cap on attempts and fees.",goal:"Complete the plan."},
  "iv-sim":{t:"Virtual-money investing simulator",brief:"Set a goal, an account and a portfolio, then manage it year by year through four real historical eras, with virtual money. Graded on following your plan, not on returns.",goal:"Follow your plan in at least 80% of decisions."}
 });
+
+/* ---------- Bonus course round 3: modules 5 and 6 ---------- */
+Object.assign(LESSONS,{
+ "bx5-setup":{t:"Instruments, sessions, timeframes and levels",min:6,body:[
+  "Before a simulator session, decide what you will practise, exactly as you would with real money: which instrument, which session, which timeframe, and which setup from your plan. Practising everything at once teaches nothing.",
+  "Then prepare the chart before the first candle: mark the key levels, zones and structure you can already see, and, for an ORB plan, wait for the opening range to form. The simulator in this module shows only candles that have already closed, just like real time.",
+  "The simulator offers two kinds of data, always labelled: synthetic intraday futures sessions (made up, with no edge built in) and historical daily prices for one real stock, with the dates hidden until the end so you cannot remember what happened next."],
+  so:"Decide what you will practise before the session, prepare levels before the first candle, and know whether the data is synthetic or historical.",
+  quiz:[{q:"What should you decide before a simulator session?",o:["Instrument, session, timeframe and setup","Nothing: just click","Only the profit goal"],a:0,w:"Practise one thing on purpose."},
+   {q:"Why does the simulator hide future candles?",o:["So you decide with the same information as in real time","To make it harder for no reason","It does not"],a:0,w:"No hindsight."},
+   {q:"Why are the historical dates hidden until the end?",o:["So you cannot remember what happened next","Because they are made up","To save space"],a:0,w:"The data is real; the dates are hidden."}]},
+ "bx5-orders":{t:"Indicators, orders, sizing and management",min:7,body:[
+  "Use only the indicators your plan uses. Then size before you click: size = risk limit \u00f7 (stop distance \u00d7 point value), rounded down, and remember that costs add to every loss and subtract from every win.",
+  "The simulator\u2019s orders work like real ones. A market order fills at the next price available, with slippage. A limit order fills only if price trades to your limit. A bracket attaches a stop and a target. Moving the stop to break-even or closing early are management decisions, and your plan should say when you make them.",
+  "Costs are charged on every order: a hypothetical commission and slippage. A strategy that only works with zero costs does not work."],
+  so:"Size from your stop and risk limit, use the order types as you would for real, follow your management rules, and count every cost.",
+  quiz:[{q:"Risk limit $100, MES ($5 a point), 6-point stop. How many contracts?",o:["3","4","2"],a:0,w:"100 \u00f7 30 = 3.3, rounded down."},
+   {q:"When does a buy limit order fill?",o:["Only if price trades down to your limit","Always, at once","At the day\u2019s high"],a:0,w:"Price must reach it."},
+   {q:"A strategy is profitable only with zero costs. Is it worth trading?",o:["No: real trading always has costs","Yes","Only in simulation"],a:0,w:"Costs are real."}]},
+ "bx5-review":{t:"Recording and reviewing trades",min:6,body:[
+  "Record every trade straight away: the setup, side, size, entry, stop, exit, costs, result in dollars and in R, and whether you followed every rule. Record no-trade sessions too: a correct skip is a good decision.",
+  "Review on a schedule, not after every trade. Look at the numbers (win rate, average R, net result after costs) and, more importantly, at rule-following. A losing trade that followed the rules is fine; a winning trade that broke them is a problem, because it teaches the wrong lesson.",
+  "End each review with one specific change to practise next time, for example \u201cwait for the confirmation close\u201d or \u201cnever move a stop further away\u201d."],
+  so:"Record every trade and no-trade at once. Review on a schedule, judge rule-following first, and choose one specific thing to improve.",
+  quiz:[{q:"A winning trade broke your rules. How should you see it?",o:["As a problem: it teaches the wrong lesson","As a success","It does not matter"],a:0,w:"Process over outcome."},
+   {q:"Should no-trade sessions be recorded?",o:["Yes","No"],a:0,w:"Skipping correctly is a decision."},
+   {q:"What should a review end with?",o:["One specific change to practise","A bigger position size","Nothing"],a:0,w:"Small, specific improvements."}]},
+ "bx6-fin":{t:"Financial readiness and a knowledge check",min:7,body:[
+  "Before any real money, check the foundations: an emergency fund (often 3 to 6 months of essential expenses) in savings; no high-interest debt such as credit card balances, which costs more than investing usually earns; and a clear separation between money for long-term investing and any money for trading.",
+  "Trading money must be risk capital: money you could lose entirely without it affecting bills, savings, education or your emergency fund. Most day traders lose money, so plan as if this money could be gone.",
+  "Check your knowledge honestly: can you explain your plan, your account, your costs and your worst case to someone else? The assessments in this academy are one check; your own written explanation is another."],
+  so:"Emergency fund first, no high-interest debt, and trade only with money you could lose entirely. Check that you can explain your plan, costs and worst case.",
+  quiz:[{q:"Which should usually come before investing?",o:["An emergency fund and paying off high-interest debt","Buying the newest stock","A margin account"],a:0,w:"Foundations first."},
+   {q:"What is risk capital?",o:["Money you could lose entirely without harming your needs","Your rent money","Your emergency fund"],a:0,w:"Only money you can lose."},
+   {q:"How can you check your knowledge?",o:["Explain your plan, costs and worst case to someone else","Count your indicators","Watch more videos only"],a:0,w:"Explaining shows understanding."}]},
+ "bx6-rules":{t:"Goals, risk limits, account choice and written rules",min:6,body:[
+  "Write your goals with time horizons, and your limits in numbers: how much you will invest each month; for trading, the maximum risk per trade (for example 1%), a daily loss limit, and a maximum total loss after which you stop and return to simulation.",
+  "Choose the account to match: a retirement or taxable account for investing; for adults who trade, a regulated broker (checked on BrokerCheck or NFA BASIC) with only the permissions your plan needs.",
+  "Your written rules are the plans you built in this academy: the investment plan from Course 1, the ORB plan from Course 2 and the advanced playbook from Course 3. Real money should follow a written, tested plan, never a feeling."],
+  so:"Write goals and numeric limits, including a maximum total loss that sends you back to simulation. Match the account to the goal, and follow written plans only.",
+  quiz:[{q:"Which is a numeric limit?",o:["Risk at most 1% per trade","Trade carefully","Be smart"],a:0,w:"Numbers can be checked."},
+   {q:"What should happen if you reach your maximum total loss?",o:["Stop and return to simulation","Double the size to win it back","Change brokers"],a:0,w:"A written stop."},
+   {q:"What should real money follow?",o:["A written, tested plan","A tip","A feeling"],a:0,w:"Plans, not feelings."}]},
+ "bx6-practice":{t:"Practice requirements, review and continuing education",min:6,body:[
+  "Set practice requirements before real money, and make them about behaviour, not profit: for example, at least 50 journaled simulated trades, at least 90% of them following every rule, and at least two months of weekly reviews.",
+  "Even then, simulation results are kinder than real ones (Bonus Module 2). Meeting your requirements means you are ready to consider a very small start, not that you will profit.",
+  "Keep learning on a schedule: monthly reviews of your journal, one topic to study each month, and a yearly review of your whole plan. Markets change, and so do you."],
+  so:"Make practice requirements about rule-following, not profit. Meeting them means ready to consider a very small start, not a promise. Keep a learning schedule.",
+  quiz:[{q:"Which is a good practice requirement?",o:["50 journaled trades with 90% rule-following","Make $1,000 in simulation","Practise until bored"],a:0,w:"Behaviour, not profit."},
+   {q:"You meet every requirement. What does that mean?",o:["You may consider a very small start; profit is not promised","You will profit","You can use large size"],a:0,w:"No guarantees."},
+   {q:"How often should the whole plan be reviewed?",o:["At least yearly","Never","Only after losses"],a:0,w:"Plans need updates."}]},
+ "bx6-wait":{t:"When to wait, and rules for minors",min:6,body:[
+  "Good reasons to delay or avoid real money: no emergency fund; high-interest debt; money you may need soon; pressure from someone else; not understanding what you would buy; breaking your rules in simulation; or using trading to recover losses or to cope with stress. Waiting is a decision, and often the right one.",
+  "For minors (under 18 in most US states), the path is different. Investing is possible through a custodial account (UTMA or UGMA) managed by a parent or guardian, or a custodial Roth IRA if the minor has earned income. Day trading, futures, margin, options and prop firm evaluations are not available to minors.",
+  "In this academy, every practical activity is simulated, for every age. A minor\u2019s trading plan is a practice plan: keep simulating, keep journaling, and revisit the plan as an adult."],
+  so:"Wait when foundations are missing, under pressure, or when rules break in simulation. Minors invest only through adult-managed custodial accounts and keep all trading in simulation.",
+  quiz:[{q:"Someone pressures you to open an account today. What should you do?",o:["Wait: pressure is a reason to delay","Open it at once","Borrow money to start"],a:0,w:"Never rush."},
+   {q:"How can a 16-year-old start investing?",o:["Through a custodial account managed by a parent or guardian","A margin account in their own name","A prop firm evaluation"],a:0,w:"Adult-managed."},
+   {q:"What is a minor\u2019s trading plan in this academy?",o:["A practice plan, in simulation only","A plan for real futures","Not allowed at all"],a:0,w:"Simulation only."}]}
+});
+Object.assign(LABINFO,{
+ "ts-sim":{t:"Trading simulator",brief:"Practise with synthetic intraday futures or historical daily stock prices, one candle at a time, with commissions and slippage and no future candles shown. Every trade goes into your journal.",goal:"Journal at least 3 trades or sessions, then complete a review."},
+ "rd-inv":{t:"Investing readiness plan",brief:"Check your foundations, goals, account and practice, and write the conditions that would make you wait. Download your plan.",goal:"Complete every section."},
+ "rd-trd":{t:"Trading readiness plan",brief:"Check risk capital, knowledge, written rules and practice requirements, using your results from this academy, and write your stop and wait conditions. Download your plan.",goal:"Complete every section."}
+});

@@ -634,3 +634,20 @@ Object.assign(SIMPLE,{
  'bx4-markets':'Keep adding money on a schedule. Markets crash, boom, lose value to rising prices, or go nowhere. Stick to your plan.',
  'bx4-rebal':'When your mix drifts too far, put it back. Write down why you made each choice.'
 });
+
+/* Bonus course round 3 additions */
+GLOSSARY.push(
+ {t:'Risk capital',d:'Money you could lose entirely without harming bills, savings, education or your emergency fund.'},
+ {t:'High-interest debt',d:'Debt such as credit card balances, whose interest usually costs more than investing earns.'},
+ {t:'Readiness plan',a:['readiness plans'],d:'A written check of your foundations, knowledge, rules and practice, including the conditions that would make you wait.'}
+);
+GLOSSARY.forEach(g=>g.id=g.id||g.t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));
+Object.assign(SIMPLE,{
+ 'bx5-setup':'Pick one thing to practise, mark your levels first, and know if the prices are made up or real.',
+ 'bx5-orders':'Work out your size from your stop. Use orders the real way. Every order costs a little.',
+ 'bx5-review':'Write down every trade, and days with no trade. Check if you followed your rules, then pick one thing to improve.',
+ 'bx6-fin':'Have savings for emergencies and no costly debt first. Only trade money you could lose completely.',
+ 'bx6-rules':'Write your goals and limits as numbers, and follow your written plans.',
+ 'bx6-practice':'Practise until you follow your rules almost every time. Even then, real money is harder.',
+ 'bx6-wait':'It is fine to wait. Under 18, invest only with a parent through a custodial account, and keep trading pretend.'
+});
