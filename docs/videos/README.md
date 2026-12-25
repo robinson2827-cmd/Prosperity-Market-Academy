@@ -44,8 +44,8 @@ Most Course 2 and 3 videos are chart walkthroughs: a candle forming, an opening 
 
 | Course | Route | Why |
 |---|---|---|
-| Course 1 (22 videos) | Animation tool, or a freelancer for the first few | Concept videos with characters, money and everyday examples |
-| Course 2 (24 videos) | Screen recordings of the academy's charts, with narration | Chart walkthroughs that must match the lessons exactly |
+| Course 1 (23 videos) | Animation tool, or a freelancer for the first few | Concept videos with characters, money and everyday examples |
+| Course 2 (23 videos) | Screen recordings of the academy's charts, with narration | Chart walkthroughs that must match the lessons exactly |
 | Course 3 (13 videos) | Screen recordings of the academy's charts, with narration | The same reason |
 
 ## Specifications for every video

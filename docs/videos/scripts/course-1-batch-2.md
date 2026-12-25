@@ -1,6 +1,6 @@
 # Course 1 scripts and storyboards, batch 2 (Modules 5 to 11)
 
-Thirteen videos, which finish Course 1. The format and rules are the same as in [batch 1](course-1-batch-1.md):
+Fourteen videos, which finish Course 1. The format and rules are the same as in [batch 1](course-1-batch-1.md):
 
 - **Visual:** what is on screen.
 - **Narration:** what is said, word for word.
