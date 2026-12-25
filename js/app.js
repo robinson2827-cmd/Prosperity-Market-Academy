@@ -37,12 +37,14 @@ function streak(){const d=new Set(S.days);let o=d.has(today())?0:-1,n=0;while(d.
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 
 /* ---------- module structure and progress ---------- */
-const left=m=>m.lessons.length-m.covL.length+m.acts.length-m.covA.length+m.vids.length;
+const vkey=(m,k)=>`${m.id}-v${k+1}`,vidsOk=m=>m.vids.map((v,k)=>[v,vkey(m,k)]).filter(([,id])=>typeof VIDEOS!=='undefined'&&VIDEOS[id]&&(VIDEOS[id].yt||VIDEOS[id].src&&VIDEOS[id].vtt));
+const left=m=>m.lessons.length-m.covL.length+m.acts.length-m.covA.length+m.vids.length-vidsOk(m).length;
 const isBuilt=m=>m.built.lessons.length+m.built.labs.length+m.built.ex.length>0;
 const mqs=m=>m.built.lessons.flatMap(id=>LESSONS[id].quiz.map((q,qi)=>({...q,lid:id,qi})));
 function steps(m){
  const b=m.built,s=[{k:'intro',t:'Start here',s:'The big question and your goals'}];
  b.lessons.forEach(id=>s.push({k:'lesson',id,t:LESSONS[id].t,s:`Learn it · ${LESSONS[id].min} min`}));
+ if(isBuilt(m))vidsOk(m).forEach(([t,id])=>s.push({k:'video',id,t,s:'Watch it · animated video'}));
  b.labs.forEach(id=>s.push({k:'lab',id,t:LABINFO[id].t,s:'Build it · interactive lab'}));
  b.ex.forEach(id=>s.push({k:'ex',id,t:EXINFO[id].t,s:EXINFO[id].il?'Find it · practice chart':'Find it · real chart'}));
  if(b.lessons.length)s.push({k:'mastery',t:'Mastery check',s:'Show it · 80% to pass'});
@@ -164,6 +166,8 @@ function stepBody(m,st,i,all){
    ${SIMPLE[st.id]?`<button class="btn ghost" data-act="simple" aria-expanded="false">Explain it more simply</button><div class="simple" hidden><b>In plain words</b><p>${SIMPLE[st.id]}</p></div>`:''}
    <aside class="so"><b>So what</b>${l.so}</aside>
    <h3>Check your understanding</h3><p class="k">Pass with 2 of 3 for 100 XP. A perfect score adds 50. Tap any underlined word for its meaning.</p>${quizHTML('L:'+st.id,l.quiz)}`}
+ if(st.k==='video'){const v=VIDEOS[st.id];
+  return `<p class="k">Watch it · animated video</p><h2>${esc(st.t)}</h2>${v.yt?`<iframe class="vid" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.yt)}?rel=0" title="${esc(st.t)}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`:`<video class="vid" controls preload="metadata" src="${esc(v.src)}"><track kind="captions" srclang="en" label="English" src="${esc(v.vtt)}" default></video>`}${v.tr?`<p><a href="${esc(v.tr)}">Read the transcript</a></p>`:''}<p class="note">Videos explain ideas; any charts in them are labelled as synthetic or historical, and nothing in them is a prediction or financial advice.</p>`}
  if(st.k==='lab'){const l=LABINFO[st.id];
   return `<p class="k">Build it · interactive lab</p><h2>${l.t}</h2><p>${l.brief}</p><div class="challenge${S.labs[st.id]?' done':''}" id="chal"><b>Challenge</b><span>${l.goal}</span><span class="state">${S.labs[st.id]?'Complete':'+150 XP'}</span></div><div id="labroot"></div>`}
  if(st.k==='ex'){const e=EXINFO[st.id];
@@ -178,7 +182,7 @@ function stepBody(m,st,i,all){
  const voc=new Set();
  m.built.lessons.forEach(id=>LESSONS[id].body.forEach(p=>termsIn(p).forEach(t=>voc.add(t))));
  const li=(arr,cov)=>arr.map(t=>cov.includes(t)?`<li class="cv">${t} <small>covered</small></li>`:`<li>${t}</li>`).join('');
- const planned=`<h3>Lessons</h3><ul class="plist">${li(m.lessons,m.covL)}</ul><h3>Activities</h3><ul class="plist">${li(m.acts,m.covA)}</ul>${m.vids.length?`<h3>Planned animated videos</h3><ul class="plist">${li(m.vids,[])}</ul>`:''}`;
+ const planned=`<h3>Lessons</h3><ul class="plist">${li(m.lessons,m.covL)}</ul><h3>Activities</h3><ul class="plist">${li(m.acts,m.covA)}</ul>${m.vids.length?`<h3>Animated videos</h3><ul class="plist">${m.vids.map((t,k)=>vidsOk(m).some(x=>x[1]===vkey(m,k))?`<li class="cv">${t} <small>ready</small></li>`:`<li>${t} <small>planned</small></li>`).join('')}</ul>`:''}`;
  if(!isBuilt(m))return `<p class="k">Planned module</p><h2>What this module will cover</h2><aside class="eq"><small>Essential question</small><b>${m.eq}</b></aside>${planned}<p class="note">None of this module is built yet. Each lesson will include an explanation, a visual demonstration, a guided activity and a chance to try it yourself.</p>`;
  return `<p class="k">Summary</p><h2>What you learned</h2><ul class="goals">${m.built.lessons.map(id=>`<li><b>${LESSONS[id].t}:</b> ${LESSONS[id].so}</li>`).join('')}${m.built.ex.length&&!m.built.lessons.length?'<li>You practised reading real and illustrative charts. Patterns describe what happened; they never guarantee what comes next.</li>':''}</ul>
   ${voc.size?`<h3>Vocabulary review</h3><div class="voc">${[...voc].map(id=>`<button class="term" data-act="term" data-term="${id}">${gloss(id).t}</button>`).join('')}</div>`:''}
@@ -187,7 +191,7 @@ function stepBody(m,st,i,all){
 
 function modulePage(m){
  const all=steps(m),sel=Math.min(S.sel[m.id]??0,all.length-1),st=all[sel],ms=m.c.mods,mi=ms.indexOf(m);
- const dot=(s,i)=>{const d=stepDone(m,s);return d?'\u2713':s.k==='intro'?'\u2605':s.k==='summary'?'\u2261':s.k==='lab'?'\u25B6':s.k==='ex'?'\u2197':s.k==='mastery'?'\u2691':s.k==='reflect'?'\u270E':i};
+ const dot=(s,i)=>{const d=stepDone(m,s);return d?'\u2713':s.k==='intro'?'\u2605':s.k==='summary'?'\u2261':s.k==='video'?'\u25B7':s.k==='lab'?'\u25B6':s.k==='ex'?'\u2197':s.k==='mastery'?'\u2691':s.k==='reflect'?'\u270E':i};
  const prev=sel>0?`<button class="btn ghost" data-act="step" data-i="${sel-1}">\u2190 ${esc(all[sel-1].t)}</button>`:mi>0?`<a class="btn ghost" href="#${ms[mi-1].id}">\u2190 Module ${mi}</a>`:'<span></span>';
  const next=sel<all.length-1?`<button class="btn" data-act="step" data-i="${sel+1}">${esc(all[sel+1].t)} \u2192</button>`:mi<ms.length-1?`<a class="btn" href="#${ms[mi+1].id}">Next module: ${esc(ms[mi+1].t)} \u2192</a>`:`<a class="btn" href="#${m.c.id}">Back to the course \u2192</a>`;
  return `<section class="band chead"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="#courses">Courses</a> / <a href="#${m.c.id}">${m.c.name}</a> / <span>Module ${m.n}</span></nav>
