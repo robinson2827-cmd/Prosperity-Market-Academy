@@ -1,6 +1,6 @@
 # Video production guide
 
-Prosperity Market Academy plans **59 short videos** across Courses 1 to 3 (the bonus course has none). [VIDEO-LIST.md](VIDEO-LIST.md) lists every video, with the lessons and activities it supports. Scripts and storyboards are in [scripts/](scripts/): all of Course 1 ([batch 1](scripts/course-1-batch-1.md), Modules 1 to 4; [batch 2](scripts/course-1-batch-2.md), Modules 5 to 11) all of Course 2 ([course-2](scripts/course-2.md)) and all of Course 3 ([course-3](scripts/course-3.md)). Every video has a script.
+Prosperity Market Academy plans **59 short videos** across Courses 1 to 3 (the bonus course has none). [VIDEO-LIST.md](VIDEO-LIST.md) lists every video, with the lessons and activities it supports. Scripts and storyboards are in [scripts/](scripts/): all of Course 1 ([batch 1](scripts/course-1-batch-1.md), Modules 1 to 4; [batch 2](scripts/course-1-batch-2.md), Modules 5 to 11), all of Course 2 ([course-2](scripts/course-2.md)) and all of Course 3 ([course-3](scripts/course-3.md)). Every video has a script.
 
 The site never shows a video as finished until its file exists. When a video is ready, you add one line to `js/content/videos.js`, and the lesson then shows a "Watch it" step (see the end of this guide).
 
