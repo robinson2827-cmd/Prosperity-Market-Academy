@@ -363,3 +363,21 @@ footer .verse{font-family:var(--serif);font-style:italic;color:var(--gold);font-
 @media(max-width:520px){.pvb{width:22px;height:22px;margin:-11px 0 0 -11px}}
 .wsl{list-style:none;padding:0;margin:6px 0}.wsl li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0}.cklist{list-style:none;padding:0}.cklist li{margin:6px 0}
 .vid{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#101010;margin:10px 0}
+/* ---------- accounts, plans and locked steps ---------- */
+.testmode{background:#fff3c4;color:#3b2f00;border:2px dashed #b08900;border-radius:10px;padding:10px 14px;margin:0 0 18px}
+.paywall{border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;margin-top:12px}.paywall .lk{font-size:30px}.paywall p{max-width:560px;margin:10px auto}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}.panel+.panel,.panel+.acts{margin-top:16px}
+.plans{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin:6px 0 26px}
+.plan{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}.plan h3{margin:0}.plan p{margin:0}
+.plan.hl{border:2px solid var(--acc)}.pbadge{position:absolute;top:-11px;right:14px;background:var(--gold);color:#101010;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px}
+.pchoice{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:2px 10px;text-align:left;background:transparent;color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;font:inherit}
+.pchoice b{font-family:"Inter Tight",sans-serif;font-size:18px}.pchoice s,.pchoice small{grid-column:2;justify-self:end;color:var(--mute);font-size:13px}.pchoice:hover{border-color:var(--acc)}.pchoice.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.own{font-weight:700;color:var(--accink)}.big0{font:800 30px "Inter Tight",sans-serif}
+.checkout{max-width:640px;margin:10px auto 24px}.checkout .row{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.checkout .row .pf{flex:1;min-width:200px;margin:0}
+.sum{margin:12px 0}.sum th{text-align:left;font-weight:500}.sum td{text-align:right}.sum .tot th,.sum .tot td{border-top:2px solid var(--ink);padding-top:8px}
+.ck{display:flex;gap:10px;align-items:flex-start;margin:12px 0}.ck input{width:20px;height:20px;margin-top:2px;flex:none}
+.err{color:var(--redink);font-weight:600}.panel.ok{border-color:var(--acc)}.panel.warn{border:2px solid var(--redink)}
+.auth{max-width:480px;margin:0 auto}.auth .seg{display:flex;gap:6px;margin-bottom:14px}.auth .seg button{flex:1;background:transparent;border:2px solid var(--line);border-radius:10px;padding:10px;color:var(--ink);font:inherit;font-weight:600}.auth .seg button[aria-selected=true]{border-color:var(--acc);background:var(--acc);color:var(--onacc)}
+.auth fieldset{border:0;padding:0}.auth legend{font-weight:600;margin-bottom:4px}.auth .ck{margin:4px 0}
+.steps button .dot{font-variant-emoji:text}
+@media(max-width:979px){nav.top{flex-wrap:nowrap;scrollbar-width:none}nav.top a{padding:10px 10px}}

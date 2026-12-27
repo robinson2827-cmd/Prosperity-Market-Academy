@@ -49,6 +49,9 @@ function steps(m){
  b.ex.forEach(id=>s.push({k:'ex',id,t:EXINFO[id].t,s:EXINFO[id].il?'Find it · practice chart':'Find it · real chart'}));
  if(b.lessons.length)s.push({k:'mastery',t:'Mastery check',s:'Show it · 80% to pass'});
  if(isBuilt(m))s.push({k:'reflect',t:'Reflect',s:'Explain your thinking'});
+ s.forEach(x=>{if(['lesson','lab','ex'].includes(x.k)){x.lock=!ACCESS.has(x.k,x.id);if(x.lock)x.s+=ACCESS.isFree(m,x.k,x.id)?' · free with an account':' · locked'}});
+ const mi=s.find(x=>x.k==='mastery');if(mi&&b.lessons.some(id=>!ACCESS.has('lesson',id))){mi.lock=true;mi.s+=' · locked'}
+ const rf=s.find(x=>x.k==='reflect');if(rf&&s.every(x=>!['lesson','lab','ex'].includes(x.k)||x.lock)){rf.lock=true;rf.s+=' · locked'}
  s.push({k:'summary',t:isBuilt(m)?'Summary and vocabulary':'What this module will cover',s:isBuilt(m)?'Review and what comes next':'Planned lessons and activities'});
  return s;
 }
@@ -67,7 +70,7 @@ const courseProg=c=>{const a=courseItems(c);return a.length?a.filter(Boolean).le
 const status=m=>{if(!isBuilt(m))return['plan','Planned'];const p=modProg(m);return p===1?['done','Complete']:['ready',p>0?'In progress':'Ready to learn']};
 function nextItem(){
  const order=S.last&&modById(S.last)?[modById(S.last),...MODS]:MODS;
- for(const m of order){if(!isBuilt(m))continue;const s=steps(m);for(let i=0;i<s.length;i++)if(stepDone(m,s[i])===false)return{m,i,t:s[i].t}}
+ for(const m of order){if(!isBuilt(m))continue;const s=steps(m);for(let i=0;i<s.length;i++)if(stepDone(m,s[i])===false&&!s[i].lock)return{m,i,t:s[i].t}}
  return null;
 }
 
@@ -94,8 +97,8 @@ function chrome(){
  $('#cst').textContent=streak()+(streak()===1?' day':' days');
  $('#clv').textContent=level(S.xp).name;
 }
-const NAV=[['home','Home'],['courses','Courses'],['dashboard','Dashboard'],['dictionary','Dictionary'],['achievements','Achievements'],['help','Help']];
-function nav(r){$('#nav').innerHTML=NAV.map(([id,n])=>`<a href="#${id}"${id===r?' aria-current="page"':''}>${n}</a>`).join('')}
+const NAV=[['home','Home'],['courses','Courses'],['dashboard','Dashboard'],['dictionary','Dictionary'],['achievements','Achievements'],['help','Help'],['pricing','Plans'],['lab','Practice Lab'],['account','Account']];
+function nav(r){$('#nav').innerHTML=NAV.filter(([id])=>!(ACCESS.local&&['pricing','lab','account'].includes(id))).map(([id,n])=>`<a href="#${id}"${id===r?' aria-current="page"':''}>${id==='account'&&!ACCESS.info.signed_in?'Sign in':n}</a>`).join('');const cur=$('#nav [aria-current]');if(cur)$('#nav').scrollLeft=cur.offsetLeft-$('#nav').offsetLeft-24}
 const bar=p=>`<div class="bar"><i data-w="${Math.round(p*100)}"></i></div>`;
 const chip=m=>{const[k,t]=status(m);return `<span class="st ${k}">${t}</span>`};
 
@@ -109,8 +112,8 @@ const gloss=id=>GLOSSARY.find(g=>g.id===id);
 /* ---------- views ---------- */
 function home(){
  const lv=level(S.xp),p=lv.next?(S.xp-lv.cur)/(lv.next-lv.cur):1,nx=nextItem(),st=streak();
- const pool=Object.entries(LESSONS).flatMap(([id,l])=>l.quiz.map(q=>({...q,c:(MODS.find(m=>m.built.lessons.includes(id))||{}).t||l.t})));
- const h=[...today()].reduce((a,ch)=>(a*31+ch.charCodeAt(0))%9973,7),dq=pool[h%pool.length],doneToday=S.daily===today();
+const pool=Object.entries(LESSONS).filter(([,l])=>l.quiz).flatMap(([id,l])=>l.quiz.map(q=>({...q,c:(MODS.find(m=>m.built.lessons.includes(id))||{}).t||l.t})));
+ const h=[...today()].reduce((a,ch)=>(a*31+ch.charCodeAt(0))%9973,7),dq=pool.length?pool[h%pool.length]:null,doneToday=S.daily===today();
  return `<section class="band crest" aria-labelledby="crest-h"><div class="wrap"><svg class="sprout" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#d4af37" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 44V22"/><path d="M24 26c0-8-6-13-15-13 0 8 6 13 15 13z"/><path d="M24 21c0-8 6-14 15-14 0 9-6 14-15 14z"/></g></svg>
   <h1 id="crest-h">Prosperity</h1><p class="sub">MARKET ACADEMY</p><p class="lines">INVESTING · TRADING · FINANCIAL EDUCATION</p><hr><p class="tag">Commit. Learn. Grow. Prosper.</p>
   <blockquote><p>“Commit thy works unto the LORD, and thy thoughts shall be established.”</p><cite>PROVERBS 16:3</cite></blockquote></div></section>
@@ -128,9 +131,9 @@ function home(){
   <div class="tape" aria-hidden="true"><div>${[['Spread','$0.10','bid 49.95 / ask 50.05'],['Rule of 72','9 yrs','to double at 8%'],['Real return','\u22122%','4% savings, 6% inflation'],['P/E','20\u00d7','$40 price, $2 EPS'],['Drawdown','\u221225%','$120k to $90k'],['Equation','A = L + E','always balances'],['Gross margin','40%','$200M revenue, $120M COGS']].map(t=>`<span><b>${t[0]}</b> <em>${t[1]}</em> ${t[2]}</span>`).join('').repeat(2)}</div></div>
   <section class="band two"><div class="wrap">
    <div><h2>Daily challenge</h2><p class="k">One question a day from across the lessons. One attempt, 25 XP.</p>
-    <div class="daily"><span class="tag">${esc(dq.c)}</span>
+    ${dq?`<div class="daily"><span class="tag">${esc(dq.c)}</span>
      <fieldset><legend>${dq.q}</legend>${order(dq.o.length,today()+dq.q).map(i=>`<button class="opt" data-act="daily" data-o="${i}" data-a="${dq.a}"${doneToday?' disabled':''}>${dq.o[i]}</button>`).join('')}<p class="why"${doneToday?'':' hidden'}>${doneToday?(S.dailyOk?'Answered correctly today. ':'Answered today. ')+'The answer: '+dq.o[dq.a]+'. '+dq.w+' Come back tomorrow for a new one.':''}</p></fieldset>
-    </div></div>
+    </div>`:`<div class="daily"><p>${ACCESS.info.signed_in?'Open a lesson to add its questions to the daily challenge.':'<a href="#account">Create a free account</a> to get a daily question from the introductory lessons.'}</p></div>`}</div>
    <div><h2>How every module works</h2><ol class="flow">${[['Learn it','Short, plain-language lessons'],['See it','Visual examples and charts'],['Build it','Labs where you move the numbers'],['Find it','Spot the idea on real charts'],['Show it','A mastery check at 80%'],['Reflect','Explain your thinking in your own words']].map(f=>`<li><b>${f[0]}</b><span>${f[1]}</span></li>`).join('')}</ol>
     <p class="note">Animated videos, the trading simulators and the later courses are still being built. Anything not ready is labelled "Planned".</p></div>
   </div></section>`;
@@ -155,6 +158,7 @@ let quizAns={};
 function quizHTML(key,qs){return `<div data-quiz="${key}">${qs.map((q,qi)=>`<fieldset><legend>${qi+1}. ${q.q}</legend>${order(q.o.length,key+qi+q.q).map(oi=>`<button class="opt" data-act="ans" data-q="${qi}" data-o="${oi}">${q.o[oi]}</button>`).join('')}<p class="why" hidden></p></fieldset>`).join('')}<div class="qres"></div></div>`}
 
 function stepBody(m,st,i,all){
+ if(st.lock)return lockedBody(m,st);
  if(st.k==='intro'){const b=m.built;
   return `<p class="k">Module ${m.n} · ${m.c.name}</p><h2>${m.t}</h2><aside class="eq"><small>Essential question</small><b>${m.eq}</b></aside>
    ${m.why?`<p>${m.why}</p>`:''}
@@ -180,18 +184,19 @@ function stepBody(m,st,i,all){
    <p class="note" id="notest">${(S.notes[m.id]||'').trim().length>=40?'Saved. You can keep editing.':'Write at least a few sentences (40 characters) to complete this step. It saves as you type.'}</p>`;
  /* summary */
  const voc=new Set();
- m.built.lessons.forEach(id=>LESSONS[id].body.forEach(p=>termsIn(p).forEach(t=>voc.add(t))));
+ const openL=m.built.lessons.filter(id=>ACCESS.has('lesson',id));
+ openL.forEach(id=>LESSONS[id].body.forEach(p=>termsIn(p).forEach(t=>voc.add(t))));
  const li=(arr,cov)=>arr.map(t=>cov.includes(t)?`<li class="cv">${t} <small>covered</small></li>`:`<li>${t}</li>`).join('');
  const planned=`<h3>Lessons</h3><ul class="plist">${li(m.lessons,m.covL)}</ul><h3>Activities</h3><ul class="plist">${li(m.acts,m.covA)}</ul>${m.vids.length?`<h3>Animated videos</h3><ul class="plist">${m.vids.map((t,k)=>vidsOk(m).some(x=>x[1]===vkey(m,k))?`<li class="cv">${t} <small>ready</small></li>`:`<li>${t} <small>planned</small></li>`).join('')}</ul>`:''}`;
  if(!isBuilt(m))return `<p class="k">Planned module</p><h2>What this module will cover</h2><aside class="eq"><small>Essential question</small><b>${m.eq}</b></aside>${planned}<p class="note">None of this module is built yet. Each lesson will include an explanation, a visual demonstration, a guided activity and a chance to try it yourself.</p>`;
- return `<p class="k">Summary</p><h2>What you learned</h2><ul class="goals">${m.built.lessons.map(id=>`<li><b>${LESSONS[id].t}:</b> ${LESSONS[id].so}</li>`).join('')}${m.built.ex.length&&!m.built.lessons.length?'<li>You practised reading real and illustrative charts. Patterns describe what happened; they never guarantee what comes next.</li>':''}</ul>
+ return `<p class="k">Summary</p><h2>What you learned</h2><ul class="goals">${openL.map(id=>`<li><b>${LESSONS[id].t}:</b> ${LESSONS[id].so}</li>`).join('')}${openL.length<m.built.lessons.length?`<li>${m.built.lessons.length-openL.length} more lesson${m.built.lessons.length-openL.length>1?'s':''} in this module ${m.built.lessons.length-openL.length>1?'are':'is'} locked. <a href="#pricing">See the plans</a>.</li>`:''}${m.built.ex.length&&!m.built.lessons.length?'<li>You practised reading real and illustrative charts. Patterns describe what happened; they never guarantee what comes next.</li>':''}</ul>
   ${voc.size?`<h3>Vocabulary review</h3><div class="voc">${[...voc].map(id=>`<button class="term" data-act="term" data-term="${id}">${gloss(id).t}</button>`).join('')}</div>`:''}
   ${left(m)?`<details class="later"><summary>The full module plan: ${left(m)} items still being built</summary>${planned}<p class="note">Items marked “covered” are taught by the lessons and activities in this module now.</p></details>`:''}`;
 }
 
 function modulePage(m){
  const all=steps(m),sel=Math.min(S.sel[m.id]??0,all.length-1),st=all[sel],ms=m.c.mods,mi=ms.indexOf(m);
- const dot=(s,i)=>{const d=stepDone(m,s);return d?'\u2713':s.k==='intro'?'\u2605':s.k==='summary'?'\u2261':s.k==='video'?'\u25B7':s.k==='lab'?'\u25B6':s.k==='ex'?'\u2197':s.k==='mastery'?'\u2691':s.k==='reflect'?'\u270E':i};
+ const dot=(s,i)=>{const d=stepDone(m,s);return s.lock&&!d?'\u{1F512}':d?'\u2713':s.k==='intro'?'\u2605':s.k==='summary'?'\u2261':s.k==='video'?'\u25B7':s.k==='lab'?'\u25B6':s.k==='ex'?'\u2197':s.k==='mastery'?'\u2691':s.k==='reflect'?'\u270E':i};
  const prev=sel>0?`<button class="btn ghost" data-act="step" data-i="${sel-1}">\u2190 ${esc(all[sel-1].t)}</button>`:mi>0?`<a class="btn ghost" href="#${ms[mi-1].id}">\u2190 Module ${mi}</a>`:'<span></span>';
  const next=sel<all.length-1?`<button class="btn" data-act="step" data-i="${sel+1}">${esc(all[sel+1].t)} \u2192</button>`:mi<ms.length-1?`<a class="btn" href="#${ms[mi+1].id}">Next module: ${esc(ms[mi+1].t)} \u2192</a>`:`<a class="btn" href="#${m.c.id}">Back to the course \u2192</a>`;
  return `<section class="band chead"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="#courses">Courses</a> / <a href="#${m.c.id}">${m.c.name}</a> / <span>Module ${m.n}</span></nav>
@@ -262,20 +267,23 @@ function openTerm(id){const g=gloss(id);if(!g)return;const d=$('#dict');d.queryS
 function closeTerm(){$('#dict').hidden=true}
 
 /* ---------- rendering ---------- */
-function route(){const r=location.hash.slice(1)||'home';if(LEGACY[r]){location.replace('#'+LEGACY[r]);return null}return r}
+function route(){const r=(location.hash.slice(1)||'home').split('?')[0];if(LEGACY[r]){location.replace('#'+LEGACY[r]);return null}return r}
 function render(){
  const r=route();if(r===null)return;
  const c=COURSES.find(x=>x.id===r),m=modById(r);
  nav(c||m||r==='courses'?'courses':r==='cohort'?'dashboard':NAV.some(n=>n[0]===r)?r:'home');quizAns={};closeTerm();
  if(m){S.last=m.id;save()}
- const view=m?modulePage(m):c?coursePage(c):({courses:catalog,dashboard,dictionary,achievements,cohort,help}[r]||home)();
+ if(m&&!ACCESS.moduleReady(m)){$('#main').innerHTML='<p class="band" role="status">Opening the module…</p>';ACCESS.loadModule(m).then(()=>{if(route()===r)render()},e=>{$('#main').innerHTML=`<p class="band" role="alert">This module could not be loaded: ${esc(e.message)}. Check your connection and reload the page.</p>`});return}
+ const view=m?modulePage(m):c?coursePage(c):({courses:catalog,dashboard,dictionary,achievements,cohort,help,pricing,account,lab:labPage,reset:resetPage}[r]||home)();
  $('#main').innerHTML=`<div class="view">${view}</div>`;
  document.title=(m?m.t:c?c.name:(NAV.find(n=>n[0]===r)||['','Home'])[1])+' · Prosperity Market Academy';
  if(m){const all=steps(m),st=all[Math.min(S.sel[m.id]??0,all.length-1)];
-  if(st.k==='lab')LABS[st.id]($('#labroot'),()=>labDone(m,st.id));
-  if(st.k==='ex'){if(MD||EXINFO[st.id].il)EX[st.id]($('#exroot'),()=>exDone(m,st.id));else $('#exroot').textContent='Market data did not load: the file market-data.js is missing or could not be read. It must sit next to index.html with exactly that name.'}
-  if(st.k==='reflect')bindNote(m)}
+  if(st.lock){}
+  else if(st.k==='lab')LABS[st.id]($('#labroot'),()=>labDone(m,st.id));
+  else if(st.k==='ex'){if(MD||EXINFO[st.id].il)EX[st.id]($('#exroot'),()=>exDone(m,st.id));else $('#exroot').textContent='Market data did not load: the file market-data.js is missing or could not be read. It must sit next to index.html with exactly that name.'}
+  else if(st.k==='reflect')bindNote(m)}
  if(r==='dictionary')bindDict();
+ if(r==='account')bindAccount();if(r==='pricing')bindPricing();
  requestAnimationFrame(()=>requestAnimationFrame(()=>{$$('[data-w]').forEach(e=>e.style.width=e.dataset.w+'%');$$('[data-off]').forEach(e=>e.style.strokeDashoffset=e.dataset.off)}));
  chrome();
 }
@@ -325,11 +333,12 @@ document.addEventListener('click',e=>{
   if(ok)award(25,'Daily challenge');else{badges();save();chrome()}}
 });
 addEventListener('keydown',e=>{if(e.key==='Escape')closeTerm()});
-addEventListener('hashchange',()=>{render();scrollTo({top:0})});
+addEventListener('hashchange',()=>{render();scrollTo({top:0});ACCESS.maybeRefresh(['lab','pricing'].includes(route()))});
 
-function start(d){
+async function start(d){
  const base=d&&d.xp!=null?d:loadLS();S=Object.assign(fresh(),base||{});
  window.claude?.hot?.snapshot?.(()=>S);
- render();
+ try{await ACCESS.init()}catch(e){console.error(e)}
+ window.render=render;render();
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
