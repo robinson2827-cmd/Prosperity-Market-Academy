@@ -250,6 +250,15 @@ Courses 2 and 3 and the bonus course are fully described in the catalog and mark
 - Dictionary: 334 terms.
 - **All written content for Courses 1 to 3 and the bonus course is complete.**
 
+### Payments and course access (done in Stripe test mode; live payments off)
+
+- Architecture: the public site is built by `scripts/build-site.mjs` without paid content; lessons, labs and exercises are rows in Supabase `content_items`, readable only through row-level security (`can_read_item`). The browser never decides access.
+- Purchase options: free account (first module of each course), single courses, Investor and Trader Pathways, All-Access Pass, Practice Lab monthly and annual, payment plans, discount and founding-member codes, upgrade credit.
+- Server: `checkout` (prices, codes and credit worked out on the server; Stripe Checkout with inline prices from the database), `stripe-webhook` (signature-checked, idempotent, amount and currency checked; the only path from payment to access), `billing-portal`, `admin-billing` (refunds, cancellations).
+- Admin page: products, prices, bundles, availability, free and Practice Lab items, codes, settings, orders and refunds, users and access, content upload, audit log.
+- Tests: 73 database checks, 14 function steps against Stripe's mock server, 40 browser checks. See `docs/payments/`.
+- Not done, and needed before going live: the manual test-mode checklist on real accounts, legal review (terms, privacy, refunds, children's privacy), own email provider, then the go-live checklist.
+
 ### Next steps, in order
 
 1. Animated videos for Courses 1 to 3. Production guide in `docs/videos/README.md`, all 59 videos with keys in `docs/videos/VIDEO-LIST.md`, scripts and storyboards in `docs/videos/scripts/`.
@@ -263,5 +272,6 @@ Courses 2 and 3 and the bonus course are fully described in the catalog and mark
 - Badges reward learning, mastery, reflection and consistency, never risk-taking.
 - Synthetic and historical data are always labelled.
 - No API keys in the browser, no brokerage logins, no live transactions. All practice is simulated, including for minors.
+- Payments: secret keys only in Supabase function secrets; live payments stay off until the go-live checklist is approved. Purchases are made by adults; learners under 18 use simulations only.
 - Unfinished parts are labelled "Planned". No empty video placeholders presented as videos.
 - Plain language aimed at a 6th to 8th grade reading level, with a dictionary link for every technical term.

@@ -1,5 +1,9 @@
 name: Deploy to GitHub Pages
 
+# Publishes ONLY the built public site (dist/site). Paid lessons, labs and exercises are removed
+# from it by scripts/build-site.mjs and served from Supabase to accounts that have access.
+# Never publish the repository folder itself: it contains the full course content.
+
 on:
   push:
     branches: [main]
@@ -22,13 +26,15 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - name: Collect site files
-        run: |
-          mkdir _site
-          cp index.html market-data.js .nojekyll _site/
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+      - name: Build the public site
+        run: node scripts/build-site.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: dist/site
       - id: deployment
         uses: actions/deploy-pages@v4
