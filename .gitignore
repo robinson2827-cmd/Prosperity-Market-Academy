@@ -1,0 +1,7 @@
+dist/
+node_modules
+supabase/.temp/
+supabase/.branches/
+supabase/functions/.env
+.env
+*.zip

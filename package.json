@@ -1,0 +1,12 @@
+{
+  "name": "prosperity-market-academy",
+  "private": true,
+  "description": "Build scripts for the academy website. The site itself has no runtime dependencies.",
+  "scripts": {
+    "build": "node scripts/build-site.mjs && node scripts/bundle-functions.mjs",
+    "check": "node scripts/check-globals.mjs"
+  },
+  "devDependencies": {
+    "acorn": "^8.14.0"
+  }
+}
