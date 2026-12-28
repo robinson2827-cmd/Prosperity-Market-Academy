@@ -1,0 +1,8 @@
+{
+  "_about": "Voice settings per character. 'use' is the option in production; the others are auditions. Kokoro voices are free and run locally (Apache-2.0).",
+  "narrator": { "use": 0, "options": [{ "engine": "kokoro", "voice": "am_michael", "speed": 0.92 }] },
+  "charlie": { "use": 0, "options": [{ "engine": "kokoro", "voice": "am_michael", "speed": 0.95 }, { "engine": "kokoro", "voice": "am_puck", "speed": 0.96 }] },
+  "molly":   { "use": 0, "options": [{ "engine": "kokoro", "voice": "af_heart", "speed": 0.96 }, { "engine": "kokoro", "voice": "af_sarah", "speed": 0.96 }] },
+  "ricky":   { "use": 0, "options": [{ "engine": "kokoro", "voice": "bm_george", "speed": 0.93 }, { "engine": "kokoro", "voice": "am_onyx", "speed": 0.94 }] },
+  "nikki":   { "use": 0, "options": [{ "engine": "kokoro", "voice": "af_bella", "speed": 0.98 }, { "engine": "kokoro", "voice": "af_kore", "speed": 0.98 }] }
+}

@@ -188,3 +188,32 @@ out/                rendered videos (git-ignored)
 - `inventory/inventory.json` and `inventory/inventory.csv` list format, characters, assets, animations, narration, screen recordings, complexity, cost, status and review flags for all 59 videos.
 - `../docs/videos/PRODUCTION-INVENTORY.md` is the readable version.
 - `../docs/videos/PHASE-1-REPORT.md` holds the findings, architecture, tools, hosting and roadmap.
+
+## Characters and visual identity (Phase 2)
+
+The cast is drawn in code, so every video uses the same characters and nothing needs to be bought.
+
+- `src/characters/rig.tsx` — the character rig: body, head, hair styles, clothing, 6-part face
+  (brows, eyes, lids, mouth), 9 lip-sync mouth shapes, head turns, arms with two-joint movement,
+  hand shapes, and two props (tablet, phone).
+- `src/characters/cast.ts` — the people (Charlie, Molly, Ricky, Nikki, plus supporting adults Sam and
+  Jo), named poses and expressions. Add a pose here once and every character can use it.
+- `src/characters/Character.tsx` — the animated character: give it timed tracks of poses,
+  expressions, head turns and gaze, plus mouth cues from a voice line. Breathing, blinking, a
+  slight sway and a talking nod are added automatically.
+- `src/characters/voices.json` — each character's voice. `use` picks the production option.
+- `src/environments/Environments.tsx` — backgrounds: `Studio`, `HomeDesk`, `MainStreet`.
+- `src/identity/` — review compositions (folder "visual-identity" in the studio): movement tests,
+  character sheets, mouth chart, cast lineup, style sheet and environment stills.
+
+### Voicing lines with lip sync
+
+```
+PYTHON=/path/to/venv/bin/python KOKORO_DIR=/path/to/models RHUBARB=/path/to/rhubarb \
+  node scripts/voice-lines.mjs src/identity/lines.json [--all-options]
+```
+
+This writes `public/cast/<id>.wav` and `public/cast/<id>.json` (timings and mouth cues). Rhubarb
+Lip Sync (MIT licence) comes from https://github.com/DanielSWolf/rhubarb-lip-sync/releases.
+`--all-options` also writes every audition voice to `public/cast/auditions/`. `public/cast/` is not
+committed; it is rebuilt from the lines files.

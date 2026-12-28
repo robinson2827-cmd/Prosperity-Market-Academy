@@ -1,0 +1,6 @@
+[
+  { "id": "charlie-intro", "who": "charlie", "text": "Hi, I'm Charlie. On Chart Talk, we read what price has actually done, one candle at a time, and leave the guessing out of it." },
+  { "id": "molly-intro", "who": "molly", "text": "I'm Molly. Building wealth isn't about finding a secret. It's a sensible plan, low costs, and time. Let's see how that adds up." },
+  { "id": "ricky-intro", "who": "ricky", "text": "I'm Ricky. Before we ask what a trade could make, we ask what it could cost. The market will still be here tomorrow. Your account should be too." },
+  { "id": "nikki-intro", "who": "nikki", "text": "Hi, I'm Nikki. I work full time, and I'd like my money to work too. So, where do I actually start?" }
+]
