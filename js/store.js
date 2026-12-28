@@ -211,7 +211,7 @@ function labPage() {
   return `<section class="band chead"><div class="wrap"><h1>Practice Lab</h1><p>Replays, simulators and a practice workstation, all with hypothetical money. Nothing here connects to a real brokerage, and results in a simulator do not predict real results.</p></div></section>
   <section class="band"><div class="wrap">${testBanner()}
    ${open ? '' : `<div class="panel"><p>The Practice Lab is included with the All-Access Pass, or available on its own as a monthly or annual subscription.</p><a class="btn" href="#pricing${lab ? '' : ''}">See the plans</a></div>`}
-   <div class="mods">${items.map(x => `<a class="mcard" href="#${x.m.id}" data-act="next" data-m="${x.m.id}" data-i="${steps(x.m).findIndex(s => s.id === x.id)}"><div class="mtop"><span class="mn">${x.m.c.n < 4 ? 'C' + x.m.c.n : 'B'}·${x.m.n}</span>${open ? '' : '<span class="st plan">\u{1F512} Locked</span>'}</div><b>${esc(x.t)}</b><p>${x.b}</p></a>`).join('')}</div>
+   <div class="mods">${items.map(x => `<a class="mcard" href="#${x.m.id}" data-act="next" data-m="${x.m.id}" data-i="${steps(x.m).findIndex(s => s.id === x.id)}"><div class="mtop"><small>${x.m.c.n < 4 ? 'Course ' + x.m.c.n : 'Bonus course'} · Module ${x.m.n}</small>${open ? '' : '<span class="st plan">\u{1F512} Locked</span>'}</div><b>${esc(x.t)}</b><p>${x.b}</p></a>`).join('')}</div>
   </div></section>`;
 }
 
