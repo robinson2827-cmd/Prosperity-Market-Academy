@@ -1,0 +1,86 @@
+{
+  "key": "investor-5-v2",
+  "title": "How funds bundle investments",
+  "course": "Course 1: The Independent Investor",
+  "module": "5. Understanding stocks and funds",
+  "goal": "show how one fund share holds tiny pieces of many companies, and what a fund's price means.",
+  "keyTerms": "fund, holdings, net asset value (NAV), expense ratio.",
+  "targetLength": "about 100 seconds.",
+  "record": null,
+  "narrationWords": 134,
+  "estimatedSeconds": 65,
+  "style": {
+    "primary": "motion",
+    "label": "Motion graphics",
+    "secondary": "presentation",
+    "secondaryLabel": "Narrated presentation",
+    "reason": "Highest keyword score in the scene visuals (motion 3, presentation 2, storytelling 0, chart 0, screen 0).",
+    "scores": {
+      "storytelling": 0,
+      "chart": 0,
+      "motion": 3,
+      "presentation": 2,
+      "screen": 0
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "Many investors drop coins into one large jar labelled \"Fund\".",
+      "narration": "A fund pools money from many investors and uses it to buy many investments.",
+      "onScreen": "Fund: pooled money, many investments",
+      "component": "Explainer"
+    },
+    {
+      "n": 2,
+      "visual": "The jar pours into hundreds of small company cards.",
+      "narration": "That pool might buy hundreds of companies. These are the fund's holdings.",
+      "onScreen": "Holdings: what the fund owns",
+      "component": "Explainer"
+    },
+    {
+      "n": 3,
+      "visual": "One fund share is drawn as a slice through every card.",
+      "narration": "When you buy one share of the fund, you own a tiny piece of every holding at once.",
+      "onScreen": "One share → a piece of everything",
+      "component": "Explainer"
+    },
+    {
+      "n": 4,
+      "visual": "A calculator: holdings worth $1,000,000 ÷ 50,000 fund shares = $20.",
+      "narration": "Say the fund's holdings are worth one million dollars, split into fifty thousand fund shares. Each fund share is worth about twenty dollars. That's called the net asset value.",
+      "onScreen": "NAV: $1,000,000 ÷ 50,000 = $20 (illustrative)",
+      "component": "Explainer"
+    },
+    {
+      "n": 5,
+      "visual": "Some cards rise and some fall; the NAV ticks to $20.40.",
+      "narration": "Each day, some holdings rise and others fall. The fund's value is the total of all of them.",
+      "onScreen": "",
+      "component": "Explainer"
+    },
+    {
+      "n": 6,
+      "visual": "A small slice of the jar labelled \"fee\".",
+      "narration": "Funds charge a yearly fee, the expense ratio, taken from the fund's assets. Lower fees leave more for you.",
+      "onScreen": "Compare expense ratios",
+      "component": "Explainer"
+    },
+    {
+      "n": 7,
+      "visual": "A fund fact sheet with \"Top holdings\", \"Number of holdings\" and \"Expense ratio\" highlighted.",
+      "narration": "Before choosing a fund, check what it holds, how many holdings it has, and what it costs. And remember: funds can still go down.",
+      "onScreen": "Check holdings, spread and cost",
+      "component": "Explainer"
+    },
+    {
+      "n": 8,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": null,
+  "source": "docs/videos/scripts/course-1-batch-2.md"
+}

@@ -1,0 +1,86 @@
+{
+  "key": "trader-10-v1",
+  "title": "The emotional cycle of a trader",
+  "course": "Course 2: The Strategic Trader",
+  "module": "10. Trading psychology and no-trade decisions",
+  "goal": "name FOMO, fear and revenge trading, and show how rules break the cycle.",
+  "keyTerms": null,
+  "targetLength": "about 110 seconds.",
+  "record": "the \"Spot emotional trading\" activity, plus an animation.",
+  "narrationWords": 146,
+  "estimatedSeconds": 71,
+  "style": {
+    "primary": "storytelling",
+    "label": "Animated storytelling",
+    "secondary": "presentation",
+    "secondaryLabel": "Narrated presentation",
+    "reason": "The emotional cycle is told through a faceless character’s reactions.",
+    "scores": {
+      "storytelling": 10,
+      "chart": 1,
+      "motion": 1,
+      "presentation": 2,
+      "screen": 1
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "An emotion wave: Hope → Excitement → Overconfidence → Shock → Fear → Revenge → Despair → back to Hope.",
+      "narration": "Trading brings strong feelings, and they tend to follow a cycle.",
+      "onScreen": "The emotional cycle",
+      "component": "Explainer"
+    },
+    {
+      "n": 2,
+      "visual": "A synthetic chart running up fast; a character, Kai, chases it. Label: \"FOMO\".",
+      "narration": "Fear of missing out is the urge to jump into a move that's already running. It leads to chasing: entering late, far from the plan, with a stop that doesn't make sense.",
+      "onScreen": "FOMO: chasing",
+      "component": "Explainer"
+    },
+    {
+      "n": 3,
+      "visual": "After a loss, Kai skips a valid setup, then closes a good trade at the first dip. Label: \"Fear of losing\".",
+      "narration": "Fear of losing works the other way: skipping valid setups after a loss, or closing trades at the first dip.",
+      "onScreen": "Fear: freezing or bailing early",
+      "component": "Explainer"
+    },
+    {
+      "n": 4,
+      "visual": "Kai doubles the size straight after a loss; the loss bar grows from −1R to −3R. Label: \"Revenge trading\".",
+      "narration": "Revenge trading means trying to win a loss back straight away, bigger and faster than the plan allows. It's one of the quickest ways to turn a normal day into a disaster.",
+      "onScreen": "Revenge trading",
+      "component": "RiskManagement"
+    },
+    {
+      "n": 5,
+      "visual": "A recording of \"Spot emotional trading\": a journal entry flagged.",
+      "narration": "In this module, you'll learn to spot these patterns in journal entries.",
+      "onScreen": "Try it",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 6,
+      "visual": "Kai stands up from the desk, with a timer: \"5-minute break after any loss\".",
+      "narration": "A simple habit helps: after any loss, step away from the screen for a few minutes before considering another trade.",
+      "onScreen": "Step away after a loss",
+      "component": "Explainer"
+    },
+    {
+      "n": 7,
+      "visual": "A plan card pinned beside the screen.",
+      "narration": "Those feelings are normal. The plan exists so you act the same way whether you feel brave or scared.",
+      "onScreen": "The plan is the same on every day",
+      "component": "Explainer"
+    },
+    {
+      "n": 8,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": null,
+  "source": "docs/videos/scripts/course-2.md"
+}

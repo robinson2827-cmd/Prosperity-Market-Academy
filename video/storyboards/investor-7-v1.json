@@ -1,0 +1,93 @@
+{
+  "key": "investor-7-v1",
+  "title": "How a candle forms",
+  "course": "Course 1: The Independent Investor",
+  "module": "7. Reading financial charts",
+  "goal": "show the four prices of a candle being built during one period.",
+  "keyTerms": "candlestick, open, high, low, close, body, wick.",
+  "targetLength": "about 100 seconds.",
+  "record": null,
+  "narrationWords": 124,
+  "estimatedSeconds": 61,
+  "style": {
+    "primary": "chart",
+    "label": "Technical chart animation",
+    "secondary": "motion",
+    "secondaryLabel": "Motion graphics",
+    "reason": "A single candle building from open to close is the core chart primitive.",
+    "scores": {
+      "storytelling": 0,
+      "chart": 5,
+      "motion": 2,
+      "presentation": 1,
+      "screen": 0
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "An empty price axis and a timer labelled \"1 day\".",
+      "narration": "A candlestick chart sums up each period of trading in one shape. Let's build one day's candle, live.",
+      "onScreen": "Illustrative prices",
+      "component": "Explainer"
+    },
+    {
+      "n": 2,
+      "visual": "A dot appears at $50.00, labelled \"Open\".",
+      "narration": "Trading begins at fifty dollars. That's the open.",
+      "onScreen": "Open: $50.00",
+      "component": "Explainer"
+    },
+    {
+      "n": 3,
+      "visual": "The dot rises to $52.00, leaving a faint line; a tick labelled \"High so far\".",
+      "narration": "Buyers push the price up to fifty-two dollars.",
+      "onScreen": "High: $52.00",
+      "component": "Explainer"
+    },
+    {
+      "n": 4,
+      "visual": "The dot falls to $49.50, labelled \"Low\".",
+      "narration": "Then sellers take over, and it dips to forty-nine fifty.",
+      "onScreen": "Low: $49.50",
+      "component": "Explainer"
+    },
+    {
+      "n": 5,
+      "visual": "The dot settles at $51.50 as the timer ends, labelled \"Close\".",
+      "narration": "By the end of the day, it settles at fifty-one fifty. That's the close.",
+      "onScreen": "Close: $51.50",
+      "component": "Explainer"
+    },
+    {
+      "n": 6,
+      "visual": "The candle draws itself: a box from $50.00 to $51.50 labelled \"Body\", thin lines up to $52.00 and down to $49.50 labelled \"Wicks\".",
+      "narration": "The body runs from the open to the close. The thin lines, called wicks, show the high and the low.",
+      "onScreen": "Body = open to close · Wicks = high and low",
+      "component": "CandleChart"
+    },
+    {
+      "n": 7,
+      "visual": "The candle gets a label and an up arrow: \"Up candle: close above open\". A second example shows a filled box with a down arrow: \"Down candle: close below open\".",
+      "narration": "Because it closed above where it opened, this is an up candle. Charts often use colour too, but the label and the shape tell the same story.",
+      "onScreen": "Up: close > open · Down: close < open",
+      "component": "CandleChart"
+    },
+    {
+      "n": 8,
+      "visual": "Many candles appear in a row on the axis.",
+      "narration": "Each candle is one period. Put them side by side, and you can see the story of the price.",
+      "onScreen": "",
+      "component": "CandleChart"
+    },
+    {
+      "n": 9,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": null,
+  "source": "docs/videos/scripts/course-1-batch-2.md"
+}

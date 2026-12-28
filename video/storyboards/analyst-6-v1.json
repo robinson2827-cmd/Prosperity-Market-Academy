@@ -1,0 +1,86 @@
+{
+  "key": "analyst-6-v1",
+  "title": "Moving through liquidity and reversing",
+  "course": "Course 3: The Market Analyst",
+  "module": "6. Liquidity and liquidity sweeps",
+  "goal": "explain liquidity pools, sweeps versus breakouts, and why confirmation comes before entry.",
+  "keyTerms": null,
+  "targetLength": "about 130 seconds.",
+  "record": "the \"Spot equal highs and lows\", \"Sweep or breakout?\" and \"Replay a sweep with confirmation\" activities.",
+  "narrationWords": 176,
+  "estimatedSeconds": 83,
+  "style": {
+    "primary": "chart",
+    "label": "Technical chart animation",
+    "secondary": "motion",
+    "secondaryLabel": "Motion graphics",
+    "reason": "Highest keyword score in the scene visuals (chart 9, motion 1, presentation 1, screen 1, storytelling 0).",
+    "scores": {
+      "storytelling": 0,
+      "chart": 9,
+      "motion": 1,
+      "presentation": 1,
+      "screen": 1
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "A synthetic chart with two lows at almost the same price: 5,044.00 and 5,044.25. Label: \"Equal lows\".",
+      "narration": "Two lows at almost the same price look like strong support. So many traders put their stops just below them.",
+      "onScreen": "Equal lows",
+      "component": "LiquiditySweep"
+    },
+    {
+      "n": 2,
+      "visual": "Small stop-order icons gather below the lows. Label: \"Sell-side liquidity\".",
+      "narration": "That makes the area below a pool of liquidity: a cluster of orders waiting. The previous session's high and low, and the Asia and London session highs and lows, attract orders in the same way.",
+      "onScreen": "Liquidity pool",
+      "component": "LiquiditySweep"
+    },
+    {
+      "n": 3,
+      "visual": "Price dips to 5,041.50, triggers the stops, and the candle closes back above the lows. Label: \"Sweep\".",
+      "narration": "A liquidity sweep is a move just beyond the level that fills those stops and then reverses back inside.",
+      "onScreen": "Sweep: beyond, then back inside",
+      "component": "LiquiditySweep"
+    },
+    {
+      "n": 4,
+      "visual": "A different example: price closes below and keeps falling, and a retest from below holds. Label: \"Breakdown\".",
+      "narration": "A genuine breakdown closes beyond the level and keeps going. While it's happening, you usually can't tell which one it is.",
+      "onScreen": "Sweep or breakdown?",
+      "component": "LiquiditySweep"
+    },
+    {
+      "n": 5,
+      "visual": "A recording of \"Replay a sweep with confirmation\": on the 3m chart, price closes above its last lower high. Label: \"CHoCH ✓\".",
+      "narration": "That's why a sweep alone is not an entry. This course's model waits for confirmation: a change of character on the lower timeframe, a close above the last lower high.",
+      "onScreen": "Sweep + CHoCH",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 6,
+      "visual": "A cross over an entry placed on the sweep wick itself. Label: \"Anticipation\".",
+      "narration": "Entering on the sweep wick itself is anticipation: guessing it will reverse. Over many trades, that means taking every sweep, including the ones that become breakdowns.",
+      "onScreen": "Confirmation over anticipation",
+      "component": "LiquiditySweep"
+    },
+    {
+      "n": 7,
+      "visual": "After the confirmation, the stop goes beyond the sweep low and the target sits at the opposite pool: equal highs.",
+      "narration": "After confirmation, the stop usually goes beyond the sweep's extreme, and the target at the opposite pool of liquidity. Module 8 builds the full sequence.",
+      "onScreen": "",
+      "component": "LiquiditySweep"
+    },
+    {
+      "n": 8,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": null,
+  "source": "docs/videos/scripts/course-3.md"
+}

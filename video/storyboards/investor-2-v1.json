@@ -1,0 +1,93 @@
+{
+  "key": "investor-2-v1",
+  "title": "The journey of a market order",
+  "course": "Course 1: The Independent Investor",
+  "module": "2. How financial markets work",
+  "goal": "follow a buy order from tap to settlement.",
+  "keyTerms": "market order, broker, exchange, bid, ask, spread, settlement.",
+  "targetLength": "about 110 seconds.",
+  "record": null,
+  "narrationWords": 154,
+  "estimatedSeconds": 74,
+  "style": {
+    "primary": "motion",
+    "label": "Motion graphics",
+    "secondary": "storytelling",
+    "secondaryLabel": "Animated storytelling",
+    "reason": "An order travelling from app to broker to exchange is a diagram in motion, not a story.",
+    "scores": {
+      "storytelling": 4,
+      "chart": 0,
+      "motion": 3,
+      "presentation": 1,
+      "screen": 0
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "A phone screen in a practice app labelled \"SIMULATED\". A finger taps \"Buy 1 share\" of a made-up fund, \"MSFX\".",
+      "narration": "Let's follow one order on its journey. In a practice account, Leo taps \"buy\" for one share of a fund.",
+      "onScreen": "Practice account · made-up fund",
+      "component": "Explainer"
+    },
+    {
+      "n": 2,
+      "visual": "An envelope labelled \"Market order: buy 1\" flies from the phone to a building labelled \"Broker\".",
+      "narration": "The order goes first to Leo's broker, the firm that holds his account. A market order means \"buy now, at the best price available\".",
+      "onScreen": "Market order: buy or sell now at the best available price",
+      "component": "Explainer"
+    },
+    {
+      "n": 3,
+      "visual": "The broker sends the envelope along a road to \"Exchange\", a marketplace full of signs with prices.",
+      "narration": "The broker sends the order to a marketplace, such as an exchange, where buyers and sellers meet.",
+      "onScreen": "Exchange: where orders meet",
+      "component": "Explainer"
+    },
+    {
+      "n": 4,
+      "visual": "Two price boards: \"Bid $49.98\" (buyers) and \"Ask $50.00\" (sellers). A small gap between them is labelled \"spread\".",
+      "narration": "At every moment, there's a best price buyers are offering, called the bid, and a best price sellers will accept, called the ask. The small gap between them is the spread.",
+      "onScreen": "Bid $49.98 · Ask $50.00 · Spread $0.02 (illustrative)",
+      "component": "Explainer"
+    },
+    {
+      "n": 5,
+      "visual": "Leo's envelope matches with a seller's envelope; they click together, labelled \"Trade at $50.00\".",
+      "narration": "A market buy order matches with the best seller, at the ask. Trade done, usually in a fraction of a second.",
+      "onScreen": "Matched at $50.00",
+      "component": "Explainer"
+    },
+    {
+      "n": 6,
+      "visual": "A confirmation slides onto Leo's phone.",
+      "narration": "Leo's app shows a confirmation: one share at fifty dollars.",
+      "onScreen": "Confirmation",
+      "component": "Explainer"
+    },
+    {
+      "n": 7,
+      "visual": "A calendar shows \"Trade day\" and \"Next business day\", with an arrow labelled \"T+1\".",
+      "narration": "Behind the scenes, the money and the share officially change hands one business day later. That's called settlement.",
+      "onScreen": "Settlement: T+1 for US stocks",
+      "component": "Explainer"
+    },
+    {
+      "n": 8,
+      "visual": "Recap icons: phone → broker → exchange → match → confirmation → settlement.",
+      "narration": "Phone, broker, marketplace, match, confirmation, settlement. That's the journey of every market order.",
+      "onScreen": "",
+      "component": "Explainer"
+    },
+    {
+      "n": 9,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": null,
+  "source": "docs/videos/scripts/course-1-batch-1.md"
+}

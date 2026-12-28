@@ -1,0 +1,79 @@
+{
+  "key": "analyst-7-v1",
+  "title": "How volume profile forms",
+  "course": "Course 3: The Market Analyst",
+  "module": "7. Volume profile and market sessions",
+  "goal": "show volume at each price, built up from candles, and choosing the profile range.",
+  "keyTerms": null,
+  "targetLength": "about 110 seconds.",
+  "record": "the \"Construct a volume profile\" and \"Choose the profile range\" activities.",
+  "narrationWords": 118,
+  "estimatedSeconds": 59,
+  "style": {
+    "primary": "chart",
+    "label": "Technical chart animation",
+    "secondary": "motion",
+    "secondaryLabel": "Motion graphics",
+    "reason": "Volume bars turning into a volume profile beside the price chart.",
+    "scores": {
+      "storytelling": 0,
+      "chart": 5,
+      "motion": 6,
+      "presentation": 1,
+      "screen": 1
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "Ordinary volume bars under a synthetic chart.",
+      "narration": "Ordinary volume bars show how much traded in each period of time.",
+      "onScreen": "Synthetic",
+      "component": "Explainer"
+    },
+    {
+      "n": 2,
+      "visual": "The bars rotate and slide to the side of the chart as horizontal bars by price.",
+      "narration": "A volume profile turns that sideways. It shows how much traded at each price.",
+      "onScreen": "Volume profile: volume by price",
+      "component": "VolumeProfile"
+    },
+    {
+      "n": 3,
+      "visual": "A recording of \"Construct a volume profile\": candles are added one by one and the side bars grow.",
+      "narration": "In this academy, each candle's volume is spread evenly across its high-to-low range. Real platforms use the actual trades at each price, so they're more detailed, but the ideas are the same.",
+      "onScreen": "Built from synthetic candles",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 4,
+      "visual": "Long bars labelled \"High-volume node: the market spent time here\"; short bars labelled \"Low-volume node: the market moved through quickly\".",
+      "narration": "Long bars mark prices where a lot of trading happened. Short bars mark prices the market passed through quickly.",
+      "onScreen": "HVN · LVN",
+      "component": "Explainer"
+    },
+    {
+      "n": 5,
+      "visual": "A recording of \"Choose the profile range\": selecting just this morning, then the whole week. The profile changes.",
+      "narration": "A fixed range volume profile measures only the candles you choose. A profile of this morning answers a different question from a profile of the whole week.",
+      "onScreen": "Choosing the range is part of the analysis",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 6,
+      "visual": "Price slows and chops at an HVN, then moves quickly through an LVN.",
+      "narration": "The market often slows down around high-volume prices, and moves quickly through low-volume ones.",
+      "onScreen": "Tendencies, not rules",
+      "component": "Explainer"
+    },
+    {
+      "n": 7,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": null,
+  "source": "docs/videos/scripts/course-3.md"
+}

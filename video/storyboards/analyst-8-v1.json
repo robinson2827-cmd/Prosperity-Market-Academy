@@ -1,0 +1,121 @@
+{
+  "key": "analyst-8-v1",
+  "title": "Complete long and short setups",
+  "course": "Course 3: The Market Analyst",
+  "module": "8. Advanced supply and demand entry model",
+  "goal": "walk the full supply and demand entry model for a long and a short, with sizing and the 2R room rule.",
+  "keyTerms": null,
+  "targetLength": "about 180 seconds (the longest video in the course; it may be split into a long part and a short part).",
+  "record": "the \"Build long and short trades\" and \"Replay full setups\" activities.",
+  "narrationWords": 286,
+  "estimatedSeconds": 131,
+  "style": {
+    "primary": "chart",
+    "label": "Technical chart animation",
+    "secondary": "presentation",
+    "secondaryLabel": "Narrated presentation",
+    "reason": "Highest keyword score in the scene visuals (chart 10, presentation 2, screen 1, storytelling 0, motion 0).",
+    "scores": {
+      "storytelling": 0,
+      "chart": 10,
+      "motion": 0,
+      "presentation": 2,
+      "screen": 1
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "A checklist on screen: 4H bias → area of interest → arrival → sweep → CHoCH → LTF zone → retest → confirmation → entry, stop, target.",
+      "narration": "Here's the whole model. Each step must be seen, in order. Skipping steps turns the model into guesswork.",
+      "onScreen": "The full sequence",
+      "component": "LiquiditySweep"
+    },
+    {
+      "n": 2,
+      "visual": "Long. The 4H is up; the area of interest is a 4H demand zone from 5,040 to 5,046.",
+      "narration": "First, a long. The four-hour trend is up, and our area of interest is a four-hour demand zone, from five thousand forty to forty-six.",
+      "onScreen": "Synthetic · AOI 5,040–5,046",
+      "component": "SupplyDemandZones"
+    },
+    {
+      "n": 3,
+      "visual": "Price arrives and sweeps the equal lows at 5,044.00, dipping to 5,041.50.",
+      "narration": "Price arrives and sweeps the equal lows at five thousand forty-four, dipping to forty-one fifty.",
+      "onScreen": "Sweep ✓",
+      "component": "LiquiditySweep"
+    },
+    {
+      "n": 4,
+      "visual": "The 3m chart closes above its last lower high at 5,047.00. Label: \"CHoCH\".",
+      "narration": "On the three-minute chart, price closes above its last lower high at forty-seven. That's the change of character.",
+      "onScreen": "CHoCH ✓",
+      "component": "MarketStructure"
+    },
+    {
+      "n": 5,
+      "visual": "The small base the move started from is boxed: LTF demand, 5,044.75 to 5,046.25.",
+      "narration": "The small base that move started from is the lower-timeframe demand zone.",
+      "onScreen": "LTF zone ✓",
+      "component": "SupplyDemandZones"
+    },
+    {
+      "n": 6,
+      "visual": "Price pulls back into the box, and then a candle closes up at 5,047.50.",
+      "narration": "Price pulls back into that zone, then a candle closes up and away from it. That's the confirmation. Entry is at the close: forty-seven fifty.",
+      "onScreen": "Retest and confirmation · Entry 5,047.50",
+      "component": "CandleChart"
+    },
+    {
+      "n": 7,
+      "visual": "The stop at 5,041.25, one tick below the sweep low; risk 6.25 points. Sizing: $100 ÷ $31.25 = 3.2 → 3 contracts.",
+      "narration": "The stop goes one tick beyond the sweep low: forty-one and a quarter. That's six and a quarter points of risk: thirty-one twenty-five per micro contract. With a hundred-dollar limit, that's three contracts.",
+      "onScreen": "Stop 5,041.25 · 3 contracts",
+      "component": "LiquiditySweep"
+    },
+    {
+      "n": 8,
+      "visual": "The target at the next 1H swing high, 5,062.00, which is 14.50 points away. Label: \"2.3R ✓ (at least 2R needed)\".",
+      "narration": "The target is the next significant level, a one-hour swing high at sixty-two. That's fourteen and a half points away, about two point three R, so there's enough room. Less than two R, and we'd skip it.",
+      "onScreen": "Room to the target ✓",
+      "component": "MarketStructure"
+    },
+    {
+      "n": 9,
+      "visual": "Short. The 4H is down; the area of interest is supply from 5,118 to 5,124. The equal highs at 5,121 are swept to 5,123.50.",
+      "narration": "The short mirrors every step. The four-hour trend is down. Price rises into supply and sweeps the equal highs, reaching twenty-three fifty.",
+      "onScreen": "Synthetic · AOI 5,118–5,124",
+      "component": "LiquiditySweep"
+    },
+    {
+      "n": 10,
+      "visual": "A CHoCH closes below 5,116.00; the LTF supply is retested; confirmation closes at 5,115.25. The stop is 5,123.75 and the risk 8.50 points.",
+      "narration": "The three-minute chart closes below its last higher low, price retests the small supply zone, and a confirmation candle closes at fifteen and a quarter. The stop goes one tick above the sweep high: eight and a half points of risk.",
+      "onScreen": "Entry 5,115.25 · Stop 5,123.75",
+      "component": "SupplyDemandZones"
+    },
+    {
+      "n": 11,
+      "visual": "Size: $100 ÷ $42.50 = 2.35 → 2 contracts. The target is the previous session low, 5,097.50, 17.75 points away (2.09R ✓).",
+      "narration": "That's forty-two fifty per contract, so two contracts. The target is the previous session's low, about two point one R away.",
+      "onScreen": "2 contracts · Target 5,097.50",
+      "component": "RiskManagement"
+    },
+    {
+      "n": 12,
+      "visual": "Both trades are shown with a question mark over the outcome.",
+      "narration": "Will either reach its target? Nobody knows. The model gives a consistent process with a defined risk, not a promise.",
+      "onScreen": "Process, not promises",
+      "component": "Explainer"
+    },
+    {
+      "n": 13,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": "**Accuracy notes:**\n- **Long:** risk 5,047.50 − 5,041.25 = 6.25 points, so 6.25 × 5 = $31.25 a contract; 100 ÷ 31.25 = 3.2, so 3 contracts ($93.75). Target distance 5,062.00 − 5,047.50 = 14.50, and 14.50 ÷ 6.25 = 2.32R.\n- **Short:** risk 5,123.75 − 5,115.25 = 8.50 points, so $42.50 a contract; 100 ÷ 42.50 = 2.35, so 2 contracts ($85). Target distance 5,115.25 − 5,097.50 = 17.75, and 17.75 ÷ 8.50 = 2.09R.",
+  "source": "docs/videos/scripts/course-3.md"
+}

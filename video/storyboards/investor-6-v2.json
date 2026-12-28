@@ -1,0 +1,86 @@
+{
+  "key": "investor-6-v2",
+  "title": "Understanding company valuation",
+  "course": "Course 1: The Independent Investor",
+  "module": "6. Fundamental analysis",
+  "goal": "explain earnings per share and the price-to-earnings ratio, and why a low P/E is not automatically good.",
+  "keyTerms": "earnings per share (EPS), price-to-earnings (P/E) ratio, valuation.",
+  "targetLength": "about 110 seconds.",
+  "record": null,
+  "narrationWords": 161,
+  "estimatedSeconds": 77,
+  "style": {
+    "primary": "motion",
+    "label": "Motion graphics",
+    "secondary": "presentation",
+    "secondaryLabel": "Narrated presentation",
+    "reason": "Price-to-earnings is a worked calculation shown as moving numbers.",
+    "scores": {
+      "storytelling": 0,
+      "chart": 1,
+      "motion": 1,
+      "presentation": 2,
+      "screen": 0
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "A price tag on a company: \"$30 a share\". A question mark: \"Is that a lot?\"",
+      "narration": "Is thirty dollars a share expensive? On its own, the price can't tell you. You have to compare it with what the company earns.",
+      "onScreen": "Valuation: price compared with value",
+      "component": "Explainer"
+    },
+    {
+      "n": 2,
+      "visual": "Net income $60 million ÷ 30 million shares = $2.",
+      "narration": "Say the company earned sixty million dollars last year, and has thirty million shares. That's two dollars of earnings per share.",
+      "onScreen": "EPS: $60 million ÷ 30 million = $2",
+      "component": "Explainer"
+    },
+    {
+      "n": 3,
+      "visual": "$30 ÷ $2 = 15.",
+      "narration": "Divide the price by the earnings per share: thirty divided by two is fifteen. Investors are paying fifteen dollars for each dollar the company earns in a year.",
+      "onScreen": "P/E ratio: 15",
+      "component": "Explainer"
+    },
+    {
+      "n": 4,
+      "visual": "Two made-up companies. \"Steady Co.: P/E 15, slow growth\". \"Rocket Co.: P/E 40, fast growth\".",
+      "narration": "Now compare two companies. Steady has a P/E of fifteen and grows slowly. Rocket has a P/E of forty, because investors expect its profits to grow fast.",
+      "onScreen": "Higher P/E = higher expectations",
+      "component": "Explainer"
+    },
+    {
+      "n": 5,
+      "visual": "Rocket's growth arrow stalls; its price tag drops.",
+      "narration": "If Rocket's growth disappoints, its price can fall a long way, because the high price depended on those expectations.",
+      "onScreen": "Expectations can be wrong",
+      "component": "Explainer"
+    },
+    {
+      "n": 6,
+      "visual": "A bargain bin labelled \"Low P/E\" with a crack in one box: \"falling profits\".",
+      "narration": "And a low P/E isn't automatically a bargain. Sometimes the price is low because the business is in trouble.",
+      "onScreen": "Cheap ≠ good",
+      "component": "Explainer"
+    },
+    {
+      "n": 7,
+      "visual": "A checklist: earnings trend, debt, the industry, P/E compared with similar companies.",
+      "narration": "Valuation is one clue among many. Compare similar companies, look at trends and debt, and remember that nobody knows future profits for sure.",
+      "onScreen": "One clue, not an answer",
+      "component": "MarketStructure"
+    },
+    {
+      "n": 8,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": null,
+  "source": "docs/videos/scripts/course-1-batch-2.md"
+}

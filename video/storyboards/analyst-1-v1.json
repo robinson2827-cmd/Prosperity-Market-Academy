@@ -1,0 +1,86 @@
+{
+  "key": "analyst-1-v1",
+  "title": "Structures inside structures",
+  "course": "Course 3: The Market Analyst",
+  "module": "1. Advanced market structure",
+  "goal": "separate external and internal structure, and impulse and corrective legs.",
+  "keyTerms": null,
+  "targetLength": "about 120 seconds.",
+  "record": "the \"Label internal and external structure\" and \"Continuation or reversal?\" activities.",
+  "narrationWords": 175,
+  "estimatedSeconds": 83,
+  "style": {
+    "primary": "chart",
+    "label": "Technical chart animation",
+    "secondary": "presentation",
+    "secondaryLabel": "Narrated presentation",
+    "reason": "Highest keyword score in the scene visuals (chart 9, presentation 1, screen 1, storytelling 0, motion 0).",
+    "scores": {
+      "storytelling": 0,
+      "chart": 9,
+      "motion": 0,
+      "presentation": 1,
+      "screen": 1
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "A synthetic 1-hour uptrend with major swings labelled HH and HL.",
+      "narration": "In Course 2, you labelled swing highs and lows. Look closer, and every big swing has smaller swings inside it.",
+      "onScreen": "Synthetic",
+      "component": "MarketStructure"
+    },
+    {
+      "n": 2,
+      "visual": "A zoom into one rally: small pullbacks inside it are labelled \"internal\".",
+      "narration": "The big swings that start and end each large move are external structure. The small ups and downs inside one move are internal structure.",
+      "onScreen": "External = big picture · Internal = inside one move",
+      "component": "Explainer"
+    },
+    {
+      "n": 3,
+      "visual": "Inside the rally, a small \"lower low\" appears, labelled \"internal LL\"; the external trend label still says \"Up\".",
+      "narration": "A small pullback inside a rally can make a lower low on a small scale while the bigger trend is still clearly rising. An internal lower low is not a trend change.",
+      "onScreen": "Don't mix the two",
+      "component": "MarketStructure"
+    },
+    {
+      "n": 4,
+      "visual": "The legs are coloured by shape: the fast, large, non-overlapping candles are labelled \"Impulse\"; the slow, overlapping drift is labelled \"Correction\".",
+      "narration": "Trends move in two kinds of legs. Impulse legs move with the trend, fast and with little overlap. Corrective legs move against it, slower and overlapping.",
+      "onScreen": "Impulse vs correction",
+      "component": "CandleChart"
+    },
+    {
+      "n": 5,
+      "visual": "Three large candles in a row closing near their highs, with a gap between the first candle's high and the third candle's low. Label: \"Displacement\".",
+      "narration": "A very strong impulse, with several large candles closing near their extremes, is called displacement. A break of structure made with displacement carries more weight than one made by a slow drift.",
+      "onScreen": "Displacement",
+      "component": "CandleChart"
+    },
+    {
+      "n": 6,
+      "visual": "A recording of \"Continuation or reversal?\": a slow, overlapping pullback is classified as corrective, so the trend may resume.",
+      "narration": "If the last move against the trend was slow and overlapping, it looks corrective. If a move against the trend suddenly shows displacement, the balance may be shifting.",
+      "onScreen": "Read the legs",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 7,
+      "visual": "A note: \"External for direction. Internal for timing.\"",
+      "narration": "Use external structure to decide direction, and internal structure to time an entry.",
+      "onScreen": "",
+      "component": "Explainer"
+    },
+    {
+      "n": 8,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": null,
+  "source": "docs/videos/scripts/course-3.md"
+}

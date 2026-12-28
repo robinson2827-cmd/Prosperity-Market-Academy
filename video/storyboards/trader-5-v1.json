@@ -1,0 +1,86 @@
+{
+  "key": "trader-5-v1",
+  "title": "Building the opening range",
+  "course": "Course 2: The Strategic Trader",
+  "module": "5. Understanding the opening range",
+  "goal": "define the 15-minute opening range and its high and low (ORH and ORL), and explain why the open matters.",
+  "keyTerms": null,
+  "targetLength": "about 110 seconds.",
+  "record": "the \"Find the opening range candles\" and \"Draw the ORH and ORL\" activities.",
+  "narrationWords": 122,
+  "estimatedSeconds": 60,
+  "style": {
+    "primary": "chart",
+    "label": "Technical chart animation",
+    "secondary": "presentation",
+    "secondaryLabel": "Narrated presentation",
+    "reason": "Highest keyword score in the scene visuals (chart 9, presentation 1, screen 1, storytelling 0, motion 0).",
+    "scores": {
+      "storytelling": 0,
+      "chart": 9,
+      "motion": 0,
+      "presentation": 1,
+      "screen": 1
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "A clock at 9:30 a.m. ET. A busy trading-floor animation.",
+      "narration": "When the US stock market opens at nine thirty a.m. Eastern time, a lot happens at once. Overnight orders fill, big institutions adjust, and pre-market news is priced in.",
+      "onScreen": "Busy open: high volume and volatility",
+      "component": "Explainer"
+    },
+    {
+      "n": 2,
+      "visual": "A recording of \"Find the opening range candles\": the first three 5-minute candles, 9:30, 9:35 and 9:40, are highlighted.",
+      "narration": "In this course, the opening range is the first fifteen minutes: nine thirty to nine forty-five. On a five-minute chart, that's the first three candles.",
+      "onScreen": "Opening range: 9:30 to 9:45 a.m. ET",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 3,
+      "visual": "The highest wick of the three is marked, and a line labelled \"ORH\" is drawn.",
+      "narration": "The highest price in those fifteen minutes is the opening range high, O-R-H.",
+      "onScreen": "ORH: the range high",
+      "component": "MarketStructure"
+    },
+    {
+      "n": 4,
+      "visual": "The lowest wick is marked, and a line labelled \"ORL\" is drawn.",
+      "narration": "The lowest is the opening range low, O-R-L.",
+      "onScreen": "ORL: the range low",
+      "component": "MarketStructure"
+    },
+    {
+      "n": 5,
+      "visual": "A recording of \"Draw the ORH and ORL\", dragging or typing the lines.",
+      "narration": "In this module, you'll mark these lines yourself on many mornings.",
+      "onScreen": "Try it: Draw the ORH and ORL",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 6,
+      "visual": "Three mornings side by side: a narrow range, a normal range and a wide range.",
+      "narration": "Every morning's range is different. Some are narrow, some are wide. The width matters for how far the stop will be later.",
+      "onScreen": "Ranges differ every day",
+      "component": "MarketStructure"
+    },
+    {
+      "n": 7,
+      "visual": "A note: \"No trade until the range is complete at 9:45.\"",
+      "narration": "And the first rule: no trade until the range is complete at nine forty-five.",
+      "onScreen": "Wait for 9:45",
+      "component": "MarketStructure"
+    },
+    {
+      "n": 8,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": null,
+  "source": "docs/videos/scripts/course-2.md"
+}

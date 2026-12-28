@@ -1,0 +1,86 @@
+{
+  "key": "investor-3-v1",
+  "title": "Owning a piece of a company",
+  "course": "Course 1: The Independent Investor",
+  "module": "3. Explore the different financial markets",
+  "goal": "explain shares as part-ownership, with rewards and risks.",
+  "keyTerms": "share, stock, shareholder, dividend.",
+  "targetLength": "about 100 seconds.",
+  "record": null,
+  "narrationWords": 147,
+  "estimatedSeconds": 71,
+  "style": {
+    "primary": "storytelling",
+    "label": "Animated storytelling",
+    "secondary": "motion",
+    "secondaryLabel": "Motion graphics",
+    "reason": "Highest keyword score in the scene visuals (storytelling 6, motion 3, presentation 1, chart 0, screen 0).",
+    "scores": {
+      "storytelling": 6,
+      "chart": 0,
+      "motion": 3,
+      "presentation": 1,
+      "screen": 0
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "A storefront: \"Maple Street Bakery (made up)\".",
+      "narration": "Meet Maple Street Bakery. It's growing and needs money to open a second shop.",
+      "onScreen": "Made-up company",
+      "component": "Explainer"
+    },
+    {
+      "n": 2,
+      "visual": "The bakery as a pie cut into 100 slices.",
+      "narration": "One way to raise money is to sell small pieces of ownership, called shares. Picture the company cut into one hundred slices.",
+      "onScreen": "Share: a small piece of ownership",
+      "component": "PortfolioAllocation"
+    },
+    {
+      "n": 3,
+      "visual": "A neighbour, Ana, buys 5 slices; her name appears on them.",
+      "narration": "If Ana buys five shares, she owns five percent of the bakery. She's now a shareholder.",
+      "onScreen": "5 of 100 = 5%",
+      "component": "PortfolioAllocation"
+    },
+    {
+      "n": 4,
+      "visual": "The bakery's profits as coins; some flow to Ana.",
+      "narration": "If the bakery makes a profit, it might reinvest it to grow, or pay some to shareholders. A payment like that is called a dividend.",
+      "onScreen": "Dividend: a share of profits paid out",
+      "component": "Explainer"
+    },
+    {
+      "n": 5,
+      "visual": "A second shop opens; the pie is labelled \"worth more\"; Ana's slices glow.",
+      "narration": "If the business grows and becomes more valuable, each share can be worth more too.",
+      "onScreen": "Growth can raise share value",
+      "component": "PortfolioAllocation"
+    },
+    {
+      "n": 6,
+      "visual": "Rain and an empty shop; the pie shrinks and Ana's slices fade.",
+      "narration": "But it can go the other way. If the bakery struggles, shares can fall in value, and if it fails, shareholders can lose everything they put in.",
+      "onScreen": "Shares can fall, even to zero",
+      "component": "PortfolioAllocation"
+    },
+    {
+      "n": 7,
+      "visual": "Many pies from different businesses on a shelf.",
+      "narration": "Big companies have millions of shares, traded every day on stock exchanges. Owning any one company is risky, which is why many people own many companies at once.",
+      "onScreen": "Next: baskets of investments",
+      "component": "Explainer"
+    },
+    {
+      "n": 8,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": null,
+  "source": "docs/videos/scripts/course-1-batch-1.md"
+}

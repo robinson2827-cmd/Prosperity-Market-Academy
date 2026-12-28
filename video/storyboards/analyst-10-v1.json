@@ -1,0 +1,86 @@
+{
+  "key": "analyst-10-v1",
+  "title": "How management rules change outcomes",
+  "course": "Course 3: The Market Analyst",
+  "module": "10. Advanced trade management",
+  "goal": "compare fixed targets, partials, break-even stops and trailing stops on the same prices, and combined exposure.",
+  "keyTerms": null,
+  "targetLength": "about 130 seconds.",
+  "record": "the \"Compare methods on identical prices\", \"Partial-profit outcomes\" and \"Spot excess combined exposure\" activities.",
+  "narrationWords": 165,
+  "estimatedSeconds": 79,
+  "style": {
+    "primary": "chart",
+    "label": "Technical chart animation",
+    "secondary": "presentation",
+    "secondaryLabel": "Narrated presentation",
+    "reason": "One trade path managed four ways, side by side.",
+    "scores": {
+      "storytelling": 0,
+      "chart": 0,
+      "motion": 0,
+      "presentation": 1,
+      "screen": 1
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "One synthetic trade path shown four times side by side.",
+      "narration": "Same entry, same stop, same prices. Only the management rule changes. Watch what happens.",
+      "onScreen": "Synthetic · identical prices",
+      "component": "Explainer"
+    },
+    {
+      "n": 2,
+      "visual": "Panel 1: a fixed 2R target is hit. Panel 2: a fixed 3R target is not hit, and the trade is stopped.",
+      "narration": "A fixed two R target is reached here. A fixed three R target isn't: price turns back first.",
+      "onScreen": "Fixed targets",
+      "component": "RiskManagement"
+    },
+    {
+      "n": 3,
+      "visual": "Panel 3: half closes at +1R and half at +3R, averaging +2R.",
+      "narration": "Taking half off at one R and leaving half for three R averages two R, not three. Partials smooth results: fewer full losses, but smaller full wins.",
+      "onScreen": "Half at 1R + half at 3R = 2R",
+      "component": "RiskManagement"
+    },
+    {
+      "n": 4,
+      "visual": "Panel 4: the stop moves to break-even after +1R; price dips, stops out at zero, then rallies to the target without it.",
+      "narration": "Moving the stop to break-even protects against a full loss, but a dip can stop you out at zero before price reaches the target.",
+      "onScreen": "Break-even has a cost",
+      "component": "RiskManagement"
+    },
+    {
+      "n": 5,
+      "visual": "Panel 5: a trailing stop 1R below the highest high catches a long run, then gives some back.",
+      "narration": "A trailing stop follows price. It lets strong trends run, but gives back part of every move before it exits, and in choppy prices it exits early.",
+      "onScreen": "Trailing stops",
+      "component": "RiskManagement"
+    },
+    {
+      "n": 6,
+      "visual": "A recording of \"Compare methods on identical prices\": the totals across many paths, with a note that no method wins on every path.",
+      "narration": "Across many paths, no method wins every time. Each one trades some outcomes for others. What matters is that the rule is written before the trade and tested.",
+      "onScreen": "No method wins every time",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 7,
+      "visual": "A recording of \"Spot excess combined exposure\": long MES and long MNQ at the same time. Label: \"≈ one position, double risk\".",
+      "narration": "One more trap: MES and MNQ often move together. Being long both at once, each at full risk, is close to one position at double the risk.",
+      "onScreen": "Count combined exposure",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 8,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": null,
+  "source": "docs/videos/scripts/course-3.md"
+}

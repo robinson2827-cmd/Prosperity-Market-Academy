@@ -1,0 +1,93 @@
+{
+  "key": "investor-1-v2",
+  "title": "How compounding works",
+  "course": "Course 1: The Independent Investor",
+  "module": "1. Money, wealth and financial independence",
+  "goal": "show growth on growth, and why time matters more than timing.",
+  "keyTerms": "compounding, interest, return.",
+  "targetLength": "about 110 seconds.",
+  "record": null,
+  "narrationWords": 170,
+  "estimatedSeconds": 81,
+  "style": {
+    "primary": "storytelling",
+    "label": "Animated storytelling",
+    "secondary": "chart",
+    "secondaryLabel": "Technical chart animation",
+    "reason": "Highest keyword score in the scene visuals (storytelling 6, chart 1, motion 1, presentation 1, screen 1).",
+    "scores": {
+      "storytelling": 6,
+      "chart": 1,
+      "motion": 1,
+      "presentation": 1,
+      "screen": 1
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "A single seed planted in soil, labelled \"$1,000\".",
+      "narration": "Compounding is what happens when your money earns a return, and then that return earns a return too.",
+      "onScreen": "Compounding: growth on growth",
+      "component": "CompoundGrowth"
+    },
+    {
+      "n": 2,
+      "visual": "The seed grows into a small plant; a tag reads \"+$70 (7%)\".",
+      "narration": "Say one thousand dollars grows seven percent in a year. That's seventy dollars, so you have one thousand seventy.",
+      "onScreen": "Year 1: $1,070 (illustrative 7%)",
+      "component": "Explainer"
+    },
+    {
+      "n": 3,
+      "visual": "The plant drops a seed that grows beside it; the tag reads \"+$74.90\".",
+      "narration": "Next year, seven percent is earned on one thousand seventy, not just the original thousand. The growth itself is now growing.",
+      "onScreen": "Year 2: $1,144.90",
+      "component": "Explainer"
+    },
+    {
+      "n": 4,
+      "visual": "A time-lapse: a small garden, then a bigger one. Three markers: 10, 20 and 30 years.",
+      "narration": "Keep going, and it adds up: about two thousand dollars after ten years, nearly four thousand after twenty, and about seven thousand six hundred after thirty.",
+      "onScreen": "10 years ≈ $1,967 · 20 ≈ $3,870 · 30 ≈ $7,612",
+      "component": "Explainer"
+    },
+    {
+      "n": 5,
+      "visual": "A curved line chart, slow at first and steeper later.",
+      "narration": "Notice the shape. Early years look slow. Later years do most of the work. That's why starting early matters so much.",
+      "onScreen": "The curve gets steeper with time",
+      "component": "Explainer"
+    },
+    {
+      "n": 6,
+      "visual": "Two characters: Sam starts at 15, Riley at 25, each adding $100 a month. Two bars at age 65, with Sam's clearly taller.",
+      "narration": "Time is the secret ingredient. Starting ten years earlier can matter more than adding extra money later.",
+      "onScreen": "Start early",
+      "component": "Explainer"
+    },
+    {
+      "n": 7,
+      "visual": "The steady line wobbles into a realistic zigzag, with a dip labelled \"bad year\".",
+      "narration": "One honest warning: real investments don't grow a smooth seven percent. Some years go up, some go down, and some go down a lot. These numbers are illustrations, not promises.",
+      "onScreen": "Real returns vary and can be negative",
+      "component": "Explainer"
+    },
+    {
+      "n": 8,
+      "visual": "The compounding lab activity on screen.",
+      "narration": "Use the compounding lab to change the amount, the rate and the years, and watch the curve change.",
+      "onScreen": "Try it: Compounding lab",
+      "component": "CompoundGrowth"
+    },
+    {
+      "n": 9,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": "**Accuracy note:** 1.07¹⁰ = 1.967, 1.07²⁰ = 3.870 and 1.07³⁰ = 7.612.",
+  "source": "docs/videos/scripts/course-1-batch-1.md"
+}

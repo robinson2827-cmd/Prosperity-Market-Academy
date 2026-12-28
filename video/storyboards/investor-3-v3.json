@@ -1,0 +1,86 @@
+{
+  "key": "investor-3-v3",
+  "title": "Understanding derivative contracts",
+  "course": "Course 1: The Independent Investor",
+  "module": "3. Explore the different financial markets",
+  "goal": "a plain-language introduction to futures and options, their leverage and their risks.",
+  "keyTerms": "derivative, futures contract, option, leverage.",
+  "targetLength": "about 120 seconds.",
+  "record": null,
+  "narrationWords": 159,
+  "estimatedSeconds": 76,
+  "style": {
+    "primary": "motion",
+    "label": "Motion graphics",
+    "secondary": "storytelling",
+    "secondaryLabel": "Animated storytelling",
+    "reason": "Contracts, expiry dates and payoffs are clearest as animated diagrams.",
+    "scores": {
+      "storytelling": 2,
+      "chart": 1,
+      "motion": 2,
+      "presentation": 1,
+      "screen": 0
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "A wheat field with a farmer, and a baker in a bakery.",
+      "narration": "A derivative is a contract whose value comes from something else, such as wheat, gold or a stock index. Here's where the idea started.",
+      "onScreen": "Derivative: value comes from something else",
+      "component": "Explainer"
+    },
+    {
+      "n": 2,
+      "visual": "The farmer worries about wheat prices falling at harvest; the baker worries about prices rising.",
+      "narration": "A farmer worries that wheat prices will fall before harvest. A baker worries they will rise.",
+      "onScreen": "",
+      "component": "Explainer"
+    },
+    {
+      "n": 3,
+      "visual": "They shake hands over a paper: \"Wheat, 3 months from now, at today's agreed price\".",
+      "narration": "So they agree today on a price for wheat delivered in three months. That agreement is a futures contract. Both sides now know their price.",
+      "onScreen": "Futures contract: agree today, settle later",
+      "component": "Explainer"
+    },
+    {
+      "n": 4,
+      "visual": "A ticket labelled \"Option: the right, not the obligation\".",
+      "narration": "An option is different. It gives the buyer the right, but not the obligation, to buy or sell at a set price before a set date. The buyer pays for that right.",
+      "onScreen": "Option: a right, not an obligation",
+      "component": "Explainer"
+    },
+    {
+      "n": 5,
+      "visual": "A small coin moving a huge seesaw, labelled \"leverage\".",
+      "narration": "Many derivatives use leverage: a small amount of money controls a much larger position. Gains are magnified, and so are losses.",
+      "onScreen": "Leverage: small money, big exposure",
+      "component": "Explainer"
+    },
+    {
+      "n": 6,
+      "visual": "A warning sign. A chart drop labelled \"illustrative\" with a \"loss\" bar bigger than the \"money put in\" bar.",
+      "narration": "With some derivatives, you can lose more than you put in. That's why brokers require special approval, and why they're for adults who understand the risks.",
+      "onScreen": "You can lose more than you put in",
+      "component": "Explainer"
+    },
+    {
+      "n": 7,
+      "visual": "The farmer and baker smiling; then a classroom with the simulator.",
+      "narration": "Businesses use derivatives to manage risk. In this academy, we study them only with simulations.",
+      "onScreen": "Learn in simulation",
+      "component": "Explainer"
+    },
+    {
+      "n": 8,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": null,
+  "source": "docs/videos/scripts/course-1-batch-1.md"
+}

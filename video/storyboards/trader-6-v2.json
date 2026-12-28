@@ -1,0 +1,93 @@
+{
+  "key": "trader-6-v2",
+  "title": "A complete short ORB setup",
+  "course": "Course 2: The Strategic Trader",
+  "module": "6. The ORB entry model",
+  "goal": "the mirror image of the long setup.",
+  "keyTerms": null,
+  "targetLength": "about 130 seconds.",
+  "record": "as in trader-6-v1, on a short morning.",
+  "narrationWords": 158,
+  "estimatedSeconds": 76,
+  "style": {
+    "primary": "chart",
+    "label": "Technical chart animation",
+    "secondary": "presentation",
+    "secondaryLabel": "Narrated presentation",
+    "reason": "Highest keyword score in the scene visuals (chart 5, presentation 1, screen 1, storytelling 0, motion 0).",
+    "scores": {
+      "storytelling": 0,
+      "chart": 5,
+      "motion": 0,
+      "presentation": 1,
+      "screen": 1
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "A synthetic morning. The range: ORH 5,021.00 and ORL 5,014.00.",
+      "narration": "Here's a short. The range is complete: high five thousand twenty-one, low five thousand fourteen.",
+      "onScreen": "Synthetic · MES 5-minute",
+      "component": "MarketStructure"
+    },
+    {
+      "n": 2,
+      "visual": "The 9:50 candle closes at 5,012.75, below ORL. Label: \"1. Close below the range\".",
+      "narration": "At nine fifty, a candle closes below the range low. A short becomes possible, and we wait for the retest.",
+      "onScreen": "Step 1",
+      "component": "MarketStructure"
+    },
+    {
+      "n": 3,
+      "visual": "The 10:00 candle rises to 5,014.75, back above ORL, but closes at 5,013.50, below it. Label: \"2. Retest holds\".",
+      "narration": "Price climbs back to the old low, briefly trades above it at five thousand fourteen seventy-five, but closes below. The old floor is acting as a ceiling.",
+      "onScreen": "Step 2",
+      "component": "CandleChart"
+    },
+    {
+      "n": 4,
+      "visual": "The 10:05 candle closes at 5,012.00, down and away. Label: \"3. Confirmation · Entry 5,012.00\".",
+      "narration": "The next candle closes down and away from the level. We sell short at the close: five thousand twelve.",
+      "onScreen": "Step 3 · Entry 5,012.00",
+      "component": "CandleChart"
+    },
+    {
+      "n": 5,
+      "visual": "A stop one tick above the retest high: 5,015.00. Risk 3.00 points.",
+      "narration": "For a short, the stop goes one tick above the highest high of the retest: five thousand fifteen. That's three points of risk.",
+      "onScreen": "Stop 5,015.00 · Risk 3.00",
+      "component": "RiskManagement"
+    },
+    {
+      "n": 6,
+      "visual": "Target 2R below: 5,012.00 − 6.00 = 5,006.00.",
+      "narration": "The two R target is six points below the entry: five thousand six.",
+      "onScreen": "Target 5,006.00",
+      "component": "RiskManagement"
+    },
+    {
+      "n": 7,
+      "visual": "Sizing: $100 ÷ (3 × $5) = $15 a contract → 6.7 → 6 contracts.",
+      "narration": "Sizing: each contract risks fifteen dollars, so a one-hundred-dollar limit allows six contracts.",
+      "onScreen": "6 contracts, risking $90",
+      "component": "Explainer"
+    },
+    {
+      "n": 8,
+      "visual": "Side by side, the long and short checklists, which are identical apart from the direction.",
+      "narration": "The rules are the same in both directions. You don't need an opinion about which way the market will go. The breakout tells you which side to consider.",
+      "onScreen": "Same rules, both ways",
+      "component": "Explainer"
+    },
+    {
+      "n": 9,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": "**Accuracy note:** 5,012.00 − 2 × 3.00 = 5,006.00; 100 ÷ 15 = 6.67, so 6 contracts; 6 × 15 = 90.",
+  "source": "docs/videos/scripts/course-2.md"
+}

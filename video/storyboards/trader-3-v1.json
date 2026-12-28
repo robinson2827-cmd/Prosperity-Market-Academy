@@ -1,0 +1,86 @@
+{
+  "key": "trader-3-v1",
+  "title": "Watch a candle form in real time",
+  "course": "Course 2: The Strategic Trader",
+  "module": "3. Candlesticks and price action",
+  "goal": "show that a short candle keeps changing until it closes.",
+  "keyTerms": null,
+  "targetLength": "about 100 seconds.",
+  "record": "the \"Build a candle\" activity, or an animation of a 5-minute candle forming.",
+  "narrationWords": 124,
+  "estimatedSeconds": 61,
+  "style": {
+    "primary": "chart",
+    "label": "Technical chart animation",
+    "secondary": "presentation",
+    "secondaryLabel": "Narrated presentation",
+    "reason": "Highest keyword score in the scene visuals (chart 6, presentation 2, screen 1, storytelling 0, motion 0).",
+    "scores": {
+      "storytelling": 0,
+      "chart": 6,
+      "motion": 0,
+      "presentation": 2,
+      "screen": 1
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "A 5-minute timer starts at 10:00. A dot at 5,010.00 is labelled \"Open\".",
+      "narration": "Day traders watch short candles, like five-minute candles. Here's one forming. When the five minutes start, the open is fixed.",
+      "onScreen": "Synthetic · 5-minute candle",
+      "component": "CandleChart"
+    },
+    {
+      "n": 2,
+      "visual": "The timer at 10:02: the candle has a tall hollow body up to 5,013.00.",
+      "narration": "Two minutes in, buyers push hard. It looks like a strong up candle.",
+      "onScreen": "Still forming",
+      "component": "CandleChart"
+    },
+    {
+      "n": 3,
+      "visual": "10:03 to 10:04: price slides back down; a long upper wick appears.",
+      "narration": "But the candle isn't finished. Sellers push the price back down.",
+      "onScreen": "",
+      "component": "CandleChart"
+    },
+    {
+      "n": 4,
+      "visual": "10:05: the candle closes at 5,010.50, with a small body and a long upper wick. A \"Closed\" stamp.",
+      "narration": "At the last second, it closes at five thousand ten fifty: a small body with a long upper wick. That's a completely different story from two minutes earlier.",
+      "onScreen": "Closed candle: final",
+      "component": "CandleChart"
+    },
+    {
+      "n": 5,
+      "visual": "Labels: O 5,010.00 · H 5,013.00 · L 5,009.50 · C 5,010.50.",
+      "narration": "O-H-L-C: open, high, low, close. The wick shows that buyers reached five thousand thirteen, but couldn't hold it.",
+      "onScreen": "OHLC",
+      "component": "CandleChart"
+    },
+    {
+      "n": 6,
+      "visual": "A recording of the \"Build a candle\" activity.",
+      "narration": "Build your own candles in this module, and watch how the shape depends on the close.",
+      "onScreen": "Try it: Build a candle",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 7,
+      "visual": "The lesson rule card: \"Decide on closed candles, not forming ones.\"",
+      "narration": "That's why rules in this course depend on where a candle closes, not on where it briefly reached.",
+      "onScreen": "Wait for the close",
+      "component": "CandleChart"
+    },
+    {
+      "n": 8,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": null,
+  "source": "docs/videos/scripts/course-2.md"
+}

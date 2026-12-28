@@ -1,0 +1,79 @@
+{
+  "key": "trader-3-v2",
+  "title": "Understanding candle closes",
+  "course": "Course 2: The Strategic Trader",
+  "module": "3. Candlesticks and price action",
+  "goal": "show the difference between a wick through a level and a close beyond it.",
+  "keyTerms": null,
+  "targetLength": "about 110 seconds.",
+  "record": "the \"Momentum, rejection or indecision?\" and \"Predict, then reveal\" activities.",
+  "narrationWords": 128,
+  "estimatedSeconds": 63,
+  "style": {
+    "primary": "chart",
+    "label": "Technical chart animation",
+    "secondary": "presentation",
+    "secondaryLabel": "Narrated presentation",
+    "reason": "Highest keyword score in the scene visuals (chart 8, presentation 1, screen 1, storytelling 0, motion 0).",
+    "scores": {
+      "storytelling": 0,
+      "chart": 8,
+      "motion": 0,
+      "presentation": 1,
+      "screen": 1
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "A synthetic chart with a sideways consolidation and a dotted line at its top.",
+      "narration": "When price moves sideways in a tight area, buyers and sellers are roughly balanced. That's consolidation.",
+      "onScreen": "Consolidation · synthetic",
+      "component": "Explainer"
+    },
+    {
+      "n": 2,
+      "visual": "A candle's wick pokes above the line but its body closes back below. A label: \"Wick through\".",
+      "narration": "Here, a candle pokes above the top, but closes back inside. Buyers tested the level, and it held. That's not a breakout.",
+      "onScreen": "Wick through ≠ breakout",
+      "component": "CandleChart"
+    },
+    {
+      "n": 3,
+      "visual": "A later candle with a large body closes clearly above the line. A label: \"Close beyond\".",
+      "narration": "This candle closes clearly above the level, with a big body. That close is the evidence of a breakout.",
+      "onScreen": "Close beyond = evidence",
+      "component": "CandleChart"
+    },
+    {
+      "n": 4,
+      "visual": "Three candle shapes side by side: large body (\"momentum\"), long wick (\"rejection\"), tiny body with wicks on both sides (\"indecision\").",
+      "narration": "Candle shapes tell a story: a large body shows momentum, a long wick shows rejection, and a tiny body shows indecision.",
+      "onScreen": "Momentum · Rejection · Indecision",
+      "component": "CandleChart"
+    },
+    {
+      "n": 5,
+      "visual": "A recording of \"Predict, then reveal\": guessing, then revealing the next candle.",
+      "narration": "In this module, you can predict the next candle and then reveal it. You'll find that even clear shapes often don't lead where you expected.",
+      "onScreen": "Shapes describe; they don't predict",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 6,
+      "visual": "Two timelines: \"Act on wicks: early, more false signals\" and \"Wait for the close: a bit later, fewer false signals\".",
+      "narration": "Waiting for the close means sometimes entering a little later, in exchange for fewer false signals. That trade-off is at the heart of this course.",
+      "onScreen": "The close is the habit",
+      "component": "CandleChart"
+    },
+    {
+      "n": 7,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": null,
+  "source": "docs/videos/scripts/course-2.md"
+}

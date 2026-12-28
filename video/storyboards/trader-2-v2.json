@@ -1,0 +1,93 @@
+{
+  "key": "trader-2-v2",
+  "title": "Ticks, points and contract sizes",
+  "course": "Course 2: The Strategic Trader",
+  "module": "2. Trading instruments and futures",
+  "goal": "calculate futures P&L from ticks and points, and compare micro and mini contracts.",
+  "keyTerms": null,
+  "targetLength": "about 120 seconds.",
+  "record": "the \"Tick and point calculator\" and \"Micro versus mini\" activities.",
+  "narrationWords": 157,
+  "estimatedSeconds": 75,
+  "style": {
+    "primary": "motion",
+    "label": "Motion graphics",
+    "secondary": "presentation",
+    "secondaryLabel": "Narrated presentation",
+    "reason": "Ticks and points are a counter and a ruler; the numbers must match exchange specifications.",
+    "scores": {
+      "storytelling": 0,
+      "chart": 0,
+      "motion": 2,
+      "presentation": 1,
+      "screen": 1
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "A price ladder stepping in quarters: 5,000.00, 5,000.25, 5,000.50...",
+      "narration": "Futures prices move in fixed small steps. The smallest step is called a tick. For S&P 500 futures, one tick is a quarter of a point.",
+      "onScreen": "Tick: the smallest price step (0.25)",
+      "component": "Explainer"
+    },
+    {
+      "n": 2,
+      "visual": "Four ticks bracketed together as \"1 point\".",
+      "narration": "Four ticks make one point.",
+      "onScreen": "4 ticks = 1 point",
+      "component": "RiskManagement"
+    },
+    {
+      "n": 3,
+      "visual": "Two contract cards: \"ES: $50 a point ($12.50 a tick)\" and \"MES: $5 a point ($1.25 a tick)\".",
+      "narration": "Each contract has a value per point. The E-mini, E-S, is fifty dollars a point. The Micro E-mini, M-E-S, is one tenth of that: five dollars a point.",
+      "onScreen": "Micro = one tenth of mini",
+      "component": "Explainer"
+    },
+    {
+      "n": 4,
+      "visual": "The price moves from 5,000.00 to 5,004.00. A counter shows 4 points = 16 ticks.",
+      "narration": "Say the price moves from five thousand to five thousand and four. That's four points, or sixteen ticks.",
+      "onScreen": "4 points = 16 ticks",
+      "component": "Explainer"
+    },
+    {
+      "n": 5,
+      "visual": "The sums: ES 4 × $50 = $200; MES 4 × $5 = $20.",
+      "narration": "On one E-S contract, that's two hundred dollars. On one micro, twenty dollars. Then subtract commissions and fees.",
+      "onScreen": "Points × point value × contracts − costs",
+      "component": "Explainer"
+    },
+    {
+      "n": 6,
+      "visual": "A recording of the \"Tick and point calculator\", entering a move.",
+      "narration": "The calculator in this module lets you try any move on several contracts.",
+      "onScreen": "Try it: Tick and point calculator",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 7,
+      "visual": "Two bars for a 20-point move against you: ES −$1,000, MES −$100.",
+      "narration": "Micros aren't safer by magic: the percentage move is the same. They just let you match your size to a small risk budget. A twenty-point move against one E-S costs a thousand dollars; against one micro, a hundred.",
+      "onScreen": "Smaller size, same market",
+      "component": "Explainer"
+    },
+    {
+      "n": 8,
+      "visual": "A note: \"Always check the official exchange specifications.\"",
+      "narration": "Every contract is different, so always check the exchange's official specifications.",
+      "onScreen": "Check the specs",
+      "component": "Explainer"
+    },
+    {
+      "n": 9,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": "**Accuracy note:** ES is $50 a point and a 0.25 tick is $12.50; MES is $5 a point and a tick is $1.25. As exchange specifications, check these against CME Group's published contract specifications before release.",
+  "source": "docs/videos/scripts/course-2.md"
+}

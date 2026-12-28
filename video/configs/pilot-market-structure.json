@@ -1,0 +1,220 @@
+{
+  "key": "pilot-market-structure",
+  "title": "Bullish and bearish market structure",
+  "course": "Course 2 · The Strategic Trader",
+  "module": "Module 4 · Market structure",
+  "embedAs": "trader-4-v1",
+  "style": "chart",
+  "status": "pilot",
+  "voice": { "engine": "kokoro", "id": "am_michael", "speed": 0.92 },
+  "dataLabel": "Synthetic: made-up prices",
+  "datasets": {
+    "bullish": {
+      "kind": "swings", "seed": 11, "start": "9:30", "minutesPerCandle": 5,
+      "pivots": [[0, 5000], [5, 5014], [9, 5006], [15, 5024], [19, 5015], [25, 5036], [29, 5027], [35, 5048]],
+      "swingThreshold": 5,
+      "expect": { "labels": ["SL", "SH", "HL", "HH", "HL", "HH", "HL", "HH"], "trend": "bullish" }
+    },
+    "bearish": {
+      "kind": "swings", "seed": 5, "start": "9:30", "minutesPerCandle": 5,
+      "pivots": [[0, 5050], [5, 5036], [9, 5044], [15, 5026], [19, 5035], [25, 5014], [29, 5023], [35, 5002]],
+      "swingThreshold": 5,
+      "expect": { "labels": ["SH", "SL", "LH", "LL", "LH", "LL", "LH", "LL"], "trend": "bearish" }
+    },
+    "range": {
+      "kind": "swings", "seed": 3, "start": "9:30", "minutesPerCandle": 5,
+      "pivots": [[0, 5010], [4, 5024], [9, 5010.5], [14, 5024.5], [19, 5010.25], [24, 5024.25], [29, 5010.75]],
+      "swingThreshold": 5, "equalTolerance": 1,
+      "expect": { "labels": ["SL", "SH", "EL", "EH", "EL", "EH", "EL"], "trend": "range" }
+    },
+    "choch": {
+      "kind": "swings", "seed": 8, "start": "9:30", "minutesPerCandle": 5,
+      "pivots": [[0, 5000], [5, 5016], [9, 5005], [15, 5028], [19, 5016], [25, 5040], [29, 5013.5], [31, 5019.5], [37, 5002]],
+      "overrides": {
+        "28": { "l": 5017.5, "c": 5020 },
+        "29": { "o": 5020, "h": 5020.5, "l": 5013.5, "c": 5017.5 },
+        "30": { "o": 5017.5, "h": 5019.25, "l": 5016.75, "c": 5018.75 },
+        "31": { "o": 5018.75, "h": 5019.5, "l": 5017.25, "c": 5017.75 }
+      },
+      "swingThreshold": 6.5,
+      "expect": {
+        "labels": ["SL", "SH", "HL", "HH", "HL", "HH", "LL"],
+        "breaks": ["BOS up", "BOS up", "CHoCH down"],
+        "breakLevel": 5016,
+        "wickThrough": { "level": 5016, "side": "below", "candles": [29] }
+      }
+    },
+    "intraday": {
+      "kind": "swings", "seed": 21, "start": "7:00", "minutesPerCandle": 5,
+      "pivots": [[0, 5000], [10, 5015], [14, 5010], [22, 5032], [26, 5027], [30, 5040], [36, 5031], [41, 5036], [47, 5025], [52, 5030], [60, 5020],
+                 [70, 5038], [75, 5032], [90, 5060], [96, 5051], [101, 5056], [115, 5042], [126, 5064], [131, 5058], [143, 5085]],
+      "swingThreshold": 3,
+      "expect": { "window": [38, 62], "windowLabels": ["LH", "LL", "LH", "LL"] }
+    },
+    "hourly": {
+      "kind": "aggregate", "of": "intraday", "n": 12,
+      "swingThreshold": 12,
+      "expect": { "labels": ["SL", "SH", "HL", "HH", "HL", "HH"], "trend": "bullish", "pivotAt": { "5": "HL" } }
+    }
+  },
+  "scenes": [
+    {
+      "id": "waves",
+      "narration": "Price rarely moves in a straight line. It moves in waves: up, a pause, a pullback, then up again. Reading those waves is called market structure.",
+      "onScreen": "**Market structure:** the pattern of a market's swings",
+      "component": "Chart",
+      "props": {
+        "data": "bullish",
+        "reveal": [{ "count": "all", "at": 0.3, "until": { "after": "then up again" } }],
+        "layers": [{ "type": "structure", "zigzag": "Reading those waves" }]
+      }
+    },
+    {
+      "id": "swings",
+      "transition": "cut",
+      "narration": "Each wave leaves a turning point. A peak, where price turned down, is a swing high. A dip, where price turned up, is a swing low.",
+      "onScreen": "**Swing high** · **Swing low**",
+      "component": "Chart",
+      "props": {
+        "data": "bullish",
+        "layers": [{
+          "type": "structure", "zigzag": 0, "zigzagOpacity": 0.35,
+          "dots": { "H": "A peak", "L": "A dip" },
+          "callouts": [{ "pivot": 3, "text": "Swing high", "at": "swing high" }, { "pivot": 4, "text": "Swing low", "at": "swing low" }]
+        }]
+      }
+    },
+    {
+      "id": "bullish",
+      "transition": "cut",
+      "narration": "Now compare each swing with the one before it. When each swing high is higher than the last, and each swing low is higher too, the market has bullish structure: higher highs and higher lows.",
+      "onScreen": "**Bullish structure:** higher highs (HH) + higher lows (HL)",
+      "component": "Chart",
+      "props": {
+        "data": "bullish",
+        "layers": [{
+          "type": "structure", "zigzag": 0, "dots": { "H": 0, "L": 0 },
+          "labels": { "from": "When each swing high", "to": { "after": "is higher too" } },
+          "trend": "bullish structure"
+        }]
+      }
+    },
+    {
+      "id": "higher-lows",
+      "transition": "cut",
+      "narration": "Watch the higher lows. On every pullback, buyers step in at a higher price than before. While those lows hold, the uptrend is intact.",
+      "onScreen": "Buyers step in at higher prices",
+      "component": "Chart",
+      "props": {
+        "data": "bullish",
+        "layers": [{
+          "type": "structure", "zigzag": 0, "zigzagOpacity": 0.35, "dots": { "H": 0, "L": 0 }, "labels": { "from": 0 }, "trend": 0,
+          "focus": { "labels": ["HL"], "at": "Watch the higher lows" },
+          "connect": { "labels": ["SL", "HL"], "at": "buyers step in", "text": "Rising lows" }
+        }]
+      }
+    },
+    {
+      "id": "bearish",
+      "narration": "Bearish structure is the mirror image. Each swing high is lower than the last, and each swing low is lower too: lower highs and lower lows. Sellers are in control.",
+      "onScreen": "**Bearish structure:** lower highs (LH) + lower lows (LL)",
+      "component": "Chart",
+      "props": {
+        "data": "bearish",
+        "reveal": [{ "count": "all", "at": 0.2, "until": "Each swing high" }],
+        "layers": [{
+          "type": "structure", "zigzag": "Each swing high", "dots": { "H": "Each swing high", "L": "Each swing high" },
+          "labels": { "from": "Each swing high", "to": { "after": "is lower too" } },
+          "trend": "Sellers are in control"
+        }]
+      }
+    },
+    {
+      "id": "compare",
+      "narration": "Side by side, bullish structure steps up like a staircase, and bearish structure steps down.",
+      "component": "Split",
+      "props": {
+        "panels": [
+          { "title": "Bullish", "subtitle": "HH + HL", "data": "bullish", "at": "bullish structure", "layers": [{ "type": "structure", "zigzag": 0, "dots": { "H": 0, "L": 0 }, "labels": { "from": 0 }, "steps": "steps up" }] },
+          { "title": "Bearish", "subtitle": "LH + LL", "data": "bearish", "at": "bearish structure", "layers": [{ "type": "structure", "zigzag": 0, "dots": { "H": 0, "L": 0 }, "labels": { "from": 0 }, "steps": "steps down" }] }
+        ]
+      }
+    },
+    {
+      "id": "range",
+      "narration": "When swings keep stopping at about the same prices, there's no trend. That's a range: sellers defend the top, and buyers defend the bottom.",
+      "onScreen": "**Range:** swings stop at similar prices",
+      "component": "Chart",
+      "props": {
+        "data": "range",
+        "reveal": [{ "count": "all", "at": 0.2, "until": "the same prices" }],
+        "layers": [
+          { "type": "structure", "zigzag": "the same prices", "zigzagOpacity": 0.4, "dots": { "H": "the same prices", "L": "the same prices" } },
+          { "type": "levels", "levels": [
+            { "price": "rangeHigh", "label": "Range high: sellers defend", "at": "sellers defend" },
+            { "price": "rangeLow", "label": "Range low: buyers defend", "at": "buyers defend" }
+          ] }
+        ]
+      }
+    },
+    {
+      "id": "change-of-character",
+      "narration": "Structure can change. In an uptrend, watch the most recent higher low. A wick below it that closes back above is just noise. But a candle that closes below it is a change of character. It warns that the trend may be turning, but it's not a guarantee.",
+      "onScreen": [
+        { "text": "Key level: the most recent higher low", "at": "watch the most recent" },
+        { "text": "Wick = noise · Close = signal", "at": "A wick below it" },
+        { "text": "**CHoCH:** the first close against the trend", "at": "change of character" },
+        { "text": "A warning, not a guarantee", "at": "It warns" }
+      ],
+      "component": "Chart",
+      "props": {
+        "data": "choch",
+        "reveal": [
+          { "count": 29, "at": 0, "until": 1.4 },
+          { "count": 30, "at": { "after": "A wick below it" }, "forming": true },
+          { "count": "choch", "at": "But a candle", "forming": true },
+          { "count": "all", "at": "It warns" }
+        ],
+        "layers": [{
+          "type": "structure", "zigzag": 0.6, "zigzagOpacity": 0.35, "dots": { "H": 0.6, "L": 0.6 }, "labels": { "from": 0.6 },
+          "keyLevel": { "at": "watch the most recent", "text": "Last higher low" },
+          "wicks": { "at": "is just noise", "text": "Wick below, closed above: noise" },
+          "breaks": { "at": "change of character", "types": ["CHoCH"] }
+        }]
+      }
+    },
+    {
+      "id": "timeframes",
+      "narration": "Always check the bigger picture. On a five-minute chart, this pullback looks like a downtrend. On the one-hour chart, it's just one higher low inside a bigger uptrend.",
+      "onScreen": "Check the higher timeframe",
+      "component": "Split",
+      "props": {
+        "panels": [
+          { "title": "5-minute chart", "subtitle": "Lower highs, lower lows", "data": "intraday", "view": [28, 64], "at": 0.3,
+            "layers": [{ "type": "structure", "zigzag": "five-minute chart", "dots": { "H": "five-minute", "L": "five-minute" }, "labels": { "from": "looks like a downtrend", "only": [40, 62] } }] },
+          { "title": "1-hour chart", "subtitle": "One higher low in an uptrend", "data": "hourly", "at": "one-hour chart",
+            "layers": [
+              { "type": "highlight", "candles": [2, 5], "at": "one-hour chart", "text": "The same pullback" },
+              { "type": "structure", "zigzag": "one-hour chart", "dots": { "H": "one-hour", "L": "one-hour" }, "labels": { "from": "just one higher low" }, "focus": { "pivots": [2], "at": "just one higher low" } }
+            ] }
+        ]
+      }
+    },
+    {
+      "id": "recap",
+      "narration": "To recap: higher highs and higher lows are bullish. Lower highs and lower lows are bearish. Judge breaks by the close, and check the higher timeframe. Then practise labelling structure in this module's activities. These charts use made-up prices, and no pattern guarantees what happens next.",
+      "component": "Bullets",
+      "props": {
+        "title": "Reading market structure",
+        "items": [
+          { "icon": "up", "text": "**Bullish:** higher highs + higher lows", "at": "higher highs" },
+          { "icon": "down", "text": "**Bearish:** lower highs + lower lows", "at": "Lower highs" },
+          { "icon": "candle", "text": "Judge breaks by the **close**, not the wick", "at": "Judge breaks" },
+          { "icon": "layers", "text": "Check the **higher timeframe**", "at": "check the higher" },
+          { "icon": "practice", "text": "Try it: **Label market structure**", "at": "Then practise" }
+        ],
+        "footnote": { "text": "Synthetic data for education only. No chart pattern guarantees an outcome.", "at": "These charts use" }
+      }
+    }
+  ]
+}

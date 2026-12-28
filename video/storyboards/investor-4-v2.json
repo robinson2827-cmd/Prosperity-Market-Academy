@@ -1,0 +1,86 @@
+{
+  "key": "investor-4-v2",
+  "title": "How employer matching works",
+  "course": "Course 1: The Independent Investor",
+  "module": "4. Investment and retirement accounts",
+  "goal": "explain a 401(k) match with numbers, plus vesting.",
+  "keyTerms": "401(k), employer match, vesting.",
+  "targetLength": "about 110 seconds.",
+  "record": null,
+  "narrationWords": 149,
+  "estimatedSeconds": 72,
+  "style": {
+    "primary": "motion",
+    "label": "Motion graphics",
+    "secondary": "presentation",
+    "secondaryLabel": "Narrated presentation",
+    "reason": "Matching contributions are counters and stacked bars.",
+    "scores": {
+      "storytelling": 0,
+      "chart": 0,
+      "motion": 1,
+      "presentation": 2,
+      "screen": 0
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "An office worker, Chris, holding a paycheck labelled \"$40,000 a year (illustrative)\".",
+      "narration": "Many employers offer a workplace retirement plan, often called a 401(k). Some add money of their own when you save. That's an employer match.",
+      "onScreen": "Employer match: your employer adds to your savings",
+      "component": "Explainer"
+    },
+    {
+      "n": 2,
+      "visual": "A rule card: \"We match 50% of what you put in, up to 6% of your salary.\"",
+      "narration": "Here's a common kind of rule. The employer matches fifty percent of what you contribute, on up to six percent of your salary.",
+      "onScreen": "Example rule (plans differ)",
+      "component": "Explainer"
+    },
+    {
+      "n": 3,
+      "visual": "Calculation: 6% of $40,000 = $2,400 from Chris.",
+      "narration": "If Chris contributes six percent of forty thousand dollars, that's two thousand four hundred dollars a year.",
+      "onScreen": "Chris: $2,400",
+      "component": "Explainer"
+    },
+    {
+      "n": 4,
+      "visual": "50% of $2,400 = $1,200 coins from the employer, dropping into the same jar.",
+      "narration": "The employer adds half of that: one thousand two hundred dollars, on top of Chris's own savings.",
+      "onScreen": "Employer: $1,200",
+      "component": "Explainer"
+    },
+    {
+      "n": 5,
+      "visual": "A second scenario: Chris contributes 3%, so the match is only $600; a \"missed $600\" ghost stack appears.",
+      "narration": "If Chris saved only three percent, the match would be just six hundred dollars, leaving six hundred dollars of possible match unused.",
+      "onScreen": "Contributing less → smaller match",
+      "component": "Explainer"
+    },
+    {
+      "n": 6,
+      "visual": "A timeline labelled \"Vesting\": the match becomes fully Chris's after a set number of years.",
+      "narration": "One detail to check is vesting. Some plans make the matched money fully yours only after you've worked there a certain time.",
+      "onScreen": "Vesting: when the match becomes yours",
+      "component": "Explainer"
+    },
+    {
+      "n": 7,
+      "visual": "The match jar placed inside the account box, with investment jars inside.",
+      "narration": "And remember: the match goes into an account. You still choose the investments inside it, and investments can go down as well as up.",
+      "onScreen": "Still choose investments",
+      "component": "Explainer"
+    },
+    {
+      "n": 8,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": "**Accuracy note:** match formulas, limits and vesting schedules vary by employer; the narration says \"a common kind of rule\".",
+  "source": "docs/videos/scripts/course-1-batch-1.md"
+}

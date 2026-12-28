@@ -1,0 +1,86 @@
+{
+  "key": "investor-2-v2",
+  "title": "The buyer-versus-seller tug-of-war",
+  "course": "Course 1: The Independent Investor",
+  "module": "2. How financial markets work",
+  "goal": "explain that price moves when buyers or sellers become more eager, and that news changes eagerness.",
+  "keyTerms": "supply, demand, price.",
+  "targetLength": "about 90 seconds.",
+  "record": null,
+  "narrationWords": 111,
+  "estimatedSeconds": 56,
+  "style": {
+    "primary": "chart",
+    "label": "Technical chart animation",
+    "secondary": "presentation",
+    "secondaryLabel": "Narrated presentation",
+    "reason": "Highest keyword score in the scene visuals (chart 1, presentation 1, storytelling 0, motion 0, screen 0).",
+    "scores": {
+      "storytelling": 0,
+      "chart": 1,
+      "motion": 0,
+      "presentation": 1,
+      "screen": 0
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "A tug-of-war rope; the left team is labelled \"Buyers\", the right \"Sellers\". A flag in the middle reads \"$50\".",
+      "narration": "A market price is like a tug-of-war between buyers and sellers. The flag in the middle is the price where they last agreed.",
+      "onScreen": "Price = where buyers and sellers last agreed",
+      "component": "Explainer"
+    },
+    {
+      "n": 2,
+      "visual": "More people join the buyers; the flag slides right to $51, then $52.",
+      "narration": "When buyers are more eager, willing to pay more, the flag moves up. Sellers can ask for more, and buyers accept.",
+      "onScreen": "More eager buyers → price rises",
+      "component": "Explainer"
+    },
+    {
+      "n": 3,
+      "visual": "More people join the sellers; the flag slides back to $49.",
+      "narration": "When sellers are more eager to sell, they accept lower prices, and the flag moves down.",
+      "onScreen": "More eager sellers → price falls",
+      "component": "Explainer"
+    },
+    {
+      "n": 4,
+      "visual": "A newspaper drops onto the field: \"Made-up company reports strong sales\". The buyers cheer and pull harder.",
+      "narration": "News changes how eager each side feels. Good news about a company can bring in more buyers.",
+      "onScreen": "News shifts the balance",
+      "component": "Explainer"
+    },
+    {
+      "n": 5,
+      "visual": "Another headline: \"Costs rise\". The sellers pull harder.",
+      "narration": "Worrying news can do the opposite.",
+      "onScreen": "",
+      "component": "Explainer"
+    },
+    {
+      "n": 6,
+      "visual": "The flag wobbles back and forth in place.",
+      "narration": "When both sides pull about equally, the price moves sideways.",
+      "onScreen": "Balanced → sideways",
+      "component": "Explainer"
+    },
+    {
+      "n": 7,
+      "visual": "A line chart builds from the flag's positions over time, labelled \"illustrative\".",
+      "narration": "Every price chart is a record of this tug-of-war. Nobody knows for sure who will pull harder next.",
+      "onScreen": "Charts record the past, not the future",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 8,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": null,
+  "source": "docs/videos/scripts/course-1-batch-1.md"
+}

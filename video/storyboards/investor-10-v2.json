@@ -1,0 +1,86 @@
+{
+  "key": "investor-10-v2",
+  "title": "How asset allocation changes portfolio behaviour",
+  "course": "Course 1: The Independent Investor",
+  "module": "10. Building an investment portfolio",
+  "goal": "show how the stock and bond mix changes the size of good and bad years.",
+  "keyTerms": "asset allocation, stocks, bonds, risk tolerance.",
+  "targetLength": "about 120 seconds.",
+  "record": null,
+  "narrationWords": 127,
+  "estimatedSeconds": 62,
+  "style": {
+    "primary": "motion",
+    "label": "Motion graphics",
+    "secondary": "presentation",
+    "secondaryLabel": "Narrated presentation",
+    "reason": "Allocation mixes shown as bars and swinging ranges.",
+    "scores": {
+      "storytelling": 0,
+      "chart": 0,
+      "motion": 2,
+      "presentation": 3,
+      "screen": 0
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "Three portfolios as pies: 90/10, 60/40 and 30/70 (stocks/bonds).",
+      "narration": "Asset allocation is how you divide your money between kinds of investments, such as stocks and bonds. Here are three mixes.",
+      "onScreen": "Stocks / bonds",
+      "component": "PortfolioAllocation"
+    },
+    {
+      "n": 2,
+      "visual": "A \"good year\" card: stocks +20%, bonds +3%.",
+      "narration": "Imagine a good year: stocks up twenty percent, bonds up three.",
+      "onScreen": "Illustrative year",
+      "component": "PortfolioAllocation"
+    },
+    {
+      "n": 3,
+      "visual": "Bars: 90/10 +18.3%, 60/40 +13.2%, 30/70 +8.1%.",
+      "narration": "The ninety-ten mix gains about eighteen percent, sixty-forty about thirteen, and thirty-seventy about eight.",
+      "onScreen": "More stocks → bigger gains in good years",
+      "component": "Explainer"
+    },
+    {
+      "n": 4,
+      "visual": "A \"bad year\" card: stocks −30%, bonds +5%.",
+      "narration": "Now a bad year: stocks down thirty percent, bonds up five.",
+      "onScreen": "Illustrative year",
+      "component": "PortfolioAllocation"
+    },
+    {
+      "n": 5,
+      "visual": "Bars below zero: 90/10 −26.5%, 60/40 −16%, 30/70 −5.5%.",
+      "narration": "The ninety-ten mix falls about twenty-six and a half percent; sixty-forty, sixteen percent; thirty-seventy, about five and a half.",
+      "onScreen": "More stocks → bigger falls in bad years",
+      "component": "Explainer"
+    },
+    {
+      "n": 6,
+      "visual": "A long timeline with a far-off goal flag, and a short one with a near flag.",
+      "narration": "So which is right? It depends on when you need the money and how much falling you can live with, without panicking. Longer time horizons can usually handle more ups and downs.",
+      "onScreen": "Match the mix to the goal and time",
+      "component": "Explainer"
+    },
+    {
+      "n": 7,
+      "visual": "A note: \"Real years differ. Bonds can fall too.\"",
+      "narration": "These are made-up years. In real life the numbers are different every year, and bonds can fall as well.",
+      "onScreen": "Real results vary",
+      "component": "Explainer"
+    },
+    {
+      "n": 8,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": "**Accuracy note:**\n- Good year: 0.9×20 + 0.1×3 = 18.3; 0.6×20 + 0.4×3 = 13.2; 0.3×20 + 0.7×3 = 8.1.\n- Bad year: 0.9×(−30) + 0.1×5 = −26.5; 0.6×(−30) + 0.4×5 = −16; 0.3×(−30) + 0.7×5 = −5.5.",
+  "source": "docs/videos/scripts/course-1-batch-2.md"
+}

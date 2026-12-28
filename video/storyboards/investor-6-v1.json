@@ -1,0 +1,86 @@
+{
+  "key": "investor-6-v1",
+  "title": "Following money through a business",
+  "course": "Course 1: The Independent Investor",
+  "module": "6. Fundamental analysis",
+  "goal": "walk revenue down to net income, and explain profit margin.",
+  "keyTerms": "revenue, expenses, gross profit, operating profit, net income, profit margin.",
+  "targetLength": "about 120 seconds.",
+  "record": null,
+  "narrationWords": 132,
+  "estimatedSeconds": 65,
+  "style": {
+    "primary": "storytelling",
+    "label": "Animated storytelling",
+    "secondary": "motion",
+    "secondaryLabel": "Motion graphics",
+    "reason": "Highest keyword score in the scene visuals (storytelling 2, motion 1, presentation 1, chart 0, screen 0).",
+    "scores": {
+      "storytelling": 2,
+      "chart": 0,
+      "motion": 1,
+      "presentation": 1,
+      "screen": 0
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "\"Maple Street Bakery (made up)\" with a year's money as a big stack of coins.",
+      "narration": "Let's follow a year of money through Maple Street Bakery, a made-up business.",
+      "onScreen": "Illustrative numbers",
+      "component": "Explainer"
+    },
+    {
+      "n": 2,
+      "visual": "Coins pour in: \"Revenue $500,000\".",
+      "narration": "Everything customers paid for bread and cakes this year is revenue: five hundred thousand dollars.",
+      "onScreen": "Revenue: money from sales",
+      "component": "Explainer"
+    },
+    {
+      "n": 3,
+      "visual": "Flour, butter and boxes take a chunk: \"Cost of goods $200,000\"; the rest is \"Gross profit $300,000\".",
+      "narration": "First, the cost of the ingredients and packaging: two hundred thousand. What's left, three hundred thousand, is gross profit.",
+      "onScreen": "$500,000 − $200,000 = $300,000",
+      "component": "Explainer"
+    },
+    {
+      "n": 4,
+      "visual": "Wages, rent and electricity take another chunk: \"Operating expenses $220,000\"; the remainder is \"Operating profit $80,000\".",
+      "narration": "Next come the costs of running the shop: wages, rent and electricity, two hundred twenty thousand. That leaves eighty thousand of operating profit.",
+      "onScreen": "$300,000 − $220,000 = $80,000",
+      "component": "Explainer"
+    },
+    {
+      "n": 5,
+      "visual": "Interest on a loan and taxes: \"$20,000\"; the final pile is \"Net income $60,000\".",
+      "narration": "Finally, interest on the bakery's loan, and taxes: twenty thousand. The sixty thousand left is net income, the bottom line.",
+      "onScreen": "Net income: $60,000",
+      "component": "Explainer"
+    },
+    {
+      "n": 6,
+      "visual": "A pie: 12% of revenue kept as profit.",
+      "narration": "Sixty thousand out of five hundred thousand is twelve percent. That's the profit margin: twelve cents of profit for every dollar of sales.",
+      "onScreen": "Profit margin: 12%",
+      "component": "Explainer"
+    },
+    {
+      "n": 7,
+      "visual": "Two years side by side: revenue up, margin down.",
+      "narration": "Investors compare these numbers over years. Rising sales are good news, but not if costs are rising even faster.",
+      "onScreen": "Look at trends, not one year",
+      "component": "MarketStructure"
+    },
+    {
+      "n": 8,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": "**Accuracy note:** 60,000 ÷ 500,000 = 0.12.",
+  "source": "docs/videos/scripts/course-1-batch-2.md"
+}

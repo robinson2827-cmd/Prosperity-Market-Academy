@@ -4,6 +4,12 @@ Prosperity Market Academy plans **59 short videos** across Courses 1 to 3 (the b
 
 The site never shows a video as finished until its file exists. When a video is ready, you add one line to `js/content/videos.js`, and the lesson then shows a "Watch it" step (see the end of this guide).
 
+## Automated production (recommended)
+
+The [`video/`](../../video/README.md) folder produces these videos automatically: animated charts and graphics, a free AI voice, captions, and both landscape (academy) and vertical (social) formats, from one config file per video. The chart labels are computed from the prices and checked by tests.
+
+A pilot video on market structure is ready for review. The 59 lesson videos will be produced once its style is approved. The routes below are alternatives, for example for character animation in Course 1.
+
 ## Where to get the videos made
 
 There are three practical routes. Most academies mix them.

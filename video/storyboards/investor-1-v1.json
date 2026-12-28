@@ -1,0 +1,93 @@
+{
+  "key": "investor-1-v1",
+  "title": "How money loses purchasing power",
+  "course": "Course 1: The Independent Investor",
+  "module": "1. Money, wealth and financial independence",
+  "goal": "explain that rising prices mean the same money buys less over time, so cash alone can lose value.",
+  "keyTerms": "purchasing power, inflation, real return.",
+  "targetLength": "about 100 seconds.",
+  "record": null,
+  "narrationWords": 163,
+  "estimatedSeconds": 78,
+  "style": {
+    "primary": "storytelling",
+    "label": "Animated storytelling",
+    "secondary": "motion",
+    "secondaryLabel": "Motion graphics",
+    "reason": "Highest keyword score in the scene visuals (storytelling 8, motion 8, presentation 1, screen 1, chart 0).",
+    "scores": {
+      "storytelling": 8,
+      "chart": 0,
+      "motion": 8,
+      "presentation": 1,
+      "screen": 1
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "A teenager, Jada, at a grocery counter with a basket: bread, milk, apples and rice. A receipt prints: $100.00.",
+      "narration": "Meet Jada. Today, this basket of groceries costs one hundred dollars.",
+      "onScreen": "Today: $100",
+      "component": "Explainer"
+    },
+    {
+      "n": 2,
+      "visual": "A calendar flips year by year; small price tags on each item tick upwards.",
+      "narration": "Prices don't usually stay still. When prices across the economy rise over time, we call it inflation.",
+      "onScreen": "Inflation: prices rising over time",
+      "component": "Explainer"
+    },
+    {
+      "n": 3,
+      "visual": "A counter: \"3% a year\". Each year the basket's price grows: $103, $106, $109... up to $134 at year 10.",
+      "narration": "Say prices rise about three percent a year. After ten years, the same basket costs about one hundred thirty-four dollars.",
+      "onScreen": "After 10 years: about $134 (illustrative, 3% a year)",
+      "component": "Explainer"
+    },
+    {
+      "n": 4,
+      "visual": "A $100 bill kept in a jar for ten years. Jada takes it to the counter, and only about three quarters of the basket fits in her bag.",
+      "narration": "Now imagine Jada kept a hundred dollars in a jar the whole time. It's still a hundred dollars, but it only buys about three quarters of the basket.",
+      "onScreen": "Same $100 → about 75% of the basket",
+      "component": "Explainer"
+    },
+    {
+      "n": 5,
+      "visual": "The word \"purchasing power\" appears over a shrinking shopping bag.",
+      "narration": "That's purchasing power: how much your money can actually buy. Inflation shrinks it, quietly, year after year.",
+      "onScreen": "Purchasing power: what your money can buy",
+      "component": "Explainer"
+    },
+    {
+      "n": 6,
+      "visual": "A split screen: a savings account growing 1% a year next to prices growing 3% a year. An arrow shows the gap.",
+      "narration": "Even money that grows can fall behind. If savings earn one percent while prices rise three percent, you're losing about two percent of buying power each year.",
+      "onScreen": "Real return ≈ growth − inflation",
+      "component": "Explainer"
+    },
+    {
+      "n": 7,
+      "visual": "Jada thinking, with icons: a savings account, an index fund and a calendar.",
+      "narration": "That's why long-term goals usually need investments that can grow faster than prices. Higher growth comes with ups and downs, and no investment is guaranteed.",
+      "onScreen": "Growth comes with risk",
+      "component": "RiskManagement"
+    },
+    {
+      "n": 8,
+      "visual": "The inflation simulator activity on screen, with a cursor moving its slider.",
+      "narration": "Try the inflation simulator in this module to see how different rates change what your money can buy.",
+      "onScreen": "Try it: Inflation simulator",
+      "component": "Explainer"
+    },
+    {
+      "n": 9,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": "**Accuracy note:** 1.03¹⁰ ≈ 1.344, and 100 ÷ 134.4 ≈ 0.74, so \"about three quarters\".",
+  "source": "docs/videos/scripts/course-1-batch-1.md"
+}

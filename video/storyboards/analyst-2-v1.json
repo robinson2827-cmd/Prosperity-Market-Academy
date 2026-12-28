@@ -1,0 +1,86 @@
+{
+  "key": "analyst-2-v1",
+  "title": "Zooming from context into an entry",
+  "course": "Course 3: The Market Analyst",
+  "module": "2. Multi-timeframe analysis",
+  "goal": "top-down analysis from the 4H to the 3m chart, and a written bias.",
+  "keyTerms": null,
+  "targetLength": "about 120 seconds.",
+  "record": "the \"Synchronised charts\" and \"Build a top-down analysis\" activities.",
+  "narrationWords": 133,
+  "estimatedSeconds": 65,
+  "style": {
+    "primary": "chart",
+    "label": "Technical chart animation",
+    "secondary": "presentation",
+    "secondaryLabel": "Narrated presentation",
+    "reason": "Four synchronised timeframes of one synthetic market.",
+    "scores": {
+      "storytelling": 0,
+      "chart": 0,
+      "motion": 0,
+      "presentation": 2,
+      "screen": 1
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "A recording of \"Synchronised charts\": 4H, 1H, 15m and 3m panels showing the same synthetic market.",
+      "narration": "Different timeframes answer different questions. Top-down analysis starts at the top and works down.",
+      "onScreen": "Synthetic",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 2,
+      "visual": "The 4H panel is highlighted: an uptrend and a key level marked.",
+      "narration": "On the four-hour chart: is the trend up, down or ranging, and where are the key levels? Here it's an uptrend, with a key level below price.",
+      "onScreen": "4H: trend and key levels",
+      "component": "SupportResistance"
+    },
+    {
+      "n": 3,
+      "visual": "The 1H panel: a pullback towards the level; an area of interest box.",
+      "narration": "On the one-hour: is price pushing or pulling back, and where is the area of interest? Price is pulling back towards that level.",
+      "onScreen": "1H: pullback and area of interest",
+      "component": "SupportResistance"
+    },
+    {
+      "n": 4,
+      "visual": "The 15m panel: price arriving in the box and slowing.",
+      "narration": "On the fifteen-minute: has price arrived, and how is it behaving?",
+      "onScreen": "15m: arrival",
+      "component": "Explainer"
+    },
+    {
+      "n": 5,
+      "visual": "The 3m panel: waiting for a confirmation pattern (covered in Module 8).",
+      "narration": "Only then do we look at the three- or five-minute chart for confirmation.",
+      "onScreen": "3m/5m: confirmation",
+      "component": "Explainer"
+    },
+    {
+      "n": 6,
+      "visual": "A pre-session note card: \"4H up. 1H pulling back to 5,040–5,046. Bias: bullish. Look for longs at the area of interest only.\"",
+      "narration": "The result is a written directional bias. Bullish here: look for longs at good locations, and generally ignore shorts, until the four-hour structure says otherwise.",
+      "onScreen": "Bias: a preference, not a prediction",
+      "component": "Explainer"
+    },
+    {
+      "n": 7,
+      "visual": "A conflict example: 4H up, but 15m falling hard through the level.",
+      "narration": "When timeframes conflict, the higher timeframe sets the context, and a strong move against it is a reason to wait.",
+      "onScreen": "Conflict → wait",
+      "component": "SupportResistance"
+    },
+    {
+      "n": 8,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": null,
+  "source": "docs/videos/scripts/course-3.md"
+}

@@ -1,0 +1,86 @@
+{
+  "key": "investor-11-v2",
+  "title": "Why emotional decisions damage long-term plans",
+  "course": "Course 1: The Independent Investor",
+  "module": "11. Managing and monitoring investments",
+  "goal": "show how fear and greed lead to buying high and selling low, and how a written plan helps.",
+  "keyTerms": "panic selling, fear of missing out (FOMO), investment plan.",
+  "targetLength": "about 110 seconds.",
+  "record": null,
+  "narrationWords": 136,
+  "estimatedSeconds": 66,
+  "style": {
+    "primary": "storytelling",
+    "label": "Animated storytelling",
+    "secondary": "motion",
+    "secondaryLabel": "Motion graphics",
+    "reason": "Highest keyword score in the scene visuals (storytelling 4, motion 2, presentation 2, chart 0, screen 0).",
+    "scores": {
+      "storytelling": 4,
+      "chart": 0,
+      "motion": 2,
+      "presentation": 2,
+      "screen": 0
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "An illustrative market line with a large dip and a later recovery, drawn slowly. A character, Jordan, watches with a heart-rate icon.",
+      "narration": "Markets go up and down, and so do our feelings about them. Let's watch Jordan.",
+      "onScreen": "Illustrative chart",
+      "component": "Explainer"
+    },
+    {
+      "n": 2,
+      "visual": "The line rises fast. Friends shout \"It only goes up!\" Jordan buys near the top. A label: \"FOMO\".",
+      "narration": "Prices soar, everyone's talking about it, and Jordan rushes in near the top. That's fear of missing out.",
+      "onScreen": "FOMO: buying because others are",
+      "component": "Explainer"
+    },
+    {
+      "n": 3,
+      "visual": "The line drops 30%; the heart-rate icon spikes; Jordan's $10,000 shows $7,000.",
+      "narration": "Then the market falls thirty percent. Jordan's ten thousand dollars is now worth seven thousand, and it feels terrible.",
+      "onScreen": "−30%",
+      "component": "Explainer"
+    },
+    {
+      "n": 4,
+      "visual": "Jordan clicks \"Sell all\"; a label reads \"Loss locked in: −$3,000\".",
+      "narration": "Scared of losing more, Jordan sells everything. The temporary drop is now a permanent loss.",
+      "onScreen": "Selling turns a drop into a real loss",
+      "component": "Explainer"
+    },
+    {
+      "n": 5,
+      "visual": "The line recovers past its old high while Jordan watches from the sidelines with cash.",
+      "narration": "In this example, the market later recovers. Jordan, waiting for it to \"feel safe\", misses the rebound.",
+      "onScreen": "Buy high, sell low: the costly pattern",
+      "component": "Explainer"
+    },
+    {
+      "n": 6,
+      "visual": "A second character, Ari, has a written plan card: \"Hold through drops. Rebalance yearly. Only change the plan on review day.\" Ari's line dips and recovers with the market.",
+      "narration": "Ari has a written plan, made on a calm day. When the market falls, Ari follows the plan instead of the feeling.",
+      "onScreen": "A plan made on a calm day",
+      "component": "Explainer"
+    },
+    {
+      "n": 7,
+      "visual": "A small honesty note: \"Recoveries are not guaranteed and can take years.\"",
+      "narration": "Markets have recovered from past falls, but recoveries aren't guaranteed and can take years. That's why the plan matters: money you need soon shouldn't be in investments that can fall.",
+      "onScreen": "No guarantees",
+      "component": "Explainer"
+    },
+    {
+      "n": 8,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": null,
+  "source": "docs/videos/scripts/course-1-batch-2.md"
+}

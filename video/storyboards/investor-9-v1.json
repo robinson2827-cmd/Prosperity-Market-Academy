@@ -1,0 +1,86 @@
+{
+  "key": "investor-9-v1",
+  "title": "How interest rates influence markets",
+  "course": "Course 1: The Independent Investor",
+  "module": "9. Economic and market analysis",
+  "goal": "connect rates to borrowing, saving, company profits and bond prices.",
+  "keyTerms": "interest rate, central bank, bond, yield.",
+  "targetLength": "about 120 seconds.",
+  "record": null,
+  "narrationWords": 143,
+  "estimatedSeconds": 69,
+  "style": {
+    "primary": "motion",
+    "label": "Motion graphics",
+    "secondary": "storytelling",
+    "secondaryLabel": "Animated storytelling",
+    "reason": "A rates dial, payments and a bond seesaw: animated metaphors rather than a character story.",
+    "scores": {
+      "storytelling": 2,
+      "chart": 1,
+      "motion": 1,
+      "presentation": 1,
+      "screen": 0
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "A big dial labelled \"Interest rates\", turned by a building labelled \"Central bank\".",
+      "narration": "An interest rate is the price of borrowing money. In the US, the Federal Reserve, the central bank, influences short-term rates across the economy.",
+      "onScreen": "Interest rate: the price of borrowing",
+      "component": "Explainer"
+    },
+    {
+      "n": 2,
+      "visual": "The dial turns up. A family looks at a car loan; the monthly payment rises.",
+      "narration": "When rates rise, borrowing costs more. Loans for cars, homes and businesses get more expensive, so people and companies may borrow and spend less.",
+      "onScreen": "Higher rates → borrowing costs more",
+      "component": "Explainer"
+    },
+    {
+      "n": 3,
+      "visual": "A savings account with a higher rate tag.",
+      "narration": "Saving earns more, so some money moves to savings and bonds instead of being spent or invested in stocks.",
+      "onScreen": "Saving pays more",
+      "component": "Explainer"
+    },
+    {
+      "n": 4,
+      "visual": "A company's profit pile shrinks slightly as its interest bill grows.",
+      "narration": "Companies with loans pay more interest, which can squeeze profits.",
+      "onScreen": "",
+      "component": "Explainer"
+    },
+    {
+      "n": 5,
+      "visual": "A seesaw: one side \"New bond rates 5%\", the other \"Price of an old 3% bond\".",
+      "narration": "Bonds react too. If new bonds pay five percent, an older bond paying three percent is less attractive, so its price falls.",
+      "onScreen": "Rates up → existing bond prices down",
+      "component": "Explainer"
+    },
+    {
+      "n": 6,
+      "visual": "The dial turns down; the arrows reverse.",
+      "narration": "When rates fall, the opposite tends to happen: borrowing is cheaper, saving earns less, and existing bond prices rise.",
+      "onScreen": "Rates down → often the reverse",
+      "component": "Explainer"
+    },
+    {
+      "n": 7,
+      "visual": "A newspaper: \"Rates rise\", with a stock chart going up anyway, labelled \"illustrative\".",
+      "narration": "But markets look ahead, and many things happen at once. Prices often move on what people expected, so the same news can cause different reactions.",
+      "onScreen": "Tendencies, not rules",
+      "component": "Explainer"
+    },
+    {
+      "n": 8,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": null,
+  "source": "docs/videos/scripts/course-1-batch-2.md"
+}

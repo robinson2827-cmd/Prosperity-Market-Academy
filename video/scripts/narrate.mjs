@@ -1,0 +1,95 @@
+#!/usr/bin/env node
+// Generates the narration for one video: one WAV per scene plus public/narration/<key>/timing.json
+// (sentence, word and caption timing). Uses the free Kokoro voice model by default.
+//
+//   npm run narrate -- pilot-market-structure              (all scenes)
+//   npm run narrate -- pilot-market-structure --voice af_heart --speed 0.95
+//   npm run narrate -- pilot-market-structure --scene range   (redo one scene)
+//
+// Needs Python 3 with:  pip install kokoro-onnx soundfile
+// The model files (about 120 MB) download once into video/.models/.
+// Set PYTHON to the Python that has kokoro-onnx installed, if it is not "python3".
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { splitCues } from '../src/engine/timeline.ts';
+import { validateConfig } from '../src/engine/validate.ts';
+
+const HERE = path.dirname(new URL(import.meta.url).pathname);
+const ROOT = path.resolve(HERE, '..');
+const args = process.argv.slice(2);
+const key = args.find(a => !a.startsWith('--'));
+const opt = n => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i + 1] : undefined; };
+if (!key) { console.error('Usage: npm run narrate -- <video key> [--voice id] [--speed 0.92] [--scene id]'); process.exit(1); }
+const cfgPath = path.join(ROOT, 'configs', `${key}.json`);
+const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
+const problems = validateConfig(cfg);
+if (problems.length) { console.error('Fix the config first:\n- ' + problems.join('\n- ')); process.exit(1); }
+
+// Written forms the voice would misread. Captions keep the written form; only the voice changes.
+const SAY = {
+  HH: 'higher high', HL: 'higher low', LH: 'lower high', LL: 'lower low', CHoCH: 'change of character', BOS: 'B O S',
+  ORB: 'O R B', MES: 'M E S', MNQ: 'M N Q', ES: 'E S', NQ: 'N Q', ETF: 'E T F', ETFs: 'E T Fs', REIT: 'reet', REITs: 'reets',
+  'P/E': 'P E', IRA: 'I R A', HSA: 'H S A', '401(k)': 'four oh one K', GDP: 'G D P', POC: 'P O C', HVN: 'H V N', LVN: 'L V N',
+  '1R': 'one R', '2R': 'two R', '3R': 'three R', 'S&P': 'S and P', 'e.g.': 'for example', 'vs.': 'versus',
+  ...(cfg.pronounce ?? {}),
+};
+const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const spoken = text => Object.entries(SAY).sort((a, b) => b[0].length - a[0].length)
+  .reduce((t, [w, say]) => t.replace(new RegExp(`(?<![\\w/])${esc(w)}(?![\\w/])`, 'g'), say), text);
+const sentences = text => text.match(/[^.!?]+[.!?]+["’”)]*|[^.!?]+$/g)?.map(s => s.trim()).filter(Boolean) ?? [];
+
+const voice = opt('voice') ?? cfg.voice?.id ?? 'am_michael';
+const speed = Number(opt('speed') ?? cfg.voice?.speed ?? 0.92);
+const only = opt('scene');
+const outDir = path.join(ROOT, 'public', 'narration', key);
+fs.mkdirSync(outDir, { recursive: true });
+
+// Model files.
+const models = process.env.KOKORO_DIR ?? path.join(ROOT, '.models');
+fs.mkdirSync(models, { recursive: true });
+const base = 'https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0';
+for (const f of ['kokoro-v1.0.int8.onnx', 'voices-v1.0.bin']) {
+  const p = path.join(models, f);
+  if (fs.existsSync(p)) continue;
+  console.log(`Downloading ${f} (once)...`);
+  const r = await fetch(`${base}/${f}`);
+  if (!r.ok) throw new Error(`Download failed: ${r.status} ${base}/${f}`);
+  fs.writeFileSync(p, Buffer.from(await r.arrayBuffer()));
+}
+
+const scenes = cfg.scenes.filter(s => !only || s.id === only).filter(s => s.narration?.trim());
+const job = {
+  model: path.join(models, 'kokoro-v1.0.int8.onnx'), voices: path.join(models, 'voices-v1.0.bin'),
+  voice, speed, pause: 0.32, out_dir: outDir,
+  scenes: scenes.map(s => ({ id: s.id, sentences: sentences(s.narration).map(spoken) })),
+};
+console.log(`Narrating ${scenes.length} scene(s) of ${key} with voice ${voice} at speed ${speed}...`);
+const py = spawnSync(process.env.PYTHON ?? 'python3', [path.join(HERE, 'tts.py')], { input: JSON.stringify(job), encoding: 'utf8', stdio: ['pipe', 'pipe', 'inherit'], maxBuffer: 1 << 26 });
+if (py.status !== 0) { console.error('Text-to-speech failed. Is kokoro-onnx installed? pip install kokoro-onnx soundfile'); process.exit(1); }
+const res = JSON.parse(py.stdout.trim().split('\n').pop());
+
+// Word times: spread each sentence's duration over its words by length, with a little extra for
+// the pause after a comma or colon. Accurate to a few tenths of a second, which is enough for
+// captions and for animation cues.
+const timingPath = path.join(outDir, 'timing.json');
+const timing = fs.existsSync(timingPath) && only ? JSON.parse(fs.readFileSync(timingPath, 'utf8')) : { key, voice, scenes: {} };
+timing.voice = voice; timing.speed = speed; timing.generated = new Date().toISOString();
+for (const s of scenes) {
+  const r = res[s.id];
+  const words = [];
+  sentences(s.narration).forEach((sent, k) => {
+    const { s: t0, e: t1 } = r.sentences[k];
+    const ws = sent.split(/\s+/).filter(Boolean);
+    const wt = ws.map(w => w.replace(/[^A-Za-z0-9]/g, '').length + 2.5 + (/[,;:]$/.test(w) ? 3 : 0));
+    const total = wt.reduce((a, b) => a + b, 0);
+    let t = t0;
+    ws.forEach((w, i) => { const d = (t1 - t0) * wt[i] / total; words.push({ w, s: +t.toFixed(3), e: +(t + d).toFixed(3) }); t += d; });
+  });
+  timing.scenes[s.id] = { audio: `narration/${key}/${s.id}.wav`, duration: r.duration, words, cues: splitCues(words) };
+}
+// Keep scene order and drop scenes no longer in the config.
+timing.scenes = Object.fromEntries(cfg.scenes.filter(s => timing.scenes[s.id]).map(s => [s.id, timing.scenes[s.id]]));
+fs.writeFileSync(timingPath, JSON.stringify(timing, null, 1));
+const total = Object.values(timing.scenes).reduce((a, s) => a + s.duration, 0);
+console.log(`Narration: ${total.toFixed(1)} seconds. Wrote ${path.relative(ROOT, timingPath)}`);

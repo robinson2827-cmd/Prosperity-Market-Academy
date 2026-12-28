@@ -1,0 +1,86 @@
+{
+  "key": "analyst-4-v1",
+  "title": "How zones form",
+  "course": "Course 3: The Market Analyst",
+  "module": "4. Supply and demand foundations",
+  "goal": "explain supply and demand zones as imbalances, with a base and a departure.",
+  "keyTerms": null,
+  "targetLength": "about 110 seconds.",
+  "record": "the \"Label the zone chart\" and \"Draw zone rectangles\" activities.",
+  "narrationWords": 158,
+  "estimatedSeconds": 76,
+  "style": {
+    "primary": "chart",
+    "label": "Technical chart animation",
+    "secondary": "motion",
+    "secondaryLabel": "Motion graphics",
+    "reason": "Highest keyword score in the scene visuals (chart 8, motion 1, presentation 1, screen 1, storytelling 0).",
+    "scores": {
+      "storytelling": 0,
+      "chart": 8,
+      "motion": 1,
+      "presentation": 1,
+      "screen": 1
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "Price drifts sideways for 3 candles, then leaves upward with large candles.",
+      "narration": "Prices move fast when one side is much more eager than the other. A supply and demand zone marks the area where that imbalance began.",
+      "onScreen": "Synthetic",
+      "component": "CandleChart"
+    },
+    {
+      "n": 2,
+      "visual": "The pause is labelled \"Base\" and the move away \"Impulsive departure\".",
+      "narration": "The pause is called the base. The forceful move away is the departure, often with displacement.",
+      "onScreen": "Base · Departure",
+      "component": "Explainer"
+    },
+    {
+      "n": 3,
+      "visual": "A rectangle drawn over the base, labelled \"Demand zone\".",
+      "narration": "When price leaves a base upward with force, the base becomes a demand zone. Buyers clearly took control there.",
+      "onScreen": "Demand zone",
+      "component": "SupplyDemandZones"
+    },
+    {
+      "n": 4,
+      "visual": "A mirror example: a base, then a strong drop. \"Supply zone\".",
+      "narration": "When price leaves a base downward with force, it's a supply zone.",
+      "onScreen": "Supply zone",
+      "component": "SupplyDemandZones"
+    },
+    {
+      "n": 5,
+      "visual": "Small order icons remain in the zone.",
+      "narration": "The idea is that some orders may still be waiting at that price: traders who missed the move, or large orders that couldn't be filled all at once.",
+      "onScreen": "Orders may remain",
+      "component": "SupplyDemandZones"
+    },
+    {
+      "n": 6,
+      "visual": "Price returns to the zone: one example bounces, another slices through.",
+      "narration": "When price comes back, those orders may react again, or they may not. A zone is a reason to watch, never a guarantee.",
+      "onScreen": "Watch, don't assume",
+      "component": "SupplyDemandZones"
+    },
+    {
+      "n": 7,
+      "visual": "A recording of \"Draw zone rectangles\": the proximal and distal lines of a demand zone.",
+      "narration": "For demand, draw the lower line, the distal line, at the lowest wick of the base, and the upper line, the proximal line, at the highest body in the base. For supply, it's the reverse.",
+      "onScreen": "Proximal and distal lines",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 8,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": null,
+  "source": "docs/videos/scripts/course-3.md"
+}

@@ -1,0 +1,93 @@
+{
+  "key": "trader-11-v2",
+  "title": "Low win rate, positive expectancy",
+  "course": "Course 2: The Strategic Trader",
+  "module": "11. Backtesting, forward testing and journaling",
+  "goal": "show that win rate alone misleads; introduce profit factor, drawdown and the effect of costs.",
+  "keyTerms": null,
+  "targetLength": "about 120 seconds.",
+  "record": "the \"Strategy statistics\" and \"The effect of commissions and slippage\" activities.",
+  "narrationWords": 186,
+  "estimatedSeconds": 88,
+  "style": {
+    "primary": "motion",
+    "label": "Motion graphics",
+    "secondary": "presentation",
+    "secondaryLabel": "Narrated presentation",
+    "reason": "Win rate and expectancy are bars and a running total.",
+    "scores": {
+      "storytelling": 0,
+      "chart": 0,
+      "motion": 0,
+      "presentation": 2,
+      "screen": 1
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "Two made-up strategies. A: 70% win rate, average win 0.5R, average loss 1.5R. B: 40% win rate, average win 2R, average loss 1R.",
+      "narration": "Which strategy is better: one that wins seventy percent of the time, or one that wins forty percent?",
+      "onScreen": "Illustrative strategies",
+      "component": "RiskManagement"
+    },
+    {
+      "n": 2,
+      "visual": "A's expectancy: 0.7 × 0.5 − 0.3 × 1.5 = −0.10R.",
+      "narration": "Strategy A wins often, but its wins are small and its losses are big. Its expectancy is minus zero point one R per trade. It loses over time.",
+      "onScreen": "A: −0.10R per trade",
+      "component": "Explainer"
+    },
+    {
+      "n": 3,
+      "visual": "B's expectancy: 0.4 × 2 − 0.6 × 1 = +0.20R.",
+      "narration": "Strategy B loses more often than it wins, but its wins are twice its losses. Its expectancy is plus zero point two R, before costs.",
+      "onScreen": "B: +0.20R per trade",
+      "component": "Explainer"
+    },
+    {
+      "n": 4,
+      "visual": "A profit factor card for B: (0.4 × 2) ÷ (0.6 × 1) = 1.33.",
+      "narration": "Profit factor compares total wins to total losses. For B, it's about one point three three: a dollar thirty-three won for every dollar lost, before costs.",
+      "onScreen": "Profit factor 1.33",
+      "component": "Explainer"
+    },
+    {
+      "n": 5,
+      "visual": "A running total for B with a deep dip labelled \"Maximum drawdown −6R\".",
+      "narration": "Even a positive strategy has painful stretches. The biggest fall from a peak is called maximum drawdown. Could you keep following the rules through it?",
+      "onScreen": "Drawdown: the worst stretch",
+      "component": "Explainer"
+    },
+    {
+      "n": 6,
+      "visual": "A recording of \"The effect of commissions and slippage\": the expectancy drops as the costs slider rises.",
+      "narration": "Now add costs: commissions and slippage on every trade. A small edge can shrink, or disappear completely.",
+      "onScreen": "Costs can erase an edge",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 7,
+      "visual": "A recording of \"Strategy statistics\" on the learner's own logged trades.",
+      "narration": "Use this module's activities to calculate these numbers from your own simulated trades.",
+      "onScreen": "Try it",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 8,
+      "visual": "A note: \"Illustrative statistics. Most day traders lose money. Past results never guarantee future ones.\"",
+      "narration": "These are made-up numbers. In real life, most day traders lose money, and past results never guarantee future ones. Judge a strategy on enough trades, after costs, and on whether you can follow it.",
+      "onScreen": "Honest numbers",
+      "component": "Explainer"
+    },
+    {
+      "n": 9,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": "**Accuracy note:**\n- A: 0.35 − 0.45 = −0.10.\n- B: 0.80 − 0.60 = +0.20, and profit factor 0.8 ÷ 0.6 = 1.33.\n- The −6R drawdown is an illustrative figure for the animation; draw the running-total line to match it.",
+  "source": "docs/videos/scripts/course-2.md"
+}

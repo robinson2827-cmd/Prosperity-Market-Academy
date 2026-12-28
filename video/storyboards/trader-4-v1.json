@@ -1,0 +1,79 @@
+{
+  "key": "trader-4-v1",
+  "title": "How uptrends and downtrends develop",
+  "course": "Course 2: The Strategic Trader",
+  "module": "4. Market structure",
+  "goal": "label swing points and identify a trend, a downtrend or a range on intraday charts.",
+  "keyTerms": null,
+  "targetLength": "about 100 seconds.",
+  "record": "the \"Label market structure\", \"Connect the swing points\" and \"Trending or ranging?\" activities.",
+  "narrationWords": 89,
+  "estimatedSeconds": 46,
+  "style": {
+    "primary": "chart",
+    "label": "Technical chart animation",
+    "secondary": "presentation",
+    "secondaryLabel": "Narrated presentation",
+    "reason": "Highest keyword score in the scene visuals (chart 12, presentation 1, screen 1, storytelling 0, motion 0).",
+    "scores": {
+      "storytelling": 0,
+      "chart": 12,
+      "motion": 0,
+      "presentation": 1,
+      "screen": 1
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "A recording of \"Connect the swing points\" on a synthetic chart: dots placed on peaks and dips.",
+      "narration": "Structure starts with swing points: the peaks, called swing highs, and the dips, called swing lows.",
+      "onScreen": "Swing high · swing low",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 2,
+      "visual": "Dots labelled HH and HL in sequence, and a zigzag line joining them.",
+      "narration": "When each swing high is higher than the last, and each swing low is higher too, the market is in an uptrend.",
+      "onScreen": "Uptrend: HH + HL",
+      "component": "MarketStructure"
+    },
+    {
+      "n": 3,
+      "visual": "A downtrend example labelled LH and LL.",
+      "narration": "Lower highs and lower lows make a downtrend.",
+      "onScreen": "Downtrend: LH + LL",
+      "component": "MarketStructure"
+    },
+    {
+      "n": 4,
+      "visual": "A range example with flat highs and lows between two zones.",
+      "narration": "Swings that keep stopping at about the same places mean a range.",
+      "onScreen": "Range",
+      "component": "SupplyDemandZones"
+    },
+    {
+      "n": 5,
+      "visual": "A recording of \"Label market structure\", choosing labels for each swing.",
+      "narration": "Labelling structure takes practice: label every swing yourself in this module's activities.",
+      "onScreen": "Try it: Label market structure",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 6,
+      "visual": "The same chart shown on 5-minute and 1-hour timeframes: a dip on the 5-minute chart is a higher low on the 1-hour chart.",
+      "narration": "The timeframe matters. A small downtrend on a five-minute chart might only be a pullback in a one-hour uptrend.",
+      "onScreen": "Check the bigger picture",
+      "component": "Explainer"
+    },
+    {
+      "n": 7,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": null,
+  "source": "docs/videos/scripts/course-2.md"
+}

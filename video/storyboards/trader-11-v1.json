@@ -1,0 +1,86 @@
+{
+  "key": "trader-11-v1",
+  "title": "Testing without hindsight",
+  "course": "Course 2: The Strategic Trader",
+  "module": "11. Backtesting, forward testing and journaling",
+  "goal": "honest backtesting by replay, look-ahead bias, sample size and overfitting.",
+  "keyTerms": null,
+  "targetLength": "about 120 seconds.",
+  "record": "the \"Guided backtest\" activity and the Module 6 replay.",
+  "narrationWords": 171,
+  "estimatedSeconds": 81,
+  "style": {
+    "primary": "chart",
+    "label": "Technical chart animation",
+    "secondary": "presentation",
+    "secondaryLabel": "Narrated presentation",
+    "reason": "Highest keyword score in the scene visuals (chart 5, presentation 1, screen 1, storytelling 0, motion 0).",
+    "scores": {
+      "storytelling": 0,
+      "chart": 5,
+      "motion": 0,
+      "presentation": 1,
+      "screen": 1
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "A finished synthetic chart with three obvious winning trades circled.",
+      "narration": "Looking at a finished chart, good trades look obvious. That's hindsight, and it makes any strategy look better than it is.",
+      "onScreen": "Hindsight makes it look easy",
+      "component": "Explainer"
+    },
+    {
+      "n": 2,
+      "visual": "A recording of the replay: the right side of the chart is hidden, and \"Next candle\" is clicked.",
+      "narration": "Honest backtesting uses replay: the future is hidden, and you reveal one candle at a time, deciding as you go, exactly as in real time.",
+      "onScreen": "Replay: one candle at a time",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 3,
+      "visual": "Examples of look-ahead bias with crosses: \"Skipping a trade you can see lost\", \"Knowing the breakout will fail\", \"Choosing settings after seeing results\".",
+      "narration": "Using information you couldn't have had at the time is called look-ahead bias. Every version of it makes a test look better than reality.",
+      "onScreen": "Look-ahead bias",
+      "component": "Explainer"
+    },
+    {
+      "n": 4,
+      "visual": "A recording of the \"Guided backtest\", recording each trade, including losers.",
+      "narration": "Write the rules first. Then test, and record every trade the rules take, including the ugly ones.",
+      "onScreen": "Record every trade",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 5,
+      "visual": "Two groups of ten trades from the same rules, one with 2 wins and one with 7.",
+      "narration": "Ten trades tell you almost nothing. The same rules can give two wins or seven in ten trades, just by chance. Aim for fifty to a hundred trades, or more, across different kinds of days.",
+      "onScreen": "Sample size matters",
+      "component": "Explainer"
+    },
+    {
+      "n": 6,
+      "visual": "A dial being tuned to \"13-minute range\" with a \"best result\" sticker, then failing on new data.",
+      "narration": "Tuning rules until they fit the past perfectly is called overfitting. Those rules often fail on new data.",
+      "onScreen": "Overfitting",
+      "component": "MarketStructure"
+    },
+    {
+      "n": 7,
+      "visual": "A caption: \"These rules behaved like this, on this data, with these costs.\"",
+      "narration": "The honest conclusion from a good test is never \"this will make money\". It's \"these rules behaved like this, on this data, with these costs\". Then forward test on new charts.",
+      "onScreen": "Past results never guarantee future ones",
+      "component": "Explainer"
+    },
+    {
+      "n": 8,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": null,
+  "source": "docs/videos/scripts/course-2.md"
+}

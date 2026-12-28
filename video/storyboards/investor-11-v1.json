@@ -1,0 +1,86 @@
+{
+  "key": "investor-11-v1",
+  "title": "How portfolios drift",
+  "course": "Course 1: The Independent Investor",
+  "module": "11. Managing and monitoring investments",
+  "goal": "show how different returns change a portfolio's mix, and how rebalancing restores it.",
+  "keyTerms": "drift, target allocation, rebalancing.",
+  "targetLength": "about 110 seconds.",
+  "record": null,
+  "narrationWords": 176,
+  "estimatedSeconds": 83,
+  "style": {
+    "primary": "motion",
+    "label": "Motion graphics",
+    "secondary": "storytelling",
+    "secondaryLabel": "Animated storytelling",
+    "reason": "Highest keyword score in the scene visuals (motion 6, storytelling 4, presentation 2, chart 0, screen 0).",
+    "scores": {
+      "storytelling": 4,
+      "chart": 0,
+      "motion": 6,
+      "presentation": 2,
+      "screen": 0
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "Sam's pie: 60% stocks ($6,000) and 40% bonds ($4,000).",
+      "narration": "Sam's plan is sixty percent stocks and forty percent bonds. With ten thousand dollars, that's six thousand in stocks and four thousand in bonds.",
+      "onScreen": "Target: 60 / 40",
+      "component": "PortfolioAllocation"
+    },
+    {
+      "n": 2,
+      "visual": "A year passes. Stocks grow 30% to $7,800; bonds stay at $4,000.",
+      "narration": "Over a strong year, his stocks grow thirty percent to seven thousand eight hundred. His bonds stay at four thousand.",
+      "onScreen": "Illustrative year",
+      "component": "PortfolioAllocation"
+    },
+    {
+      "n": 3,
+      "visual": "The pie redraws: 66% stocks, 34% bonds. Total $11,800.",
+      "narration": "His total is now eleven thousand eight hundred, but stocks are about sixty-six percent of it. Without doing anything, his portfolio has become riskier than he planned.",
+      "onScreen": "Drift: 60% → 66% stocks",
+      "component": "PortfolioAllocation"
+    },
+    {
+      "n": 4,
+      "visual": "Sam's rule card: \"Rebalance when any part drifts more than 5 points.\"",
+      "narration": "Sam's plan has a rule: rebalance when a part drifts more than five points from its target.",
+      "onScreen": "A written rule",
+      "component": "Explainer"
+    },
+    {
+      "n": 5,
+      "visual": "$720 moves from the stock slice to the bond slice. The pie returns to 60/40: $7,080 and $4,720.",
+      "narration": "To get back to sixty-forty, he moves seven hundred twenty dollars from stocks to bonds. Now it's seven thousand eighty in stocks and four thousand seven hundred twenty in bonds.",
+      "onScreen": "Back to 60 / 40",
+      "component": "Explainer"
+    },
+    {
+      "n": 6,
+      "visual": "A calendar with yearly check-in dates.",
+      "narration": "Rebalancing means selling some of what grew and buying some of what lagged. It keeps the risk where you chose it, and many people do it on a schedule or by a rule like Sam's.",
+      "onScreen": "Schedule or threshold",
+      "component": "Explainer"
+    },
+    {
+      "n": 7,
+      "visual": "A note: \"Selling in a taxable account can cause taxes. New contributions can rebalance too.\"",
+      "narration": "In a taxable account, selling can cause taxes, so some people rebalance by directing new money to the part that's below target instead.",
+      "onScreen": "Check costs and taxes",
+      "component": "Explainer"
+    },
+    {
+      "n": 8,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": "**Accuracy note:** 7,800 ÷ 11,800 = 66.1%. Targets: 0.6 × 11,800 = 7,080 and 0.4 × 11,800 = 4,720. 7,800 − 7,080 = 720.",
+  "source": "docs/videos/scripts/course-1-batch-2.md"
+}

@@ -1,0 +1,86 @@
+{
+  "key": "trader-5-v2",
+  "title": "What happens when price breaks the range",
+  "course": "Course 2: The Strategic Trader",
+  "module": "5. Understanding the opening range",
+  "goal": "classify breakouts, retests that hold, and failed breakouts.",
+  "keyTerms": null,
+  "targetLength": "about 110 seconds.",
+  "record": "the \"Valid or invalid breakout?\" and \"Wick break or close break?\" activities.",
+  "narrationWords": 126,
+  "estimatedSeconds": 62,
+  "style": {
+    "primary": "chart",
+    "label": "Technical chart animation",
+    "secondary": "presentation",
+    "secondaryLabel": "Narrated presentation",
+    "reason": "Highest keyword score in the scene visuals (chart 7, presentation 1, screen 1, storytelling 0, motion 0).",
+    "scores": {
+      "storytelling": 0,
+      "chart": 7,
+      "motion": 0,
+      "presentation": 1,
+      "screen": 1
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "A synthetic morning with ORH and ORL drawn.",
+      "narration": "The range is set. Now we watch what price does next.",
+      "onScreen": "Synthetic",
+      "component": "Explainer"
+    },
+    {
+      "n": 2,
+      "visual": "A 5-minute candle closes above ORH; the label \"Breakout (close)\" appears.",
+      "narration": "In this model, a breakout is a five-minute candle that closes beyond the range: above ORH for a possible long, below ORL for a possible short.",
+      "onScreen": "Breakout: a close beyond the range",
+      "component": "MarketStructure"
+    },
+    {
+      "n": 3,
+      "visual": "A different candle only wicks above ORH; a cross appears.",
+      "narration": "A wick that pokes through and closes back inside is not a breakout.",
+      "onScreen": "Wick ≠ breakout",
+      "component": "CandleChart"
+    },
+    {
+      "n": 4,
+      "visual": "After the breakout, price returns to ORH, doesn't close back inside, and turns up. Label: \"Retest held\".",
+      "narration": "After a breakout, price often comes back to test the level. If it doesn't close back inside and turns up again, the old ceiling is acting as a floor. That's a retest that held.",
+      "onScreen": "Retest held",
+      "component": "Explainer"
+    },
+    {
+      "n": 5,
+      "visual": "Another morning: a close above ORH, then a close back inside the range. Label: \"Failed breakout\".",
+      "narration": "A failed breakout is a close beyond the range followed by a close back inside it. They're common, especially on choppy days.",
+      "onScreen": "Failed breakout",
+      "component": "MarketStructure"
+    },
+    {
+      "n": 6,
+      "visual": "A choppy morning with failed breakouts both ways.",
+      "narration": "Some days have failed breakouts in both directions and no valid trade at all.",
+      "onScreen": "Some days: no trade",
+      "component": "Explainer"
+    },
+    {
+      "n": 7,
+      "visual": "A recording of \"Valid or invalid breakout?\".",
+      "narration": "Practise classifying breakouts in this module.",
+      "onScreen": "Try it",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 8,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": null,
+  "source": "docs/videos/scripts/course-2.md"
+}

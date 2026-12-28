@@ -1,0 +1,86 @@
+{
+  "key": "analyst-3-v1",
+  "title": "Mapping a market before an entry",
+  "course": "Course 3: The Market Analyst",
+  "module": "3. Higher-timeframe support and resistance",
+  "goal": "draw a few 4H key levels, remove clutter, refine a level and avoid mid-range entries.",
+  "keyTerms": null,
+  "targetLength": "about 120 seconds.",
+  "record": "the \"Draw the 4H key levels\", \"Remove unnecessary levels\" and \"Refine a 4H level on the 15-minute chart\" activities.",
+  "narrationWords": 156,
+  "estimatedSeconds": 75,
+  "style": {
+    "primary": "chart",
+    "label": "Technical chart animation",
+    "secondary": "presentation",
+    "secondaryLabel": "Narrated presentation",
+    "reason": "Highest keyword score in the scene visuals (chart 6, presentation 1, screen 1, storytelling 0, motion 0).",
+    "scores": {
+      "storytelling": 0,
+      "chart": 6,
+      "motion": 0,
+      "presentation": 1,
+      "screen": 1
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "A synthetic 4H chart with no lines.",
+      "narration": "Before any entry, map the market. In this course, the important levels come from the four-hour chart.",
+      "onScreen": "Synthetic · 4H",
+      "component": "Explainer"
+    },
+    {
+      "n": 2,
+      "visual": "Lines drawn at major swing highs and lows, and at a price with several reactions.",
+      "narration": "Look for major swing points, and prices where the market reacted more than once.",
+      "onScreen": "Key levels: major swings and repeated reactions",
+      "component": "SupportResistance"
+    },
+    {
+      "n": 3,
+      "visual": "A level that stopped a rally and later stopped a fall: \"Flip\".",
+      "narration": "A level that was resistance and later held as support has been tested from both sides. That's a flip, and it's one of the clearest signs a level matters.",
+      "onScreen": "Flip",
+      "component": "SupportResistance"
+    },
+    {
+      "n": 4,
+      "visual": "A level drawn as a band, from 5,090.50 to 5,095.25.",
+      "narration": "Levels are areas, not exact prices. Here, the old high and the later retest low make a band from five thousand ninety and a half to ninety-five and a quarter.",
+      "onScreen": "Levels are areas",
+      "component": "SupportResistance"
+    },
+    {
+      "n": 5,
+      "visual": "A recording of \"Remove unnecessary levels\": cluttered lines are deleted, leaving three.",
+      "narration": "A chart covered in lines makes every price look important, which means none is. Remove levels price passed straight through, and minor ones far from price.",
+      "onScreen": "Keep the few that matter",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 6,
+      "visual": "A recording of \"Refine a 4H level on the 15-minute chart\": the band narrows.",
+      "narration": "Then refine: on the fifteen-minute chart, find the exact candles that formed the level, and narrow the band.",
+      "onScreen": "Refine on a lower timeframe",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 7,
+      "visual": "Price sits halfway between support and resistance; a cross labelled \"Mid-range: no location\".",
+      "narration": "Finally, avoid the middle. Halfway between two key levels, there's no clear place for a stop or a reason for the trade.",
+      "onScreen": "Avoid mid-range entries",
+      "component": "SupportResistance"
+    },
+    {
+      "n": 8,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": null,
+  "source": "docs/videos/scripts/course-3.md"
+}

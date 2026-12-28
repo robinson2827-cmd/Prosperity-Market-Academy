@@ -1,0 +1,86 @@
+{
+  "key": "trader-9-v1",
+  "title": "How orders are executed",
+  "course": "Course 2: The Strategic Trader",
+  "module": "9. Executing and managing a trade",
+  "goal": "market, limit and stop orders; bracket and OCO orders; and checking before clicking.",
+  "keyTerms": null,
+  "targetLength": "about 120 seconds.",
+  "record": "the \"Place simulated orders\" and \"Build a bracket order\" activities.",
+  "narrationWords": 179,
+  "estimatedSeconds": 85,
+  "style": {
+    "primary": "chart",
+    "label": "Technical chart animation",
+    "secondary": "presentation",
+    "secondaryLabel": "Narrated presentation",
+    "reason": "Market, limit and stop orders are shown filling (or not) against a moving price.",
+    "scores": {
+      "storytelling": 0,
+      "chart": 0,
+      "motion": 0,
+      "presentation": 2,
+      "screen": 1
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "A recording of a simulated order ticket, labelled \"SIMULATION\".",
+      "narration": "Execution means getting your planned orders in correctly and calmly. Let's look at the main order types, in simulation.",
+      "onScreen": "Simulation only",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 2,
+      "visual": "A market order fills at once at the next available price, with a small slippage gap.",
+      "narration": "A market order fills straight away at the best available price. It's fast, but the price can be slightly worse than you saw. That difference is slippage.",
+      "onScreen": "Market: fast, price not guaranteed",
+      "component": "Explainer"
+    },
+    {
+      "n": 3,
+      "visual": "A buy limit below the price waits; it fills only when price trades down to it.",
+      "narration": "A limit order fills only at your price or better. A buy limit below the market waits until price comes down to it, and may never fill.",
+      "onScreen": "Limit: your price or better",
+      "component": "Explainer"
+    },
+    {
+      "n": 4,
+      "visual": "A sell stop below a long's entry; price falls through it and it becomes a market order.",
+      "narration": "A stop order becomes a market order once price reaches it. It's how a stop-loss works: it gets you out, but in a fast market it can fill beyond the stop price.",
+      "onScreen": "Stop: triggers at a price",
+      "component": "Explainer"
+    },
+    {
+      "n": 5,
+      "visual": "A recording of \"Build a bracket order\": entry, stop and target lines appear together.",
+      "narration": "A bracket sends three orders at once: the entry, a stop-loss and a target. As soon as the entry fills, the stop and target are working.",
+      "onScreen": "Bracket: entry + stop + target",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 6,
+      "visual": "The target fills; the stop disappears automatically. Label: \"OCO: one cancels the other\".",
+      "narration": "The stop and target are linked as O-C-O: one cancels the other. When the target fills, the stop is cancelled automatically, so no forgotten order can open a new position.",
+      "onScreen": "OCO",
+      "component": "RiskManagement"
+    },
+    {
+      "n": 7,
+      "visual": "A checklist overlay: side, quantity, contract, entry, stop, target.",
+      "narration": "Before you click, check the side, the quantity, the contract and all three prices against your written plan.",
+      "onScreen": "Check before you click",
+      "component": "RiskManagement"
+    },
+    {
+      "n": 8,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": null,
+  "source": "docs/videos/scripts/course-2.md"
+}

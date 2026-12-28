@@ -1,0 +1,93 @@
+{
+  "key": "analyst-5-v1",
+  "title": "Stronger versus weaker zones",
+  "course": "Course 3: The Market Analyst",
+  "module": "5. Evaluating and refining zones",
+  "goal": "rank zones by departure, time at base, width and freshness.",
+  "keyTerms": null,
+  "targetLength": "about 120 seconds.",
+  "record": "the \"Rank zones with a rubric\" and \"Fresh, tested or invalidated?\" activities.",
+  "narrationWords": 161,
+  "estimatedSeconds": 77,
+  "style": {
+    "primary": "chart",
+    "label": "Technical chart animation",
+    "secondary": "presentation",
+    "secondaryLabel": "Narrated presentation",
+    "reason": "Highest keyword score in the scene visuals (chart 10, presentation 1, screen 1, storytelling 0, motion 0).",
+    "scores": {
+      "storytelling": 0,
+      "chart": 10,
+      "motion": 0,
+      "presentation": 1,
+      "screen": 1
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "Two demand zones on one synthetic chart, labelled A and B.",
+      "narration": "Not all zones are equal. Here are two demand zones. Which is stronger?",
+      "onScreen": "Synthetic",
+      "component": "SupplyDemandZones"
+    },
+    {
+      "n": 2,
+      "visual": "Zone A has three large departure candles; zone B has a slow push.",
+      "narration": "First, the departure. Zone A left with several large candles: displacement. Zone B left with only a moderate push. A stronger departure suggests a bigger imbalance.",
+      "onScreen": "Departure: A ✓",
+      "component": "SupplyDemandZones"
+    },
+    {
+      "n": 3,
+      "visual": "Zone A's base is 2 candles; zone B's base is 9 candles.",
+      "narration": "Second, time at the base. A short base, one to three candles, suggests orders filled quickly. A long base suggests the market was balanced for a while.",
+      "onScreen": "Short base: A ✓",
+      "component": "SupplyDemandZones"
+    },
+    {
+      "n": 4,
+      "visual": "Width: A is 3 points wide; B is 14 points wide.",
+      "narration": "Third, width. A narrow zone gives a precise area and a small stop. A very wide zone gives a vague area and a big stop.",
+      "onScreen": "Narrow: A ✓",
+      "component": "Explainer"
+    },
+    {
+      "n": 5,
+      "visual": "Freshness: A has never been revisited (\"fresh\"); B was touched twice (\"tested\").",
+      "narration": "Fourth, freshness. A zone price hasn't returned to yet is fresh. Each return may use up some of the orders there.",
+      "onScreen": "Fresh vs tested",
+      "component": "Explainer"
+    },
+    {
+      "n": 6,
+      "visual": "Price closes through zone B. Label: \"Invalidated\".",
+      "narration": "And if price closes clearly through a zone, it's invalidated. Remove it.",
+      "onScreen": "Invalidated",
+      "component": "SupplyDemandZones"
+    },
+    {
+      "n": 7,
+      "visual": "A recording of \"Rank zones with a rubric\", scoring each feature.",
+      "narration": "A rubric turns these features into a score, so you judge every zone the same way.",
+      "onScreen": "Try it: the zone rubric",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 8,
+      "visual": "A note: \"A strong zone is a better location, not a guarantee.\"",
+      "narration": "A strong zone is a better place to look for a trade. It still needs confirmation, and it can still fail.",
+      "onScreen": "No guarantees",
+      "component": "SupplyDemandZones"
+    },
+    {
+      "n": 9,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": null,
+  "source": "docs/videos/scripts/course-3.md"
+}

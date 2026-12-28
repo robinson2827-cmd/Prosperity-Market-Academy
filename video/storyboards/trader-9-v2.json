@@ -1,0 +1,86 @@
+{
+  "key": "trader-9-v2",
+  "title": "The life cycle of a trade",
+  "course": "Course 2: The Strategic Trader",
+  "module": "9. Executing and managing a trade",
+  "goal": "the full sequence from plan to review, including management rules.",
+  "keyTerms": null,
+  "targetLength": "about 120 seconds.",
+  "record": "the \"Manage a developing trade\" and \"Proper or improper stop move?\" activities.",
+  "narrationWords": 137,
+  "estimatedSeconds": 67,
+  "style": {
+    "primary": "motion",
+    "label": "Motion graphics",
+    "secondary": "presentation",
+    "secondaryLabel": "Narrated presentation",
+    "reason": "The trade life cycle is a circular diagram that lights up step by step.",
+    "scores": {
+      "storytelling": 0,
+      "chart": 0,
+      "motion": 1,
+      "presentation": 2,
+      "screen": 1
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "A circular diagram: Plan → Wait → Setup → Size → Bracket → Manage → Exit → Journal → Review → back to Plan.",
+      "narration": "Every trade has a life cycle, and most of it happens before or after you click.",
+      "onScreen": "The trade life cycle",
+      "component": "RiskManagement"
+    },
+    {
+      "n": 2,
+      "visual": "Plan and Wait light up: a written plan card and a clock at 9:45.",
+      "narration": "It starts with a written plan, and waiting for the conditions it describes.",
+      "onScreen": "Before the trade",
+      "component": "Explainer"
+    },
+    {
+      "n": 3,
+      "visual": "Setup, Size and Bracket light up: the long setup from Module 6, with 5 contracts and a bracket.",
+      "narration": "When the setup appears, you size the position and place the bracket.",
+      "onScreen": "Entry",
+      "component": "RiskManagement"
+    },
+    {
+      "n": 4,
+      "visual": "A recording of \"Manage a developing trade\": price moves up 1R. Options: \"Move stop to break-even\", \"Take a partial\", \"Trail the stop\", \"Do nothing\".",
+      "narration": "Then comes management. Your plan might say: at one R, move the stop to break-even; or take part off; or trail the stop; or simply leave the bracket alone.",
+      "onScreen": "Management rules: written in advance",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 5,
+      "visual": "Two outcomes of an early break-even move: one protects a trade; the other is stopped at break-even before price reaches the full target.",
+      "narration": "Each choice has a cost. Moving the stop early protects some trades, but turns others, which would have reached the target, into scratches.",
+      "onScreen": "Every rule has a cost",
+      "component": "RiskManagement"
+    },
+    {
+      "n": 6,
+      "visual": "A recording of \"Proper or improper stop move?\": a stop dragged further away gets a cross.",
+      "narration": "One move is never allowed: moving the stop further away to avoid a loss. That turns a planned small loss into an unplanned large one.",
+      "onScreen": "Never widen the stop",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 7,
+      "visual": "Exit, Journal and Review light up: a journal entry with entry, stop, exit, R and \"Rules followed: yes\".",
+      "narration": "After the exit, you record the trade and, on a schedule, review it. That feeds back into the plan.",
+      "onScreen": "After the trade",
+      "component": "Explainer"
+    },
+    {
+      "n": 8,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": null,
+  "source": "docs/videos/scripts/course-2.md"
+}

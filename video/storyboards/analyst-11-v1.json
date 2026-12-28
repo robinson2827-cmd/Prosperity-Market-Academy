@@ -1,0 +1,93 @@
+{
+  "key": "analyst-11-v1",
+  "title": "Turning knowledge into a system",
+  "course": "Course 3: The Market Analyst",
+  "module": "11. Building a personalised trading system",
+  "goal": "assemble conditions, instruments, sessions, playbooks and testing into one written system.",
+  "keyTerms": null,
+  "targetLength": "about 130 seconds.",
+  "record": "the \"Trading-system flowchart\", \"Session-specific rules\", \"Test one variable at a time\" and \"Strategy evaluation report\" activities.",
+  "narrationWords": 191,
+  "estimatedSeconds": 90,
+  "style": {
+    "primary": "screen",
+    "label": "Screen demonstration",
+    "secondary": "chart",
+    "secondaryLabel": "Technical chart animation",
+    "reason": "Four of its nine scenes walk through the academy’s own tools; they are captured automatically from the site.",
+    "scores": {
+      "storytelling": 0,
+      "chart": 2,
+      "motion": 1,
+      "presentation": 1,
+      "screen": 1
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "Course 3's module icons fly into one document labelled \"My trading system\".",
+      "narration": "A trading system is a written set of rules that decides, ahead of time, what you trade, when, how and how much.",
+      "onScreen": "Written, in advance",
+      "component": "Explainer"
+    },
+    {
+      "n": 2,
+      "visual": "A recording of \"Trading-system flowchart\": Trend? → Range? → No trade.",
+      "narration": "It starts with conditions: the market states where your setup worked when tested. Few setups work equally well in trends and ranges, so the flowchart decides which playbook, if any, applies.",
+      "onScreen": "Conditions first",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 3,
+      "visual": "Instrument cards: \"MES\" and \"MNQ (treated as one position)\".",
+      "narration": "Choose a small number of instruments and learn them well.",
+      "onScreen": "Few instruments",
+      "component": "Explainer"
+    },
+    {
+      "n": 4,
+      "visual": "A recording of \"Session-specific rules\": Asia \"watch only\", London \"mark levels\", New York open \"trade\", midday \"reduced size or none\".",
+      "narration": "Choose your sessions too. For each one, the system says whether you trade, trade smaller, only watch, or don't trade at all.",
+      "onScreen": "Rules by session",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 5,
+      "visual": "A recording of \"Test one variable at a time\": only the target changes, from 2R to 3R, and the rest is locked.",
+      "narration": "When you improve the system, change one thing at a time and test it on enough trades. Change three things at once, and you can't tell which one mattered.",
+      "onScreen": "One variable at a time",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 6,
+      "visual": "A recording of \"Strategy evaluation report\": trades, win rate, expectancy, profit factor, maximum drawdown and rule-following.",
+      "narration": "Then judge the results honestly: enough trades, after costs, including the worst drawdown, and how often you actually followed the rules.",
+      "onScreen": "Honest evaluation",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 7,
+      "visual": "The capstone playbook and the readiness plan from the bonus course.",
+      "narration": "Your system becomes the advanced playbook in the capstone. And before any real money, the bonus course's readiness plan asks whether you're truly ready, and what would make you wait.",
+      "onScreen": "Next: the capstone",
+      "component": "Explainer"
+    },
+    {
+      "n": 8,
+      "visual": "A note: \"Simulation only. No system guarantees profit.\"",
+      "narration": "Every part of this course is simulated, and no system guarantees profit. A good system makes your decisions consistent, which is all a system can do.",
+      "onScreen": "",
+      "component": "Explainer"
+    },
+    {
+      "n": 9,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": null,
+  "source": "docs/videos/scripts/course-3.md"
+}

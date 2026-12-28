@@ -1,0 +1,93 @@
+{
+  "key": "trader-2-v1",
+  "title": "How futures contracts work",
+  "course": "Course 2: The Strategic Trader",
+  "module": "2. Trading instruments and futures",
+  "goal": "explain futures as standardised agreements, plus margin, leverage and expiry.",
+  "keyTerms": null,
+  "targetLength": "about 120 seconds.",
+  "record": "the \"Match instruments to characteristics\" and \"Simulated futures P&L\" activities.",
+  "narrationWords": 168,
+  "estimatedSeconds": 80,
+  "style": {
+    "primary": "motion",
+    "label": "Motion graphics",
+    "secondary": "presentation",
+    "secondaryLabel": "Narrated presentation",
+    "reason": "Contract specifications are tables and counters, not charts.",
+    "scores": {
+      "storytelling": 0,
+      "chart": 1,
+      "motion": 2,
+      "presentation": 2,
+      "screen": 1
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "The farmer and baker from Course 1's derivatives video shake hands.",
+      "narration": "In Course 1, you met the farmer and the baker who agreed on a price today for wheat delivered later. That's a futures contract.",
+      "onScreen": "Agree today, settle later",
+      "component": "Explainer"
+    },
+    {
+      "n": 2,
+      "visual": "A contract card: \"What it tracks · Size · Tick size · Hours · Expiry\".",
+      "narration": "Exchange-traded futures are standardised. Every contract of a type tracks the same thing, has the same size and follows the same published rules.",
+      "onScreen": "Standardised contracts",
+      "component": "Explainer"
+    },
+    {
+      "n": 3,
+      "visual": "An index chart with a contract labelled \"Micro E-mini S&P 500 (MES)\".",
+      "narration": "Many traders use futures on stock indexes, like the S&P 500, instead of physical goods. They trade almost around the clock on weekdays.",
+      "onScreen": "Index futures track a stock index",
+      "component": "Explainer"
+    },
+    {
+      "n": 4,
+      "visual": "A small coin labelled \"Margin\" balances a large block labelled \"Contract value\".",
+      "narration": "To trade a contract, you don't pay its full value. Your broker holds a deposit, called margin. That's leverage: a small deposit controls a large position.",
+      "onScreen": "Margin: a deposit, not the price",
+      "component": "Explainer"
+    },
+    {
+      "n": 5,
+      "visual": "A recording of the \"Simulated futures P&L\" activity: the price moves and the P&L grows and shrinks quickly.",
+      "narration": "Because of leverage, gains and losses grow quickly relative to your deposit, and losses can be larger than it.",
+      "onScreen": "Losses can exceed the deposit",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 6,
+      "visual": "A calendar with quarterly expiry months circled; a \"roll\" arrow from one month to the next.",
+      "narration": "Futures expire on set dates. Traders who want to keep a position move it to the next contract month before expiry. That's called rolling.",
+      "onScreen": "Contracts expire; traders roll",
+      "component": "Explainer"
+    },
+    {
+      "n": 7,
+      "visual": "A recording of \"Match instruments to characteristics\".",
+      "narration": "Practise matching instruments to their features in this module.",
+      "onScreen": "Try it",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 8,
+      "visual": "A note: \"Futures accounts are for adults. In this course, every trade is simulated.\"",
+      "narration": "Futures accounts require approval and are only for adults who understand the risks. In this course, every trade is simulated.",
+      "onScreen": "Simulation only",
+      "component": "Explainer"
+    },
+    {
+      "n": 9,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": null,
+  "source": "docs/videos/scripts/course-2.md"
+}

@@ -103,6 +103,8 @@ const copy = rel => fs.existsSync(path.join(ROOT, rel)) ? put(rel, fs.readFileSy
 for (const f of ['index.html', 'admin.html', 'market-data.js', '.nojekyll', 'css/academy.css', 'css/admin.css',
                  'js/app.js', 'js/access.js', 'js/store.js', 'js/admin.js', 'js/config.js', 'js/vendor/supabase.js',
                  'js/content/catalog.js', 'js/content/videos.js', 'js/engine/core.js', 'js/engine/charts.js']) copy(f);
+// Finished lesson videos, captions and transcripts (added by video/scripts/add-to-site.mjs).
+if (fs.existsSync(path.join(ROOT, 'videos'))) for (const f of fs.readdirSync(path.join(ROOT, 'videos'))) if (/\.(mp4|vtt|txt|jpg)$/.test(f)) copy(`videos/${f}`);
 for (const f of ['js/engine/labs.js', 'js/engine/exercises.js', 'js/engine/builders.js']) put(f, strip(f, ['LABS', 'EX']));
 put('js/content/glossary.js', strip('js/content/glossary.js', ['SIMPLE']));
 put('js/content/lessons.js', publicLessons());

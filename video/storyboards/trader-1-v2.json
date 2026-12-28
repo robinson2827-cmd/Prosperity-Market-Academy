@@ -1,0 +1,93 @@
+{
+  "key": "trader-1-v2",
+  "title": "How short positions work",
+  "course": "Course 2: The Strategic Trader",
+  "module": "1. Introduction to trading",
+  "goal": "explain shorting, P&L for long and short positions, and the uncapped risk of a short.",
+  "keyTerms": null,
+  "targetLength": "about 110 seconds.",
+  "record": "the \"Long or short? Simulate it\" activity.",
+  "narrationWords": 162,
+  "estimatedSeconds": 77,
+  "style": {
+    "primary": "motion",
+    "label": "Motion graphics",
+    "secondary": "chart",
+    "secondaryLabel": "Technical chart animation",
+    "reason": "Highest keyword score in the scene visuals (motion 2, chart 1, presentation 1, screen 1, storytelling 0).",
+    "scores": {
+      "storytelling": 0,
+      "chart": 1,
+      "motion": 2,
+      "presentation": 1,
+      "screen": 1
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "An arrow up labelled \"Long: buy first, sell later\".",
+      "narration": "Going long means buying first and selling later. You profit if the price rises.",
+      "onScreen": "Long: profit if price rises",
+      "component": "Explainer"
+    },
+    {
+      "n": 2,
+      "visual": "An arrow down labelled \"Short: sell first, buy back later\".",
+      "narration": "Going short is the reverse: you sell first, and buy back later. You profit if the price falls.",
+      "onScreen": "Short: profit if price falls",
+      "component": "Explainer"
+    },
+    {
+      "n": 3,
+      "visual": "An animation: a broker lends 10 shares; the trader sells them at $50.",
+      "narration": "With shares, the broker lends you shares to sell. With futures, you can simply sell a contract and buy it back later.",
+      "onScreen": "Shares are borrowed; futures are just sold",
+      "component": "Explainer"
+    },
+    {
+      "n": 4,
+      "visual": "A price falls to $46; the trader buys back. The sum (50 − 46) × 10 = +$40.",
+      "narration": "Short ten shares at fifty dollars and buy back at forty-six, and you make four dollars a share: forty dollars, before costs.",
+      "onScreen": "Short P&L = (entry − exit) × quantity",
+      "component": "Explainer"
+    },
+    {
+      "n": 5,
+      "visual": "A price rises to $53. (50 − 53) × 10 = −$30.",
+      "narration": "If the price rises to fifty-three instead, you lose thirty dollars.",
+      "onScreen": "Illustrative",
+      "component": "Explainer"
+    },
+    {
+      "n": 6,
+      "visual": "A recording of \"Long or short? Simulate it\", switching sides and moving the exit.",
+      "narration": "You can try both sides in the simulator in this module and watch the profit and loss change.",
+      "onScreen": "Try it: Long or short?",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 7,
+      "visual": "Two charts: a long's loss has a floor at $0; a short's loss line keeps rising with no ceiling.",
+      "narration": "Here's the special risk. When you buy, the most you can lose is what you paid, because prices can't fall below zero. When you short, the price can keep rising, so the possible loss has no fixed ceiling.",
+      "onScreen": "Short risk has no fixed ceiling",
+      "component": "RiskManagement"
+    },
+    {
+      "n": 8,
+      "visual": "A stop sign placed on the chart above the entry.",
+      "narration": "That's one reason every trade in this course has a planned exit, a stop-loss, written down before it's placed.",
+      "onScreen": "Always plan the stop first",
+      "component": "Explainer"
+    },
+    {
+      "n": 9,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": null,
+  "source": "docs/videos/scripts/course-2.md"
+}

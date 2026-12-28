@@ -1,0 +1,78 @@
+{
+  "key": "component-showcase",
+  "title": "Animation components: a quick tour",
+  "course": "Prosperity Market Academy",
+  "module": "Production preview",
+  "style": "chart",
+  "status": "internal",
+  "voice": { "engine": "kokoro", "id": "am_michael", "speed": 0.92 },
+  "dataLabel": "Synthetic: made-up prices",
+  "datasets": {
+    "orb": {
+      "kind": "swings", "seed": 4, "start": "9:30", "minutesPerCandle": 5,
+      "pivots": [[0, 5020], [2, 5028], [4, 5021.5], [6, 5027], [8, 5022.5], [16, 5046], [19, 5039], [24, 5052]],
+      "swingThreshold": 3,
+      "expect": { "openingRange": { "bars": 3, "high": 5028, "low": 5020, "dir": "up" } }
+    },
+    "sweep": {
+      "kind": "swings", "seed": 9, "start": "9:30", "minutesPerCandle": 5,
+      "pivots": [[0, 5000], [5, 5020], [9, 5010], [14, 5020.25], [18, 5009], [22, 5024], [28, 4996]],
+      "overrides": { "20": { "h": 5019.5, "c": 5019 }, "21": { "o": 5019, "h": 5020, "l": 5017.5, "c": 5018.5 }, "22": { "o": 5018.5, "h": 5024, "l": 5016.75, "c": 5017 }, "23": { "o": 5017, "h": 5018.5 } },
+      "swingThreshold": 5, "equalTolerance": 0.5,
+      "expect": { "sweep": { "side": "above", "level": 5020.25, "candles": [22] } }
+    },
+    "zone": {
+      "kind": "swings", "seed": 6, "start": "9:30", "minutesPerCandle": 5,
+      "pivots": [[0, 5000], [5, 5016], [8, 5013.5], [14, 5036], [18, 5025], [22, 5032], [28, 5016.5]],
+      "swingThreshold": 4,
+      "expect": { "zone": { "base": [5, 8], "kind": "demand", "formation": "RBR" } }
+    }
+  },
+  "scenes": [
+    {
+      "id": "opening-range", "narration": "The opening range component boxes the first fifteen minutes and marks the first candle that closes outside it.",
+      "onScreen": "**OpeningRange** layer", "component": "Chart",
+      "props": { "data": "orb", "reveal": [{ "count": "all", "at": 0.2, "until": "marks the first" }],
+        "layers": [{ "type": "openingRange", "bars": 3, "at": "boxes the first", "breakoutAt": "closes outside" }] }
+    },
+    {
+      "id": "sweep", "narration": "The liquidity sweep component finds equal highs, where stop orders cluster, and the wick that runs through them and closes back below.",
+      "onScreen": "**Sweep** layer", "component": "Chart",
+      "props": { "data": "sweep", "reveal": [{ "count": 22, "at": 0.2, "until": "where stop orders" }, { "count": 23, "at": "the wick", "forming": true }, { "count": "all", "at": "closes back below" }],
+        "layers": [{ "type": "structure", "dots": { "H": 0.4, "L": 0.4 }, "zigzag": 0.4, "zigzagOpacity": 0.3 }, { "type": "sweep", "side": "above", "at": "finds equal highs", "sweepAt": "closes back below" }] }
+    },
+    {
+      "id": "zone", "narration": "The zones component draws supply and demand zones from their base candles, and names the formation, here rally, base, rally.",
+      "onScreen": "**Zones** layer", "component": "Chart",
+      "props": { "data": "zone", "layers": [{ "type": "zones", "zones": [{ "base": [5, 8], "at": "draws supply" }] }] }
+    },
+    {
+      "id": "risk", "narration": "The risk component shows the entry, the stop and targets in R, and works out a position size from a dollar risk limit.",
+      "onScreen": "**Risk** layer", "component": "Chart",
+      "props": { "data": "orb", "layers": [
+        { "type": "openingRange", "bars": 3, "at": 0 },
+        { "type": "risk", "side": "long", "entry": 5029, "stop": 5021, "targets": [1, 2, 3], "from": 10, "at": "shows the entry", "contract": "MES", "riskDollars": 200 }
+      ] }
+    },
+    {
+      "id": "candle", "narration": "A single candle can form in real time, with its open, high, low and close labelled at the end.",
+      "onScreen": "**CandleAnatomy**", "component": "CandleAnatomy",
+      "props": { "candle": [50.4, 51.2, 50.1, 51], "at": 0.3, "dur": 4, "labelsAt": "labelled" }
+    },
+    {
+      "id": "compound", "narration": "Compound growth shows money paid in and growth on growth, year by year, using illustrative returns.",
+      "onScreen": "**CompoundGrowth**", "component": "CompoundGrowth",
+      "props": { "principal": 1000, "rate": 0.07, "years": 30, "at": 0.3, "until": { "after": "year by year" }, "milestones": [10, 20, 30] }
+    },
+    {
+      "id": "allocation", "narration": "And portfolio allocation sweeps in each slice, and checks that the weights add up to one hundred percent.",
+      "onScreen": "**PortfolioAllocation**", "component": "PortfolioAllocation",
+      "props": { "title": "Moderate", "slices": [{ "label": "US stocks", "weight": 40, "expectedReturn": 0.07 }, { "label": "International stocks", "weight": 20, "expectedReturn": 0.065 }, { "label": "Bonds", "weight": 35, "expectedReturn": 0.04 }, { "label": "Cash", "weight": 5, "expectedReturn": 0.02 }], "at": 0.3, "showReturn": true }
+    },
+    {
+      "id": "sizing", "narration": "Position sizing can also be worked through step by step, always rounding down so the risk limit is never exceeded.",
+      "onScreen": "**PositionSize**", "component": "PositionSize",
+      "props": { "account": 10000, "riskPercent": 1, "contract": "MES", "entry": 5040, "stop": 5028 }
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "key": "trader-6-v3",
+  "title": "A failed ORB setup",
+  "course": "Course 2: The Strategic Trader",
+  "module": "6. The ORB entry model",
+  "goal": "show a breakout that fails, why the retest rule kept the learner out, and what a missed trade costs.",
+  "keyTerms": null,
+  "targetLength": "about 120 seconds.",
+  "record": "the \"Premature or rules met?\" activity, and a failed morning in \"Replay three mornings\".",
+  "narrationWords": 129,
+  "estimatedSeconds": 63,
+  "style": {
+    "primary": "chart",
+    "label": "Technical chart animation",
+    "secondary": "storytelling",
+    "secondaryLabel": "Animated storytelling",
+    "reason": "Highest keyword score in the scene visuals (chart 9, storytelling 2, presentation 2, screen 1, motion 0).",
+    "scores": {
+      "storytelling": 2,
+      "chart": 9,
+      "motion": 0,
+      "presentation": 2,
+      "screen": 1
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "A synthetic morning with ORH 5,008.00 and ORL 5,001.00.",
+      "narration": "Same range as before. This time, watch what happens.",
+      "onScreen": "Synthetic",
+      "component": "Explainer"
+    },
+    {
+      "n": 2,
+      "visual": "The 9:50 candle closes at 5,008.75, just above ORH. A character, Dev, hovers over \"Buy now\".",
+      "narration": "At nine fifty, a candle closes just above the high. Dev is tempted to buy straight away.",
+      "onScreen": "Step 1 only",
+      "component": "CandleChart"
+    },
+    {
+      "n": 3,
+      "visual": "The 9:55 candle closes at 5,006.50, back inside the range. Label: \"Closed back inside: failed breakout\".",
+      "narration": "The next candle closes back inside the range. The breakout has failed. Under our rules, there's no setup.",
+      "onScreen": "Failed breakout: no trade",
+      "component": "MarketStructure"
+    },
+    {
+      "n": 4,
+      "visual": "A ghost trade: if Dev had bought at 5,008.75 with a stop below the breakout candle, the stop is hit later. Label: \"Breakout-only entry: stopped out\".",
+      "narration": "If Dev had jumped in on the first close, he'd have been caught in the failure. Waiting for the retest and confirmation kept him out.",
+      "onScreen": "",
+      "component": "CandleChart"
+    },
+    {
+      "n": 5,
+      "visual": "Price chops back and forth inside the range. A clock passes 11:00. Label: \"Cut-off: no new trades after 11:00\".",
+      "narration": "The morning chops sideways, and the eleven o'clock cut-off arrives. No trade today.",
+      "onScreen": "No trade is a result",
+      "component": "MarketStructure"
+    },
+    {
+      "n": 6,
+      "visual": "Other invalid examples flash by: entering before 9:45; entering on a forming candle; chasing far from the entry; major news in 5 minutes.",
+      "narration": "Other no-trade situations: entering before the range is complete, entering on a candle that hasn't closed, chasing a move you missed, or major news due in the next few minutes.",
+      "onScreen": "Invalid setups",
+      "component": "CandleChart"
+    },
+    {
+      "n": 7,
+      "visual": "A recording of \"Premature or rules met?\".",
+      "narration": "Practise spotting premature entries in this module.",
+      "onScreen": "Try it",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 8,
+      "visual": "A card: \"A missed trade costs nothing. A chased trade often does.\"",
+      "narration": "A missed trade costs nothing. A chased trade often does.",
+      "onScreen": "",
+      "component": "Explainer"
+    },
+    {
+      "n": 9,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": null,
+  "source": "docs/videos/scripts/course-2.md"
+}

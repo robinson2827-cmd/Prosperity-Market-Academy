@@ -1,0 +1,86 @@
+{
+  "key": "investor-5-v1",
+  "title": "How stocks represent ownership",
+  "course": "Course 1: The Independent Investor",
+  "module": "5. Understanding stocks and funds",
+  "goal": "connect a share to part-ownership of a real business, and explain share price and company value.",
+  "keyTerms": "share, shareholder, market capitalisation, ticker.",
+  "targetLength": "about 100 seconds.",
+  "record": null,
+  "narrationWords": 165,
+  "estimatedSeconds": 79,
+  "style": {
+    "primary": "storytelling",
+    "label": "Animated storytelling",
+    "secondary": "presentation",
+    "secondaryLabel": "Narrated presentation",
+    "reason": "Highest keyword score in the scene visuals (storytelling 4, presentation 2, chart 0, motion 0, screen 0).",
+    "scores": {
+      "storytelling": 4,
+      "chart": 0,
+      "motion": 0,
+      "presentation": 2,
+      "screen": 0
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "A made-up company, \"Northwind Bikes\", with its ticker card \"NWBK (made up)\".",
+      "narration": "Every stock is a piece of a real business. Northwind Bikes is a made-up company whose shares trade under the ticker N-W-B-K.",
+      "onScreen": "Ticker: a short code for a stock",
+      "component": "Explainer"
+    },
+    {
+      "n": 2,
+      "visual": "The company as a grid of 500 million tiny squares.",
+      "narration": "Northwind is divided into five hundred million shares. Each share is one tiny, equal slice of ownership.",
+      "onScreen": "500,000,000 shares",
+      "component": "Explainer"
+    },
+    {
+      "n": 3,
+      "visual": "A price tag of $40 on one square.",
+      "narration": "If buyers and sellers agree on forty dollars a share, the whole company is valued at five hundred million times forty: twenty billion dollars.",
+      "onScreen": "Price × shares = market capitalisation",
+      "component": "Explainer"
+    },
+    {
+      "n": 4,
+      "visual": "\"Market cap: $20 billion\" written across the grid.",
+      "narration": "That total is called market capitalisation, or market cap. It's how the market values the whole company today.",
+      "onScreen": "$20 billion (illustrative)",
+      "component": "Explainer"
+    },
+    {
+      "n": 5,
+      "visual": "A student, Priya, owns 10 squares in a practice account; a tiny highlighted patch.",
+      "narration": "If Priya owns ten shares, she owns a very small slice. But it's a real slice: she shares in the company's successes and its struggles.",
+      "onScreen": "Shareholder = part-owner",
+      "component": "Explainer"
+    },
+    {
+      "n": 6,
+      "visual": "The price tag moves to $44, then $36; Priya's 10 shares show $440 and $360.",
+      "narration": "When the share price moves, so does the value of her slice. Ten shares at forty-four dollars is four hundred forty dollars. At thirty-six, it's three hundred sixty.",
+      "onScreen": "10 × $44 = $440 · 10 × $36 = $360",
+      "component": "Explainer"
+    },
+    {
+      "n": 7,
+      "visual": "A cut-in: a low-priced tag of $5 and a high one of $500.",
+      "narration": "A low share price doesn't make a company cheap, and a high one doesn't make it expensive. It depends on how many shares there are and what the business is worth.",
+      "onScreen": "Price alone tells you little",
+      "component": "Explainer"
+    },
+    {
+      "n": 8,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": "**Accuracy note:** 500,000,000 × $40 = $20,000,000,000.",
+  "source": "docs/videos/scripts/course-1-batch-2.md"
+}

@@ -1,0 +1,86 @@
+{
+  "key": "analyst-9-v1",
+  "title": "How market evidence fits together",
+  "course": "Course 3: The Market Analyst",
+  "module": "9. Advanced confluence and market context",
+  "goal": "explain independent confluence, double counting, and grading setup quality.",
+  "keyTerms": null,
+  "targetLength": "about 120 seconds.",
+  "record": "the \"Personal confluence matrix\" and \"Setup-quality rubric\" activities.",
+  "narrationWords": 158,
+  "estimatedSeconds": 76,
+  "style": {
+    "primary": "presentation",
+    "label": "Narrated presentation",
+    "secondary": "chart",
+    "secondaryLabel": "Technical chart animation",
+    "reason": "Weighing evidence is a checklist that fills in, narrated.",
+    "scores": {
+      "storytelling": 0,
+      "chart": 8,
+      "motion": 0,
+      "presentation": 1,
+      "screen": 1
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "Three synthetic panels, 4H, 1H and 3m, all rising. Label: \"Trend alignment\".",
+      "narration": "Confluence means several independent pieces of evidence pointing the same way at the same place. The first is trend alignment: the four-hour, the one-hour and the entry signal all in one direction.",
+      "onScreen": "Synthetic",
+      "component": "MarketStructure"
+    },
+    {
+      "n": 2,
+      "visual": "A 4H key level, the previous day's low and a demand zone overlapping at one price.",
+      "narration": "The second is location: a four-hour level, a previous day's high or low, or a zone. Several at the same price make a stronger area.",
+      "onScreen": "Location",
+      "component": "SupplyDemandZones"
+    },
+    {
+      "n": 3,
+      "visual": "A rising 200 EMA on the 1H chart, with price above it.",
+      "narration": "Many traders also watch the two-hundred-period exponential moving average. Price above a rising two-hundred EMA is one more sign of an uptrend.",
+      "onScreen": "200 EMA",
+      "component": "Explainer"
+    },
+    {
+      "n": 4,
+      "visual": "Three moving averages all saying \"up\", merged into one tick. Label: \"One idea, counted once\".",
+      "narration": "But each piece must be different. Three moving averages that all say \"uptrend\" are one idea counted three times.",
+      "onScreen": "No double counting",
+      "component": "Explainer"
+    },
+    {
+      "n": 5,
+      "visual": "A recording of \"Personal confluence matrix\": ticks for trend, level, sweep and volume profile.",
+      "narration": "A trend, a level, a sweep and a value-area edge are four different ideas. Your matrix lists which ones you use.",
+      "onScreen": "Your confluence matrix",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 6,
+      "visual": "A recording of \"Setup-quality rubric\": the score shows A, B or Skip.",
+      "narration": "A rubric turns the evidence into a grade, so you decide in advance which setups are worth taking, and at what size.",
+      "onScreen": "Grade before you trade",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 7,
+      "visual": "A conflict example: the trend is up, but price is under a 4H supply zone with no room to the target. Label: \"Skip\".",
+      "narration": "Conflicting evidence, or no room to the next level, means skip. Skipping is part of the system.",
+      "onScreen": "Conflict → skip",
+      "component": "SupplyDemandZones"
+    },
+    {
+      "n": 8,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": null,
+  "source": "docs/videos/scripts/course-3.md"
+}

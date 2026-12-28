@@ -1,0 +1,86 @@
+{
+  "key": "investor-8-v2",
+  "title": "How support and resistance develop",
+  "course": "Course 1: The Independent Investor",
+  "module": "8. Technical analysis for investors",
+  "goal": "explain levels where buying or selling has appeared before, and how they can break and flip.",
+  "keyTerms": "support, resistance, breakout, role reversal.",
+  "targetLength": "about 110 seconds.",
+  "record": null,
+  "narrationWords": 121,
+  "estimatedSeconds": 60,
+  "style": {
+    "primary": "chart",
+    "label": "Technical chart animation",
+    "secondary": "presentation",
+    "secondaryLabel": "Narrated presentation",
+    "reason": "Support and resistance are levels on a chart.",
+    "scores": {
+      "storytelling": 0,
+      "chart": 11,
+      "motion": 0,
+      "presentation": 1,
+      "screen": 0
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "An illustrative chart where price falls to $45 three times and bounces each time.",
+      "narration": "Watch this price. Three times it falls to about forty-five dollars, and three times buyers step in and it bounces.",
+      "onScreen": "Illustrative chart",
+      "component": "Explainer"
+    },
+    {
+      "n": 2,
+      "visual": "A dotted zone at $45 labelled \"Support\".",
+      "narration": "An area where buying has appeared before is called support. Many buyers may see forty-five as good value.",
+      "onScreen": "Support: buying has appeared here",
+      "component": "SupplyDemandZones"
+    },
+    {
+      "n": 3,
+      "visual": "Price rises to $55 twice and turns down; a zone labelled \"Resistance\".",
+      "narration": "Above, price twice reaches about fifty-five and turns down. Sellers have appeared there. That's resistance.",
+      "onScreen": "Resistance: selling has appeared here",
+      "component": "SupplyDemandZones"
+    },
+    {
+      "n": 4,
+      "visual": "Small buyer and seller figures standing at each zone.",
+      "narration": "These are zones, not exact lines. They're where people remember prices and make decisions.",
+      "onScreen": "Zones, not exact lines",
+      "component": "SupplyDemandZones"
+    },
+    {
+      "n": 5,
+      "visual": "Price breaks above $55 and stays above.",
+      "narration": "Levels don't last forever. Here, buyers finally push through fifty-five.",
+      "onScreen": "Breakout",
+      "component": "Explainer"
+    },
+    {
+      "n": 6,
+      "visual": "Price dips back to $55 and bounces; the zone's label changes from \"Resistance\" to \"Support\".",
+      "narration": "Sometimes an old ceiling then becomes a floor: the price comes back to fifty-five and bounces. This is called role reversal.",
+      "onScreen": "Old resistance → new support",
+      "component": "SupplyDemandZones"
+    },
+    {
+      "n": 7,
+      "visual": "A different chart where support at $45 breaks and price keeps falling.",
+      "narration": "And sometimes a level just breaks and doesn't come back. Support and resistance show where decisions happened, not where they must happen again.",
+      "onScreen": "Levels can fail",
+      "component": "SupportResistance"
+    },
+    {
+      "n": 8,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": null,
+  "source": "docs/videos/scripts/course-1-batch-2.md"
+}

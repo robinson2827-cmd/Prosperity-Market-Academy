@@ -1,0 +1,93 @@
+{
+  "key": "trader-7-v1",
+  "title": "How confluences work together",
+  "course": "Course 2: The Strategic Trader",
+  "module": "7. ORB confluences and filters",
+  "goal": "explain confluence and directional bias, and show agreeing evidence.",
+  "keyTerms": null,
+  "targetLength": "about 110 seconds.",
+  "record": "the \"Toggle the indicators\" and \"Build your confluence checklist\" activities.",
+  "narrationWords": 147,
+  "estimatedSeconds": 71,
+  "style": {
+    "primary": "chart",
+    "label": "Technical chart animation",
+    "secondary": "presentation",
+    "secondaryLabel": "Narrated presentation",
+    "reason": "Highest keyword score in the scene visuals (chart 5, presentation 3, motion 1, screen 1, storytelling 0).",
+    "scores": {
+      "storytelling": 0,
+      "chart": 5,
+      "motion": 1,
+      "presentation": 3,
+      "screen": 1
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "A recording of a synthetic ORB long setup.",
+      "narration": "Here's a valid ORB long. The setup's rules are met. But is the bigger picture with it, or against it?",
+      "onScreen": "Synthetic",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 2,
+      "visual": "A 1-hour chart slides in, with HH and HL labels.",
+      "narration": "First, the higher timeframe. The one-hour chart is making higher highs and higher lows, so the long is with the bigger trend.",
+      "onScreen": "Higher-timeframe trend: up ✓",
+      "component": "MarketStructure"
+    },
+    {
+      "n": 3,
+      "visual": "A recording of \"Toggle the indicators\": VWAP is switched on, and price is above it.",
+      "narration": "Price is above VWAP, the average price weighted by volume, which many intraday traders watch.",
+      "onScreen": "Above VWAP ✓",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 4,
+      "visual": "Volume bars are switched on: the breakout candle has higher volume.",
+      "narration": "The breakout candle came with more volume than the candles before it.",
+      "onScreen": "Volume on the breakout ✓",
+      "component": "CandleChart"
+    },
+    {
+      "n": 5,
+      "visual": "A checklist fills in: three ticks. Label: \"Clean setup\".",
+      "narration": "When separate pieces of evidence point the same way, that's confluence. Traders call a setup like this \"clean\".",
+      "onScreen": "Confluence: agreeing evidence",
+      "component": "Explainer"
+    },
+    {
+      "n": 6,
+      "visual": "A pre-market note: \"Bias: long, because the daily and hourly trends are up.\"",
+      "narration": "Some traders write a directional bias before the open, based on the bigger picture. A bias is a filter, not a trade: you still wait for the rules.",
+      "onScreen": "Bias: a filter, not a trade",
+      "component": "MarketStructure"
+    },
+    {
+      "n": 7,
+      "visual": "A recording of \"Build your confluence checklist\".",
+      "narration": "Build your own short checklist in this module. Keep it short: a few tools you understand well.",
+      "onScreen": "Try it",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 8,
+      "visual": "A note: \"Confluence improves the odds of a good decision, not the certainty of a win.\"",
+      "narration": "Confluence doesn't guarantee a win. It helps you choose which valid setups are worth taking.",
+      "onScreen": "No guarantees",
+      "component": "Explainer"
+    },
+    {
+      "n": 9,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": null,
+  "source": "docs/videos/scripts/course-2.md"
+}

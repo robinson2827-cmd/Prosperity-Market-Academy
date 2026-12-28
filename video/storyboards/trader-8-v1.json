@@ -1,0 +1,86 @@
+{
+  "key": "trader-8-v1",
+  "title": "How position sizing protects an account",
+  "course": "Course 2: The Strategic Trader",
+  "module": "8. Risk management and position sizing",
+  "goal": "size positions from a risk limit, and show what losing streaks do at different risk levels.",
+  "keyTerms": null,
+  "targetLength": "about 120 seconds.",
+  "record": "the \"Contract quantity calculator\" and \"Simulate losing streaks\" activities.",
+  "narrationWords": 160,
+  "estimatedSeconds": 77,
+  "style": {
+    "primary": "motion",
+    "label": "Motion graphics",
+    "secondary": "storytelling",
+    "secondaryLabel": "Animated storytelling",
+    "reason": "Position sizing is arithmetic shown as bars and counters.",
+    "scores": {
+      "storytelling": 10,
+      "chart": 0,
+      "motion": 0,
+      "presentation": 3,
+      "screen": 1
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "A practice account card: \"$10,000 (simulated)\". Two traders: Ava risks 1% per trade, Ben risks 10%.",
+      "narration": "Two traders each start with a ten-thousand-dollar practice account. Ava risks one percent per trade. Ben risks ten percent.",
+      "onScreen": "Simulated accounts",
+      "component": "Explainer"
+    },
+    {
+      "n": 2,
+      "visual": "A recording of \"Simulate losing streaks\": ten losses in a row. Ava's line falls gently; Ben's falls steeply.",
+      "narration": "Every strategy has losing streaks. After ten losses in a row, Ava has about nine thousand and forty dollars. Ben has about three thousand four hundred and ninety.",
+      "onScreen": "Ava: ≈ $9,044 · Ben: ≈ $3,487",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 3,
+      "visual": "A caption: \"To recover, Ben needs to almost triple his account.\"",
+      "narration": "Ava needs an eleven percent gain to get back to ten thousand. Ben needs to almost triple what's left.",
+      "onScreen": "Recovery gets harder fast",
+      "component": "Explainer"
+    },
+    {
+      "n": 4,
+      "visual": "The formula card: contracts = risk limit ÷ (stop distance × point value), rounded down.",
+      "narration": "Position sizing keeps every loss small. The number of contracts is your dollar risk limit, divided by the stop distance times the point value, rounded down.",
+      "onScreen": "The sizing formula",
+      "component": "RiskManagement"
+    },
+    {
+      "n": 5,
+      "visual": "A recording of the \"Contract quantity calculator\": $100 limit, 6-point MES stop → $30 a contract → 3.33 → 3 contracts.",
+      "narration": "With a hundred-dollar limit and a six-point stop on M-E-S, each contract risks thirty dollars. That's three point three three, rounded down to three.",
+      "onScreen": "3 contracts, risking $90",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 6,
+      "visual": "An example: $50 limit, 12-point stop → $60 per contract → 0 contracts. Label: \"Skip the trade\".",
+      "narration": "If the answer rounds down to zero, even one contract is too big. The right answer is to skip the trade.",
+      "onScreen": "Zero means skip",
+      "component": "Explainer"
+    },
+    {
+      "n": 7,
+      "visual": "A stop line being dragged closer, with a cross: \"Don't move the stop to make the size fit.\"",
+      "narration": "And don't move the stop closer just to make the size fit. The stop belongs where the chart says the trade is wrong.",
+      "onScreen": "",
+      "component": "Explainer"
+    },
+    {
+      "n": 8,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": "**Accuracy note:** 0.99¹⁰ × 10,000 = 9,044; 0.90¹⁰ × 10,000 = 3,487. Recovery: 10,000 ÷ 9,044 = 1.106 (about 11%); 10,000 ÷ 3,487 = 2.87 (almost triple).",
+  "source": "docs/videos/scripts/course-2.md"
+}

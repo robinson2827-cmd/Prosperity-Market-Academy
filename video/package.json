@@ -1,0 +1,31 @@
+{
+  "name": "prosperity-academy-video",
+  "private": true,
+  "description": "Automated, faceless animated video production for Prosperity Market Academy (Remotion + React).",
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "test": "node --test src/data/data.test.ts",
+    "typecheck": "tsc --noEmit",
+    "import-scripts": "node scripts/import-scripts.mjs",
+    "new-video": "node scripts/new-video.mjs",
+    "narrate": "node scripts/narrate.mjs",
+    "render": "node scripts/render.mjs",
+    "add-to-site": "node scripts/add-to-site.mjs",
+    "capture": "node scripts/capture.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.552",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.552"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}

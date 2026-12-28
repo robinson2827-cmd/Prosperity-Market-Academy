@@ -1,0 +1,86 @@
+{
+  "key": "trader-1-v1",
+  "title": "How traders take part in price moves",
+  "course": "Course 2: The Strategic Trader",
+  "module": "1. Introduction to trading",
+  "goal": "contrast investing and trading, and introduce trading styles by holding time.",
+  "keyTerms": null,
+  "targetLength": "about 100 seconds.",
+  "record": "the \"Investing or trading?\" and \"Market-session clock\" activities in Module 1.",
+  "narrationWords": 164,
+  "estimatedSeconds": 78,
+  "style": {
+    "primary": "storytelling",
+    "label": "Animated storytelling",
+    "secondary": "motion",
+    "secondaryLabel": "Motion graphics",
+    "reason": "An investor planting a tree and a trader catching a wave: a metaphor told as a short story.",
+    "scores": {
+      "storytelling": 0,
+      "chart": 1,
+      "motion": 2,
+      "presentation": 1,
+      "screen": 1
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "An animated split screen: an investor planting a tree, and a trader on a sailboat catching a wave.",
+      "narration": "Investors and traders both buy and sell, but they're doing different jobs.",
+      "onScreen": "Two different jobs",
+      "component": "Explainer"
+    },
+    {
+      "n": 2,
+      "visual": "The tree grows over many years.",
+      "narration": "An investor buys part of a business, or a fund, and holds for years, aiming to benefit as companies and the economy grow.",
+      "onScreen": "Investor: years",
+      "component": "Explainer"
+    },
+    {
+      "n": 3,
+      "visual": "The sailboat rides one wave, then heads to shore.",
+      "narration": "A trader tries to profit from price moves over much shorter periods, and usually closes the position long before the business has changed.",
+      "onScreen": "Trader: minutes to weeks",
+      "component": "Explainer"
+    },
+    {
+      "n": 4,
+      "visual": "A timeline bar: \"Scalper: seconds to minutes · Day trader: within one day · Swing trader: days to weeks\".",
+      "narration": "Traders are grouped by how long they hold. Scalpers hold for seconds or minutes. Day traders close everything by the end of the day. Swing traders hold for days or weeks.",
+      "onScreen": "Holding time defines the style",
+      "component": "MarketStructure"
+    },
+    {
+      "n": 5,
+      "visual": "A recording of the \"Investing or trading?\" activity: sorting two example cards.",
+      "narration": "Try sorting examples like these yourself in Module 1.",
+      "onScreen": "Try it: Investing or trading?",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 6,
+      "visual": "A recording of the market-session clock, with the New York open at 9:30 a.m. ET highlighted.",
+      "narration": "Day traders also care about when markets are busiest. This course focuses on the New York morning, starting at nine thirty a.m. Eastern time.",
+      "onScreen": "New York open: 9:30 a.m. ET",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 7,
+      "visual": "A pressure gauge rises as the holding time shortens.",
+      "narration": "Shorter holding times mean more decisions, more costs and more pressure. A day trader can be wrong for five minutes and take a real loss. That's why this course is built on rules, and why it treats not trading as a skill.",
+      "onScreen": "More decisions, more pressure",
+      "component": "Explainer"
+    },
+    {
+      "n": 8,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": null,
+  "source": "docs/videos/scripts/course-2.md"
+}

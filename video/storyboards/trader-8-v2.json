@@ -1,0 +1,93 @@
+{
+  "key": "trader-8-v2",
+  "title": "Understanding 1R, 2R and 3R",
+  "course": "Course 2: The Strategic Trader",
+  "module": "8. Risk management and position sizing",
+  "goal": "R-multiples, break-even win rates and expectancy.",
+  "keyTerms": null,
+  "targetLength": "about 120 seconds.",
+  "record": "the \"Risk-to-reward and win rate\" activity.",
+  "narrationWords": 178,
+  "estimatedSeconds": 84,
+  "style": {
+    "primary": "chart",
+    "label": "Technical chart animation",
+    "secondary": "presentation",
+    "secondaryLabel": "Narrated presentation",
+    "reason": "R multiples are shown as stop and target bands on a chart.",
+    "scores": {
+      "storytelling": 0,
+      "chart": 0,
+      "motion": 1,
+      "presentation": 2,
+      "screen": 1
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "A trade with $50 of risk; a box labelled \"1R = $50\".",
+      "narration": "R is a unit of risk: the amount you lose if the stop is hit. If your stop risks fifty dollars, one R is fifty dollars.",
+      "onScreen": "1R = your risk on the trade",
+      "component": "RiskManagement"
+    },
+    {
+      "n": 2,
+      "visual": "Targets stacked above: 1R $50, 2R $100, 3R $150.",
+      "narration": "A target twice as far as the stop is two R: one hundred dollars. Three times is three R: one hundred fifty.",
+      "onScreen": "2R = $100 · 3R = $150",
+      "component": "RiskManagement"
+    },
+    {
+      "n": 3,
+      "visual": "A results list in R: +2R, −1R, −1R, +2R, −1R.",
+      "narration": "Measuring every result in R lets you compare trades of different sizes and instruments fairly. A stopped trade is minus one R.",
+      "onScreen": "Results in R",
+      "component": "RiskManagement"
+    },
+    {
+      "n": 4,
+      "visual": "A table of break-even win rates: 1:1 → 50%, 1:2 → 33%, 1:3 → 25%.",
+      "narration": "Bigger rewards mean you can be wrong more often and still break even, before costs: just over fifty percent at one-to-one, thirty-three at one-to-two, and twenty-five at one-to-three.",
+      "onScreen": "Break-even = 1 ÷ (1 + reward)",
+      "component": "Explainer"
+    },
+    {
+      "n": 5,
+      "visual": "A note: \"Bigger targets are reached less often.\"",
+      "narration": "But bigger targets are reached less often. A higher ratio isn't automatically better.",
+      "onScreen": "Trade-offs",
+      "component": "Explainer"
+    },
+    {
+      "n": 6,
+      "visual": "The expectancy formula, with an example: 40% wins at 2R, 60% losses at 1R → 0.4 × 2 − 0.6 × 1 = +0.2R.",
+      "narration": "Expectancy puts it together: the average result per trade in R. With forty percent wins of two R and sixty percent losses of one R, that's plus zero point two R per trade, before costs.",
+      "onScreen": "Expectancy: +0.2R (illustrative)",
+      "component": "RiskManagement"
+    },
+    {
+      "n": 7,
+      "visual": "A recording of \"Risk-to-reward and win rate\", moving the sliders.",
+      "narration": "Use the activity in this module to see how win rate and reward change expectancy.",
+      "onScreen": "Try it",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 8,
+      "visual": "A note: \"Costs reduce expectancy. Real results vary.\"",
+      "narration": "Costs reduce that number, and real results vary. Module 11 shows how to measure these numbers honestly.",
+      "onScreen": "",
+      "component": "Explainer"
+    },
+    {
+      "n": 9,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": null,
+  "source": "docs/videos/scripts/course-2.md"
+}

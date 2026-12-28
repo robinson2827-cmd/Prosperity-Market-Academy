@@ -1,0 +1,86 @@
+{
+  "key": "investor-9-v2",
+  "title": "How economic cycles affect businesses",
+  "course": "Course 1: The Independent Investor",
+  "module": "9. Economic and market analysis",
+  "goal": "describe the four phases of the business cycle, and how different businesses fare in each.",
+  "keyTerms": "economic cycle, expansion, peak, contraction (recession), trough.",
+  "targetLength": "about 110 seconds.",
+  "record": null,
+  "narrationWords": 138,
+  "estimatedSeconds": 67,
+  "style": {
+    "primary": "presentation",
+    "label": "Narrated presentation",
+    "secondary": null,
+    "secondaryLabel": null,
+    "reason": "Highest keyword score in the scene visuals (presentation 1, storytelling 0, chart 0, motion 0, screen 0).",
+    "scores": {
+      "storytelling": 0,
+      "chart": 0,
+      "motion": 0,
+      "presentation": 1,
+      "screen": 0
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "A gentle wave drawn across the screen, with a town below it.",
+      "narration": "The economy moves in long waves of growth and slowdown, called the economic cycle, or business cycle.",
+      "onScreen": "Illustrative wave",
+      "component": "Explainer"
+    },
+    {
+      "n": 2,
+      "visual": "The rising part: shops hiring, cranes building. Label: \"Expansion\".",
+      "narration": "In an expansion, businesses sell more, hire more and invest. People feel confident and spend.",
+      "onScreen": "Expansion",
+      "component": "Explainer"
+    },
+    {
+      "n": 3,
+      "visual": "The top of the wave: prices rising fast, busy everywhere. Label: \"Peak\".",
+      "narration": "At the peak, growth is strong but may be overheating, with prices rising quickly.",
+      "onScreen": "Peak",
+      "component": "Explainer"
+    },
+    {
+      "n": 4,
+      "visual": "The falling part: \"Closed\" signs on some shops, fewer shoppers. Label: \"Contraction (a long one is a recession)\".",
+      "narration": "In a contraction, spending slows, some businesses cut jobs, and profits fall. A deep or long contraction is called a recession.",
+      "onScreen": "Contraction",
+      "component": "Explainer"
+    },
+    {
+      "n": 5,
+      "visual": "The bottom: things stop getting worse. Label: \"Trough\".",
+      "narration": "At the trough, things stop getting worse, and a recovery begins.",
+      "onScreen": "Trough",
+      "component": "Explainer"
+    },
+    {
+      "n": 6,
+      "visual": "Two shops through the cycle: \"Groceries\" stays busy; \"Luxury cruises\" swings wildly.",
+      "narration": "Businesses aren't all affected the same way. People still buy groceries and medicine in hard times, but they may delay holidays, new cars and luxuries.",
+      "onScreen": "Needs vs. wants",
+      "component": "MarketStructure"
+    },
+    {
+      "n": 7,
+      "visual": "The wave with question marks over its future part.",
+      "narration": "Nobody can reliably say when the next phase will start. Stock prices often move before the economy does. That's why long-term investors plan for every part of the cycle, rather than trying to time it.",
+      "onScreen": "Plan for the whole cycle",
+      "component": "Explainer"
+    },
+    {
+      "n": 8,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": null,
+  "source": "docs/videos/scripts/course-1-batch-2.md"
+}

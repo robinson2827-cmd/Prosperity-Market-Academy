@@ -1,0 +1,100 @@
+{
+  "key": "trader-6-v1",
+  "title": "A complete long ORB setup",
+  "course": "Course 2: The Strategic Trader",
+  "module": "6. The ORB entry model",
+  "goal": "walk a breakout-and-retest long from the range to a planned exit, with sizing.",
+  "keyTerms": null,
+  "targetLength": "about 150 seconds.",
+  "record": "the \"Mark the entry, stop and target\" activity, or the \"Replay three mornings\" activity on a long morning. If the replay's numbers differ from these, use the narration's structure with the replay's numbers, and update the on-screen text to match.",
+  "narrationWords": 219,
+  "estimatedSeconds": 102,
+  "style": {
+    "primary": "chart",
+    "label": "Technical chart animation",
+    "secondary": "presentation",
+    "secondaryLabel": "Narrated presentation",
+    "reason": "Highest keyword score in the scene visuals (chart 5, presentation 2, screen 1, storytelling 0, motion 0).",
+    "scores": {
+      "storytelling": 0,
+      "chart": 5,
+      "motion": 0,
+      "presentation": 2,
+      "screen": 1
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "A synthetic MES morning. The range forms: ORH 5,008.00 and ORL 5,001.00.",
+      "narration": "It's nine forty-five. The opening range is complete: high five thousand and eight, low five thousand and one.",
+      "onScreen": "Synthetic · MES 5-minute",
+      "component": "MarketStructure"
+    },
+    {
+      "n": 2,
+      "visual": "The 9:55 candle closes at 5,009.25, above ORH. Label: \"1. Close beyond the range\".",
+      "narration": "At nine fifty-five, a candle closes above the range high. Step one: a close beyond the range. That opens the possibility of a long, but we don't enter yet.",
+      "onScreen": "Step 1: breakout close",
+      "component": "MarketStructure"
+    },
+    {
+      "n": 3,
+      "visual": "The 10:05 candle dips to 5,006.25 and closes at 5,008.50, still above ORH. Label: \"2. Retest holds\".",
+      "narration": "At ten oh five, price pulls back to the old high, dips to five thousand six and a quarter, but closes back above the line. Step two: a retest that holds.",
+      "onScreen": "Step 2: the retest holds",
+      "component": "CandleChart"
+    },
+    {
+      "n": 4,
+      "visual": "The 10:10 candle closes at 5,009.50, moving up away from the level. Label: \"3. Confirmation close\".",
+      "narration": "At ten ten, a candle closes up and away from the level. Step three: confirmation. The entry is at that close: five thousand nine fifty.",
+      "onScreen": "Step 3: confirmation · Entry 5,009.50",
+      "component": "SupportResistance"
+    },
+    {
+      "n": 5,
+      "visual": "A stop line one tick below the retest low: 5,006.00.",
+      "narration": "The stop goes one tick below the lowest low of the retest, the price that would prove the retest failed: five thousand six.",
+      "onScreen": "Stop 5,006.00",
+      "component": "Explainer"
+    },
+    {
+      "n": 6,
+      "visual": "Risk 3.50 points; target 2R = 5,009.50 + 7.00 = 5,016.50; a shaded box.",
+      "narration": "The risk is three and a half points. A two R target is twice that above the entry: five thousand sixteen fifty.",
+      "onScreen": "Risk 3.50 · Target 5,016.50 (2R)",
+      "component": "RiskManagement"
+    },
+    {
+      "n": 7,
+      "visual": "The sizing calculation: $100 limit ÷ (3.50 × $5) = $17.50 a contract → 5.7 → 5 contracts, risking $87.50 before costs.",
+      "narration": "Size before you click. With a one-hundred-dollar risk limit on M-E-S, each contract risks seventeen fifty. A hundred divided by seventeen fifty is five point seven, rounded down to five contracts.",
+      "onScreen": "Round down: 5 contracts",
+      "component": "Explainer"
+    },
+    {
+      "n": 8,
+      "visual": "All three prices written on a plan card, then a bracket order sent.",
+      "narration": "Entry, stop and target are written down and sent together as a bracket order. Now the plan does the work.",
+      "onScreen": "Plan first, then click",
+      "component": "RiskManagement"
+    },
+    {
+      "n": 9,
+      "visual": "Two endings shown briefly: one reaches the target; one is stopped. Label: \"Either outcome can follow a valid setup.\"",
+      "narration": "Will it reach the target? Nobody knows. A valid setup can still lose. What we control is following the steps.",
+      "onScreen": "Valid ≠ guaranteed",
+      "component": "RiskManagement"
+    },
+    {
+      "n": 10,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": "**Accuracy note:** 3.50 × 5 = 17.50; 100 ÷ 17.50 = 5.71; 5 × 17.50 = 87.50. The target is 5,009.50 + 2 × 3.50 = 5,016.50.",
+  "source": "docs/videos/scripts/course-2.md"
+}

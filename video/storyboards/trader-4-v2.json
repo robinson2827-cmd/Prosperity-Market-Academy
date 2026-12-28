@@ -1,0 +1,79 @@
+{
+  "key": "trader-4-v2",
+  "title": "What happens when structure breaks",
+  "course": "Course 2: The Strategic Trader",
+  "module": "4. Market structure",
+  "goal": "explain a break of structure (BOS) and a change of character (CHoCH), and why a close is needed.",
+  "keyTerms": null,
+  "targetLength": "about 110 seconds.",
+  "record": "the \"Find the break of structure\" and \"Real break or noise?\" activities.",
+  "narrationWords": 114,
+  "estimatedSeconds": 57,
+  "style": {
+    "primary": "chart",
+    "label": "Technical chart animation",
+    "secondary": "presentation",
+    "secondaryLabel": "Narrated presentation",
+    "reason": "Highest keyword score in the scene visuals (chart 9, presentation 1, screen 1, storytelling 0, motion 0).",
+    "scores": {
+      "storytelling": 0,
+      "chart": 9,
+      "motion": 0,
+      "presentation": 1,
+      "screen": 1
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "A synthetic uptrend with labelled HH and HL swings.",
+      "narration": "In an uptrend, each new high breaks above the previous swing high.",
+      "onScreen": "Synthetic",
+      "component": "MarketStructure"
+    },
+    {
+      "n": 2,
+      "visual": "A candle closes above the last swing high; the label \"BOS\" appears.",
+      "narration": "A close beyond the previous swing, in the direction of the trend, is called a break of structure, or B-O-S. It's evidence the trend is continuing.",
+      "onScreen": "BOS: a close beyond the swing, with the trend",
+      "component": "MarketStructure"
+    },
+    {
+      "n": 3,
+      "visual": "Later, a candle closes below the most recent higher low; the label \"CHoCH\" appears.",
+      "narration": "Then something changes. A candle closes below the most recent higher low. Buyers failed to defend the dip that kept the trend going. That's a change of character, or CHoCH.",
+      "onScreen": "CHoCH: the first close against the trend's last swing",
+      "component": "MarketStructure"
+    },
+    {
+      "n": 4,
+      "visual": "Two outcomes split: (a) a lower high forms and the price falls further; (b) the price snaps back up and makes a new high.",
+      "narration": "A CHoCH is a warning, not a guarantee. Sometimes a downtrend follows. Sometimes the old trend carries straight on.",
+      "onScreen": "A warning, not a guarantee",
+      "component": "Explainer"
+    },
+    {
+      "n": 5,
+      "visual": "A wick pierces the higher low and the candle closes back above it, labelled \"Noise\".",
+      "narration": "And a wick through the level, closing back above, isn't a CHoCH at all. Look for the close.",
+      "onScreen": "Wick = noise · Close = signal",
+      "component": "CandleChart"
+    },
+    {
+      "n": 6,
+      "visual": "A recording of \"Real break or noise?\".",
+      "narration": "Practise telling real breaks from noise in this module.",
+      "onScreen": "Try it",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 7,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": null,
+  "source": "docs/videos/scripts/course-2.md"
+}

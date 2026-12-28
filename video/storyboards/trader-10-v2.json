@@ -1,0 +1,93 @@
+{
+  "key": "trader-10-v2",
+  "title": "Why doing nothing is sometimes right",
+  "course": "Course 2: The Strategic Trader",
+  "module": "10. Trading psychology and no-trade decisions",
+  "goal": "treat no-trade days and stopping rules as part of the plan.",
+  "keyTerms": null,
+  "targetLength": "about 100 seconds.",
+  "record": "the \"Trade, wait or no trade?\" and \"Build your stopping rules\" activities.",
+  "narrationWords": 118,
+  "estimatedSeconds": 59,
+  "style": {
+    "primary": "storytelling",
+    "label": "Animated storytelling",
+    "secondary": "presentation",
+    "secondaryLabel": "Narrated presentation",
+    "reason": "Choosing not to trade is a decision told as a short story.",
+    "scores": {
+      "storytelling": 2,
+      "chart": 0,
+      "motion": 0,
+      "presentation": 3,
+      "screen": 1
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "A choppy synthetic morning with failed breakouts on both sides. A character, Noor, sits with her hands off the keyboard.",
+      "narration": "It's eleven a.m. Noor hasn't placed a trade. Has she failed?",
+      "onScreen": "Synthetic",
+      "component": "Explainer"
+    },
+    {
+      "n": 2,
+      "visual": "Her checklist shows no valid setup. A label: \"No-trade decision ✓\".",
+      "narration": "No. The setup never formed. Choosing not to trade was the plan working.",
+      "onScreen": "No setup → no trade",
+      "component": "Explainer"
+    },
+    {
+      "n": 3,
+      "visual": "Other reasons appear: choppy market, news due, feeling tired or upset.",
+      "narration": "Some days the market chops, news is due, or you're tired or upset. Those are good reasons to sit out too.",
+      "onScreen": "Good reasons to wait",
+      "component": "Explainer"
+    },
+    {
+      "n": 4,
+      "visual": "A recording of \"Build your stopping rules\": the daily loss limit 2R, maximum 3 trades, stop after any broken rule, stop at 11:00.",
+      "narration": "Stopping rules decide in advance when you stop for the day: a daily loss limit, a maximum number of trades, any broken rule, or a set time.",
+      "onScreen": "Decide when to stop, in advance",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 5,
+      "visual": "The platform closes when the limit is hit.",
+      "narration": "When a rule says stop, the platform is closed for the day.",
+      "onScreen": "Stop means stop",
+      "component": "Explainer"
+    },
+    {
+      "n": 6,
+      "visual": "Noor's journal: \"No trade: no setup. Followed my rules.\"",
+      "narration": "Many traders record no-trade days as carefully as their trades.",
+      "onScreen": "Record no-trade days",
+      "component": "Explainer"
+    },
+    {
+      "n": 7,
+      "visual": "A recording of \"Trade, wait or no trade?\".",
+      "narration": "Practise these decisions in this module.",
+      "onScreen": "Try it",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 8,
+      "visual": "A card: \"If you're arguing with your stopping rule, follow it.\"",
+      "narration": "If you find yourself arguing with your own stopping rule, that's usually the clearest sign to follow it.",
+      "onScreen": "",
+      "component": "Explainer"
+    },
+    {
+      "n": 9,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": null,
+  "source": "docs/videos/scripts/course-2.md"
+}

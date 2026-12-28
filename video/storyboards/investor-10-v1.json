@@ -1,0 +1,79 @@
+{
+  "key": "investor-10-v1",
+  "title": "Why diversification matters",
+  "course": "Course 1: The Independent Investor",
+  "module": "10. Building an investment portfolio",
+  "goal": "show how spreading money reduces the damage from any one investment, and what it cannot remove.",
+  "keyTerms": "diversification, single-company risk, market risk.",
+  "targetLength": "about 100 seconds.",
+  "record": null,
+  "narrationWords": 110,
+  "estimatedSeconds": 55,
+  "style": {
+    "primary": "storytelling",
+    "label": "Animated storytelling",
+    "secondary": "presentation",
+    "secondaryLabel": "Narrated presentation",
+    "reason": "Highest keyword score in the scene visuals (storytelling 8, presentation 1, chart 0, motion 0, screen 0).",
+    "scores": {
+      "storytelling": 8,
+      "chart": 0,
+      "motion": 0,
+      "presentation": 1,
+      "screen": 0
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "Two investors in a practice account. Leah puts $1,000 into one made-up company. Omar spreads $1,000 across 100 companies, $10 each.",
+      "narration": "Leah puts a thousand dollars into one company. Omar spreads his thousand across a hundred companies, ten dollars each.",
+      "onScreen": "Illustrative",
+      "component": "Explainer"
+    },
+    {
+      "n": 2,
+      "visual": "Leah's company has bad news: its share price halves. Her $1,000 becomes $500.",
+      "narration": "Leah's company has a terrible year, and its shares fall by half. Her thousand dollars is now five hundred.",
+      "onScreen": "Leah: −$500",
+      "component": "Explainer"
+    },
+    {
+      "n": 3,
+      "visual": "The same company is one of Omar's 100; his $10 becomes $5.",
+      "narration": "That same company is one of Omar's hundred. His ten dollars there becomes five, a loss of five dollars on his thousand.",
+      "onScreen": "Omar: −$5 from that company",
+      "component": "Explainer"
+    },
+    {
+      "n": 4,
+      "visual": "Omar's other 99 tiles move up and down by different amounts; the total stays close to $1,000.",
+      "narration": "His other ninety-nine companies have good years and bad years. One company's trouble barely moves the total.",
+      "onScreen": "One bad company hurts less",
+      "component": "Explainer"
+    },
+    {
+      "n": 5,
+      "visual": "A big wave labelled \"Whole market falls\" lowers every tile, Omar's and Leah's alike.",
+      "narration": "But diversification can't stop the whole market falling. When most companies drop together, a diversified portfolio drops too.",
+      "onScreen": "Market risk remains",
+      "component": "RiskManagement"
+    },
+    {
+      "n": 6,
+      "visual": "A shelf of different asset jars: stocks, bonds, cash.",
+      "narration": "That's why diversification can also mean owning different kinds of investments, not only many companies.",
+      "onScreen": "Spread across asset types too",
+      "component": "PortfolioAllocation"
+    },
+    {
+      "n": 7,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": null,
+  "source": "docs/videos/scripts/course-1-batch-2.md"
+}

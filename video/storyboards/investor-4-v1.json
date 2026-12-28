@@ -1,0 +1,79 @@
+{
+  "key": "investor-4-v1",
+  "title": "The account versus the investment inside it",
+  "course": "Course 1: The Independent Investor",
+  "module": "4. Investment and retirement accounts",
+  "goal": "separate the account (the container) from the investments inside it, and flag the uninvested-cash mistake.",
+  "keyTerms": "account, Roth IRA, brokerage account, uninvested cash.",
+  "targetLength": "about 100 seconds.",
+  "record": null,
+  "narrationWords": 132,
+  "estimatedSeconds": 65,
+  "style": {
+    "primary": "storytelling",
+    "label": "Animated storytelling",
+    "secondary": "presentation",
+    "secondaryLabel": "Narrated presentation",
+    "reason": "Highest keyword score in the scene visuals (storytelling 6, presentation 2, chart 0, motion 0, screen 0).",
+    "scores": {
+      "storytelling": 6,
+      "chart": 0,
+      "motion": 0,
+      "presentation": 2,
+      "screen": 0
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "A labelled box: \"Roth IRA\". Inside are small jars: \"Index fund\", \"Bond fund\" and \"Cash\".",
+      "narration": "Here's a mix-up many people make. An account is a container. Investments are what you put inside it.",
+      "onScreen": "Account = container · Investments = contents",
+      "component": "Explainer"
+    },
+    {
+      "n": 2,
+      "visual": "Three boxes: \"Roth IRA\", \"Taxable brokerage\", \"Custodial (for a minor)\".",
+      "narration": "Accounts are about rules: taxes, who owns it, and when you can take money out. A retirement account like a Roth IRA has tax benefits and withdrawal rules.",
+      "onScreen": "Accounts set the rules",
+      "component": "Explainer"
+    },
+    {
+      "n": 3,
+      "visual": "The same index fund jar placed in different boxes.",
+      "narration": "The same index fund could sit inside a Roth IRA, a taxable account or a custodial account. The investment is the same; the rules around it are different.",
+      "onScreen": "Same fund, different rules",
+      "component": "Explainer"
+    },
+    {
+      "n": 4,
+      "visual": "A character, Maya, says \"I invested in a Roth IRA!\" Her box shows only a pile of cash.",
+      "narration": "Here's the common mistake. Maya puts money into her Roth IRA and thinks she's invested. But the money is just sitting there as cash.",
+      "onScreen": "Money in ≠ invested",
+      "component": "Explainer"
+    },
+    {
+      "n": 5,
+      "visual": "Maya clicks \"buy\" on an index fund (practice screen); the cash moves into the fund jar.",
+      "narration": "To invest, she also has to buy investments inside the account. Until she does, the cash may earn very little.",
+      "onScreen": "Step 2: choose the investments",
+      "component": "Explainer"
+    },
+    {
+      "n": 6,
+      "visual": "Checklist: \"1. Choose the account. 2. Add money. 3. Choose the investments.\"",
+      "narration": "Choose the account for your goal. Add money. Then choose the investments inside it.",
+      "onScreen": "Three steps",
+      "component": "Explainer"
+    },
+    {
+      "n": 7,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": null,
+  "source": "docs/videos/scripts/course-1-batch-1.md"
+}

@@ -1,0 +1,86 @@
+{
+  "key": "analyst-4-v2",
+  "title": "The four basic formations",
+  "course": "Course 3: The Market Analyst",
+  "module": "4. Supply and demand foundations",
+  "goal": "identify RBR, DBD, DBR and RBD formations, and draw on the base only.",
+  "keyTerms": null,
+  "targetLength": "about 110 seconds.",
+  "record": "the \"Identify the formations\" and \"Spot badly drawn zones\" activities.",
+  "narrationWords": 91,
+  "estimatedSeconds": 47,
+  "style": {
+    "primary": "chart",
+    "label": "Technical chart animation",
+    "secondary": "presentation",
+    "secondaryLabel": "Narrated presentation",
+    "reason": "Highest keyword score in the scene visuals (chart 1, presentation 1, screen 1, storytelling 0, motion 0).",
+    "scores": {
+      "storytelling": 0,
+      "chart": 1,
+      "motion": 0,
+      "presentation": 1,
+      "screen": 1
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "Four mini-charts in a grid, each with a move in, a base and a move out.",
+      "narration": "Zones come in four basic formations, named after the move in, the base and the move out.",
+      "onScreen": "Synthetic",
+      "component": "Explainer"
+    },
+    {
+      "n": 2,
+      "visual": "The top-left grid cell: rise, pause, rise. Label: \"RBR: continuation demand\".",
+      "narration": "Rally, base, rally: price rises, pauses, then rises again. That's a continuation demand zone.",
+      "onScreen": "RBR",
+      "component": "SupplyDemandZones"
+    },
+    {
+      "n": 3,
+      "visual": "Top right: fall, pause, fall. Label: \"DBD: continuation supply\".",
+      "narration": "Drop, base, drop: a continuation supply zone.",
+      "onScreen": "DBD",
+      "component": "SupplyDemandZones"
+    },
+    {
+      "n": 4,
+      "visual": "Bottom left: fall, pause, strong rally. Label: \"DBR: reversal demand\".",
+      "narration": "Drop, base, rally: price falls, pauses, then rallies hard. The direction changed there, so it's a reversal demand zone.",
+      "onScreen": "DBR",
+      "component": "SupplyDemandZones"
+    },
+    {
+      "n": 5,
+      "visual": "Bottom right: rise, pause, strong drop. Label: \"RBD: reversal supply\".",
+      "narration": "And rally, base, drop: a reversal supply zone.",
+      "onScreen": "RBD",
+      "component": "SupplyDemandZones"
+    },
+    {
+      "n": 6,
+      "visual": "A recording of \"Spot badly drawn zones\": a rectangle that includes the departure candles gets a cross.",
+      "narration": "A common mistake is drawing the zone over the move in or the move out. Draw on the base only.",
+      "onScreen": "Base only",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 7,
+      "visual": "A recording of \"Identify the formations\".",
+      "narration": "Practise naming formations in this module.",
+      "onScreen": "Try it",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 8,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": null,
+  "source": "docs/videos/scripts/course-3.md"
+}

@@ -1,0 +1,182 @@
+# Video production system
+
+This folder turns the academy's video scripts into finished, captioned MP4s with no filming and almost no editing. It uses [Remotion](https://www.remotion.dev) (React components rendered to video) and a free, open-source voice ([Kokoro](https://github.com/hexgrad/kokoro), Apache 2.0).
+
+Each video is one JSON file in `configs/`. The animation code is shared, so a new video needs a new config, not new code.
+
+**Status:** one pilot video (`pilot-market-structure`) and a component showcase. None of the 59 lesson videos will be produced until the pilot's style, voice, pacing and animation are approved.
+
+## How it works
+
+```
+docs/videos/scripts/*.md ──import-scripts──▶ storyboards/<key>.json   (all 59, classified)
+                                               │ new-video
+                                               ▼
+                                         configs/<key>.json ──npm test──▶ checks charts match the narration
+                                               │ narrate (Kokoro voice)
+                                               ▼
+                               public/narration/<key>/*.wav + timing.json
+                                               │ render (Remotion)
+                                               ▼
+     out/<key>/<key>.mp4 (1920×1080) · <key>-vertical.mp4 (1080×1920) · .vtt · .srt · transcript · poster
+                                               │ add-to-site
+                                               ▼
+                       ../videos/<lesson key>.mp4 + js/content/videos.js  →  "Watch it" step in the lesson
+```
+
+## Set up (once)
+
+1. Install Node.js 22.18 or later and Python 3.10 or later.
+2. In this folder, install the packages:
+   ```bash
+   npm install
+   ```
+3. Install the voice:
+   ```bash
+   pip install kokoro-onnx soundfile
+   ```
+   The voice model files (about 120 MB) download automatically the first time you narrate. They are saved in `.models/`, which git ignores.
+4. Remotion downloads its own copy of Chrome the first time you render.
+
+## Make a video
+
+```bash
+npm test                                         # checks every config
+npm run narrate -- pilot-market-structure        # voice, word timing, captions (about 1 minute)
+npm run studio                                   # preview and scrub in the browser
+npm run render -- pilot-market-structure         # both formats (about 3 minutes each on a laptop)
+npm run render -- pilot-market-structure --draft # half size, for quick reviews
+```
+
+Once a video is approved, add it to its lesson:
+
+```bash
+npm run add-to-site -- pilot-market-structure                # copies the MP4, captions and transcript
+npm run add-to-site -- pilot-market-structure --yt VIDEO_ID  # or uses YouTube instead
+```
+
+## Start one of the 59 videos
+
+```bash
+npm run new-video -- trader-5-v1
+```
+
+This writes `configs/trader-5-v1.json` from the storyboard. The narration and on-screen text are copied word for word from the script, and each scene gets a suggested component. Then:
+- Fill in the `TODO` props: the datasets and the cues.
+- Run `npm test`. It explains what is still missing.
+- Delete each scene's `visual` note when done; it is the script's description, kept for reference.
+
+`storyboards/INDEX.md` lists all 59 videos with their visual style, scene count, estimated length and main components. After editing a script in `docs/videos/scripts/`, re-run `npm run import-scripts`.
+
+## Visual styles
+
+| Style | Videos | How it is made |
+|---|---|---|
+| Technical chart animation | 30 | `Chart` and `Split` with layers; data generated from swing points |
+| Motion graphics | 15 | `CompoundGrowth`, `PortfolioAllocation`, `PositionSize`, `TitleCard`, `Bullets` |
+| Animated storytelling | 11 | The same components with narrative pacing. Character scenes need illustration assets (see below). |
+| Narrated presentation | 2 | `Bullets` and `TitleCard` |
+| Screen demonstration | 1 | `Screenshot`, using screens captured from the academy with `npm run capture` |
+
+The 11 storytelling videos are all in Course 1, apart from `trader-1-v1`, `trader-10-v1` and `trader-10-v2`. They describe faceless characters (Jada with her grocery basket, Sam and Riley, and others). The framework can place images and animate them, but it does not draw characters. Those videos need a small set of flat illustrations: a one-off cost if bought from a stock library, or free if made in Canva. This is the main decision to make before Course 1.
+
+## A config, briefly
+
+```jsonc
+{
+  "key": "pilot-market-structure",            // file name and composition id
+  "title": "Bullish and bearish market structure",
+  "course": "Course 2 · The Strategic Trader", "module": "Module 4 · Market structure",
+  "embedAs": "trader-4-v1",                   // lesson slot from docs/videos/VIDEO-LIST.md
+  "voice": { "engine": "kokoro", "id": "am_michael", "speed": 0.92 },
+  "dataLabel": "Synthetic: made-up prices",   // badge on every data scene
+  "datasets": { "bullish": { "kind": "swings", "pivots": [[0, 5000], [5, 5014], ...],
+                             "swingThreshold": 5,
+                             "expect": { "labels": ["SL", "SH", "HL", "HH", ...], "trend": "bullish" } } },
+  "scenes": [{
+    "id": "bullish",
+    "narration": "... When each swing high is higher than the last ...",
+    "onScreen": "**Bullish structure:** higher highs (HH) + higher lows (HL)",
+    "component": "Chart",
+    "props": { "data": "bullish",
+               "layers": [{ "type": "structure", "labels": { "from": "When each swing high", "to": { "after": "is higher too" } } }] }
+  }]
+}
+```
+
+**Cues** say when something happens. A cue is a number of seconds from the start of the scene, a phrase from the narration (the moment the narrator starts it), `{ "after": "phrase" }` (when they finish it) or `{ "at": cue, "plus": 0.5 }`. Animations follow the voice automatically, even after you change the voice or speed.
+
+`onScreen` is the large headline. Text in `**bold**` is gold. It can also be a list of `{ "text", "at" }` to change the headline during a scene.
+
+## Components
+
+**Scene components** are named in `"component"`:
+
+| Component | What it shows | Main props |
+|---|---|---|
+| `Chart` | Candlestick chart with teaching layers | `data`, `view` [first, last candle], `reveal` steps, `layers` |
+| `Split` | Two charts side by side (stacked when vertical) | `panels`: each a chart plus `title`, `subtitle`, `at` |
+| `CandleAnatomy` | One candle forming, then O/H/L/C labelled | `candle` [o, h, l, c], `at`, `dur`, `labelsAt` |
+| `CompoundGrowth` | Yearly bars: money put in, and growth | `principal`, `rate`, `years`, `monthly`, `milestones` |
+| `PortfolioAllocation` | Donut chart and legend (must add up to 100%) | `slices` [{label, weight, expectedReturn}], `showReturn` |
+| `PositionSize` | Position-size calculation, step by step | `account`, `riskPercent`, `contract`, `entry`, `stop`, `steps` |
+| `Bullets` | Titled checklist that builds on cue | `title`, `items` [{text, icon, at}], `footnote` |
+| `TitleCard` | Large statement or key term | `eyebrow`, `text`, `sub` |
+| `Screenshot` | Captured academy screen, zoom and highlights | `src`, `zoom`, `highlights` |
+
+**Chart layers** go in `"layers"`:
+
+| Layer | What it draws |
+|---|---|
+| `structure` | Swing dots, HH/HL/LH/LL labels, zigzag, trend badge, rising-lows line, trend arrow, the key level, wicks that are noise, and BOS/CHoCH breaks |
+| `levels` | Support, resistance or range edges (`price`: a number, `rangeHigh` or `rangeLow`), with the swings that touched them |
+| `zones` | Supply and demand zones from their base candles, named by formation (RBR, DBR, RBD, DBD) |
+| `openingRange` | Opening-range box, extended edges, and the first close outside it |
+| `sweep` | Equal highs or lows, where stops cluster, and the wick that sweeps them |
+| `risk` | Entry, stop, R-multiple targets and an optional position size (`contract`, `riskDollars`) |
+| `highlight` | A shaded window over some candles, with a note |
+| `marker` | A note pointing at one candle |
+
+**Reveal steps** show candles over time: `{ "count": 29 | "all" | "choch" | "bos", "at": cue, "until": cue, "forming": true }`. With `forming`, a candle builds tick by tick from its open.
+
+## Accuracy safeguards
+
+- **Labels are computed, never typed.** Chart data comes from a few swing points. Swing highs and lows are found with a zigzag rule (a minimum reversal, `swingThreshold`). HH, HL, LH and LL compare each swing with the previous one. BOS and CHoCH are judged on candle closes, using only swings already confirmed at that moment (no hindsight). The code is in `src/data/`.
+- **Each dataset states what the narration claims**, in `expect`, and `npm test` fails if the chart disagrees. While building the pilot, this caught a chart whose wick sweep was actually a close above the level.
+- **Arithmetic is tested** against the scripts' own figures (for example 1.07^10 = 1.967) and against CME contract specifications: MES $5 a point, ES $50, MNQ $2, NQ $20, all with a 0.25 tick. Position sizes always round down.
+- **Rules from the blueprint are built in:**
+  - Every data scene carries a "Synthetic" or "Illustrative" badge.
+  - Up candles are hollow and down candles solid, so colour is never the only signal.
+  - The intro says "Education only. Not financial advice."
+  - Stops must be on the losing side of an entry.
+  - Allocations must add up to 100%.
+
+## Captions
+
+Narration is voiced sentence by sentence, so sentence timing is exact. Word timing is estimated within each sentence, to within a few tenths of a second.
+- **Landscape:** `.vtt` and `.srt` files, which the academy player and YouTube read. The captions are not burned into the picture.
+- **Vertical:** captions are burned in, with the spoken word in gold, because social apps often play without sound.
+
+Override either default per video with `"burnCaptions": { "landscape": true }`.
+
+Check each caption file once by eye before publishing. The text is the script itself, so errors are rare, but the guide's rule stands.
+
+## Costs
+
+- **Free:** the voice (runs on your computer), Remotion's rendering, the fonts (SIL Open Font License, in `public/fonts/`) and all the code.
+- **Remotion licence:** free for individuals and for companies of up to 3 people. Larger companies need a paid Remotion company licence. Check [remotion.pro/license](https://www.remotion.pro/license) for current terms.
+- **Optional paid voices:** ElevenLabs and similar services sound more natural. To use one, add an engine to `scripts/narrate.mjs`; it only needs to return one WAV per scene and each sentence's start and end time.
+
+## Files
+
+```
+configs/            one JSON per video (the only thing that changes per video)
+storyboards/        generated from the scripts: <key>.json and INDEX.md
+src/data/           candles, structure analysis, finance and risk maths, and their tests
+src/engine/         timeline and cues, validation, the video composition and the component registry
+src/components/     Chart and its layers, and the other scene components
+src/brand/          colours, fonts, logo, intro, outro, headline, captions
+scripts/            import-scripts, new-video, narrate (+ tts.py), render, add-to-site, capture
+public/             fonts, captured screens; narration is generated here (git-ignored)
+out/                rendered videos (git-ignored)
+```

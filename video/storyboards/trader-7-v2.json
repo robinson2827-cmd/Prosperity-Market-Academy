@@ -1,0 +1,86 @@
+{
+  "key": "trader-7-v2",
+  "title": "Why conflicting signals matter",
+  "course": "Course 2: The Strategic Trader",
+  "module": "7. ORB confluences and filters",
+  "goal": "show conflicting evidence, news filters and indicator clutter, and why skipping is often right.",
+  "keyTerms": null,
+  "targetLength": "about 110 seconds.",
+  "record": "the \"Clean or conflicting?\" and \"Is there room to the target?\" activities.",
+  "narrationWords": 120,
+  "estimatedSeconds": 59,
+  "style": {
+    "primary": "chart",
+    "label": "Technical chart animation",
+    "secondary": "presentation",
+    "secondaryLabel": "Narrated presentation",
+    "reason": "Highest keyword score in the scene visuals (chart 6, presentation 2, motion 1, screen 1, storytelling 0).",
+    "scores": {
+      "storytelling": 0,
+      "chart": 6,
+      "motion": 1,
+      "presentation": 2,
+      "screen": 1
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "A synthetic ORB long breakout.",
+      "narration": "Another long breakout. The setup's rules are met.",
+      "onScreen": "Synthetic",
+      "component": "OpeningRange"
+    },
+    {
+      "n": 2,
+      "visual": "The 1-hour chart shows a downtrend (LH, LL). A red cross plus an \"against\" label.",
+      "narration": "But the one-hour trend is down. This breakout is working uphill.",
+      "onScreen": "Higher timeframe: against ✗",
+      "component": "MarketStructure"
+    },
+    {
+      "n": 3,
+      "visual": "Price is below VWAP.",
+      "narration": "And price is below VWAP.",
+      "onScreen": "Below VWAP ✗",
+      "component": "Explainer"
+    },
+    {
+      "n": 4,
+      "visual": "A recording of \"Is there room to the target?\": a resistance level sits between the entry and the 2R target.",
+      "narration": "And there's an old resistance level between the entry and the target. Price might stall before it gets there.",
+      "onScreen": "No room to the target ✗",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 5,
+      "visual": "The checklist shows mixed ticks and crosses. Label: \"Conflicting: skip or wait\".",
+      "narration": "When the evidence disagrees, the safest plan is usually to skip or wait. A plan can say in advance how many confluences are needed.",
+      "onScreen": "Decide the rule in advance",
+      "component": "Explainer"
+    },
+    {
+      "n": 6,
+      "visual": "An economic calendar: \"CPI 8:30 a.m.\" and \"Fed decision 2:00 p.m.\". Price spikes on a release.",
+      "narration": "Scheduled news, like inflation reports or central bank decisions, can move prices sharply in seconds. Many plans avoid new trades just before and after major releases.",
+      "onScreen": "Check the news calendar",
+      "component": "Explainer"
+    },
+    {
+      "n": 7,
+      "visual": "A chart cluttered with five indicators, then cleaned up to price, levels, VWAP and volume.",
+      "narration": "More indicators aren't better. Five tools that all measure recent price are really one opinion repeated five times. A clean chart makes the price easier to see.",
+      "onScreen": "Fewer, better tools",
+      "component": "SupportResistance"
+    },
+    {
+      "n": 8,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": null,
+  "source": "docs/videos/scripts/course-2.md"
+}

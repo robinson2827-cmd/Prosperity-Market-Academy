@@ -1,0 +1,86 @@
+{
+  "key": "investor-7-v2",
+  "title": "How small candles combine into larger ones",
+  "course": "Course 1: The Independent Investor",
+  "module": "7. Reading financial charts",
+  "goal": "show that a longer timeframe's candle is made from shorter candles.",
+  "keyTerms": "timeframe, open, high, low, close.",
+  "targetLength": "about 100 seconds.",
+  "record": null,
+  "narrationWords": 101,
+  "estimatedSeconds": 51,
+  "style": {
+    "primary": "chart",
+    "label": "Technical chart animation",
+    "secondary": "presentation",
+    "secondaryLabel": "Narrated presentation",
+    "reason": "Four 15-minute candles merging into one hourly candle; exact OHLC data is given.",
+    "scores": {
+      "storytelling": 0,
+      "chart": 10,
+      "motion": 0,
+      "presentation": 1,
+      "screen": 0
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "Four 15-minute candles in a row, labelled 10:00, 10:15, 10:30 and 10:45.",
+      "narration": "Here are four fifteen-minute candles. Together, they cover one hour.",
+      "onScreen": "Illustrative prices",
+      "component": "CandleChart"
+    },
+    {
+      "n": 2,
+      "visual": "The first candle's open, $50.00, glows.",
+      "narration": "The one-hour candle opens where the first fifteen-minute candle opened: fifty dollars.",
+      "onScreen": "Open = first open: $50.00",
+      "component": "CandleChart"
+    },
+    {
+      "n": 3,
+      "visual": "The highest wick, $51.20 in the second candle, glows.",
+      "narration": "Its high is the highest price in any of the four: fifty-one twenty.",
+      "onScreen": "High = highest high: $51.20",
+      "component": "CandleChart"
+    },
+    {
+      "n": 4,
+      "visual": "The lowest wick, $49.80 in the first candle, glows.",
+      "narration": "Its low is the lowest price in any of them: forty-nine eighty.",
+      "onScreen": "Low = lowest low: $49.80",
+      "component": "CandleChart"
+    },
+    {
+      "n": 5,
+      "visual": "The last candle's close, $50.80, glows.",
+      "narration": "And it closes where the last one closed: fifty dollars eighty.",
+      "onScreen": "Close = last close: $50.80",
+      "component": "CandleChart"
+    },
+    {
+      "n": 6,
+      "visual": "The four candles slide together into one 1-hour up candle.",
+      "narration": "Put together, the four candles make one up candle. All the back-and-forth inside the hour is hidden.",
+      "onScreen": "Four 15-minute candles → one 1-hour candle",
+      "component": "CandleChart"
+    },
+    {
+      "n": 7,
+      "visual": "A zoom out: hourly candles merge into daily, and daily into weekly.",
+      "narration": "The same thing happens all the way up: hours make days, and days make weeks. Longer timeframes show the big picture; shorter ones show the detail.",
+      "onScreen": "Choose the timeframe for your question",
+      "component": "CandleChart"
+    },
+    {
+      "n": 8,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": "**Data for the four 15-minute candles (open, high, low, close):**\n\n| Time | Open | High | Low | Close |\n|---|---|---|---|---|\n| 10:00 | 50.00 | 50.60 | 49.80 | 50.40 |\n| 10:15 | 50.40 | 51.20 | 50.30 | 51.00 |\n| 10:30 | 51.00 | 51.10 | 50.20 | 50.50 |\n| 10:45 | 50.50 | 50.90 | 50.10 | 50.80 |\n\nCombined 1-hour candle: open 50.00, high 51.20, low 49.80, close 50.80.",
+  "source": "docs/videos/scripts/course-1-batch-2.md"
+}

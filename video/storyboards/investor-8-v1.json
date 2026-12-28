@@ -1,0 +1,86 @@
+{
+  "key": "investor-8-v1",
+  "title": "How trends form",
+  "course": "Course 1: The Independent Investor",
+  "module": "8. Technical analysis for investors",
+  "goal": "define uptrends and downtrends by swing highs and lows, and show a trend ending.",
+  "keyTerms": "trend, higher high, higher low, lower high, lower low, sideways range.",
+  "targetLength": "about 100 seconds.",
+  "record": null,
+  "narrationWords": 113,
+  "estimatedSeconds": 56,
+  "style": {
+    "primary": "chart",
+    "label": "Technical chart animation",
+    "secondary": "motion",
+    "secondaryLabel": "Motion graphics",
+    "reason": "Higher highs and higher lows are drawn on a price path.",
+    "scores": {
+      "storytelling": 0,
+      "chart": 6,
+      "motion": 1,
+      "presentation": 1,
+      "screen": 0
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "A zigzag line drawing itself on an illustrative chart.",
+      "narration": "Prices rarely move in straight lines. They zigzag, making peaks and dips.",
+      "onScreen": "Illustrative chart",
+      "component": "Explainer"
+    },
+    {
+      "n": 2,
+      "visual": "Peaks labelled \"HH\" and dips labelled \"HL\", each above the last.",
+      "narration": "When each peak is higher than the one before, and each dip is higher too, that's an uptrend: higher highs and higher lows.",
+      "onScreen": "Uptrend: higher highs, higher lows",
+      "component": "MarketStructure"
+    },
+    {
+      "n": 3,
+      "visual": "A mirror image with \"LH\" and \"LL\" labels.",
+      "narration": "When peaks and dips keep getting lower, that's a downtrend: lower highs and lower lows.",
+      "onScreen": "Downtrend: lower highs, lower lows",
+      "component": "MarketStructure"
+    },
+    {
+      "n": 4,
+      "visual": "A flat zigzag between two dotted lines.",
+      "narration": "When peaks and dips stay at about the same levels, the price is moving sideways, in a range.",
+      "onScreen": "Range: sideways",
+      "component": "MarketStructure"
+    },
+    {
+      "n": 5,
+      "visual": "The uptrend continues, then a dip breaks below the last higher low; a label reads \"Pattern broken\".",
+      "narration": "Trends can end. When an uptrend's price falls below its last higher low, the pattern of higher lows is broken.",
+      "onScreen": "A broken pattern is a warning",
+      "component": "MarketStructure"
+    },
+    {
+      "n": 6,
+      "visual": "Question marks over the chart's future side, which is blank.",
+      "narration": "A trend describes what has happened. It doesn't promise what happens next.",
+      "onScreen": "Trends describe the past",
+      "component": "MarketStructure"
+    },
+    {
+      "n": 7,
+      "visual": "A long-term investor's calendar with \"Plan\" written on it.",
+      "narration": "For long-term investors, trends are context, not a reason to abandon a plan.",
+      "onScreen": "Context, not commands",
+      "component": "Explainer"
+    },
+    {
+      "n": 8,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": null,
+  "source": "docs/videos/scripts/course-1-batch-2.md"
+}

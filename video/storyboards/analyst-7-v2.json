@@ -1,0 +1,86 @@
+{
+  "key": "analyst-7-v2",
+  "title": "Value-area boundaries",
+  "course": "Course 3: The Market Analyst",
+  "module": "7. Volume profile and market sessions",
+  "goal": "define the POC, the value area, VAH and VAL, and typical reactions.",
+  "keyTerms": null,
+  "targetLength": "about 110 seconds.",
+  "record": "the \"Label POC, VAH and VAL\" and \"Value-area reactions\" activities.",
+  "narrationWords": 136,
+  "estimatedSeconds": 66,
+  "style": {
+    "primary": "chart",
+    "label": "Technical chart animation",
+    "secondary": "motion",
+    "secondaryLabel": "Motion graphics",
+    "reason": "Highest keyword score in the scene visuals (chart 1, motion 1, presentation 1, screen 1, storytelling 0).",
+    "scores": {
+      "storytelling": 0,
+      "chart": 1,
+      "motion": 1,
+      "presentation": 1,
+      "screen": 1
+    }
+  },
+  "scenes": [
+    {
+      "n": 1,
+      "visual": "A finished session profile beside the chart.",
+      "narration": "Here's a completed profile for one session.",
+      "onScreen": "Synthetic",
+      "component": "Explainer"
+    },
+    {
+      "n": 2,
+      "visual": "The longest bar is highlighted: \"POC\".",
+      "narration": "The single price with the most volume is the point of control, or P-O-C. It's where the market spent the most effort.",
+      "onScreen": "POC: most volume",
+      "component": "VolumeProfile"
+    },
+    {
+      "n": 3,
+      "visual": "A shaded band around the POC holding 70% of the volume, with its top and bottom labelled.",
+      "narration": "The band around the POC holding about seventy percent of the volume is the value area. Its top is the value area high, V-A-H, and its bottom is the value area low, V-A-L.",
+      "onScreen": "Value area: about 70% · VAH · VAL",
+      "component": "VolumeProfile"
+    },
+    {
+      "n": 4,
+      "visual": "The next session opens above VAH and holds there. Label: \"Acceptance above value\".",
+      "narration": "The next day, if price opens above the value area and stays there, the market is accepting higher prices.",
+      "onScreen": "Acceptance",
+      "component": "Explainer"
+    },
+    {
+      "n": 5,
+      "visual": "Another example: price pokes above VAH and closes back inside. Label: \"Rejected, back into value\".",
+      "narration": "If price pokes outside and quickly closes back inside, it's rejecting those prices, and often moves back towards the POC.",
+      "onScreen": "Rejection",
+      "component": "Explainer"
+    },
+    {
+      "n": 6,
+      "visual": "VAL lines up with a 4H key level, with a \"confluence\" tag.",
+      "narration": "On their own, these are just places where a lot happened. When a VAH or VAL lines up with a key level or a zone, it adds evidence.",
+      "onScreen": "Strongest with confluence",
+      "component": "SupportResistance"
+    },
+    {
+      "n": 7,
+      "visual": "A recording of \"Value-area reactions\".",
+      "narration": "Practise classifying these reactions in this module.",
+      "onScreen": "Try it",
+      "component": "ScreenCapture"
+    },
+    {
+      "n": 8,
+      "visual": "End card.",
+      "narration": "",
+      "onScreen": "",
+      "component": "Outro"
+    }
+  ],
+  "notes": null,
+  "source": "docs/videos/scripts/course-3.md"
+}
