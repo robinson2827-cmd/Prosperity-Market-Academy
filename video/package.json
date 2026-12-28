@@ -12,7 +12,8 @@
     "narrate": "node scripts/narrate.mjs",
     "render": "node scripts/render.mjs",
     "add-to-site": "node scripts/add-to-site.mjs",
-    "capture": "node scripts/capture.mjs"
+    "capture": "node scripts/capture.mjs",
+    "inventory": "node scripts/build-inventory.mjs"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.552",

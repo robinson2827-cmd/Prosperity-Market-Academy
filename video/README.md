@@ -180,3 +180,11 @@ scripts/            import-scripts, new-video, narrate (+ tts.py), render, add-t
 public/             fonts, captured screens; narration is generated here (git-ignored)
 out/                rendered videos (git-ignored)
 ```
+
+## Production inventory (Phase 1)
+
+`npm run inventory` rebuilds the production inventory from `storyboards/` and the reviewed plan in `inventory/plan.mjs`:
+
+- `inventory/inventory.json` and `inventory/inventory.csv` list format, characters, assets, animations, narration, screen recordings, complexity, cost, status and review flags for all 59 videos.
+- `../docs/videos/PRODUCTION-INVENTORY.md` is the readable version.
+- `../docs/videos/PHASE-1-REPORT.md` holds the findings, architecture, tools, hosting and roadmap.

@@ -1,0 +1,2644 @@
+[
+  {
+    "key": "investor-1-v1",
+    "course": "Course 1: The Independent Investor",
+    "module": "1. Money, wealth and financial independence",
+    "title": "How money loses purchasing power",
+    "objective": "explain that rising prices mean the same money buys less over time, so cash alone can lose value.",
+    "keyTerms": "purchasing power, inflation, real return.",
+    "script": "docs/videos/scripts/course-1-batch-1.md",
+    "format": "A",
+    "formatName": "Animated storytelling",
+    "pilot": null,
+    "scriptSeconds": "about 100 seconds.",
+    "estimatedSeconds": 79,
+    "narrationWords": 163,
+    "narrationCharacters": 973,
+    "characters": [
+      "Nikki (everyday learner)",
+      "Molly (Market Moves with Molly)"
+    ],
+    "backgrounds": [
+      "Grocery store",
+      "Home kitchen"
+    ],
+    "props": [
+      "Grocery basket",
+      "Receipt",
+      "Price tags",
+      "Cash jar",
+      "Calendar"
+    ],
+    "animations": [
+      "Price-growth counter",
+      "Shrinking basket",
+      "Split growth bars"
+    ],
+    "narration": "Narrator, Nikki, Molly (dialogue); Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [
+      "Scene 8: academy activity (automated capture of our own site)"
+    ],
+    "activities": "",
+    "complexity": "H",
+    "effortHours": [
+      8,
+      12
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.18
+    },
+    "status": "Script and storyboard ready",
+    "flags": [
+      {
+        "severity": "note",
+        "text": "Jada is described as a teenager. The new direction is adult audiences: make her an adult, or use Nikki."
+      }
+    ]
+  },
+  {
+    "key": "investor-1-v2",
+    "course": "Course 1: The Independent Investor",
+    "module": "1. Money, wealth and financial independence",
+    "title": "How compounding works",
+    "objective": "show growth on growth, and why time matters more than timing.",
+    "keyTerms": "compounding, interest, return.",
+    "script": "docs/videos/scripts/course-1-batch-1.md",
+    "format": "A",
+    "formatName": "Animated storytelling",
+    "pilot": "A",
+    "scriptSeconds": "about 110 seconds.",
+    "estimatedSeconds": 81,
+    "narrationWords": 170,
+    "narrationCharacters": 994,
+    "characters": [
+      "Molly (Market Moves with Molly)",
+      "Nikki (everyday learner)"
+    ],
+    "backgrounds": [
+      "Café or home",
+      "Academy studio"
+    ],
+    "props": [
+      "Seed and plant growth",
+      "Coins",
+      "Phone"
+    ],
+    "animations": [
+      "CompoundGrowth",
+      "Smooth versus real-returns line",
+      "Two-saver comparison bars"
+    ],
+    "narration": "Narrator, Molly, Nikki (dialogue); Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [
+      "Scene 8: academy activity (automated capture of our own site)"
+    ],
+    "activities": "",
+    "complexity": "H",
+    "effortHours": [
+      8,
+      12
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.18
+    },
+    "status": "Script and storyboard ready; source for Pilot A",
+    "flags": [
+      {
+        "severity": "check",
+        "text": "Scene 6 says \"starting ten years earlier can matter more than adding extra money later\", but both savers add the same $100 a month, so the scene shows more money in, not the power of time. Sam starts at 15. Suggested replacement (illustrative 7% a year, $200 a month, paid at the start of each year): Nikki saves from 25 to 35 and stops ($24,000 in, about $270,000 at 65); her friend saves from 35 to 65 ($72,000 in, about $243,000 at 65). Needs your approval because it changes the narration."
+      }
+    ]
+  },
+  {
+    "key": "investor-2-v1",
+    "course": "Course 1: The Independent Investor",
+    "module": "2. How financial markets work",
+    "title": "The journey of a market order",
+    "objective": "follow a buy order from tap to settlement.",
+    "keyTerms": "market order, broker, exchange, bid, ask, spread, settlement.",
+    "script": "docs/videos/scripts/course-1-batch-1.md",
+    "format": "A",
+    "formatName": "Animated storytelling",
+    "pilot": null,
+    "scriptSeconds": "about 110 seconds.",
+    "estimatedSeconds": 75,
+    "narrationWords": 154,
+    "narrationCharacters": 890,
+    "characters": [
+      "Nikki (everyday learner)",
+      "Supporting cast"
+    ],
+    "backgrounds": [
+      "City street",
+      "Broker office",
+      "Exchange hall"
+    ],
+    "props": [
+      "Phone app (labelled SIMULATED)",
+      "Order envelope",
+      "Price boards",
+      "Calendar"
+    ],
+    "animations": [
+      "Bid, ask and spread board",
+      "Order-journey map",
+      "T+1 timeline"
+    ],
+    "narration": "Narrator, Nikki, Supporting cast (dialogue); Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [],
+    "activities": "",
+    "complexity": "H",
+    "effortHours": [
+      8,
+      12
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.16
+    },
+    "status": "Script and storyboard ready",
+    "flags": [
+      {
+        "severity": "fix",
+        "text": "Leo buys one share of \"a fund\" at a bid and ask on an exchange. Mutual funds are priced once a day and have no bid or ask; only an ETF trades this way. Change \"a fund\" to \"an ETF\" (the made-up MSFX can stay)."
+      },
+      {
+        "severity": "note",
+        "text": "Many US retail orders are routed to wholesale market makers rather than an exchange. \"A marketplace, such as an exchange\" already allows for this; no change needed."
+      }
+    ]
+  },
+  {
+    "key": "investor-2-v2",
+    "course": "Course 1: The Independent Investor",
+    "module": "2. How financial markets work",
+    "title": "The buyer-versus-seller tug-of-war",
+    "objective": "explain that price moves when buyers or sellers become more eager, and that news changes eagerness.",
+    "keyTerms": "supply, demand, price.",
+    "script": "docs/videos/scripts/course-1-batch-1.md",
+    "format": "B",
+    "formatName": "Character-led explainer",
+    "pilot": null,
+    "scriptSeconds": "about 90 seconds.",
+    "estimatedSeconds": 58,
+    "narrationWords": 111,
+    "narrationCharacters": 613,
+    "characters": [
+      "Molly (Market Moves with Molly)"
+    ],
+    "backgrounds": [
+      "Academy studio",
+      "Open field"
+    ],
+    "props": [
+      "Tug-of-war rope and flag",
+      "Newspaper headlines"
+    ],
+    "animations": [
+      "Line chart built from flag positions"
+    ],
+    "narration": "Narrator, Molly; Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [],
+    "activities": "",
+    "complexity": "M",
+    "effortHours": [
+      4,
+      6
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.11
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  },
+  {
+    "key": "investor-3-v1",
+    "course": "Course 1: The Independent Investor",
+    "module": "3. Explore the different financial markets",
+    "title": "Owning a piece of a company",
+    "objective": "explain shares as part-ownership, with rewards and risks.",
+    "keyTerms": "share, stock, shareholder, dividend.",
+    "script": "docs/videos/scripts/course-1-batch-1.md",
+    "format": "A",
+    "formatName": "Animated storytelling",
+    "pilot": null,
+    "scriptSeconds": "about 100 seconds.",
+    "estimatedSeconds": 71,
+    "narrationWords": 147,
+    "narrationCharacters": 809,
+    "characters": [
+      "Nikki (everyday learner)",
+      "Supporting cast"
+    ],
+    "backgrounds": [
+      "Bakery storefront",
+      "Main street"
+    ],
+    "props": [
+      "Ownership pie (100 slices)",
+      "Coins",
+      "Second shop"
+    ],
+    "animations": [
+      "Ownership-percentage counter"
+    ],
+    "narration": "Narrator, Nikki, Supporting cast (dialogue); Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [],
+    "activities": "",
+    "complexity": "H",
+    "effortHours": [
+      8,
+      12
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.15
+    },
+    "status": "Script and storyboard ready",
+    "flags": [
+      {
+        "severity": "note",
+        "text": "Ana buys her shares from the bakery when it raises money. Scene 7 then moves to exchange trading, where buyers pay other investors, not the company. One clarifying clause would prevent a common misconception."
+      }
+    ]
+  },
+  {
+    "key": "investor-3-v2",
+    "course": "Course 1: The Independent Investor",
+    "module": "3. Explore the different financial markets",
+    "title": "Buying a basket of investments",
+    "objective": "explain funds, index funds and ETFs, and why costs matter.",
+    "keyTerms": "fund, index fund, ETF, diversification, expense ratio.",
+    "script": "docs/videos/scripts/course-1-batch-1.md",
+    "format": "B",
+    "formatName": "Character-led explainer",
+    "pilot": null,
+    "scriptSeconds": "about 110 seconds.",
+    "estimatedSeconds": 77,
+    "narrationWords": 162,
+    "narrationCharacters": 896,
+    "characters": [
+      "Molly (Market Moves with Molly)",
+      "Nikki (everyday learner)"
+    ],
+    "backgrounds": [
+      "Market stall",
+      "Academy studio"
+    ],
+    "props": [
+      "Fruit basket",
+      "Company tiles",
+      "Fee price tags"
+    ],
+    "animations": [
+      "Expense-ratio cost bars",
+      "Market-wave overlay"
+    ],
+    "narration": "Narrator, Molly, Nikki (dialogue); Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [],
+    "activities": "",
+    "complexity": "M",
+    "effortHours": [
+      4,
+      6
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.16
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  },
+  {
+    "key": "investor-3-v3",
+    "course": "Course 1: The Independent Investor",
+    "module": "3. Explore the different financial markets",
+    "title": "Understanding derivative contracts",
+    "objective": "a plain-language introduction to futures and options, their leverage and their risks.",
+    "keyTerms": "derivative, futures contract, option, leverage.",
+    "script": "docs/videos/scripts/course-1-batch-1.md",
+    "format": "A",
+    "formatName": "Animated storytelling",
+    "pilot": null,
+    "scriptSeconds": "about 120 seconds.",
+    "estimatedSeconds": 76,
+    "narrationWords": 159,
+    "narrationCharacters": 906,
+    "characters": [
+      "Ricky (Risk Check with Ricky)",
+      "Supporting cast"
+    ],
+    "backgrounds": [
+      "Wheat farm",
+      "Bakery"
+    ],
+    "props": [
+      "Contract paper",
+      "Option ticket",
+      "Seesaw (leverage)",
+      "Warning sign"
+    ],
+    "animations": [
+      "Loss-versus-deposit bars"
+    ],
+    "narration": "Narrator, Ricky, Supporting cast (dialogue); Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [],
+    "activities": "",
+    "complexity": "H",
+    "effortHours": [
+      8,
+      12
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.16
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  },
+  {
+    "key": "investor-4-v1",
+    "course": "Course 1: The Independent Investor",
+    "module": "4. Investment and retirement accounts",
+    "title": "The account versus the investment inside it",
+    "objective": "separate the account (the container) from the investments inside it, and flag the uninvested-cash mistake.",
+    "keyTerms": "account, Roth IRA, brokerage account, uninvested cash.",
+    "script": "docs/videos/scripts/course-1-batch-1.md",
+    "format": "B",
+    "formatName": "Character-led explainer",
+    "pilot": null,
+    "scriptSeconds": "about 100 seconds.",
+    "estimatedSeconds": 65,
+    "narrationWords": 132,
+    "narrationCharacters": 737,
+    "characters": [
+      "Molly (Market Moves with Molly)",
+      "Nikki (everyday learner)"
+    ],
+    "backgrounds": [
+      "Academy studio",
+      "Home desk"
+    ],
+    "props": [
+      "Account box",
+      "Investment jars",
+      "Phone app (labelled practice)"
+    ],
+    "animations": [
+      "Three-step checklist"
+    ],
+    "narration": "Narrator, Molly, Nikki (dialogue); Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [],
+    "activities": "",
+    "complexity": "M",
+    "effortHours": [
+      4,
+      6
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.13
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  },
+  {
+    "key": "investor-4-v2",
+    "course": "Course 1: The Independent Investor",
+    "module": "4. Investment and retirement accounts",
+    "title": "How employer matching works",
+    "objective": "explain a 401(k) match with numbers, plus vesting.",
+    "keyTerms": "401(k), employer match, vesting.",
+    "script": "docs/videos/scripts/course-1-batch-1.md",
+    "format": "C",
+    "formatName": "Professional motion graphics",
+    "pilot": null,
+    "scriptSeconds": "about 110 seconds.",
+    "estimatedSeconds": 72,
+    "narrationWords": 149,
+    "narrationCharacters": 866,
+    "characters": [
+      "Molly (Market Moves with Molly)"
+    ],
+    "backgrounds": [
+      "Office (brief)"
+    ],
+    "props": [
+      "Paycheck",
+      "Rule card",
+      "Coin jar"
+    ],
+    "animations": [
+      "Calculation cards",
+      "Match versus missed-match bars",
+      "Vesting timeline"
+    ],
+    "narration": "Narrator, Molly; Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [],
+    "activities": "",
+    "complexity": "M",
+    "effortHours": [
+      4,
+      6
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.16
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  },
+  {
+    "key": "investor-5-v1",
+    "course": "Course 1: The Independent Investor",
+    "module": "5. Understanding stocks and funds",
+    "title": "How stocks represent ownership",
+    "objective": "connect a share to part-ownership of a real business, and explain share price and company value.",
+    "keyTerms": "share, shareholder, market capitalisation, ticker.",
+    "script": "docs/videos/scripts/course-1-batch-2.md",
+    "format": "C",
+    "formatName": "Professional motion graphics",
+    "pilot": null,
+    "scriptSeconds": "about 100 seconds.",
+    "estimatedSeconds": 78,
+    "narrationWords": 165,
+    "narrationCharacters": 946,
+    "characters": [
+      "Molly (Market Moves with Molly)"
+    ],
+    "backgrounds": [],
+    "props": [
+      "Ticker card",
+      "Price tag"
+    ],
+    "animations": [
+      "Share grid (500 million squares, scaled)",
+      "Market-cap formula",
+      "Holding-value counter"
+    ],
+    "narration": "Narrator, Molly; Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [],
+    "activities": "",
+    "complexity": "M",
+    "effortHours": [
+      4,
+      6
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.17
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  },
+  {
+    "key": "investor-5-v2",
+    "course": "Course 1: The Independent Investor",
+    "module": "5. Understanding stocks and funds",
+    "title": "How funds bundle investments",
+    "objective": "show how one fund share holds tiny pieces of many companies, and what a fund's price means.",
+    "keyTerms": "fund, holdings, net asset value (NAV), expense ratio.",
+    "script": "docs/videos/scripts/course-1-batch-2.md",
+    "format": "C",
+    "formatName": "Professional motion graphics",
+    "pilot": null,
+    "scriptSeconds": "about 100 seconds.",
+    "estimatedSeconds": 66,
+    "narrationWords": 134,
+    "narrationCharacters": 737,
+    "characters": [],
+    "backgrounds": [],
+    "props": [
+      "Fund jar",
+      "Company cards",
+      "Fact sheet"
+    ],
+    "animations": [
+      "NAV calculator",
+      "Holdings tiles moving",
+      "Fee slice"
+    ],
+    "narration": "Narrator; Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [],
+    "activities": "",
+    "complexity": "M",
+    "effortHours": [
+      4,
+      6
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.13
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  },
+  {
+    "key": "investor-6-v1",
+    "course": "Course 1: The Independent Investor",
+    "module": "6. Fundamental analysis",
+    "title": "Following money through a business",
+    "objective": "walk revenue down to net income, and explain profit margin.",
+    "keyTerms": "revenue, expenses, gross profit, operating profit, net income, profit margin.",
+    "script": "docs/videos/scripts/course-1-batch-2.md",
+    "format": "C",
+    "formatName": "Professional motion graphics",
+    "pilot": null,
+    "scriptSeconds": "about 120 seconds.",
+    "estimatedSeconds": 66,
+    "narrationWords": 132,
+    "narrationCharacters": 827,
+    "characters": [],
+    "backgrounds": [
+      "Bakery (brief)"
+    ],
+    "props": [
+      "Coin stacks"
+    ],
+    "animations": [
+      "Income-statement waterfall",
+      "Profit-margin pie",
+      "Two-year comparison"
+    ],
+    "narration": "Narrator; Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [],
+    "activities": "",
+    "complexity": "M",
+    "effortHours": [
+      4,
+      6
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.15
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  },
+  {
+    "key": "investor-6-v2",
+    "course": "Course 1: The Independent Investor",
+    "module": "6. Fundamental analysis",
+    "title": "Understanding company valuation",
+    "objective": "explain earnings per share and the price-to-earnings ratio, and why a low P/E is not automatically good.",
+    "keyTerms": "earnings per share (EPS), price-to-earnings (P/E) ratio, valuation.",
+    "script": "docs/videos/scripts/course-1-batch-2.md",
+    "format": "C",
+    "formatName": "Professional motion graphics",
+    "pilot": null,
+    "scriptSeconds": "about 110 seconds.",
+    "estimatedSeconds": 77,
+    "narrationWords": 161,
+    "narrationCharacters": 935,
+    "characters": [
+      "Molly (Market Moves with Molly)"
+    ],
+    "backgrounds": [],
+    "props": [
+      "Price tag",
+      "Bargain bin"
+    ],
+    "animations": [
+      "EPS and P/E calculation cards",
+      "Two-company comparison card",
+      "Checklist"
+    ],
+    "narration": "Narrator, Molly; Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [],
+    "activities": "",
+    "complexity": "M",
+    "effortHours": [
+      4,
+      6
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.17
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  },
+  {
+    "key": "investor-7-v1",
+    "course": "Course 1: The Independent Investor",
+    "module": "7. Reading financial charts",
+    "title": "How a candle forms",
+    "objective": "show the four prices of a candle being built during one period.",
+    "keyTerms": "candlestick, open, high, low, close, body, wick.",
+    "script": "docs/videos/scripts/course-1-batch-2.md",
+    "format": "D",
+    "formatName": "Technical chart animation",
+    "pilot": null,
+    "scriptSeconds": "about 100 seconds.",
+    "estimatedSeconds": 64,
+    "narrationWords": 124,
+    "narrationCharacters": 657,
+    "characters": [],
+    "backgrounds": [],
+    "props": [],
+    "animations": [
+      "CandleAnatomy (live build)",
+      "Up and down candle shapes"
+    ],
+    "narration": "Narrator; Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [],
+    "activities": "",
+    "complexity": "L",
+    "effortHours": [
+      2,
+      3
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.12
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  },
+  {
+    "key": "investor-7-v2",
+    "course": "Course 1: The Independent Investor",
+    "module": "7. Reading financial charts",
+    "title": "How small candles combine into larger ones",
+    "objective": "show that a longer timeframe's candle is made from shorter candles.",
+    "keyTerms": "timeframe, open, high, low, close.",
+    "script": "docs/videos/scripts/course-1-batch-2.md",
+    "format": "D",
+    "formatName": "Technical chart animation",
+    "pilot": null,
+    "scriptSeconds": "about 100 seconds.",
+    "estimatedSeconds": 54,
+    "narrationWords": 101,
+    "narrationCharacters": 598,
+    "characters": [],
+    "backgrounds": [],
+    "props": [],
+    "animations": [
+      "Candle aggregation (4 x 15-minute to 1-hour)",
+      "Timeframe zoom"
+    ],
+    "narration": "Narrator; Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [],
+    "activities": "",
+    "complexity": "M",
+    "effortHours": [
+      4,
+      6
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.11
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  },
+  {
+    "key": "investor-8-v1",
+    "course": "Course 1: The Independent Investor",
+    "module": "8. Technical analysis for investors",
+    "title": "How trends form",
+    "objective": "define uptrends and downtrends by swing highs and lows, and show a trend ending.",
+    "keyTerms": "trend, higher high, higher low, lower high, lower low, sideways range.",
+    "script": "docs/videos/scripts/course-1-batch-2.md",
+    "format": "D",
+    "formatName": "Technical chart animation",
+    "pilot": null,
+    "scriptSeconds": "about 100 seconds.",
+    "estimatedSeconds": 58,
+    "narrationWords": 113,
+    "narrationCharacters": 641,
+    "characters": [],
+    "backgrounds": [],
+    "props": [],
+    "animations": [
+      "Chart: zigzag and swing labels",
+      "Range levels",
+      "Broken-pattern marker"
+    ],
+    "narration": "Narrator; Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [],
+    "activities": "",
+    "complexity": "L",
+    "effortHours": [
+      2,
+      3
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.12
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  },
+  {
+    "key": "investor-8-v2",
+    "course": "Course 1: The Independent Investor",
+    "module": "8. Technical analysis for investors",
+    "title": "How support and resistance develop",
+    "objective": "explain levels where buying or selling has appeared before, and how they can break and flip.",
+    "keyTerms": "support, resistance, breakout, role reversal.",
+    "script": "docs/videos/scripts/course-1-batch-2.md",
+    "format": "D",
+    "formatName": "Technical chart animation",
+    "pilot": null,
+    "scriptSeconds": "about 110 seconds.",
+    "estimatedSeconds": 61,
+    "narrationWords": 121,
+    "narrationCharacters": 763,
+    "characters": [
+      "Supporting cast"
+    ],
+    "backgrounds": [],
+    "props": [],
+    "animations": [
+      "Chart: support and resistance zones",
+      "Breakout and role reversal",
+      "Failed level"
+    ],
+    "narration": "Narrator, Supporting cast; Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [],
+    "activities": "",
+    "complexity": "L",
+    "effortHours": [
+      2,
+      3
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.14
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  },
+  {
+    "key": "investor-9-v1",
+    "course": "Course 1: The Independent Investor",
+    "module": "9. Economic and market analysis",
+    "title": "How interest rates influence markets",
+    "objective": "connect rates to borrowing, saving, company profits and bond prices.",
+    "keyTerms": "interest rate, central bank, bond, yield.",
+    "script": "docs/videos/scripts/course-1-batch-2.md",
+    "format": "B",
+    "formatName": "Character-led explainer",
+    "pilot": null,
+    "scriptSeconds": "about 120 seconds.",
+    "estimatedSeconds": 70,
+    "narrationWords": 143,
+    "narrationCharacters": 857,
+    "characters": [
+      "Molly (Market Moves with Molly)"
+    ],
+    "backgrounds": [
+      "Academy studio",
+      "Town"
+    ],
+    "props": [
+      "Rates dial",
+      "Loan papers",
+      "Bond seesaw",
+      "Newspaper"
+    ],
+    "animations": [
+      "Payment and bond-price indicators"
+    ],
+    "narration": "Narrator, Molly; Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [],
+    "activities": "",
+    "complexity": "M",
+    "effortHours": [
+      4,
+      6
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.16
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  },
+  {
+    "key": "investor-9-v2",
+    "course": "Course 1: The Independent Investor",
+    "module": "9. Economic and market analysis",
+    "title": "How economic cycles affect businesses",
+    "objective": "describe the four phases of the business cycle, and how different businesses fare in each.",
+    "keyTerms": "economic cycle, expansion, peak, contraction (recession), trough.",
+    "script": "docs/videos/scripts/course-1-batch-2.md",
+    "format": "A",
+    "formatName": "Animated storytelling",
+    "pilot": null,
+    "scriptSeconds": "about 110 seconds.",
+    "estimatedSeconds": 68,
+    "narrationWords": 138,
+    "narrationCharacters": 824,
+    "characters": [
+      "Molly (Market Moves with Molly)",
+      "Supporting cast"
+    ],
+    "backgrounds": [
+      "Town through the seasons of a cycle"
+    ],
+    "props": [
+      "Shops",
+      "Cranes",
+      "Closed signs"
+    ],
+    "animations": [
+      "Business-cycle wave with phase labels"
+    ],
+    "narration": "Narrator, Molly, Supporting cast (dialogue); Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [],
+    "activities": "",
+    "complexity": "H",
+    "effortHours": [
+      8,
+      12
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.15
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  },
+  {
+    "key": "investor-10-v1",
+    "course": "Course 1: The Independent Investor",
+    "module": "10. Building an investment portfolio",
+    "title": "Why diversification matters",
+    "objective": "show how spreading money reduces the damage from any one investment, and what it cannot remove.",
+    "keyTerms": "diversification, single-company risk, market risk.",
+    "script": "docs/videos/scripts/course-1-batch-2.md",
+    "format": "A",
+    "formatName": "Animated storytelling",
+    "pilot": null,
+    "scriptSeconds": "about 100 seconds.",
+    "estimatedSeconds": 56,
+    "narrationWords": 110,
+    "narrationCharacters": 687,
+    "characters": [
+      "Nikki (everyday learner)",
+      "Supporting cast"
+    ],
+    "backgrounds": [
+      "Home desk"
+    ],
+    "props": [
+      "Company tiles",
+      "Asset jars"
+    ],
+    "animations": [
+      "Single versus diversified portfolio tiles",
+      "Market-wave overlay"
+    ],
+    "narration": "Narrator, Nikki, Supporting cast (dialogue); Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [],
+    "activities": "",
+    "complexity": "M",
+    "effortHours": [
+      4,
+      6
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.12
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  },
+  {
+    "key": "investor-10-v2",
+    "course": "Course 1: The Independent Investor",
+    "module": "10. Building an investment portfolio",
+    "title": "How asset allocation changes portfolio behaviour",
+    "objective": "show how the stock and bond mix changes the size of good and bad years.",
+    "keyTerms": "asset allocation, stocks, bonds, risk tolerance.",
+    "script": "docs/videos/scripts/course-1-batch-2.md",
+    "format": "C",
+    "formatName": "Professional motion graphics",
+    "pilot": null,
+    "scriptSeconds": "about 120 seconds.",
+    "estimatedSeconds": 64,
+    "narrationWords": 127,
+    "narrationCharacters": 766,
+    "characters": [
+      "Molly (Market Moves with Molly)"
+    ],
+    "backgrounds": [],
+    "props": [
+      "Goal flags"
+    ],
+    "animations": [
+      "PortfolioAllocation",
+      "Good-year and bad-year return bars"
+    ],
+    "narration": "Narrator, Molly; Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [],
+    "activities": "",
+    "complexity": "L",
+    "effortHours": [
+      2,
+      3
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.14
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  },
+  {
+    "key": "investor-11-v1",
+    "course": "Course 1: The Independent Investor",
+    "module": "11. Managing and monitoring investments",
+    "title": "How portfolios drift",
+    "objective": "show how different returns change a portfolio's mix, and how rebalancing restores it.",
+    "keyTerms": "drift, target allocation, rebalancing.",
+    "script": "docs/videos/scripts/course-1-batch-2.md",
+    "format": "C",
+    "formatName": "Professional motion graphics",
+    "pilot": null,
+    "scriptSeconds": "about 110 seconds.",
+    "estimatedSeconds": 82,
+    "narrationWords": 176,
+    "narrationCharacters": 1010,
+    "characters": [
+      "Molly (Market Moves with Molly)"
+    ],
+    "backgrounds": [],
+    "props": [
+      "Rule card",
+      "Calendar"
+    ],
+    "animations": [
+      "PortfolioAllocation (drift and rebalance)",
+      "Transfer animation"
+    ],
+    "narration": "Narrator, Molly; Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [],
+    "activities": "",
+    "complexity": "L",
+    "effortHours": [
+      2,
+      3
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.18
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  },
+  {
+    "key": "investor-11-v2",
+    "course": "Course 1: The Independent Investor",
+    "module": "11. Managing and monitoring investments",
+    "title": "Why emotional decisions damage long-term plans",
+    "objective": "show how fear and greed lead to buying high and selling low, and how a written plan helps.",
+    "keyTerms": "panic selling, fear of missing out (FOMO), investment plan.",
+    "script": "docs/videos/scripts/course-1-batch-2.md",
+    "format": "A",
+    "formatName": "Animated storytelling",
+    "pilot": null,
+    "scriptSeconds": "about 110 seconds.",
+    "estimatedSeconds": 67,
+    "narrationWords": 136,
+    "narrationCharacters": 796,
+    "characters": [
+      "Ricky (Risk Check with Ricky)",
+      "Nikki (everyday learner)",
+      "Supporting cast"
+    ],
+    "backgrounds": [
+      "Home desk",
+      "Living room"
+    ],
+    "props": [
+      "Phone",
+      "Heart-rate icon",
+      "Plan card"
+    ],
+    "animations": [
+      "Market line with drawdown and recovery",
+      "Portfolio value counter"
+    ],
+    "narration": "Narrator, Ricky, Nikki, Supporting cast (dialogue); Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [],
+    "activities": "",
+    "complexity": "H",
+    "effortHours": [
+      8,
+      12
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.14
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  },
+  {
+    "key": "trader-1-v1",
+    "course": "Course 2: The Strategic Trader",
+    "module": "1. Introduction to trading",
+    "title": "How traders take part in price moves",
+    "objective": "contrast investing and trading, and introduce trading styles by holding time.",
+    "keyTerms": null,
+    "script": "docs/videos/scripts/course-2.md",
+    "format": "B",
+    "formatName": "Character-led explainer",
+    "pilot": null,
+    "scriptSeconds": "about 100 seconds.",
+    "estimatedSeconds": 78,
+    "narrationWords": 164,
+    "narrationCharacters": 925,
+    "characters": [
+      "Charlie (Chart Talk with Charlie)"
+    ],
+    "backgrounds": [
+      "Academy studio",
+      "Shore and field (analogy)"
+    ],
+    "props": [
+      "Tree",
+      "Sailboat",
+      "Pressure gauge"
+    ],
+    "animations": [
+      "Holding-time timeline",
+      "Session clock"
+    ],
+    "narration": "Narrator, Charlie; Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [
+      "Scene 5: academy activity (automated capture of our own site)",
+      "Scene 6: academy activity (automated capture of our own site)"
+    ],
+    "activities": "the \"Investing or trading?\" and \"Market-session clock\" activities in Module 1.",
+    "complexity": "M",
+    "effortHours": [
+      4,
+      6
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.17
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  },
+  {
+    "key": "trader-1-v2",
+    "course": "Course 2: The Strategic Trader",
+    "module": "1. Introduction to trading",
+    "title": "How short positions work",
+    "objective": "explain shorting, P&L for long and short positions, and the uncapped risk of a short.",
+    "keyTerms": null,
+    "script": "docs/videos/scripts/course-2.md",
+    "format": "B",
+    "formatName": "Character-led explainer",
+    "pilot": null,
+    "scriptSeconds": "about 110 seconds.",
+    "estimatedSeconds": 78,
+    "narrationWords": 162,
+    "narrationCharacters": 893,
+    "characters": [
+      "Charlie (Chart Talk with Charlie)",
+      "Ricky (Risk Check with Ricky)"
+    ],
+    "backgrounds": [
+      "Academy studio"
+    ],
+    "props": [
+      "Stop sign"
+    ],
+    "animations": [
+      "Long and short P&L calculation",
+      "Capped versus uncapped loss chart",
+      "Chart: stop line"
+    ],
+    "narration": "Narrator, Charlie, Ricky (dialogue); Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [
+      "Scene 6: academy activity (automated capture of our own site)"
+    ],
+    "activities": "the \"Long or short? Simulate it\" activity.",
+    "complexity": "M",
+    "effortHours": [
+      4,
+      6
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.16
+    },
+    "status": "Script and storyboard ready",
+    "flags": [
+      {
+        "severity": "fix",
+        "text": "Scene 7: \"When you buy, the most you can lose is what you paid, because prices can't fall below zero.\" This is true for shares bought with cash, but not for futures, which the same video introduces in scene 3: a long futures position can lose more than the deposit, and some futures prices have gone below zero (US crude oil in April 2020). Suggested wording: \"When you buy shares with cash, the most you can lose is what you paid.\""
+      }
+    ]
+  },
+  {
+    "key": "trader-2-v1",
+    "course": "Course 2: The Strategic Trader",
+    "module": "2. Trading instruments and futures",
+    "title": "How futures contracts work",
+    "objective": "explain futures as standardised agreements, plus margin, leverage and expiry.",
+    "keyTerms": null,
+    "script": "docs/videos/scripts/course-2.md",
+    "format": "B",
+    "formatName": "Character-led explainer",
+    "pilot": null,
+    "scriptSeconds": "about 120 seconds.",
+    "estimatedSeconds": 81,
+    "narrationWords": 168,
+    "narrationCharacters": 1004,
+    "characters": [
+      "Charlie (Chart Talk with Charlie)",
+      "Supporting cast"
+    ],
+    "backgrounds": [
+      "Wheat farm (callback)",
+      "Academy studio"
+    ],
+    "props": [
+      "Contract card",
+      "Margin seesaw",
+      "Calendar"
+    ],
+    "animations": [
+      "Contract-value versus margin",
+      "Roll timeline"
+    ],
+    "narration": "Narrator, Charlie, Supporting cast (dialogue); Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [
+      "Scene 5: academy activity (automated capture of our own site)",
+      "Scene 7: academy activity (automated capture of our own site)"
+    ],
+    "activities": "the \"Match instruments to characteristics\" and \"Simulated futures P&L\" activities.",
+    "complexity": "M",
+    "effortHours": [
+      4,
+      6
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.18
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  },
+  {
+    "key": "trader-2-v2",
+    "course": "Course 2: The Strategic Trader",
+    "module": "2. Trading instruments and futures",
+    "title": "Ticks, points and contract sizes",
+    "objective": "calculate futures P&L from ticks and points, and compare micro and mini contracts.",
+    "keyTerms": null,
+    "script": "docs/videos/scripts/course-2.md",
+    "format": "C",
+    "formatName": "Professional motion graphics",
+    "pilot": null,
+    "scriptSeconds": "about 120 seconds.",
+    "estimatedSeconds": 76,
+    "narrationWords": 157,
+    "narrationCharacters": 900,
+    "characters": [
+      "Charlie (Chart Talk with Charlie)"
+    ],
+    "backgrounds": [],
+    "props": [
+      "Contract cards"
+    ],
+    "animations": [
+      "Tick ladder",
+      "Points-to-dollars calculation",
+      "ES versus MES loss bars"
+    ],
+    "narration": "Narrator, Charlie; Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [
+      "Scene 6: academy activity (automated capture of our own site)"
+    ],
+    "activities": "the \"Tick and point calculator\" and \"Micro versus mini\" activities.",
+    "complexity": "L",
+    "effortHours": [
+      2,
+      3
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.16
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  },
+  {
+    "key": "trader-3-v1",
+    "course": "Course 2: The Strategic Trader",
+    "module": "3. Candlesticks and price action",
+    "title": "Watch a candle form in real time",
+    "objective": "show that a short candle keeps changing until it closes.",
+    "keyTerms": null,
+    "script": "docs/videos/scripts/course-2.md",
+    "format": "D",
+    "formatName": "Technical chart animation",
+    "pilot": null,
+    "scriptSeconds": "about 100 seconds.",
+    "estimatedSeconds": 63,
+    "narrationWords": 124,
+    "narrationCharacters": 714,
+    "characters": [],
+    "backgrounds": [],
+    "props": [],
+    "animations": [
+      "Forming candle with timer (intrabar)",
+      "OHLC labels"
+    ],
+    "narration": "Narrator; Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [
+      "Scene 6: academy activity (automated capture of our own site)"
+    ],
+    "activities": "the \"Build a candle\" activity, or an animation of a 5-minute candle forming.",
+    "complexity": "L",
+    "effortHours": [
+      2,
+      3
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.13
+    },
+    "status": "Script and storyboard ready",
+    "flags": [
+      {
+        "severity": "check",
+        "text": "The OHLC card gives a low of 5,009.50, but no scene shows the price dipping there. The animation must show that dip, or the labels contradict the picture. (The config will handle this; no narration change.)"
+      }
+    ]
+  },
+  {
+    "key": "trader-3-v2",
+    "course": "Course 2: The Strategic Trader",
+    "module": "3. Candlesticks and price action",
+    "title": "Understanding candle closes",
+    "objective": "show the difference between a wick through a level and a close beyond it.",
+    "keyTerms": null,
+    "script": "docs/videos/scripts/course-2.md",
+    "format": "D",
+    "formatName": "Technical chart animation",
+    "pilot": null,
+    "scriptSeconds": "about 110 seconds.",
+    "estimatedSeconds": 63,
+    "narrationWords": 128,
+    "narrationCharacters": 737,
+    "characters": [],
+    "backgrounds": [],
+    "props": [],
+    "animations": [
+      "Chart: consolidation, wick-through versus close-beyond",
+      "Candle-shape trio"
+    ],
+    "narration": "Narrator; Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [
+      "Scene 5: academy activity (automated capture of our own site)"
+    ],
+    "activities": "the \"Momentum, rejection or indecision?\" and \"Predict, then reveal\" activities.",
+    "complexity": "L",
+    "effortHours": [
+      2,
+      3
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.13
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  },
+  {
+    "key": "trader-4-v1",
+    "course": "Course 2: The Strategic Trader",
+    "module": "4. Market structure",
+    "title": "How uptrends and downtrends develop",
+    "objective": "label swing points and identify a trend, a downtrend or a range on intraday charts.",
+    "keyTerms": null,
+    "script": "docs/videos/scripts/course-2.md",
+    "format": "D",
+    "formatName": "Technical chart animation",
+    "pilot": "C",
+    "scriptSeconds": "about 100 seconds.",
+    "estimatedSeconds": 48,
+    "narrationWords": 89,
+    "narrationCharacters": 523,
+    "characters": [],
+    "backgrounds": [],
+    "props": [],
+    "animations": [
+      "Chart: swings, HH/HL/LH/LL, range, two timeframes"
+    ],
+    "narration": "Narrator; Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [
+      "Scene 1: academy activity (automated capture of our own site)",
+      "Scene 5: academy activity (automated capture of our own site)"
+    ],
+    "activities": "the \"Label market structure\", \"Connect the swing points\" and \"Trending or ranging?\" activities.",
+    "complexity": "L",
+    "effortHours": [
+      2,
+      3
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.1
+    },
+    "status": "Script and storyboard ready; source for Pilot C",
+    "flags": [
+      {
+        "severity": "check",
+        "text": "The first pilot of this video added scenes that are not in the script (a range, a change of character and a longer timeframe section) and ran 134 seconds against the script's 100. Pilot C will go back to the script's own scenes and fit 60 to 90 seconds."
+      }
+    ]
+  },
+  {
+    "key": "trader-4-v2",
+    "course": "Course 2: The Strategic Trader",
+    "module": "4. Market structure",
+    "title": "What happens when structure breaks",
+    "objective": "explain a break of structure (BOS) and a change of character (CHoCH), and why a close is needed.",
+    "keyTerms": null,
+    "script": "docs/videos/scripts/course-2.md",
+    "format": "D",
+    "formatName": "Technical chart animation",
+    "pilot": null,
+    "scriptSeconds": "about 110 seconds.",
+    "estimatedSeconds": 58,
+    "narrationWords": 114,
+    "narrationCharacters": 650,
+    "characters": [
+      "Charlie (Chart Talk with Charlie)"
+    ],
+    "backgrounds": [],
+    "props": [],
+    "animations": [
+      "Chart: BOS and CHoCH on closes",
+      "Two-outcome split",
+      "Wick noise"
+    ],
+    "narration": "Narrator, Charlie; Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [
+      "Scene 6: academy activity (automated capture of our own site)"
+    ],
+    "activities": "the \"Find the break of structure\" and \"Real break or noise?\" activities.",
+    "complexity": "L",
+    "effortHours": [
+      2,
+      3
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.12
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  },
+  {
+    "key": "trader-5-v1",
+    "course": "Course 2: The Strategic Trader",
+    "module": "5. Understanding the opening range",
+    "title": "Building the opening range",
+    "objective": "define the 15-minute opening range and its high and low (ORH and ORL), and explain why the open matters.",
+    "keyTerms": null,
+    "script": "docs/videos/scripts/course-2.md",
+    "format": "D",
+    "formatName": "Technical chart animation",
+    "pilot": null,
+    "scriptSeconds": "about 110 seconds.",
+    "estimatedSeconds": 62,
+    "narrationWords": 122,
+    "narrationCharacters": 709,
+    "characters": [],
+    "backgrounds": [
+      "Trading floor (brief)"
+    ],
+    "props": [
+      "Clock"
+    ],
+    "animations": [
+      "Chart: opening range box, ORH and ORL",
+      "Three-morning comparison"
+    ],
+    "narration": "Narrator; Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [
+      "Scene 2: academy activity (automated capture of our own site)",
+      "Scene 5: academy activity (automated capture of our own site)"
+    ],
+    "activities": "the \"Find the opening range candles\" and \"Draw the ORH and ORL\" activities.",
+    "complexity": "L",
+    "effortHours": [
+      2,
+      3
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.13
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  },
+  {
+    "key": "trader-5-v2",
+    "course": "Course 2: The Strategic Trader",
+    "module": "5. Understanding the opening range",
+    "title": "What happens when price breaks the range",
+    "objective": "classify breakouts, retests that hold, and failed breakouts.",
+    "keyTerms": null,
+    "script": "docs/videos/scripts/course-2.md",
+    "format": "D",
+    "formatName": "Technical chart animation",
+    "pilot": null,
+    "scriptSeconds": "about 110 seconds.",
+    "estimatedSeconds": 63,
+    "narrationWords": 126,
+    "narrationCharacters": 691,
+    "characters": [],
+    "backgrounds": [],
+    "props": [],
+    "animations": [
+      "Chart: breakout close, wick, retest, failed breakout"
+    ],
+    "narration": "Narrator; Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [
+      "Scene 7: academy activity (automated capture of our own site)"
+    ],
+    "activities": "the \"Valid or invalid breakout?\" and \"Wick break or close break?\" activities.",
+    "complexity": "L",
+    "effortHours": [
+      2,
+      3
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.13
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  },
+  {
+    "key": "trader-6-v1",
+    "course": "Course 2: The Strategic Trader",
+    "module": "6. The ORB entry model",
+    "title": "A complete long ORB setup",
+    "objective": "walk a breakout-and-retest long from the range to a planned exit, with sizing.",
+    "keyTerms": null,
+    "script": "docs/videos/scripts/course-2.md",
+    "format": "D",
+    "formatName": "Technical chart animation",
+    "pilot": null,
+    "scriptSeconds": "about 150 seconds.",
+    "estimatedSeconds": 101,
+    "narrationWords": 219,
+    "narrationCharacters": 1205,
+    "characters": [],
+    "backgrounds": [],
+    "props": [
+      "Plan card"
+    ],
+    "animations": [
+      "Chart: ORB long steps",
+      "Risk layer (stop, 2R target, sizing)",
+      "Bracket order"
+    ],
+    "narration": "Narrator; Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [],
+    "activities": "the \"Mark the entry, stop and target\" activity, or the \"Replay three mornings\" activity on a long morning. If the replay's numbers differ from these, use the narration's structure with the replay's numbers, and update the on-screen text to match.",
+    "complexity": "L",
+    "effortHours": [
+      2,
+      3
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.22
+    },
+    "status": "Script and storyboard ready",
+    "flags": [
+      {
+        "severity": "check",
+        "text": "Candle times: the visual says \"the 9:55 candle closes at 5,009.25\" (a candle that opens at 9:55 and closes at 10:00), but the narration says \"at nine fifty-five, a candle closes\". Platforms label candles by their opening time. Suggested wording: \"The nine fifty-five candle closes above the range high.\" The same applies to 10:05 and 10:10."
+      },
+      {
+        "severity": "check",
+        "text": "\"Five thousand nine fifty\" for 5,009.50 can be heard as 5,950. Say \"five thousand and nine, point five\" or show the number on screen as it is said."
+      }
+    ]
+  },
+  {
+    "key": "trader-6-v2",
+    "course": "Course 2: The Strategic Trader",
+    "module": "6. The ORB entry model",
+    "title": "A complete short ORB setup",
+    "objective": "the mirror image of the long setup.",
+    "keyTerms": null,
+    "script": "docs/videos/scripts/course-2.md",
+    "format": "D",
+    "formatName": "Technical chart animation",
+    "pilot": null,
+    "scriptSeconds": "about 130 seconds.",
+    "estimatedSeconds": 77,
+    "narrationWords": 158,
+    "narrationCharacters": 903,
+    "characters": [],
+    "backgrounds": [],
+    "props": [
+      "Plan card"
+    ],
+    "animations": [
+      "Chart: ORB short steps",
+      "Risk layer",
+      "Long and short checklists"
+    ],
+    "narration": "Narrator; Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [],
+    "activities": "as in trader-6-v1, on a short morning.",
+    "complexity": "L",
+    "effortHours": [
+      2,
+      3
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.16
+    },
+    "status": "Script and storyboard ready",
+    "flags": [
+      {
+        "severity": "check",
+        "text": "Same candle-time wording as trader-6-v1 (\"at nine fifty, a candle closes\" for the 9:50 candle)."
+      }
+    ]
+  },
+  {
+    "key": "trader-6-v3",
+    "course": "Course 2: The Strategic Trader",
+    "module": "6. The ORB entry model",
+    "title": "A failed ORB setup",
+    "objective": "show a breakout that fails, why the retest rule kept the learner out, and what a missed trade costs.",
+    "keyTerms": null,
+    "script": "docs/videos/scripts/course-2.md",
+    "format": "B",
+    "formatName": "Character-led explainer",
+    "pilot": null,
+    "scriptSeconds": "about 120 seconds.",
+    "estimatedSeconds": 66,
+    "narrationWords": 129,
+    "narrationCharacters": 751,
+    "characters": [
+      "Charlie (Chart Talk with Charlie)",
+      "Nikki (everyday learner)"
+    ],
+    "backgrounds": [
+      "Home desk"
+    ],
+    "props": [
+      "Clock"
+    ],
+    "animations": [
+      "Chart: failed breakout",
+      "Ghost trade",
+      "Invalid-setup cards"
+    ],
+    "narration": "Narrator, Charlie, Nikki (dialogue); Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [
+      "Scene 7: academy activity (automated capture of our own site)"
+    ],
+    "activities": "the \"Premature or rules met?\" activity, and a failed morning in \"Replay three mornings\".",
+    "complexity": "M",
+    "effortHours": [
+      4,
+      6
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.14
+    },
+    "status": "Script and storyboard ready",
+    "flags": [
+      {
+        "severity": "check",
+        "text": "Same candle-time wording as trader-6-v1 (9:50 and 9:55 candles)."
+      }
+    ]
+  },
+  {
+    "key": "trader-7-v1",
+    "course": "Course 2: The Strategic Trader",
+    "module": "7. ORB confluences and filters",
+    "title": "How confluences work together",
+    "objective": "explain confluence and directional bias, and show agreeing evidence.",
+    "keyTerms": null,
+    "script": "docs/videos/scripts/course-2.md",
+    "format": "D",
+    "formatName": "Technical chart animation",
+    "pilot": null,
+    "scriptSeconds": "about 110 seconds.",
+    "estimatedSeconds": 72,
+    "narrationWords": 147,
+    "narrationCharacters": 839,
+    "characters": [],
+    "backgrounds": [],
+    "props": [],
+    "animations": [
+      "Chart: ORB long",
+      "Higher-timeframe panel",
+      "VWAP line (new)",
+      "Volume bars (new)",
+      "Checklist"
+    ],
+    "narration": "Narrator; Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [
+      "Scene 1: academy activity (automated capture of our own site)",
+      "Scene 3: academy activity (automated capture of our own site)",
+      "Scene 7: academy activity (automated capture of our own site)"
+    ],
+    "activities": "the \"Toggle the indicators\" and \"Build your confluence checklist\" activities.",
+    "complexity": "M",
+    "effortHours": [
+      4,
+      6
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.15
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  },
+  {
+    "key": "trader-7-v2",
+    "course": "Course 2: The Strategic Trader",
+    "module": "7. ORB confluences and filters",
+    "title": "Why conflicting signals matter",
+    "objective": "show conflicting evidence, news filters and indicator clutter, and why skipping is often right.",
+    "keyTerms": null,
+    "script": "docs/videos/scripts/course-2.md",
+    "format": "D",
+    "formatName": "Technical chart animation",
+    "pilot": null,
+    "scriptSeconds": "about 110 seconds.",
+    "estimatedSeconds": 61,
+    "narrationWords": 120,
+    "narrationCharacters": 711,
+    "characters": [],
+    "backgrounds": [],
+    "props": [
+      "Economic calendar"
+    ],
+    "animations": [
+      "VWAP (new)",
+      "Resistance in the path to target",
+      "Indicator-clutter before and after"
+    ],
+    "narration": "Narrator; Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [
+      "Scene 4: academy activity (automated capture of our own site)"
+    ],
+    "activities": "the \"Clean or conflicting?\" and \"Is there room to the target?\" activities.",
+    "complexity": "M",
+    "effortHours": [
+      4,
+      6
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.13
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  },
+  {
+    "key": "trader-8-v1",
+    "course": "Course 2: The Strategic Trader",
+    "module": "8. Risk management and position sizing",
+    "title": "How position sizing protects an account",
+    "objective": "size positions from a risk limit, and show what losing streaks do at different risk levels.",
+    "keyTerms": null,
+    "script": "docs/videos/scripts/course-2.md",
+    "format": "B",
+    "formatName": "Character-led explainer",
+    "pilot": null,
+    "scriptSeconds": "about 120 seconds.",
+    "estimatedSeconds": 76,
+    "narrationWords": 160,
+    "narrationCharacters": 916,
+    "characters": [
+      "Ricky (Risk Check with Ricky)",
+      "Supporting cast"
+    ],
+    "backgrounds": [
+      "Academy studio"
+    ],
+    "props": [
+      "Account cards"
+    ],
+    "animations": [
+      "Losing-streak equity curves (new)",
+      "PositionSize",
+      "Zero-contracts example"
+    ],
+    "narration": "Narrator, Ricky, Supporting cast (dialogue); Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [
+      "Scene 2: academy activity (automated capture of our own site)",
+      "Scene 5: academy activity (automated capture of our own site)"
+    ],
+    "activities": "the \"Contract quantity calculator\" and \"Simulate losing streaks\" activities.",
+    "complexity": "M",
+    "effortHours": [
+      4,
+      6
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.17
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  },
+  {
+    "key": "trader-8-v2",
+    "course": "Course 2: The Strategic Trader",
+    "module": "8. Risk management and position sizing",
+    "title": "Understanding 1R, 2R and 3R",
+    "objective": "R-multiples, break-even win rates and expectancy.",
+    "keyTerms": null,
+    "script": "docs/videos/scripts/course-2.md",
+    "format": "C",
+    "formatName": "Professional motion graphics",
+    "pilot": null,
+    "scriptSeconds": "about 120 seconds.",
+    "estimatedSeconds": 84,
+    "narrationWords": 178,
+    "narrationCharacters": 996,
+    "characters": [
+      "Ricky (Risk Check with Ricky)"
+    ],
+    "backgrounds": [],
+    "props": [],
+    "animations": [
+      "R-multiple ladder",
+      "Results in R",
+      "Break-even table",
+      "Expectancy calculation"
+    ],
+    "narration": "Narrator, Ricky; Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [
+      "Scene 7: academy activity (automated capture of our own site)"
+    ],
+    "activities": "the \"Risk-to-reward and win rate\" activity.",
+    "complexity": "M",
+    "effortHours": [
+      4,
+      6
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.18
+    },
+    "status": "Script and storyboard ready",
+    "flags": [
+      {
+        "severity": "fix",
+        "text": "Scene 4: \"just over fifty percent at one-to-one\", while the sentence says \"before costs\". Before costs, break-even at 1:1 is exactly 50%. Say \"fifty percent\"; \"just over\" is only true after costs."
+      }
+    ]
+  },
+  {
+    "key": "trader-9-v1",
+    "course": "Course 2: The Strategic Trader",
+    "module": "9. Executing and managing a trade",
+    "title": "How orders are executed",
+    "objective": "market, limit and stop orders; bracket and OCO orders; and checking before clicking.",
+    "keyTerms": null,
+    "script": "docs/videos/scripts/course-2.md",
+    "format": "E",
+    "formatName": "Practical demonstration",
+    "pilot": null,
+    "scriptSeconds": "about 120 seconds.",
+    "estimatedSeconds": 84,
+    "narrationWords": 179,
+    "narrationCharacters": 985,
+    "characters": [
+      "Charlie (Chart Talk with Charlie)"
+    ],
+    "backgrounds": [],
+    "props": [],
+    "animations": [
+      "Simulated order ticket (the academy activity)",
+      "Chart: market, limit and stop fills",
+      "Bracket and OCO lines"
+    ],
+    "narration": "Narrator, Charlie; Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [
+      "Scene 1: academy activity (automated capture of our own site)",
+      "Scene 5: academy activity (automated capture of our own site)"
+    ],
+    "activities": "the \"Place simulated orders\" and \"Build a bracket order\" activities.",
+    "complexity": "M",
+    "effortHours": [
+      4,
+      6
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.18
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  },
+  {
+    "key": "trader-9-v2",
+    "course": "Course 2: The Strategic Trader",
+    "module": "9. Executing and managing a trade",
+    "title": "The life cycle of a trade",
+    "objective": "the full sequence from plan to review, including management rules.",
+    "keyTerms": null,
+    "script": "docs/videos/scripts/course-2.md",
+    "format": "B",
+    "formatName": "Character-led explainer",
+    "pilot": null,
+    "scriptSeconds": "about 120 seconds.",
+    "estimatedSeconds": 68,
+    "narrationWords": 137,
+    "narrationCharacters": 752,
+    "characters": [
+      "Ricky (Risk Check with Ricky)"
+    ],
+    "backgrounds": [
+      "Academy studio"
+    ],
+    "props": [
+      "Plan card",
+      "Journal"
+    ],
+    "animations": [
+      "Trade life-cycle wheel",
+      "Management outcomes on one chart"
+    ],
+    "narration": "Narrator, Ricky; Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [
+      "Scene 4: academy activity (automated capture of our own site)",
+      "Scene 6: academy activity (automated capture of our own site)"
+    ],
+    "activities": "the \"Manage a developing trade\" and \"Proper or improper stop move?\" activities.",
+    "complexity": "M",
+    "effortHours": [
+      4,
+      6
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.14
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  },
+  {
+    "key": "trader-10-v1",
+    "course": "Course 2: The Strategic Trader",
+    "module": "10. Trading psychology and no-trade decisions",
+    "title": "The emotional cycle of a trader",
+    "objective": "name FOMO, fear and revenge trading, and show how rules break the cycle.",
+    "keyTerms": null,
+    "script": "docs/videos/scripts/course-2.md",
+    "format": "A",
+    "formatName": "Animated storytelling",
+    "pilot": null,
+    "scriptSeconds": "about 110 seconds.",
+    "estimatedSeconds": 71,
+    "narrationWords": 146,
+    "narrationCharacters": 801,
+    "characters": [
+      "Ricky (Risk Check with Ricky)",
+      "Nikki (everyday learner)"
+    ],
+    "backgrounds": [
+      "Home desk"
+    ],
+    "props": [
+      "Timer",
+      "Plan card"
+    ],
+    "animations": [
+      "Emotion-cycle wave",
+      "Chart: chasing",
+      "Loss bars growing"
+    ],
+    "narration": "Narrator, Ricky, Nikki (dialogue); Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [
+      "Scene 5: academy activity (automated capture of our own site)"
+    ],
+    "activities": "the \"Spot emotional trading\" activity, plus an animation.",
+    "complexity": "H",
+    "effortHours": [
+      8,
+      12
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.15
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  },
+  {
+    "key": "trader-10-v2",
+    "course": "Course 2: The Strategic Trader",
+    "module": "10. Trading psychology and no-trade decisions",
+    "title": "Why doing nothing is sometimes right",
+    "objective": "treat no-trade days and stopping rules as part of the plan.",
+    "keyTerms": null,
+    "script": "docs/videos/scripts/course-2.md",
+    "format": "B",
+    "formatName": "Character-led explainer",
+    "pilot": null,
+    "scriptSeconds": "about 100 seconds.",
+    "estimatedSeconds": 61,
+    "narrationWords": 118,
+    "narrationCharacters": 648,
+    "characters": [
+      "Ricky (Risk Check with Ricky)",
+      "Nikki (everyday learner)"
+    ],
+    "backgrounds": [
+      "Home desk"
+    ],
+    "props": [
+      "Checklist",
+      "Journal"
+    ],
+    "animations": [
+      "Chart: choppy morning",
+      "Stopping-rules card"
+    ],
+    "narration": "Narrator, Ricky, Nikki (dialogue); Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [
+      "Scene 4: academy activity (automated capture of our own site)",
+      "Scene 7: academy activity (automated capture of our own site)"
+    ],
+    "activities": "the \"Trade, wait or no trade?\" and \"Build your stopping rules\" activities.",
+    "complexity": "M",
+    "effortHours": [
+      4,
+      6
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.12
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  },
+  {
+    "key": "trader-11-v1",
+    "course": "Course 2: The Strategic Trader",
+    "module": "11. Backtesting, forward testing and journaling",
+    "title": "Testing without hindsight",
+    "objective": "honest backtesting by replay, look-ahead bias, sample size and overfitting.",
+    "keyTerms": null,
+    "script": "docs/videos/scripts/course-2.md",
+    "format": "B",
+    "formatName": "Character-led explainer",
+    "pilot": null,
+    "scriptSeconds": "about 120 seconds.",
+    "estimatedSeconds": 81,
+    "narrationWords": 171,
+    "narrationCharacters": 961,
+    "characters": [
+      "Charlie (Chart Talk with Charlie)",
+      "Ricky (Risk Check with Ricky)"
+    ],
+    "backgrounds": [
+      "Academy studio"
+    ],
+    "props": [
+      "Tuning dial"
+    ],
+    "animations": [
+      "Chart replay (hidden future)",
+      "Ten-trade samples",
+      "Overfitting before and after"
+    ],
+    "narration": "Narrator, Charlie, Ricky (dialogue); Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [
+      "Scene 2: academy activity (automated capture of our own site)",
+      "Scene 4: academy activity (automated capture of our own site)"
+    ],
+    "activities": "the \"Guided backtest\" activity and the Module 6 replay.",
+    "complexity": "M",
+    "effortHours": [
+      4,
+      6
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.17
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  },
+  {
+    "key": "trader-11-v2",
+    "course": "Course 2: The Strategic Trader",
+    "module": "11. Backtesting, forward testing and journaling",
+    "title": "Low win rate, positive expectancy",
+    "objective": "show that win rate alone misleads; introduce profit factor, drawdown and the effect of costs.",
+    "keyTerms": null,
+    "script": "docs/videos/scripts/course-2.md",
+    "format": "C",
+    "formatName": "Professional motion graphics",
+    "pilot": null,
+    "scriptSeconds": "about 120 seconds.",
+    "estimatedSeconds": 87,
+    "narrationWords": 186,
+    "narrationCharacters": 1074,
+    "characters": [
+      "Ricky (Risk Check with Ricky)"
+    ],
+    "backgrounds": [],
+    "props": [],
+    "animations": [
+      "Expectancy cards A versus B",
+      "Profit factor",
+      "Equity curve with drawdown (new)",
+      "Costs slider effect"
+    ],
+    "narration": "Narrator, Ricky; Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [
+      "Scene 6: academy activity (automated capture of our own site)",
+      "Scene 7: academy activity (automated capture of our own site)"
+    ],
+    "activities": "the \"Strategy statistics\" and \"The effect of commissions and slippage\" activities.",
+    "complexity": "M",
+    "effortHours": [
+      4,
+      6
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.2
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  },
+  {
+    "key": "analyst-1-v1",
+    "course": "Course 3: The Market Analyst",
+    "module": "1. Advanced market structure",
+    "title": "Structures inside structures",
+    "objective": "separate external and internal structure, and impulse and corrective legs.",
+    "keyTerms": null,
+    "script": "docs/videos/scripts/course-3.md",
+    "format": "D",
+    "formatName": "Technical chart animation",
+    "pilot": null,
+    "scriptSeconds": "about 120 seconds.",
+    "estimatedSeconds": 82,
+    "narrationWords": 175,
+    "narrationCharacters": 1018,
+    "characters": [],
+    "backgrounds": [],
+    "props": [],
+    "animations": [
+      "Chart: external versus internal structure (zoom)",
+      "Impulse and correction legs",
+      "Displacement"
+    ],
+    "narration": "Narrator; Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [
+      "Scene 6: academy activity (automated capture of our own site)"
+    ],
+    "activities": "the \"Label internal and external structure\" and \"Continuation or reversal?\" activities.",
+    "complexity": "M",
+    "effortHours": [
+      4,
+      6
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.19
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  },
+  {
+    "key": "analyst-2-v1",
+    "course": "Course 3: The Market Analyst",
+    "module": "2. Multi-timeframe analysis",
+    "title": "Zooming from context into an entry",
+    "objective": "top-down analysis from the 4H to the 3m chart, and a written bias.",
+    "keyTerms": null,
+    "script": "docs/videos/scripts/course-3.md",
+    "format": "D",
+    "formatName": "Technical chart animation",
+    "pilot": null,
+    "scriptSeconds": "about 120 seconds.",
+    "estimatedSeconds": 66,
+    "narrationWords": 133,
+    "narrationCharacters": 789,
+    "characters": [],
+    "backgrounds": [],
+    "props": [
+      "Note card"
+    ],
+    "animations": [
+      "Four synchronised timeframe panels (4H, 1H, 15m, 3m)",
+      "Area of interest"
+    ],
+    "narration": "Narrator; Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [
+      "Scene 1: academy activity (automated capture of our own site)"
+    ],
+    "activities": "the \"Synchronised charts\" and \"Build a top-down analysis\" activities.",
+    "complexity": "M",
+    "effortHours": [
+      4,
+      6
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.14
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  },
+  {
+    "key": "analyst-3-v1",
+    "course": "Course 3: The Market Analyst",
+    "module": "3. Higher-timeframe support and resistance",
+    "title": "Mapping a market before an entry",
+    "objective": "draw a few 4H key levels, remove clutter, refine a level and avoid mid-range entries.",
+    "keyTerms": null,
+    "script": "docs/videos/scripts/course-3.md",
+    "format": "D",
+    "formatName": "Technical chart animation",
+    "pilot": null,
+    "scriptSeconds": "about 120 seconds.",
+    "estimatedSeconds": 75,
+    "narrationWords": 156,
+    "narrationCharacters": 881,
+    "characters": [],
+    "backgrounds": [],
+    "props": [],
+    "animations": [
+      "Chart: 4H key levels, flip, level bands",
+      "Clutter removal",
+      "Refine on 15m",
+      "Mid-range marker"
+    ],
+    "narration": "Narrator; Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [
+      "Scene 5: academy activity (automated capture of our own site)",
+      "Scene 6: academy activity (automated capture of our own site)"
+    ],
+    "activities": "the \"Draw the 4H key levels\", \"Remove unnecessary levels\" and \"Refine a 4H level on the 15-minute chart\" activities.",
+    "complexity": "M",
+    "effortHours": [
+      4,
+      6
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.16
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  },
+  {
+    "key": "analyst-4-v1",
+    "course": "Course 3: The Market Analyst",
+    "module": "4. Supply and demand foundations",
+    "title": "How zones form",
+    "objective": "explain supply and demand zones as imbalances, with a base and a departure.",
+    "keyTerms": null,
+    "script": "docs/videos/scripts/course-3.md",
+    "format": "B",
+    "formatName": "Character-led explainer",
+    "pilot": "B",
+    "scriptSeconds": "about 110 seconds.",
+    "estimatedSeconds": 76,
+    "narrationWords": 158,
+    "narrationCharacters": 856,
+    "characters": [
+      "Charlie (Chart Talk with Charlie)"
+    ],
+    "backgrounds": [
+      "Farmers market or concert ticket line (analogy)",
+      "Academy studio"
+    ],
+    "props": [],
+    "animations": [
+      "Chart: base and departure",
+      "Zones (demand and supply)",
+      "Proximal and distal lines"
+    ],
+    "narration": "Narrator, Charlie; Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [
+      "Scene 7: academy activity (automated capture of our own site)"
+    ],
+    "activities": "the \"Label the zone chart\" and \"Draw zone rectangles\" activities.",
+    "complexity": "H",
+    "effortHours": [
+      8,
+      12
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.16
+    },
+    "status": "Script and storyboard ready; source for Pilot B",
+    "flags": []
+  },
+  {
+    "key": "analyst-4-v2",
+    "course": "Course 3: The Market Analyst",
+    "module": "4. Supply and demand foundations",
+    "title": "The four basic formations",
+    "objective": "identify RBR, DBD, DBR and RBD formations, and draw on the base only.",
+    "keyTerms": null,
+    "script": "docs/videos/scripts/course-3.md",
+    "format": "D",
+    "formatName": "Technical chart animation",
+    "pilot": null,
+    "scriptSeconds": "about 110 seconds.",
+    "estimatedSeconds": 50,
+    "narrationWords": 91,
+    "narrationCharacters": 533,
+    "characters": [],
+    "backgrounds": [],
+    "props": [],
+    "animations": [
+      "Four formation mini-charts (RBR, DBD, DBR, RBD)",
+      "Badly drawn zone"
+    ],
+    "narration": "Narrator; Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [
+      "Scene 6: academy activity (automated capture of our own site)",
+      "Scene 7: academy activity (automated capture of our own site)"
+    ],
+    "activities": "the \"Identify the formations\" and \"Spot badly drawn zones\" activities.",
+    "complexity": "L",
+    "effortHours": [
+      2,
+      3
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.1
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  },
+  {
+    "key": "analyst-5-v1",
+    "course": "Course 3: The Market Analyst",
+    "module": "5. Evaluating and refining zones",
+    "title": "Stronger versus weaker zones",
+    "objective": "rank zones by departure, time at base, width and freshness.",
+    "keyTerms": null,
+    "script": "docs/videos/scripts/course-3.md",
+    "format": "D",
+    "formatName": "Technical chart animation",
+    "pilot": null,
+    "scriptSeconds": "about 120 seconds.",
+    "estimatedSeconds": 78,
+    "narrationWords": 161,
+    "narrationCharacters": 881,
+    "characters": [],
+    "backgrounds": [],
+    "props": [],
+    "animations": [
+      "Two zones compared by rubric",
+      "Fresh, tested and invalidated states",
+      "Rubric score card"
+    ],
+    "narration": "Narrator; Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [
+      "Scene 7: academy activity (automated capture of our own site)"
+    ],
+    "activities": "the \"Rank zones with a rubric\" and \"Fresh, tested or invalidated?\" activities.",
+    "complexity": "M",
+    "effortHours": [
+      4,
+      6
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.16
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  },
+  {
+    "key": "analyst-6-v1",
+    "course": "Course 3: The Market Analyst",
+    "module": "6. Liquidity and liquidity sweeps",
+    "title": "Moving through liquidity and reversing",
+    "objective": "explain liquidity pools, sweeps versus breakouts, and why confirmation comes before entry.",
+    "keyTerms": null,
+    "script": "docs/videos/scripts/course-3.md",
+    "format": "D",
+    "formatName": "Technical chart animation",
+    "pilot": null,
+    "scriptSeconds": "about 130 seconds.",
+    "estimatedSeconds": 82,
+    "narrationWords": 176,
+    "narrationCharacters": 1020,
+    "characters": [
+      "Charlie (Chart Talk with Charlie)"
+    ],
+    "backgrounds": [],
+    "props": [],
+    "animations": [
+      "Chart: equal lows and liquidity pool",
+      "Sweep layer",
+      "Breakdown comparison",
+      "Lower-timeframe CHoCH",
+      "Risk layer"
+    ],
+    "narration": "Narrator, Charlie; Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [
+      "Scene 5: academy activity (automated capture of our own site)"
+    ],
+    "activities": "the \"Spot equal highs and lows\", \"Sweep or breakout?\" and \"Replay a sweep with confirmation\" activities.",
+    "complexity": "M",
+    "effortHours": [
+      4,
+      6
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.19
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  },
+  {
+    "key": "analyst-7-v1",
+    "course": "Course 3: The Market Analyst",
+    "module": "7. Volume profile and market sessions",
+    "title": "How volume profile forms",
+    "objective": "show volume at each price, built up from candles, and choosing the profile range.",
+    "keyTerms": null,
+    "script": "docs/videos/scripts/course-3.md",
+    "format": "D",
+    "formatName": "Technical chart animation",
+    "pilot": null,
+    "scriptSeconds": "about 110 seconds.",
+    "estimatedSeconds": 59,
+    "narrationWords": 118,
+    "narrationCharacters": 702,
+    "characters": [],
+    "backgrounds": [],
+    "props": [],
+    "animations": [
+      "Volume bars (new)",
+      "Volume profile built from candles (new)",
+      "HVN and LVN"
+    ],
+    "narration": "Narrator; Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [
+      "Scene 3: academy activity (automated capture of our own site)",
+      "Scene 5: academy activity (automated capture of our own site)"
+    ],
+    "activities": "the \"Construct a volume profile\" and \"Choose the profile range\" activities.",
+    "complexity": "M",
+    "effortHours": [
+      4,
+      6
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.13
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  },
+  {
+    "key": "analyst-7-v2",
+    "course": "Course 3: The Market Analyst",
+    "module": "7. Volume profile and market sessions",
+    "title": "Value-area boundaries",
+    "objective": "define the POC, the value area, VAH and VAL, and typical reactions.",
+    "keyTerms": null,
+    "script": "docs/videos/scripts/course-3.md",
+    "format": "D",
+    "formatName": "Technical chart animation",
+    "pilot": null,
+    "scriptSeconds": "about 110 seconds.",
+    "estimatedSeconds": 67,
+    "narrationWords": 136,
+    "narrationCharacters": 745,
+    "characters": [],
+    "backgrounds": [],
+    "props": [],
+    "animations": [
+      "Volume profile with POC, VAH and VAL (new)",
+      "Acceptance and rejection"
+    ],
+    "narration": "Narrator; Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [
+      "Scene 7: academy activity (automated capture of our own site)"
+    ],
+    "activities": "the \"Label POC, VAH and VAL\" and \"Value-area reactions\" activities.",
+    "complexity": "M",
+    "effortHours": [
+      4,
+      6
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.14
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  },
+  {
+    "key": "analyst-8-v1",
+    "course": "Course 3: The Market Analyst",
+    "module": "8. Advanced supply and demand entry model",
+    "title": "Complete long and short setups",
+    "objective": "walk the full supply and demand entry model for a long and a short, with sizing and the 2R room rule.",
+    "keyTerms": null,
+    "script": "docs/videos/scripts/course-3.md",
+    "format": "D",
+    "formatName": "Technical chart animation",
+    "pilot": null,
+    "scriptSeconds": "about 180 seconds (the longest video in the course; it may be split into a long part and a short part).",
+    "estimatedSeconds": 130,
+    "narrationWords": 286,
+    "narrationCharacters": 1688,
+    "characters": [],
+    "backgrounds": [],
+    "props": [],
+    "animations": [
+      "Full-sequence checklist",
+      "Chart: sweep, CHoCH, LTF zone, retest, confirmation",
+      "Risk layer for long and short"
+    ],
+    "narration": "Narrator; Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [],
+    "activities": "the \"Build long and short trades\" and \"Replay full setups\" activities.",
+    "complexity": "M",
+    "effortHours": [
+      4,
+      6
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.31
+    },
+    "status": "Script and storyboard ready",
+    "flags": [
+      {
+        "severity": "note",
+        "text": "At about 180 seconds this is the longest video. The script already allows splitting it into a long part and a short part; recommended, so each stays near two minutes."
+      }
+    ]
+  },
+  {
+    "key": "analyst-9-v1",
+    "course": "Course 3: The Market Analyst",
+    "module": "9. Advanced confluence and market context",
+    "title": "How market evidence fits together",
+    "objective": "explain independent confluence, double counting, and grading setup quality.",
+    "keyTerms": null,
+    "script": "docs/videos/scripts/course-3.md",
+    "format": "D",
+    "formatName": "Technical chart animation",
+    "pilot": null,
+    "scriptSeconds": "about 120 seconds.",
+    "estimatedSeconds": 76,
+    "narrationWords": 158,
+    "narrationCharacters": 911,
+    "characters": [],
+    "backgrounds": [],
+    "props": [],
+    "animations": [
+      "Three-timeframe panels",
+      "200 EMA (new)",
+      "Confluence matrix",
+      "Quality rubric"
+    ],
+    "narration": "Narrator; Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [
+      "Scene 5: academy activity (automated capture of our own site)",
+      "Scene 6: academy activity (automated capture of our own site)"
+    ],
+    "activities": "the \"Personal confluence matrix\" and \"Setup-quality rubric\" activities.",
+    "complexity": "M",
+    "effortHours": [
+      4,
+      6
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.17
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  },
+  {
+    "key": "analyst-10-v1",
+    "course": "Course 3: The Market Analyst",
+    "module": "10. Advanced trade management",
+    "title": "How management rules change outcomes",
+    "objective": "compare fixed targets, partials, break-even stops and trailing stops on the same prices, and combined exposure.",
+    "keyTerms": null,
+    "script": "docs/videos/scripts/course-3.md",
+    "format": "D",
+    "formatName": "Technical chart animation",
+    "pilot": null,
+    "scriptSeconds": "about 130 seconds.",
+    "estimatedSeconds": 78,
+    "narrationWords": 165,
+    "narrationCharacters": 899,
+    "characters": [],
+    "backgrounds": [],
+    "props": [],
+    "animations": [
+      "Five synchronised management panels on one price path",
+      "Exposure card (MES with MNQ)"
+    ],
+    "narration": "Narrator; Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [
+      "Scene 6: academy activity (automated capture of our own site)",
+      "Scene 7: academy activity (automated capture of our own site)"
+    ],
+    "activities": "the \"Compare methods on identical prices\", \"Partial-profit outcomes\" and \"Spot excess combined exposure\" activities.",
+    "complexity": "M",
+    "effortHours": [
+      4,
+      6
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.16
+    },
+    "status": "Script and storyboard ready",
+    "flags": [
+      {
+        "severity": "fix",
+        "text": "The video promises one identical price path, but the panels contradict each other. Panel 2 says the 3R target is never reached, yet panel 3 closes half the position at +3R and panel 4 says price \"rallies to the target\". Suggested single path: price rises to +2R, falls back to the entry (not to the stop), then rises to +3R. Then fixed 2R = +2R, fixed 3R = +3R (after sitting through the dip), half at 1R and half at 3R = +2R, break-even stop = 0R, and a trailing stop 1R below the high = +1R. Scene 2's narration would change to match; needs your approval."
+      }
+    ]
+  },
+  {
+    "key": "analyst-11-v1",
+    "course": "Course 3: The Market Analyst",
+    "module": "11. Building a personalised trading system",
+    "title": "Turning knowledge into a system",
+    "objective": "assemble conditions, instruments, sessions, playbooks and testing into one written system.",
+    "keyTerms": null,
+    "script": "docs/videos/scripts/course-3.md",
+    "format": "E",
+    "formatName": "Practical demonstration",
+    "pilot": null,
+    "scriptSeconds": "about 130 seconds.",
+    "estimatedSeconds": 89,
+    "narrationWords": 191,
+    "narrationCharacters": 1111,
+    "characters": [
+      "Charlie (Chart Talk with Charlie)"
+    ],
+    "backgrounds": [],
+    "props": [
+      "System document"
+    ],
+    "animations": [
+      "Flowchart",
+      "Session rules",
+      "Evaluation report"
+    ],
+    "narration": "Narrator, Charlie; Kokoro, or ElevenLabs if approved",
+    "screenRecordings": [
+      "Scene 2: academy activity (automated capture of our own site)",
+      "Scene 4: academy activity (automated capture of our own site)",
+      "Scene 5: academy activity (automated capture of our own site)",
+      "Scene 6: academy activity (automated capture of our own site)"
+    ],
+    "activities": "the \"Trading-system flowchart\", \"Session-specific rules\", \"Test one variable at a time\" and \"Strategy evaluation report\" activities.",
+    "complexity": "M",
+    "effortHours": [
+      4,
+      6
+    ],
+    "cashCost": {
+      "kokoro": 0,
+      "elevenlabs": 0.2
+    },
+    "status": "Script and storyboard ready",
+    "flags": []
+  }
+]
