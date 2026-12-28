@@ -5,3 +5,4 @@ supabase/.branches/
 supabase/functions/.env
 .env
 *.zip
+deno.lock
