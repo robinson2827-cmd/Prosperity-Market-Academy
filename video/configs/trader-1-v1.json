@@ -310,7 +310,7 @@
       "w": 0.3,
       "vw": 0.8,
       "at": "Scalpers",
-      "value": "Seconds to minutes"
+      "text": "Seconds to minutes"
      },
      {
       "kind": "card",
@@ -323,7 +323,7 @@
       "w": 0.3,
       "vw": 0.8,
       "at": "Day traders",
-      "value": "Within one day"
+      "text": "Within one day"
      },
      {
       "kind": "card",
@@ -336,7 +336,7 @@
       "w": 0.3,
       "vw": 0.8,
       "at": "Swing traders",
-      "value": "Days to weeks"
+      "text": "Days to weeks"
      }
     ]
    },
@@ -419,9 +419,9 @@
     "cursor": [
      {
       "x": 149,
-      "y": 262,
+      "y": 318,
       "vx": 114,
-      "vy": 191,
+      "vy": 352,
       "at": 1.6
      },
      {
@@ -460,33 +460,33 @@
     ],
     "cursor": [],
     "title": "Prosperity Market Academy · interactive activity",
-    "start": 60,
-    "vstart": 40,
+    "start": 200,
+    "vstart": 200,
     "highlights": [
      {
-      "x": 20,
-      "y": 176,
-      "w": 880,
-      "h": 262,
-      "vx": 8,
-      "vy": 70,
-      "vw": 542,
-      "vh": 166,
+      "text": "Sessions around the world",
       "at": "markets are busiest",
       "until": "nine thirty",
-      "text": "Sessions around the world"
+      "x": 21,
+      "y": 233,
+      "w": 878,
+      "h": 261,
+      "vx": 8,
+      "vy": 230,
+      "vw": 543,
+      "vh": 168
      },
      {
-      "x": 20,
-      "y": 418,
-      "w": 880,
-      "h": 74,
-      "vx": 8,
-      "vy": 218,
-      "vw": 542,
-      "vh": 74,
+      "text": "New York open: 9:30 a.m. ET",
       "at": "nine thirty",
-      "text": "New York open: 9:30 a.m. ET"
+      "x": 21,
+      "y": 470,
+      "w": 878,
+      "h": 81,
+      "vx": 8,
+      "vy": 374,
+      "vw": 543,
+      "vh": 81
      }
     ]
    }

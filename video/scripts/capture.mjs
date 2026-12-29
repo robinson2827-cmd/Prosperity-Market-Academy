@@ -82,8 +82,9 @@ if (planFile) {
         if (st.shot) {
           // The whole activity panel, so every control is in the picture; scenes scroll it on cue.
           const el = page.locator(plan.panel ?? 'article.panel').first();
-          const box = await el.boundingBox();
           await el.screenshot({ path: path.join(out, `${st.shot}${view.key}.png`) });
+          // Measured after the screenshot, which may have scrolled the page.
+          const box = await el.boundingBox();
           const marks = {};
           for (const [k, sel] of Object.entries(st.marks ?? {})) { const mb = await page.locator(sel).first().boundingBox(); if (mb) marks[k] = [mb.x - box.x, mb.y - box.y, mb.width, mb.height].map(Math.round); }
           const prev = meta.shots[st.shot] ?? {};

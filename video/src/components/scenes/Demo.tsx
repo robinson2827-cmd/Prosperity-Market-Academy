@@ -21,8 +21,8 @@ export const Demo: React.FC<{ frames: Frame[]; cursor?: Point[]; highlights?: Bo
   const st = layout.stage, s = layout.s, v = layout.vertical;
   const bar = 54 * s;
   const iw = v ? frames[0].vw : frames[0].w;
-  // The page is shown about 1.25x (landscape) or 1.8x (vertical) its CSS size, and never wider than the stage.
-  const winW = Math.min(st.w, iw * (v ? 1.79 : 1.25) + 4), k = (winW - 4) / iw;
+  // The page is shown about 1.45x (landscape) or 1.8x (vertical) its CSS size, and never wider than the stage.
+  const winW = Math.min(st.w, iw * (v ? 1.79 : 1.45) + 4), k = (winW - 4) / iw;
   const winX = st.x + (st.w - winW) / 2, viewH = st.h - bar, viewCss = viewH / k;
   // Which capture is on screen: the last whose cue has passed, cross-fading in over a quarter second.
   const times = frames.map((f, i) => (i === 0 ? -1e9 : cue(f.at)));

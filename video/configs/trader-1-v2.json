@@ -33,11 +33,11 @@
       "y": 0.45,
       "vx": 0.5,
       "vy": 0.27,
-      "w": 0.36,
-      "vw": 0.8,
+      "w": 0.44,
+      "vw": 0.85,
       "at": 0.3,
-      "text": "Buy first, sell later",
-      "value": "Profit if price rises",
+      "value": "Buy → sell",
+      "text": "Profit if the price rises",
       "tone": "emerald"
      }
     ]
@@ -92,11 +92,11 @@
       "y": 0.45,
       "vx": 0.5,
       "vy": 0.27,
-      "w": 0.36,
-      "vw": 0.8,
+      "w": 0.44,
+      "vw": 0.85,
       "at": -1,
-      "text": "Buy first, sell later",
-      "value": "Profit if price rises",
+      "value": "Buy → sell",
+      "text": "Profit if the price rises",
       "tone": "emerald"
      },
      {
@@ -107,11 +107,11 @@
       "y": 0.45,
       "vx": 0.5,
       "vy": 0.66,
-      "w": 0.36,
-      "vw": 0.8,
+      "w": 0.44,
+      "vw": 0.85,
       "at": "is the reverse",
-      "text": "Sell first, buy back later",
-      "value": "Profit if price falls",
+      "value": "Sell → buy back",
+      "text": "Profit if the price falls",
       "tone": "copper"
      }
     ]
@@ -507,9 +507,9 @@
     "cursor": [
      {
       "x": 244,
-      "y": 604,
+      "y": 623,
       "vx": 231,
-      "vy": 460,
+      "vy": 621,
       "at": 1.4
      },
      {
@@ -548,7 +548,7 @@
     "items": [
      {
       "kind": "text",
-      "text": "**Bought** at $50: loss if the price falls to…",
+      "text": "**Bought** at $50: loss at…",
       "x": 0.25,
       "y": 0.08,
       "vy": 0.04,
@@ -597,7 +597,7 @@
      },
      {
       "kind": "text",
-      "text": "**Shorted** at $50: loss if the price rises to…",
+      "text": "**Shorted** at $50: loss at…",
       "x": 0.75,
       "y": 0.08,
       "vy": 0.54,

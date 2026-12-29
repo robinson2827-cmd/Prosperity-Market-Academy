@@ -18,7 +18,7 @@ function useAxis(lo: number, hi: number, points = false) {
   const plot: Box = { x: st.x + 40 * s, y: st.y + 50 * s, w: st.w - 200 * s, h: st.h - 100 * s };
   const y = (p: number) => plot.y + ((hi - p) / (hi - lo)) * plot.h;
   const ticks: number[] = [];
-  const step = (hi - lo) > 3 ? 1 : 0.5;
+  const span = hi - lo, step = span > 20 ? 5 : span > 9 ? 2 : span > 3 ? 1 : 0.5;
   for (let p = Math.ceil(lo / step) * step; p <= hi + 1e-9; p += step) ticks.push(Number(p.toFixed(2)));
   return { layout, st, s, plot, y, ticks, fmt: points ? pts : usd };
 }

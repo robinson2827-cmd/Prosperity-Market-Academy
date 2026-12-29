@@ -151,33 +151,27 @@
        {
         "icon": "chart",
         "text": "What it tracks",
-        "at": "tracks the same thing"
+        "at": "Every contract"
        },
        {
         "icon": "box",
         "text": "Size",
-        "at": "the same size"
+        "at": "tracks the same thing"
        },
        {
         "icon": "layers",
         "text": "Tick size",
-        "at": "published rules"
+        "at": "the same size"
        },
        {
         "icon": "clock",
         "text": "Hours",
-        "at": {
-         "plus": 0.3,
-         "at": "published rules"
-        }
+        "at": "follows the same"
        },
        {
         "icon": "calendar",
         "text": "Expiry",
-        "at": {
-         "plus": 0.6,
-         "at": "published rules"
-        }
+        "at": "published rules"
        }
       ]
      }
@@ -431,9 +425,9 @@
     "cursor": [
      {
       "x": 293,
-      "y": 493,
+      "y": 549,
       "vx": 279,
-      "vy": 384,
+      "vy": 547,
       "at": 1.0
      },
      {
@@ -645,9 +639,9 @@
     "cursor": [
      {
       "x": 183,
-      "y": 262,
+      "y": 318,
       "vx": 114,
-      "vy": 128,
+      "vy": 290,
       "at": 1.4
      },
      {
@@ -680,11 +674,11 @@
       "kind": "card",
       "icon": "shield",
       "title": "Futures accounts are for adults",
-      "x": 0.5,
-      "y": 0.32,
+      "x": 0.27,
+      "y": 0.45,
       "vx": 0.5,
-      "vy": 0.3,
-      "w": 0.56,
+      "vy": 0.28,
+      "w": 0.44,
       "vw": 0.85,
       "at": 0.3,
       "text": "They require approval and an understanding of the risks"
@@ -693,11 +687,11 @@
       "kind": "card",
       "icon": "practice",
       "title": "In this course",
-      "x": 0.5,
-      "y": 0.72,
+      "x": 0.73,
+      "y": 0.45,
       "vx": 0.5,
-      "vy": 0.68,
-      "w": 0.56,
+      "vy": 0.7,
+      "w": 0.44,
       "vw": 0.85,
       "at": "In this course",
       "value": "Every trade is simulated",
