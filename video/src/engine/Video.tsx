@@ -27,7 +27,7 @@ const Scene: React.FC<{ cfg: VideoConfig; sc: SceneConfig; seg: Segment; prev?: 
       <AbsoluteFill style={{ opacity: Math.min(fadeIn, fadeOut) }}>
         {Comp ? <Comp {...sc.props} /> : <div style={{ color: 'red', fontSize: 60 }}>Unknown component {sc.component}</div>}
         <OnScreenText items={onScreen} t={t} layout={layout} boxed={sc.component === 'CharacterScene'} />
-        {SHOWS_DATA.has(sc.component) && <DataBadge text={sc.props?.dataLabel ?? (['Chart', 'Split'].includes(sc.component) && cfg.dataLabel ? cfg.dataLabel : 'Illustrative')} layout={layout} op={1} />}
+        {(SHOWS_DATA.has(sc.component) || sc.props?.dataLabel) && <DataBadge text={sc.props?.dataLabel ?? (['Chart', 'Split'].includes(sc.component) && cfg.dataLabel ? cfg.dataLabel : 'Illustrative')} layout={layout} op={1} />}
       </AbsoluteFill>
       {sc.host && <Host host={sc.host} timing={st} start={seg.from / FPS}
         opacity={Math.min(sameHost(prev) ? 1 : fadeIn, sameHost(next) ? 1 : fadeOut)} />}

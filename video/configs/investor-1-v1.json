@@ -1,0 +1,685 @@
+{
+ "key": "investor-1-v1",
+ "title": "How money loses purchasing power",
+ "course": "Course 1 · The Independent Investor",
+ "module": "Module 1 · Money, wealth and financial independence",
+ "embedAs": "investor-1-v1",
+ "style": "explainer",
+ "status": "draft",
+ "voice": {
+  "engine": "kokoro",
+  "id": "af_heart",
+  "speed": 0.95,
+  "character": "molly"
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "component": "CharacterScene",
+   "narration": "Meet Nikki. Today, this basket of groceries costs one hundred dollars.",
+   "onScreen": [
+    {
+     "text": "Today: **$100**",
+     "at": "one hundred dollars"
+    }
+   ],
+   "props": {
+    "env": "street",
+    "cam": [
+     0.1,
+     0.25
+    ],
+    "cast": [
+     {
+      "who": "nikki",
+      "x": 1290,
+      "poses": [
+       [
+        0,
+        "idle"
+       ],
+       [
+        "this basket",
+        "presentL"
+       ]
+      ],
+      "expressions": [
+       [
+        0,
+        "smile"
+       ]
+      ],
+      "turns": [
+       [
+        0,
+        -0.3
+       ]
+      ],
+      "vx": 760
+     }
+    ],
+    "callouts": [
+     {
+      "text": "Groceries today: $100.00",
+      "at": "this basket",
+      "x": 1250,
+      "y": 36,
+      "big": true,
+      "sub": "Bread · milk · apples · rice, and more",
+      "vx": 540,
+      "vy": 560
+     }
+    ]
+   }
+  },
+  {
+   "id": "inflation",
+   "component": "Board",
+   "narration": "Prices don't usually stay still. When prices across the economy rise over time, we call it inflation.",
+   "onScreen": [
+    {
+     "text": "**Inflation:** prices rising over time",
+     "at": "we call it"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "bread",
+      "title": "Bread",
+      "value": "$4.00",
+      "x": 0.14,
+      "y": 0.42,
+      "vx": 0.27,
+      "vy": 0.3,
+      "w": 0.19,
+      "vw": 0.4,
+      "at": 0.2
+     },
+     {
+      "kind": "card",
+      "icon": "jar",
+      "title": "Milk",
+      "value": "$3.50",
+      "x": 0.38,
+      "y": 0.42,
+      "vx": 0.73,
+      "vy": 0.3,
+      "w": 0.19,
+      "vw": 0.4,
+      "at": 0.2
+     },
+     {
+      "kind": "card",
+      "icon": "apple",
+      "title": "Apples",
+      "value": "$5.00",
+      "x": 0.62,
+      "y": 0.42,
+      "vx": 0.27,
+      "vy": 0.68,
+      "w": 0.19,
+      "vw": 0.4,
+      "at": 0.2
+     },
+     {
+      "kind": "card",
+      "icon": "bag",
+      "title": "Rice",
+      "value": "$6.00",
+      "x": 0.86,
+      "y": 0.42,
+      "vx": 0.73,
+      "vy": 0.68,
+      "w": 0.19,
+      "vw": 0.4,
+      "at": 0.2
+     },
+     {
+      "kind": "chip",
+      "icon": "calendar",
+      "text": "Next year",
+      "x": 0.5,
+      "y": 0.85,
+      "vy": 0.92,
+      "at": "When prices"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "rise over time",
+      "presentL"
+     ],
+     [
+      "we call it",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "we call it",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ten-years",
+   "component": "Board",
+   "narration": "Say prices rise about three percent a year. After ten years, the same basket costs about one hundred thirty-four dollars.",
+   "onScreen": [
+    {
+     "text": "After 10 years: about **$134**",
+     "at": "After ten years"
+    }
+   ],
+   "props": {
+    "dataLabel": "Illustrative: 3% a year",
+    "items": [
+     {
+      "kind": "bars",
+      "x": 0.5,
+      "y": 0.47,
+      "vy": 0.5,
+      "w": 0.86,
+      "vw": 0.95,
+      "h": 0.58,
+      "vh": 0.6,
+      "max": 140,
+      "bars": [
+       {
+        "label": "Today",
+        "value": 100,
+        "show": "$100",
+        "at": 0.3
+       },
+       {
+        "label": "Year 1",
+        "value": 103,
+        "show": "$103",
+        "at": "three percent a year"
+       },
+       {
+        "label": "Year 2",
+        "value": 106.09,
+        "show": "$106",
+        "at": {
+         "plus": 0.6,
+         "at": "three percent a year"
+        }
+       },
+       {
+        "label": "Year 3",
+        "value": 109.27,
+        "show": "$109",
+        "at": {
+         "plus": 1.2,
+         "at": "three percent a year"
+        }
+       },
+       {
+        "label": "Year 5",
+        "value": 115.93,
+        "show": "$116",
+        "at": "After ten years"
+       },
+       {
+        "label": "Year 10",
+        "value": 134.39,
+        "show": "$134",
+        "tone": "copper",
+        "at": "the same basket"
+       }
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "After ten years",
+      "presentL"
+     ],
+     [
+      "one hundred thirty-four",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "one hundred thirty-four",
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "jar",
+   "component": "Board",
+   "narration": "Now imagine Nikki kept a hundred dollars in a jar the whole time. It's still a hundred dollars, but it only buys about three quarters of the basket.",
+   "onScreen": [
+    {
+     "text": "Same $100 → about **75%** of the basket",
+     "at": "three quarters"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "jar",
+      "title": "In the jar",
+      "value": "$100",
+      "text": "for ten years",
+      "x": 0.18,
+      "y": 0.46,
+      "vx": 0.5,
+      "vy": 0.12,
+      "w": 0.24,
+      "vw": 0.6,
+      "at": 0.3
+     },
+     {
+      "kind": "arrow",
+      "x": 0.34,
+      "y": 0.46,
+      "to": [
+       0.47,
+       0.46
+      ],
+      "vx": 0.5,
+      "vy": 0.25,
+      "vto": [
+       0.5,
+       0.33
+      ],
+      "at": "It's still"
+     },
+     {
+      "kind": "grid",
+      "cols": 10,
+      "rows": 10,
+      "size": 34,
+      "vsize": 28,
+      "x": 0.74,
+      "y": 0.47,
+      "vx": 0.5,
+      "vy": 0.66,
+      "at": 0.3,
+      "fills": [
+       {
+        "n": 100,
+        "tone": "muted",
+        "at": 0.5,
+        "label": "The basket in ten years: about $134"
+       },
+       {
+        "n": 74,
+        "tone": "emerald",
+        "at": "only buys",
+        "label": "$100 buys about 74% of it"
+       }
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "It's still",
+      "presentL"
+     ],
+     [
+      "three quarters",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "three quarters",
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "purchasing-power",
+   "component": "TitleCard",
+   "narration": "That's purchasing power: how much your money can actually buy. Inflation shrinks it, quietly, year after year.",
+   "onScreen": [
+    {
+     "text": "**Purchasing power:** what your money can buy",
+     "at": "purchasing power"
+    }
+   ],
+   "props": {
+    "eyebrow": "Key term",
+    "text": "**Purchasing power**",
+    "sub": "How much your money can actually buy. Inflation shrinks it, year after year.",
+    "at": 0.2
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "openPalms"
+     ],
+     [
+      "Inflation shrinks",
+      "explainL"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "Inflation shrinks",
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "real-return",
+   "component": "Board",
+   "narration": "Even money that grows can fall behind. If savings earn one percent while prices rise three percent, you're losing about two percent of buying power each year.",
+   "onScreen": [
+    {
+     "text": "**Real return** ≈ growth − inflation",
+     "at": "losing about"
+    }
+   ],
+   "props": {
+    "dataLabel": "Illustrative",
+    "items": [
+     {
+      "kind": "card",
+      "icon": "bank",
+      "title": "Savings",
+      "value": "+1% a year",
+      "text": "$100 → about $110 in 10 years",
+      "x": 0.25,
+      "y": 0.36,
+      "vx": 0.5,
+      "vy": 0.14,
+      "w": 0.34,
+      "vw": 0.8,
+      "at": "savings earn"
+     },
+     {
+      "kind": "card",
+      "icon": "cart",
+      "title": "Prices",
+      "value": "+3% a year",
+      "text": "$100 → about $134 in 10 years",
+      "tone": "copper",
+      "x": 0.75,
+      "y": 0.36,
+      "vx": 0.5,
+      "vy": 0.5,
+      "w": 0.34,
+      "vw": 0.8,
+      "at": "prices rise"
+     },
+     {
+      "kind": "text",
+      "text": "Real return ≈ 1% − 3% = **about −2% a year**",
+      "size": 40,
+      "x": 0.5,
+      "y": 0.8,
+      "vy": 0.84,
+      "w": 0.9,
+      "vw": 0.95,
+      "at": "losing about"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "If savings",
+      "presentL"
+     ],
+     [
+      "losing about",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "losing about",
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "growth",
+   "component": "CharacterScene",
+   "narration": "That's why long-term goals usually need investments that can grow faster than prices. Higher growth comes with ups and downs, and no investment is guaranteed.",
+   "onScreen": [
+    {
+     "text": "Growth comes with **risk**",
+     "at": "Higher growth"
+    }
+   ],
+   "props": {
+    "env": "home",
+    "cast": [
+     {
+      "who": "nikki",
+      "x": 700,
+      "poses": [
+       [
+        0,
+        "think"
+       ],
+       [
+        "Higher growth",
+        "idle"
+       ]
+      ],
+      "expressions": [
+       [
+        0,
+        "thinking"
+       ],
+       [
+        "Higher growth",
+        "concerned"
+       ]
+      ],
+      "turns": [
+       [
+        0,
+        0.35
+       ]
+      ]
+     },
+     {
+      "who": "molly",
+      "x": 1260,
+      "poses": [
+       [
+        0,
+        "explainL"
+       ],
+       [
+        "Higher growth",
+        "openPalms"
+       ]
+      ],
+      "expressions": [
+       [
+        0,
+        "neutral"
+       ]
+      ],
+      "turns": [
+       [
+        0,
+        -0.35
+       ]
+      ]
+     }
+    ],
+    "callouts": [
+     {
+      "text": "No investment is guaranteed",
+      "at": "no investment",
+      "x": 1340,
+      "y": 36,
+      "big": false,
+      "sub": "Ups and downs come with growth"
+     }
+    ]
+   },
+   "speaker": "molly"
+  },
+  {
+   "id": "try-it",
+   "component": "CharacterScene",
+   "narration": "Try the inflation simulator in this module to see how different rates change what your money can buy.",
+   "props": {
+    "env": "home",
+    "cast": [
+     {
+      "who": "nikki",
+      "x": 700,
+      "poses": [
+       [
+        0,
+        "holdPhone"
+       ]
+      ],
+      "expressions": [
+       [
+        0,
+        "curious"
+       ],
+       [
+        "to see",
+        "smile"
+       ]
+      ],
+      "turns": [
+       [
+        0,
+        0.35
+       ]
+      ]
+     },
+     {
+      "who": "molly",
+      "x": 1260,
+      "poses": [
+       [
+        0,
+        "presentL"
+       ]
+      ],
+      "expressions": [
+       [
+        0,
+        "smile"
+       ]
+      ],
+      "turns": [
+       [
+        0,
+        -0.35
+       ]
+      ]
+     }
+    ],
+    "callouts": [
+     {
+      "text": "Try it: Inflation simulator",
+      "at": "Try the",
+      "x": 960,
+      "y": 36,
+      "big": true,
+      "sub": "Change the rate and watch the basket"
+     }
+    ]
+   },
+   "speaker": "molly",
+   "hold": 0.8
+  }
+ ],
+ "scriptChanges": [
+  "\"Jada\" (a teenager in the script) is now Nikki, an adult, as planned in Phase 1."
+ ]
+}

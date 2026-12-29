@@ -1,0 +1,463 @@
+{
+ "key": "investor-2-v2",
+ "title": "The buyer-versus-seller tug-of-war",
+ "course": "Course 1 · The Independent Investor",
+ "module": "Module 2 · How financial markets work",
+ "embedAs": "investor-2-v2",
+ "style": "explainer",
+ "status": "draft",
+ "voice": {
+  "engine": "kokoro",
+  "id": "af_heart",
+  "speed": 0.95,
+  "character": "molly"
+ },
+ "scenes": [
+  {
+   "id": "rope",
+   "component": "TugOfWar",
+   "narration": "A market price is like a tug-of-war between buyers and sellers. The flag in the middle is the price where they last agreed.",
+   "onScreen": [
+    {
+     "text": "Price = where buyers and sellers **last agreed**",
+     "at": "The flag"
+    }
+   ],
+   "props": {
+    "min": 47,
+    "max": 53,
+    "start": 50,
+    "prices": [],
+    "teams": [
+     [
+      0,
+      4,
+      4
+     ]
+    ],
+    "wobbleAt": 0.3
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "The flag",
+      "presentL"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "The flag",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "buyers",
+   "component": "TugOfWar",
+   "narration": "When buyers are more eager, willing to pay more, the flag moves up. Sellers can ask for more, and buyers accept.",
+   "onScreen": [
+    {
+     "text": "More eager buyers → **price rises**",
+     "at": "the flag moves up"
+    }
+   ],
+   "props": {
+    "min": 47,
+    "max": 53,
+    "start": 50,
+    "teams": [
+     [
+      0,
+      4,
+      4
+     ],
+     [
+      "more eager",
+      7,
+      4
+     ]
+    ],
+    "prices": [
+     [
+      "the flag moves up",
+      51
+     ],
+     [
+      "Sellers can ask",
+      52
+     ]
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "the flag moves up",
+      "presentL"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "the flag moves up",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "sellers",
+   "component": "TugOfWar",
+   "narration": "When sellers are more eager to sell, they accept lower prices, and the flag moves down.",
+   "onScreen": [
+    {
+     "text": "More eager sellers → **price falls**",
+     "at": "the flag moves down"
+    }
+   ],
+   "props": {
+    "min": 47,
+    "max": 53,
+    "start": 52,
+    "teams": [
+     [
+      0,
+      4,
+      4
+     ],
+     [
+      "more eager",
+      4,
+      7
+     ]
+    ],
+    "prices": [
+     [
+      "accept lower prices",
+      49
+     ]
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "the flag moves down",
+      "presentL"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "the flag moves down",
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "good-news",
+   "component": "TugOfWar",
+   "narration": "News changes how eager each side feels. Good news about a company can bring in more buyers.",
+   "onScreen": [
+    {
+     "text": "News **shifts the balance**",
+     "at": "News changes"
+    }
+   ],
+   "props": {
+    "min": 47,
+    "max": 53,
+    "start": 49,
+    "teams": [
+     [
+      0,
+      4,
+      4
+     ],
+     [
+      "bring in more buyers",
+      7,
+      4
+     ]
+    ],
+    "prices": [
+     [
+      "bring in more buyers",
+      51
+     ]
+    ],
+    "headlines": [
+     {
+      "text": "Made-up company reports strong sales",
+      "at": "Good news",
+      "side": "buyers"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "Good news",
+      "presentL"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "Good news",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "bad-news",
+   "component": "TugOfWar",
+   "narration": "Worrying news can do the opposite.",
+   "props": {
+    "min": 47,
+    "max": 53,
+    "start": 51,
+    "teams": [
+     [
+      0,
+      4,
+      4
+     ],
+     [
+      "the opposite",
+      4,
+      7
+     ]
+    ],
+    "prices": [
+     [
+      "the opposite",
+      49.5
+     ]
+    ],
+    "headlines": [
+     {
+      "text": "Costs rise",
+      "at": 0.2,
+      "side": "sellers"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "sideways",
+   "component": "TugOfWar",
+   "narration": "When both sides pull about equally, the price moves sideways.",
+   "onScreen": [
+    {
+     "text": "Balanced → **sideways**",
+     "at": "moves sideways"
+    }
+   ],
+   "props": {
+    "min": 47,
+    "max": 53,
+    "start": 49.5,
+    "teams": [
+     [
+      0,
+      5,
+      5
+     ]
+    ],
+    "prices": [
+     [
+      0.2,
+      50
+     ]
+    ],
+    "wobbleAt": "pull about equally"
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "moves sideways",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "record",
+   "component": "TugOfWar",
+   "narration": "Every price chart is a record of this tug-of-war. Nobody knows for sure who will pull harder next.",
+   "onScreen": [
+    {
+     "text": "Charts record the past, **not the future**",
+     "at": "Nobody knows"
+    }
+   ],
+   "props": {
+    "min": 47,
+    "max": 53,
+    "start": 50,
+    "teams": [
+     [
+      0,
+      5,
+      5
+     ]
+    ],
+    "prices": [],
+    "wobbleAt": 0,
+    "recordAt": "Every price chart",
+    "record": [
+     50,
+     50.2,
+     50.6,
+     51,
+     51.5,
+     52,
+     51.8,
+     51,
+     50.2,
+     49.4,
+     49,
+     49.3,
+     50,
+     50.6,
+     51,
+     50.6,
+     50,
+     49.5,
+     49.8,
+     50.2,
+     49.9,
+     50.1,
+     50
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "Nobody knows",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "Nobody knows",
+      "thinking"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   },
+   "hold": 0.8
+  }
+ ]
+}

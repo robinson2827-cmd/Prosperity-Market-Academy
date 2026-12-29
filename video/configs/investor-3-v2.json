@@ -1,0 +1,588 @@
+{
+ "key": "investor-3-v2",
+ "title": "Buying a basket of investments",
+ "course": "Course 1 · The Independent Investor",
+ "module": "Module 3 · Explore the different financial markets",
+ "embedAs": "investor-3-v2",
+ "style": "explainer",
+ "status": "draft",
+ "voice": {
+  "engine": "kokoro",
+  "id": "af_heart",
+  "speed": 0.95,
+  "character": "molly"
+ },
+ "scenes": [
+  {
+   "id": "fruit",
+   "component": "Board",
+   "narration": "Imagine you could buy a whole basket of fruit in one go, instead of choosing one apple. That's the idea behind a fund.",
+   "onScreen": [
+    {
+     "text": "**Fund:** a basket of many investments",
+     "at": "the idea behind"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "apple",
+      "title": "One apple",
+      "text": "One choice",
+      "x": 0.28,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.2,
+      "w": 0.3,
+      "vw": 0.7,
+      "at": "one apple"
+     },
+     {
+      "kind": "card",
+      "icon": "basket",
+      "title": "A mixed basket",
+      "text": "Many choices at once",
+      "tone": "gold",
+      "x": 0.72,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.6,
+      "w": 0.3,
+      "vw": 0.7,
+      "at": "a whole basket",
+      "pulseAt": "the idea behind"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "the idea behind",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "the idea behind",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pool",
+   "component": "Board",
+   "narration": "A fund pools money from many people and buys many investments: dozens, hundreds or even thousands of companies.",
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "basket",
+      "title": "The fund",
+      "text": "Money pooled from many people",
+      "x": 0.2,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.15,
+      "w": 0.28,
+      "vw": 0.7,
+      "at": 0.2
+     },
+     {
+      "kind": "grid",
+      "cols": 8,
+      "rows": 5,
+      "size": 40,
+      "x": 0.65,
+      "y": 0.47,
+      "vx": 0.5,
+      "vy": 0.62,
+      "fills": [
+       {
+        "n": 40,
+        "tone": "emerald",
+        "at": "buys many",
+        "label": "Many companies (made up)"
+       }
+      ],
+      "at": 0.3
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "dozens",
+      "presentL"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "dozens",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "diversify",
+   "component": "Board",
+   "narration": "If one company struggles, it's only a small part of the basket. Spreading money out like this is called diversification.",
+   "onScreen": [
+    {
+     "text": "**Diversification:** don't rely on one thing",
+     "at": "called diversification"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "basket",
+      "title": "The fund",
+      "text": "1 of 40 struggles",
+      "x": 0.2,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.15,
+      "w": 0.28,
+      "vw": 0.7,
+      "at": -1,
+      "changes": [
+       [
+        "a small part",
+        {
+         "value": "−2.5%",
+         "text": "If that one falls 100%, the fund falls about 2.5%",
+         "tone": "gold"
+        }
+       ]
+      ]
+     },
+     {
+      "kind": "grid",
+      "cols": 8,
+      "rows": 5,
+      "size": 40,
+      "x": 0.65,
+      "y": 0.47,
+      "vx": 0.5,
+      "vy": 0.62,
+      "fills": [
+       {
+        "n": 40,
+        "tone": "emerald",
+        "at": -1
+       },
+       {
+        "n": 1,
+        "from": 13,
+        "tone": "copper",
+        "at": "one company struggles",
+        "label": "One struggling company"
+       }
+      ],
+      "at": -1
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "a small part",
+      "presentL"
+     ],
+     [
+      "called diversification",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "called diversification",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "index",
+   "component": "Board",
+   "narration": "An index fund simply copies a list of companies, called an index, instead of trying to pick winners.",
+   "onScreen": [
+    {
+     "text": "**Index fund:** copies a list",
+     "at": "copies a list"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "doc",
+      "title": "An index",
+      "text": "A list, e.g. the 500 largest companies",
+      "x": 0.25,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.18,
+      "w": 0.32,
+      "vw": 0.75,
+      "at": "called an index"
+     },
+     {
+      "kind": "arrow",
+      "x": 0.43,
+      "y": 0.45,
+      "to": [
+       0.57,
+       0.45
+      ],
+      "vx": 0.5,
+      "vy": 0.36,
+      "vto": [
+       0.5,
+       0.5
+      ],
+      "label": "copies",
+      "at": "copies a list"
+     },
+     {
+      "kind": "card",
+      "icon": "basket",
+      "title": "Index fund",
+      "text": "Holds what the list holds",
+      "tone": "gold",
+      "x": 0.75,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.7,
+      "w": 0.32,
+      "vw": 0.75,
+      "at": "copies a list"
+     },
+     {
+      "kind": "text",
+      "text": "No trying to pick winners",
+      "tone": "muted",
+      "size": 30,
+      "x": 0.5,
+      "y": 0.86,
+      "vy": 0.92,
+      "w": 0.8,
+      "at": "instead of"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "called an index",
+      "presentL"
+     ],
+     [
+      "pick winners",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "pick winners",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "forms",
+   "component": "Board",
+   "narration": "Funds come in two common forms. Mutual funds are bought at one price at the end of each day. Exchange-traded funds, or ETFs, trade all day like a stock.",
+   "onScreen": [
+    {
+     "text": "**ETF** = exchange-traded fund",
+     "at": "or ETFs"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "clock",
+      "title": "Mutual fund",
+      "text": "One price, at the end of each day",
+      "x": 0.27,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.22,
+      "w": 0.36,
+      "vw": 0.8,
+      "at": "Mutual funds"
+     },
+     {
+      "kind": "card",
+      "icon": "chart",
+      "title": "ETF",
+      "text": "Trades all day, like a stock",
+      "tone": "gold",
+      "x": 0.73,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.68,
+      "w": 0.36,
+      "vw": 0.8,
+      "at": "Exchange-traded funds"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "Mutual funds",
+      "presentL"
+     ],
+     [
+      "or ETFs",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "or ETFs",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "fees",
+   "component": "Board",
+   "narration": "Every fund charges a yearly fee, called the expense ratio. On ten thousand dollars, a 0.05% fee is five dollars a year; a one percent fee is one hundred dollars, every year.",
+   "onScreen": [
+    {
+     "text": "**Expense ratio:** the yearly fee",
+     "at": "the expense ratio"
+    },
+    {
+     "text": "Costs add up",
+     "at": "every year"
+    }
+   ],
+   "props": {
+    "dataLabel": "Illustrative",
+    "items": [
+     {
+      "kind": "bars",
+      "x": 0.5,
+      "y": 0.47,
+      "vy": 0.5,
+      "w": 0.6,
+      "vw": 0.85,
+      "h": 0.5,
+      "max": 100,
+      "bars": [
+       {
+        "label": "0.05% fee on $10,000",
+        "value": 5,
+        "show": "$5 a year",
+        "tone": "emerald",
+        "at": "five dollars"
+       },
+       {
+        "label": "1% fee on $10,000",
+        "value": 100,
+        "show": "$100 a year",
+        "tone": "copper",
+        "at": "one hundred dollars"
+       }
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "five dollars",
+      "presentL"
+     ],
+     [
+      "every year",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "every year",
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "market-risk",
+   "component": "Board",
+   "narration": "A basket reduces the risk of one company, but not the risk of the whole market falling. Funds can still lose value.",
+   "onScreen": [
+    {
+     "text": "Diversified **≠ risk-free**",
+     "at": "still lose value"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "check",
+      "title": "Reduces",
+      "text": "The risk of any one company",
+      "x": 0.27,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.22,
+      "w": 0.36,
+      "vw": 0.8,
+      "at": "reduces the risk"
+     },
+     {
+      "kind": "card",
+      "icon": "down",
+      "title": "Doesn't remove",
+      "text": "The risk of the whole market falling",
+      "tone": "copper",
+      "x": 0.73,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.68,
+      "w": 0.36,
+      "vw": 0.8,
+      "at": "but not the risk"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "but not",
+      "clasped"
+     ],
+     [
+      "still lose",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "but not",
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   },
+   "hold": 0.8
+  }
+ ]
+}

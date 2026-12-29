@@ -1,0 +1,639 @@
+{
+ "key": "investor-4-v1",
+ "title": "The account versus the investment inside it",
+ "course": "Course 1 · The Independent Investor",
+ "module": "Module 4 · Investment and retirement accounts",
+ "embedAs": "investor-4-v1",
+ "style": "explainer",
+ "status": "draft",
+ "voice": {
+  "engine": "kokoro",
+  "id": "af_heart",
+  "speed": 0.95,
+  "character": "molly"
+ },
+ "scenes": [
+  {
+   "id": "container",
+   "component": "Board",
+   "narration": "Here's a mix-up many people make. An account is a container. Investments are what you put inside it.",
+   "onScreen": [
+    {
+     "text": "**Account** = container · **Investments** = contents",
+     "at": "what you put inside"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "box",
+      "title": "Roth IRA",
+      "value": "The account",
+      "text": "The container",
+      "x": 0.25,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.18,
+      "w": 0.32,
+      "vw": 0.75,
+      "at": "a container"
+     },
+     {
+      "kind": "chip",
+      "icon": "basket",
+      "text": "Index fund",
+      "x": 0.68,
+      "y": 0.25,
+      "vx": 0.5,
+      "vy": 0.5,
+      "at": {
+       "plus": 0.0,
+       "at": "Investments are"
+      }
+     },
+     {
+      "kind": "chip",
+      "icon": "doc",
+      "text": "Bond fund",
+      "x": 0.68,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.64,
+      "at": {
+       "plus": 0.3,
+       "at": "Investments are"
+      }
+     },
+     {
+      "kind": "chip",
+      "icon": "cash",
+      "text": "Cash",
+      "x": 0.68,
+      "y": 0.65,
+      "vx": 0.5,
+      "vy": 0.78,
+      "at": {
+       "plus": 0.6,
+       "at": "Investments are"
+      }
+     },
+     {
+      "kind": "text",
+      "text": "The investments, inside",
+      "tone": "muted",
+      "size": 28,
+      "x": 0.68,
+      "y": 0.85,
+      "vy": 0.92,
+      "w": 0.4,
+      "vw": 0.8,
+      "at": "what you put inside"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "a container",
+      "presentL"
+     ],
+     [
+      "what you put inside",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "what you put inside",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "rules",
+   "component": "Board",
+   "narration": "Accounts are about rules: taxes, who owns it, and when you can take money out. A retirement account like a Roth IRA has tax benefits and withdrawal rules.",
+   "onScreen": [
+    {
+     "text": "Accounts **set the rules**",
+     "at": "Accounts are about rules"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "box",
+      "title": "Roth IRA",
+      "text": "Tax benefits and withdrawal rules",
+      "x": 0.17,
+      "y": 0.36,
+      "vx": 0.5,
+      "vy": 0.14,
+      "w": 0.29,
+      "vw": 0.8,
+      "at": "like a Roth IRA",
+      "pulseAt": "tax benefits"
+     },
+     {
+      "kind": "card",
+      "icon": "box",
+      "title": "Taxable brokerage",
+      "text": "No special tax benefits",
+      "x": 0.5,
+      "y": 0.36,
+      "vx": 0.5,
+      "vy": 0.44,
+      "w": 0.29,
+      "vw": 0.8,
+      "at": "Accounts are about rules"
+     },
+     {
+      "kind": "card",
+      "icon": "box",
+      "title": "Custodial",
+      "text": "An adult manages it for a minor",
+      "x": 0.83,
+      "y": 0.36,
+      "vx": 0.5,
+      "vy": 0.74,
+      "w": 0.29,
+      "vw": 0.8,
+      "at": "who owns it"
+     },
+     {
+      "kind": "chip",
+      "icon": "percent",
+      "text": "Taxes",
+      "x": 0.5,
+      "y": 0.8,
+      "vx": 0.5,
+      "vy": 0.92,
+      "at": "taxes",
+      "until": "who owns it"
+     },
+     {
+      "kind": "chip",
+      "icon": "person",
+      "text": "Who owns it",
+      "x": 0.5,
+      "y": 0.8,
+      "vx": 0.5,
+      "vy": 0.92,
+      "at": "who owns it",
+      "until": "when you can"
+     },
+     {
+      "kind": "chip",
+      "icon": "clock",
+      "text": "When money can come out",
+      "x": 0.5,
+      "y": 0.8,
+      "vx": 0.5,
+      "vy": 0.92,
+      "at": "when you can",
+      "until": "A retirement"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "taxes",
+      "presentL"
+     ],
+     [
+      "A retirement",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "A retirement",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "same-fund",
+   "component": "Board",
+   "narration": "The same index fund could sit inside a Roth IRA, a taxable account or a custodial account. The investment is the same; the rules around it are different.",
+   "onScreen": [
+    {
+     "text": "Same fund, **different rules**",
+     "at": "The investment is the same"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "box",
+      "title": "Roth IRA",
+      "text": "",
+      "x": 0.17,
+      "y": 0.36,
+      "vx": 0.5,
+      "vy": 0.12,
+      "w": 0.29,
+      "vw": 0.8,
+      "at": -1
+     },
+     {
+      "kind": "card",
+      "icon": "box",
+      "title": "Taxable brokerage",
+      "text": "",
+      "x": 0.5,
+      "y": 0.36,
+      "vx": 0.5,
+      "vy": 0.42,
+      "w": 0.29,
+      "vw": 0.8,
+      "at": -1
+     },
+     {
+      "kind": "card",
+      "icon": "box",
+      "title": "Custodial",
+      "text": "",
+      "x": 0.83,
+      "y": 0.36,
+      "vx": 0.5,
+      "vy": 0.72,
+      "w": 0.29,
+      "vw": 0.8,
+      "at": -1
+     },
+     {
+      "kind": "chip",
+      "icon": "basket",
+      "text": "Index fund",
+      "tone": "gold",
+      "x": 0.17,
+      "y": 0.72,
+      "vx": 0.5,
+      "vy": 0.25,
+      "at": "a Roth IRA",
+      "moves": [
+       [
+        "a taxable account",
+        0.5,
+        0.72,
+        0.5,
+        0.55
+       ],
+       [
+        "a custodial account",
+        0.83,
+        0.72,
+        0.5,
+        0.85
+       ]
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "a Roth IRA",
+      "presentL"
+     ],
+     [
+      "The investment is the same",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "The investment is the same",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "mistake",
+   "component": "CharacterScene",
+   "narration": "Here's the common mistake. Maya puts money into her Roth IRA and thinks she's invested. But the money is just sitting there as cash.",
+   "onScreen": [
+    {
+     "text": "Money in **≠ invested**",
+     "at": "just sitting there"
+    }
+   ],
+   "props": {
+    "env": "home",
+    "cast": [
+     {
+      "who": "jo",
+      "x": 820,
+      "poses": [
+       [
+        0,
+        "idle"
+       ],
+       [
+        "Maya puts",
+        "holdPhone"
+       ],
+       [
+        "thinks",
+        "openPalms"
+       ],
+       [
+        "But the money",
+        "idle"
+       ]
+      ],
+      "expressions": [
+       [
+        0,
+        "neutral"
+       ],
+       [
+        "thinks",
+        "smile"
+       ],
+       [
+        "But the money",
+        "surprised"
+       ]
+      ],
+      "turns": [
+       [
+        0,
+        0.25
+       ]
+      ]
+     }
+    ],
+    "callouts": [
+     {
+      "text": "“I invested in a Roth IRA!”",
+      "at": "thinks",
+      "x": 1380,
+      "y": 230,
+      "big": false,
+      "vx": 540,
+      "vy": 500,
+      "until": "But the money"
+     },
+     {
+      "text": "Inside her Roth IRA: just cash",
+      "at": "But the money",
+      "x": 1380,
+      "y": 230,
+      "big": true,
+      "sub": "Nothing has been bought yet",
+      "vx": 540,
+      "vy": 500
+     }
+    ]
+   }
+  },
+  {
+   "id": "buy",
+   "component": "Board",
+   "narration": "To invest, she also has to buy investments inside the account. Until she does, the cash may earn very little.",
+   "onScreen": [
+    {
+     "text": "Step 2: **choose the investments**",
+     "at": "buy investments"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "box",
+      "title": "Maya's Roth IRA",
+      "text": "Practice screen",
+      "x": 0.5,
+      "y": 0.18,
+      "vy": 0.09,
+      "w": 0.4,
+      "vw": 0.8,
+      "at": 0.2
+     },
+     {
+      "kind": "card",
+      "icon": "cash",
+      "title": "Cash",
+      "value": "$1,000",
+      "text": "May earn very little",
+      "tone": "muted",
+      "x": 0.27,
+      "y": 0.62,
+      "vx": 0.5,
+      "vy": 0.38,
+      "w": 0.3,
+      "vw": 0.7,
+      "at": 0.3,
+      "changes": [
+       [
+        "buy investments",
+        {
+         "value": "$0",
+         "text": "Moved into the fund"
+        }
+       ]
+      ]
+     },
+     {
+      "kind": "arrow",
+      "x": 0.43,
+      "y": 0.62,
+      "to": [
+       0.57,
+       0.62
+      ],
+      "vx": 0.5,
+      "vy": 0.53,
+      "vto": [
+       0.5,
+       0.63
+      ],
+      "label": "buy",
+      "at": "buy investments"
+     },
+     {
+      "kind": "card",
+      "icon": "basket",
+      "title": "Index fund",
+      "value": "$0",
+      "text": "Invested",
+      "tone": "gold",
+      "x": 0.73,
+      "y": 0.62,
+      "vx": 0.5,
+      "vy": 0.79,
+      "w": 0.3,
+      "vw": 0.7,
+      "at": 0.3,
+      "changes": [
+       [
+        "buy investments",
+        {
+         "value": "$1,000"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "buy investments",
+      "presentL"
+     ],
+     [
+      "Until she does",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "Until she does",
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "steps",
+   "component": "Board",
+   "narration": "Choose the account for your goal. Add money. Then choose the investments inside it.",
+   "onScreen": [
+    {
+     "text": "Three steps",
+     "at": "Choose the account"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "steps",
+      "vertical": true,
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.6,
+      "vw": 0.8,
+      "steps": [
+       {
+        "icon": "box",
+        "text": "1. Choose the account for your goal",
+        "at": "Choose the account"
+       },
+       {
+        "icon": "cash",
+        "text": "2. Add money",
+        "at": "Add money"
+       },
+       {
+        "icon": "basket",
+        "text": "3. Choose the investments inside it",
+        "at": "Then choose"
+       }
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "Then choose",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "Then choose",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   },
+   "hold": 0.8
+  }
+ ]
+}

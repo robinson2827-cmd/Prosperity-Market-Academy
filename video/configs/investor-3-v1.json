@@ -1,0 +1,719 @@
+{
+ "key": "investor-3-v1",
+ "title": "Owning a piece of a company",
+ "course": "Course 1 · The Independent Investor",
+ "module": "Module 3 · Explore the different financial markets",
+ "embedAs": "investor-3-v1",
+ "style": "explainer",
+ "status": "draft",
+ "voice": {
+  "engine": "kokoro",
+  "id": "af_heart",
+  "speed": 0.95,
+  "character": "molly"
+ },
+ "scenes": [
+  {
+   "id": "bakery",
+   "component": "CharacterScene",
+   "narration": "Meet Maple Street Bakery. It's growing and needs money to open a second shop.",
+   "onScreen": [
+    {
+     "text": "A **made-up** company",
+     "at": "Meet Maple"
+    }
+   ],
+   "props": {
+    "env": "street",
+    "cam": [
+     -0.3,
+     -0.15
+    ],
+    "cast": [
+     {
+      "who": "jo",
+      "x": 1200,
+      "poses": [
+       [
+        0,
+        "idle"
+       ],
+       [
+        "needs money",
+        "presentL"
+       ]
+      ],
+      "expressions": [
+       [
+        0,
+        "smile"
+       ]
+      ],
+      "turns": [
+       [
+        0,
+        -0.3
+       ]
+      ]
+     }
+    ],
+    "callouts": [
+     {
+      "text": "Goal: a second shop",
+      "at": "needs money",
+      "x": 1450,
+      "y": 150,
+      "big": true,
+      "sub": "Maple Street Bakery (made up)",
+      "vx": 540,
+      "vy": 520
+     }
+    ]
+   }
+  },
+  {
+   "id": "shares",
+   "component": "Board",
+   "narration": "One way to raise money is to sell small pieces of ownership, called shares. Picture the company cut into one hundred slices.",
+   "onScreen": [
+    {
+     "text": "**Share:** a small piece of ownership",
+     "at": "called shares"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "grid",
+      "cols": 10,
+      "rows": 10,
+      "size": 34,
+      "vsize": 28,
+      "x": 0.32,
+      "y": 0.47,
+      "vx": 0.5,
+      "vy": 0.34,
+      "at": 0.2,
+      "fills": [
+       {
+        "n": 100,
+        "tone": "muted",
+        "at": "Picture the company",
+        "label": "The bakery in 100 shares"
+       }
+      ]
+     },
+     {
+      "kind": "card",
+      "icon": "store",
+      "title": "Maple Street Bakery",
+      "text": "Sells shares to raise money",
+      "x": 0.76,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.84,
+      "w": 0.34,
+      "vw": 0.8,
+      "at": 0.3
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "Picture the company",
+      "presentL"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "Picture the company",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ana",
+   "component": "Board",
+   "narration": "If Ana buys five shares, she owns five percent of the bakery. She's now a shareholder.",
+   "onScreen": [
+    {
+     "text": "5 of 100 = **5%**",
+     "at": "five percent"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "grid",
+      "cols": 10,
+      "rows": 10,
+      "size": 34,
+      "vsize": 28,
+      "x": 0.32,
+      "y": 0.47,
+      "vx": 0.5,
+      "vy": 0.34,
+      "at": -1,
+      "fills": [
+       {
+        "n": 100,
+        "tone": "muted",
+        "at": -1
+       },
+       {
+        "n": 5,
+        "tone": "gold",
+        "at": "buys five shares",
+        "label": "Ana's 5 shares = 5%"
+       }
+      ]
+     },
+     {
+      "kind": "card",
+      "icon": "person",
+      "title": "Ana",
+      "value": "Shareholder",
+      "text": "Owns 5% of the bakery",
+      "tone": "gold",
+      "x": 0.76,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.84,
+      "w": 0.34,
+      "vw": 0.8,
+      "at": "She's now"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "She's now",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "She's now",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "dividend",
+   "component": "Board",
+   "narration": "If the bakery makes a profit, it might reinvest it to grow, or pay some to shareholders. A payment like that is called a dividend.",
+   "onScreen": [
+    {
+     "text": "**Dividend:** a share of profits paid out",
+     "at": "called a dividend"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "coin",
+      "title": "Profit",
+      "text": "What is left after costs",
+      "x": 0.5,
+      "y": 0.2,
+      "vy": 0.12,
+      "w": 0.3,
+      "vw": 0.7,
+      "at": "makes a profit"
+     },
+     {
+      "kind": "arrow",
+      "x": 0.42,
+      "y": 0.36,
+      "to": [
+       0.25,
+       0.55
+      ],
+      "vx": 0.4,
+      "vy": 0.25,
+      "vto": [
+       0.28,
+       0.4
+      ],
+      "at": "reinvest it"
+     },
+     {
+      "kind": "arrow",
+      "x": 0.58,
+      "y": 0.36,
+      "to": [
+       0.75,
+       0.55
+      ],
+      "vx": 0.6,
+      "vy": 0.25,
+      "vto": [
+       0.72,
+       0.4
+      ],
+      "at": "or pay some"
+     },
+     {
+      "kind": "card",
+      "icon": "store",
+      "title": "Reinvest",
+      "text": "To grow the business",
+      "x": 0.22,
+      "y": 0.72,
+      "vx": 0.27,
+      "vy": 0.58,
+      "w": 0.3,
+      "vw": 0.46,
+      "at": "reinvest it"
+     },
+     {
+      "kind": "card",
+      "icon": "coin",
+      "title": "Dividend",
+      "text": "Paid to shareholders like Ana",
+      "tone": "gold",
+      "x": 0.78,
+      "y": 0.72,
+      "vx": 0.73,
+      "vy": 0.58,
+      "w": 0.3,
+      "vw": 0.46,
+      "at": "or pay some",
+      "pulseAt": "called a dividend"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "or pay some",
+      "presentL"
+     ],
+     [
+      "called a dividend",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "called a dividend",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "growth",
+   "component": "Board",
+   "narration": "If the business grows and becomes more valuable, each share can be worth more too.",
+   "onScreen": [
+    {
+     "text": "Growth **can** raise share value",
+     "at": "worth more"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "grid",
+      "cols": 10,
+      "rows": 10,
+      "size": 34,
+      "vsize": 28,
+      "x": 0.32,
+      "y": 0.47,
+      "vx": 0.5,
+      "vy": 0.34,
+      "at": -1,
+      "fills": [
+       {
+        "n": 100,
+        "tone": "emerald",
+        "at": -1
+       },
+       {
+        "n": 5,
+        "tone": "gold",
+        "at": -1,
+        "label": "Ana's 5 shares"
+       }
+      ],
+      "scaleAt": "more valuable",
+      "scaleTo": 1.12
+     },
+     {
+      "kind": "card",
+      "icon": "store",
+      "title": "Two shops",
+      "value": "Worth more",
+      "text": "Each share can be worth more too",
+      "x": 0.76,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.86,
+      "w": 0.34,
+      "vw": 0.8,
+      "at": "grows"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "worth more",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "worth more",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "risk",
+   "component": "Board",
+   "narration": "But it can go the other way. If the bakery struggles, shares can fall in value, and if it fails, shareholders can lose everything they put in.",
+   "onScreen": [
+    {
+     "text": "Shares can fall, **even to zero**",
+     "at": "lose everything"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "grid",
+      "cols": 10,
+      "rows": 10,
+      "size": 34,
+      "vsize": 28,
+      "x": 0.32,
+      "y": 0.47,
+      "vx": 0.5,
+      "vy": 0.34,
+      "at": -1,
+      "fills": [
+       {
+        "n": 100,
+        "tone": "emerald",
+        "at": -1,
+        "fadeAt": "shares can fall"
+       },
+       {
+        "n": 5,
+        "tone": "gold",
+        "at": -1,
+        "fadeAt": "lose everything",
+        "label": "Ana's 5 shares"
+       }
+      ]
+     },
+     {
+      "kind": "card",
+      "icon": "warn",
+      "title": "If the bakery fails",
+      "value": "Shares → $0",
+      "text": "Shareholders can lose everything they put in",
+      "tone": "copper",
+      "x": 0.76,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.86,
+      "w": 0.34,
+      "vw": 0.8,
+      "at": "if it fails"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "struggles",
+      "clasped"
+     ],
+     [
+      "lose everything",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "struggles",
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "many",
+   "component": "Board",
+   "narration": "Big companies have millions of shares, traded every day on stock exchanges, mostly between investors rather than with the company itself. Owning any one company is risky, which is why many people own many companies at once.",
+   "onScreen": [
+    {
+     "text": "Exchanges: investors trade **with each other**",
+     "at": "mostly between"
+    },
+    {
+     "text": "Next: **baskets** of investments",
+     "at": "many companies at once"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "store",
+      "title": "Bakery",
+      "text": "made up",
+      "x": 0.14,
+      "y": 0.3,
+      "vx": 0.27,
+      "vy": 0.14,
+      "w": 0.2,
+      "vw": 0.42,
+      "at": {
+       "plus": 0.0,
+       "at": "Big companies"
+      }
+     },
+     {
+      "kind": "card",
+      "icon": "cart",
+      "title": "Grocer",
+      "text": "made up",
+      "x": 0.38,
+      "y": 0.3,
+      "vx": 0.73,
+      "vy": 0.14,
+      "w": 0.2,
+      "vw": 0.42,
+      "at": {
+       "plus": 0.25,
+       "at": "Big companies"
+      }
+     },
+     {
+      "kind": "card",
+      "icon": "house",
+      "title": "Builder",
+      "text": "made up",
+      "x": 0.62,
+      "y": 0.3,
+      "vx": 0.27,
+      "vy": 0.38,
+      "w": 0.2,
+      "vw": 0.42,
+      "at": {
+       "plus": 0.5,
+       "at": "Big companies"
+      }
+     },
+     {
+      "kind": "card",
+      "icon": "phone",
+      "title": "Phone maker",
+      "text": "made up",
+      "x": 0.86,
+      "y": 0.3,
+      "vx": 0.73,
+      "vy": 0.38,
+      "w": 0.2,
+      "vw": 0.42,
+      "at": {
+       "plus": 0.75,
+       "at": "Big companies"
+      }
+     },
+     {
+      "kind": "card",
+      "icon": "bread",
+      "title": "Mill",
+      "text": "made up",
+      "x": 0.14,
+      "y": 0.7,
+      "vx": 0.27,
+      "vy": 0.62,
+      "w": 0.2,
+      "vw": 0.42,
+      "at": {
+       "plus": 1.0,
+       "at": "Big companies"
+      }
+     },
+     {
+      "kind": "card",
+      "icon": "briefcase",
+      "title": "Bank",
+      "text": "made up",
+      "x": 0.38,
+      "y": 0.7,
+      "vx": 0.73,
+      "vy": 0.62,
+      "w": 0.2,
+      "vw": 0.42,
+      "at": {
+       "plus": 1.25,
+       "at": "Big companies"
+      }
+     },
+     {
+      "kind": "card",
+      "icon": "wheat",
+      "title": "Farm",
+      "text": "made up",
+      "x": 0.62,
+      "y": 0.7,
+      "vx": 0.27,
+      "vy": 0.86,
+      "w": 0.2,
+      "vw": 0.42,
+      "at": {
+       "plus": 1.5,
+       "at": "Big companies"
+      }
+     },
+     {
+      "kind": "card",
+      "icon": "box",
+      "title": "Shipper",
+      "text": "made up",
+      "x": 0.86,
+      "y": 0.7,
+      "vx": 0.73,
+      "vy": 0.86,
+      "w": 0.2,
+      "vw": 0.42,
+      "at": {
+       "plus": 1.75,
+       "at": "Big companies"
+      }
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "Owning any one",
+      "clasped"
+     ],
+     [
+      "many companies",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "Owning any one",
+      "concerned"
+     ],
+     [
+      "many companies",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   },
+   "hold": 0.8
+  }
+ ],
+ "scriptChanges": [
+  "Adds \"mostly between investors rather than with the company itself\" so it is clear that on an exchange the money goes to the selling investor, not the bakery (the Phase 1 note)."
+ ]
+}

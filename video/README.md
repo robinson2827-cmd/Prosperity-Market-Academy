@@ -240,3 +240,19 @@ start ages) and `RealReturns` (a smooth illustrative return against bumpy made-u
 
 Pilots: `pilot-compounding` (Molly and Nikki), `pilot-supply-demand` (Charlie) and
 `pilot-market-structure-short` (Charlie in a bubble). Narrate them with `RHUBARB` set so mouths move.
+
+### Diagram scenes: Board and TugOfWar (Course 1 production)
+
+`Board` draws a diagram from a list of `items`, each placed in fractions of the stage (`x`, `y`;
+`vx`, `vy` for vertical video) and revealed on a narration cue (`at`, `until`). Kinds: `card`
+(icon, title, value, text; `changes` swaps them on cue, `strike` crosses one out), `chip` (a small
+label; `moves` sends it along a route), `icon`, `arrow`, `bars` (a comparison; `ghost` for a
+missing amount), `grid` (ownership slices or a basket of companies), `number` (a counter), `steps`
+(a chain or checklist) and `text`. `dimAt` and `pulseAt` fade or highlight an item. Use `-1` as a
+cue for items already on screen when the scene opens, so a diagram can carry on across scenes.
+Add `"dataLabel"` to any scene's props to show the data badge.
+
+`TugOfWar` shows buyers and sellers pulling a price flag: `prices` and `teams` are cue tracks,
+`headlines` drop in made-up news, and `record` draws the flag's history as a line.
+
+A config can list `scriptChanges`: every place its narration differs from the written script.

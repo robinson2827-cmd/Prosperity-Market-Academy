@@ -9,16 +9,7 @@ export const Rich: React.FC<{ text: string; colour?: string; bold?: string }> = 
   <>{runs(text).map((r, i) => <span key={i} style={{ color: r.b ? bold : colour, fontWeight: r.b ? 800 : undefined }}>{r.s}</span>)}</>
 );
 
-const ICONS: Record<string, string> = {
-  up: 'M6 26 L16 14 L22 20 L34 8 M26 8 H34 V16',
-  down: 'M6 10 L16 22 L22 16 L34 28 M26 28 H34 V20',
-  candle: 'M20 4 V12 M20 30 V36 M13 12 H27 V30 H13 Z',
-  layers: 'M20 6 L36 14 L20 22 L4 14 Z M4 21 L20 29 L36 21 M4 28 L20 36 L36 28',
-  practice: 'M8 30 L28 10 L32 14 L12 34 L7 35 Z M24 14 L28 18',
-  check: 'M8 21 L16 29 L32 11',
-  shield: 'M20 4 L34 9 V19 C34 28 27 34 20 37 C13 34 6 28 6 19 V9 Z',
-  clock: 'M20 4 A16 16 0 1 0 20.01 4 M20 11 V21 L27 25',
-};
+import { ICONS } from '../../brand/icons.ts';
 
 /** A titled list whose items appear as the narrator reaches them. */
 export const Bullets: React.FC<{ title?: string; items: { text: string; icon?: string; at?: Cue }[]; footnote?: { text: string; at?: Cue } }> = ({ title, items, footnote }) => {

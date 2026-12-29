@@ -1,0 +1,491 @@
+{
+ "key": "investor-4-v2",
+ "title": "How employer matching works",
+ "course": "Course 1 · The Independent Investor",
+ "module": "Module 4 · Investment and retirement accounts",
+ "embedAs": "investor-4-v2",
+ "style": "explainer",
+ "status": "draft",
+ "voice": {
+  "engine": "kokoro",
+  "id": "af_heart",
+  "speed": 0.95,
+  "character": "molly"
+ },
+ "scenes": [
+  {
+   "id": "match",
+   "component": "Board",
+   "narration": "Many employers offer a workplace retirement plan, often called a 401(k). Some add money of their own when you save. That's an employer match.",
+   "onScreen": [
+    {
+     "text": "**Employer match:** your employer adds to your savings",
+     "at": "an employer match"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "briefcase",
+      "title": "Chris",
+      "value": "$40,000 a year",
+      "text": "Salary (illustrative)",
+      "x": 0.26,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.18,
+      "w": 0.32,
+      "vw": 0.75,
+      "at": 0.3
+     },
+     {
+      "kind": "card",
+      "icon": "box",
+      "title": "401(k)",
+      "text": "A workplace retirement plan",
+      "tone": "gold",
+      "x": 0.74,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.58,
+      "w": 0.32,
+      "vw": 0.75,
+      "at": "often called"
+     },
+     {
+      "kind": "chip",
+      "icon": "gift",
+      "text": "Employer adds money too",
+      "tone": "gold",
+      "x": 0.74,
+      "y": 0.85,
+      "vx": 0.5,
+      "vy": 0.88,
+      "at": "Some add money"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "often called",
+      "presentL"
+     ],
+     [
+      "an employer match",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "an employer match",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "rule",
+   "component": "Board",
+   "narration": "Here's a common kind of rule. The employer matches fifty percent of what you contribute, on up to six percent of your salary.",
+   "onScreen": [
+    {
+     "text": "Example rule (**plans differ**)",
+     "at": "a common kind"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "doc",
+      "title": "Example match rule",
+      "text": "We match **50%** of what you put in, on up to **6%** of your salary.",
+      "tone": "gold",
+      "x": 0.5,
+      "y": 0.45,
+      "vy": 0.4,
+      "w": 0.6,
+      "vw": 0.9,
+      "at": "a common kind",
+      "pulseAt": "six percent"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "fifty percent",
+      "presentL"
+     ],
+     [
+      "six percent",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "six",
+   "component": "Board",
+   "narration": "If Chris contributes six percent of forty thousand dollars, that's two thousand four hundred dollars a year. The employer adds half of that: one thousand two hundred dollars, on top of Chris's own savings.",
+   "onScreen": [
+    {
+     "text": "Chris: **$2,400** · Employer: **$1,200**",
+     "at": "one thousand two hundred"
+    },
+    {
+     "text": "Together: $3,600 a year",
+     "at": "on top of"
+    }
+   ],
+   "props": {
+    "dataLabel": "Illustrative",
+    "items": [
+     {
+      "kind": "bars",
+      "x": 0.5,
+      "y": 0.45,
+      "vy": 0.47,
+      "w": 0.6,
+      "vw": 0.85,
+      "h": 0.55,
+      "max": 2400,
+      "bars": [
+       {
+        "label": "Chris puts in 6%",
+        "value": 2400,
+        "show": "$2,400",
+        "tone": "emerald",
+        "at": "two thousand four hundred"
+       },
+       {
+        "label": "Employer match",
+        "value": 1200,
+        "show": "$1,200",
+        "tone": "gold",
+        "at": "The employer adds"
+       }
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "The employer adds",
+      "presentL"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "The employer adds",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "three",
+   "component": "Board",
+   "narration": "If Chris saved only three percent, the match would be just six hundred dollars, leaving six hundred dollars of possible match unused.",
+   "onScreen": [
+    {
+     "text": "Contributing less → **smaller match**",
+     "at": "unused"
+    }
+   ],
+   "props": {
+    "dataLabel": "Illustrative",
+    "items": [
+     {
+      "kind": "bars",
+      "x": 0.5,
+      "y": 0.45,
+      "vy": 0.47,
+      "w": 0.75,
+      "vw": 0.95,
+      "h": 0.55,
+      "max": 2400,
+      "bars": [
+       {
+        "label": "Chris puts in 3%",
+        "value": 1200,
+        "show": "$1,200",
+        "tone": "emerald",
+        "at": "only three percent"
+       },
+       {
+        "label": "Employer match",
+        "value": 600,
+        "show": "$600",
+        "tone": "gold",
+        "at": "just six hundred"
+       },
+       {
+        "label": "Match left unused",
+        "value": 600,
+        "show": "$600",
+        "tone": "copper",
+        "ghost": true,
+        "at": "leaving"
+       }
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "leaving",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "leaving",
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "vesting",
+   "component": "Board",
+   "narration": "One detail to check is vesting. Some plans make the matched money fully yours only after you've worked there a certain time.",
+   "onScreen": [
+    {
+     "text": "**Vesting:** when the match becomes yours",
+     "at": "fully yours"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "steps",
+      "x": 0.5,
+      "y": 0.45,
+      "vx": 0.55,
+      "vy": 0.45,
+      "vw": 0.75,
+      "steps": [
+       {
+        "icon": "briefcase",
+        "text": "Start the job",
+        "at": "Some plans"
+       },
+       {
+        "icon": "calendar",
+        "text": "Work there a set time",
+        "at": "worked there"
+       },
+       {
+        "icon": "lock",
+        "text": "Match fully yours",
+        "at": "a certain time"
+       }
+      ]
+     },
+     {
+      "kind": "text",
+      "text": "Schedules differ: check your plan",
+      "tone": "muted",
+      "size": 28,
+      "x": 0.5,
+      "y": 0.85,
+      "vy": 0.93,
+      "w": 0.8,
+      "at": "a certain time"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "Some plans",
+      "presentL"
+     ],
+     [
+      "a certain time",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "invest",
+   "component": "Board",
+   "narration": "And remember: the match goes into an account. You still choose the investments inside it, and investments can go down as well as up.",
+   "onScreen": [
+    {
+     "text": "Still **choose the investments**",
+     "at": "You still choose"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "box",
+      "title": "Chris's 401(k)",
+      "text": "The account",
+      "x": 0.5,
+      "y": 0.2,
+      "vy": 0.12,
+      "w": 0.36,
+      "vw": 0.8,
+      "at": 0.2
+     },
+     {
+      "kind": "chip",
+      "icon": "cash",
+      "text": "Chris: $2,400",
+      "x": 0.3,
+      "y": 0.5,
+      "vx": 0.5,
+      "vy": 0.32,
+      "at": "the match goes"
+     },
+     {
+      "kind": "chip",
+      "icon": "gift",
+      "text": "Match: $1,200",
+      "tone": "gold",
+      "x": 0.7,
+      "y": 0.5,
+      "vx": 0.5,
+      "vy": 0.42,
+      "at": "the match goes"
+     },
+     {
+      "kind": "card",
+      "icon": "basket",
+      "title": "The investments inside",
+      "text": "You choose them, and they can go down as well as up",
+      "tone": "gold",
+      "x": 0.5,
+      "y": 0.8,
+      "vy": 0.7,
+      "w": 0.5,
+      "vw": 0.85,
+      "at": "You still choose"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "You still choose",
+      "presentL"
+     ],
+     [
+      "go down",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "go down",
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   },
+   "hold": 0.8
+  }
+ ]
+}

@@ -1,0 +1,568 @@
+{
+ "key": "investor-2-v1",
+ "title": "The journey of a market order",
+ "course": "Course 1 · The Independent Investor",
+ "module": "Module 2 · How financial markets work",
+ "embedAs": "investor-2-v1",
+ "style": "explainer",
+ "status": "draft",
+ "voice": {
+  "engine": "kokoro",
+  "id": "af_heart",
+  "speed": 0.95,
+  "character": "molly"
+ },
+ "scenes": [
+  {
+   "id": "tap",
+   "component": "CharacterScene",
+   "narration": "Let's follow one order on its journey. In a practice account, Leo taps \"buy\" for one share of an ETF.",
+   "onScreen": [
+    {
+     "text": "Practice account · made-up ETF",
+     "at": "In a practice"
+    }
+   ],
+   "props": {
+    "env": "home",
+    "cast": [
+     {
+      "who": "sam",
+      "x": 900,
+      "poses": [
+       [
+        0,
+        "idle"
+       ],
+       [
+        "In a practice",
+        "holdPhone"
+       ]
+      ],
+      "expressions": [
+       [
+        0,
+        "neutral"
+       ],
+       [
+        "Leo taps",
+        "smile"
+       ]
+      ],
+      "turns": [
+       [
+        0,
+        0.25
+       ]
+      ]
+     }
+    ],
+    "callouts": [
+     {
+      "text": "Buy 1 share · MSFX",
+      "at": "Leo taps",
+      "x": 1400,
+      "y": 260,
+      "big": true,
+      "sub": "SIMULATED · a made-up ETF",
+      "vx": 540,
+      "vy": 520
+     }
+    ]
+   }
+  },
+  {
+   "id": "route",
+   "component": "Board",
+   "narration": "The order goes first to Leo's broker, the firm that holds his account. A market order means \"buy now, at the best price available\". The broker sends the order to a marketplace, such as an exchange, where buyers and sellers meet.",
+   "onScreen": [
+    {
+     "text": "**Market order:** buy or sell now at the best available price",
+     "at": "A market order"
+    },
+    {
+     "text": "**Exchange:** where orders meet",
+     "at": "The broker sends"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "icon",
+      "icon": "phone",
+      "label": "Leo's app",
+      "x": 0.12,
+      "y": 0.4,
+      "vx": 0.5,
+      "vy": 0.1,
+      "at": 0.2
+     },
+     {
+      "kind": "icon",
+      "icon": "bank",
+      "label": "Broker",
+      "x": 0.5,
+      "y": 0.4,
+      "vx": 0.5,
+      "vy": 0.47,
+      "at": 0.2
+     },
+     {
+      "kind": "icon",
+      "icon": "exchange",
+      "label": "Marketplace",
+      "x": 0.86,
+      "y": 0.4,
+      "vx": 0.5,
+      "vy": 0.84,
+      "at": 0.2
+     },
+     {
+      "kind": "arrow",
+      "x": 0.17,
+      "y": 0.4,
+      "to": [
+       0.42,
+       0.4
+      ],
+      "vx": 0.5,
+      "vy": 0.2,
+      "vto": [
+       0.5,
+       0.37
+      ],
+      "at": "goes first",
+      "dashed": true
+     },
+     {
+      "kind": "arrow",
+      "x": 0.58,
+      "y": 0.4,
+      "to": [
+       0.78,
+       0.4
+      ],
+      "vx": 0.5,
+      "vy": 0.57,
+      "vto": [
+       0.5,
+       0.74
+      ],
+      "at": "The broker sends",
+      "dashed": true
+     },
+     {
+      "kind": "chip",
+      "icon": "doc",
+      "text": "Market order: buy 1",
+      "x": 0.12,
+      "y": 0.72,
+      "vx": 0.8,
+      "vy": 0.1,
+      "at": 0.3,
+      "moves": [
+       [
+        "goes first",
+        0.5,
+        0.72,
+        0.8,
+        0.47
+       ],
+       [
+        "The broker sends",
+        0.86,
+        0.72,
+        0.8,
+        0.84
+       ]
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "A market order",
+      "presentL"
+     ],
+     [
+      "where buyers",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "where buyers",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "prices",
+   "component": "Board",
+   "narration": "At every moment, there's a best price buyers are offering, called the bid, and a best price sellers will accept, called the ask. The small gap between them is the spread. A market buy order matches with the best seller, at the ask. Trade done, usually in a fraction of a second.",
+   "onScreen": [
+    {
+     "text": "Bid $49.98 · Ask $50.00 · Spread $0.02",
+     "at": "the spread"
+    },
+    {
+     "text": "Matched at **$50.00**",
+     "at": "Trade done"
+    }
+   ],
+   "props": {
+    "dataLabel": "Illustrative prices",
+    "items": [
+     {
+      "kind": "card",
+      "icon": "person",
+      "title": "Bid",
+      "value": "$49.98",
+      "text": "buyers' best offer",
+      "x": 0.27,
+      "y": 0.38,
+      "vx": 0.5,
+      "vy": 0.14,
+      "w": 0.28,
+      "vw": 0.7,
+      "at": "buyers are offering"
+     },
+     {
+      "kind": "card",
+      "icon": "person",
+      "title": "Ask",
+      "value": "$50.00",
+      "text": "sellers' best price",
+      "tone": "gold",
+      "x": 0.73,
+      "y": 0.38,
+      "vx": 0.5,
+      "vy": 0.56,
+      "w": 0.28,
+      "vw": 0.7,
+      "at": "sellers will accept",
+      "pulseAt": "at the ask"
+     },
+     {
+      "kind": "chip",
+      "text": "Spread: $0.02",
+      "x": 0.5,
+      "y": 0.38,
+      "vx": 0.5,
+      "vy": 0.35,
+      "tone": "muted",
+      "at": "The small gap"
+     },
+     {
+      "kind": "chip",
+      "icon": "doc",
+      "text": "Market order: buy 1",
+      "x": 0.5,
+      "y": 0.85,
+      "vx": 0.5,
+      "vy": 0.92,
+      "at": "A market buy",
+      "moves": [
+       [
+        "matches with",
+        0.73,
+        0.72,
+        0.5,
+        0.8
+       ]
+      ]
+     },
+     {
+      "kind": "chip",
+      "icon": "match",
+      "text": "Trade at $50.00",
+      "tone": "gold",
+      "x": 0.73,
+      "y": 0.86,
+      "vx": 0.5,
+      "vy": 0.92,
+      "at": "Trade done"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "called the ask",
+      "presentL"
+     ],
+     [
+      "Trade done",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "Trade done",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "confirm",
+   "component": "CharacterScene",
+   "narration": "Leo's app shows a confirmation: one share at fifty dollars.",
+   "onScreen": [
+    {
+     "text": "Confirmation",
+     "at": "a confirmation"
+    }
+   ],
+   "props": {
+    "env": "home",
+    "cast": [
+     {
+      "who": "sam",
+      "x": 900,
+      "poses": [
+       [
+        0,
+        "holdPhone"
+       ]
+      ],
+      "expressions": [
+       [
+        0,
+        "neutral"
+       ],
+       [
+        "a confirmation",
+        "smile"
+       ]
+      ],
+      "turns": [
+       [
+        0,
+        0.25
+       ]
+      ]
+     }
+    ],
+    "callouts": [
+     {
+      "text": "Bought: 1 share at $50.00",
+      "at": "a confirmation",
+      "x": 1400,
+      "y": 260,
+      "big": true,
+      "sub": "Practice account · simulated",
+      "vx": 540,
+      "vy": 520
+     }
+    ]
+   }
+  },
+  {
+   "id": "settle",
+   "component": "Board",
+   "narration": "Behind the scenes, the money and the share officially change hands one business day later. That's called settlement.",
+   "onScreen": [
+    {
+     "text": "**Settlement:** T+1 for US stocks",
+     "at": "called settlement"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "calendar",
+      "title": "Trade day",
+      "text": "Order matched",
+      "x": 0.22,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.18,
+      "w": 0.26,
+      "vw": 0.7,
+      "at": 0.3
+     },
+     {
+      "kind": "arrow",
+      "x": 0.38,
+      "y": 0.45,
+      "to": [
+       0.62,
+       0.45
+      ],
+      "vx": 0.5,
+      "vy": 0.33,
+      "vto": [
+       0.5,
+       0.55
+      ],
+      "label": "T+1",
+      "at": "one business day"
+     },
+     {
+      "kind": "card",
+      "icon": "calendar",
+      "title": "Next business day",
+      "text": "Money and share change hands",
+      "tone": "gold",
+      "x": 0.78,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.72,
+      "w": 0.26,
+      "vw": 0.7,
+      "at": "one business day"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "one business day",
+      "presentL"
+     ],
+     [
+      "settlement",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "settlement",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "recap",
+   "component": "Board",
+   "narration": "Phone, broker, marketplace, match, confirmation, settlement. That's the journey of every market order.",
+   "props": {
+    "items": [
+     {
+      "kind": "steps",
+      "x": 0.5,
+      "y": 0.48,
+      "vx": 0.55,
+      "vy": 0.5,
+      "vw": 0.7,
+      "steps": [
+       {
+        "icon": "phone",
+        "text": "Phone",
+        "at": "Phone"
+       },
+       {
+        "icon": "bank",
+        "text": "Broker",
+        "at": "broker"
+       },
+       {
+        "icon": "exchange",
+        "text": "Marketplace",
+        "at": "marketplace"
+       },
+       {
+        "icon": "match",
+        "text": "Match",
+        "at": "match"
+       },
+       {
+        "icon": "check",
+        "text": "Confirmation",
+        "at": "confirmation"
+       },
+       {
+        "icon": "calendar",
+        "text": "Settlement",
+        "at": "settlement"
+       }
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "presentL"
+     ],
+     [
+      "That's the journey",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "That's the journey",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   },
+   "hold": 0.8
+  }
+ ],
+ "scriptChanges": [
+  "\"One share of a fund\" is now \"one share of an ETF\": mutual funds have no bid or ask and are priced once a day (the Phase 1 fix)."
+ ]
+}

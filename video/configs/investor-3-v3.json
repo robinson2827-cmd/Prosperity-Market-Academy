@@ -1,0 +1,672 @@
+{
+ "key": "investor-3-v3",
+ "title": "Understanding derivative contracts",
+ "course": "Course 1 · The Independent Investor",
+ "module": "Module 3 · Explore the different financial markets",
+ "embedAs": "investor-3-v3",
+ "style": "explainer",
+ "status": "draft",
+ "voice": {
+  "engine": "kokoro",
+  "id": "af_heart",
+  "speed": 0.95,
+  "character": "ricky"
+ },
+ "scenes": [
+  {
+   "id": "definition",
+   "component": "Board",
+   "narration": "A derivative is a contract whose value comes from something else, such as wheat, gold or a stock index. Here's where the idea started.",
+   "onScreen": [
+    {
+     "text": "**Derivative:** value comes from something else",
+     "at": "comes from something else"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "doc",
+      "title": "A derivative",
+      "text": "A contract",
+      "x": 0.5,
+      "y": 0.25,
+      "vy": 0.15,
+      "w": 0.3,
+      "vw": 0.7,
+      "at": "A derivative"
+     },
+     {
+      "kind": "chip",
+      "icon": "wheat",
+      "text": "Wheat",
+      "x": 0.22,
+      "y": 0.72,
+      "vx": 0.5,
+      "vy": 0.48,
+      "at": "such as wheat"
+     },
+     {
+      "kind": "chip",
+      "icon": "coin",
+      "text": "Gold",
+      "x": 0.5,
+      "y": 0.72,
+      "vx": 0.5,
+      "vy": 0.64,
+      "at": "gold"
+     },
+     {
+      "kind": "chip",
+      "icon": "chart",
+      "text": "A stock index",
+      "x": 0.78,
+      "y": 0.72,
+      "vx": 0.5,
+      "vy": 0.8,
+      "at": "a stock index"
+     },
+     {
+      "kind": "arrow",
+      "x": 0.5,
+      "y": 0.62,
+      "to": [
+       0.5,
+       0.42
+      ],
+      "vx": 0.5,
+      "vy": 0.42,
+      "vto": [
+       0.5,
+       0.31
+      ],
+      "label": "value from",
+      "at": "comes from"
+     }
+    ]
+   },
+   "host": {
+    "who": "ricky",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "such as wheat",
+      "presentL"
+     ],
+     [
+      "Here's where",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "Here's where",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "worries",
+   "component": "Board",
+   "narration": "A farmer worries that wheat prices will fall before harvest. A baker worries they will rise.",
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "wheat",
+      "title": "Farmer",
+      "text": "Grows wheat",
+      "x": 0.18,
+      "y": 0.4,
+      "vx": 0.27,
+      "vy": 0.16,
+      "w": 0.26,
+      "vw": 0.44,
+      "at": 0.2
+     },
+     {
+      "kind": "card",
+      "icon": "bread",
+      "title": "Baker",
+      "text": "Buys wheat",
+      "tone": "gold",
+      "x": 0.82,
+      "y": 0.4,
+      "vx": 0.73,
+      "vy": 0.16,
+      "w": 0.26,
+      "vw": 0.44,
+      "at": 0.2
+     },
+     {
+      "kind": "chip",
+      "icon": "down",
+      "text": "Worry: prices fall",
+      "tone": "copper",
+      "x": 0.18,
+      "y": 0.72,
+      "vx": 0.27,
+      "vy": 0.42,
+      "at": "will fall"
+     },
+     {
+      "kind": "chip",
+      "icon": "up",
+      "text": "Worry: prices rise",
+      "tone": "copper",
+      "x": 0.82,
+      "y": 0.72,
+      "vx": 0.73,
+      "vy": 0.42,
+      "at": "will rise"
+     }
+    ]
+   },
+   "host": {
+    "who": "ricky",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "A baker",
+      "presentL"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "futures",
+   "component": "Board",
+   "narration": "So they agree today on a price for wheat delivered in three months. That agreement is a futures contract. Both sides now know their price.",
+   "onScreen": [
+    {
+     "text": "**Futures contract:** agree today, settle later",
+     "at": "a futures contract"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "wheat",
+      "title": "Farmer",
+      "text": "Grows wheat",
+      "x": 0.18,
+      "y": 0.4,
+      "vx": 0.27,
+      "vy": 0.16,
+      "w": 0.26,
+      "vw": 0.44,
+      "at": -1
+     },
+     {
+      "kind": "card",
+      "icon": "bread",
+      "title": "Baker",
+      "text": "Buys wheat",
+      "tone": "gold",
+      "x": 0.82,
+      "y": 0.4,
+      "vx": 0.73,
+      "vy": 0.16,
+      "w": 0.26,
+      "vw": 0.44,
+      "at": -1
+     },
+     {
+      "kind": "card",
+      "icon": "handshake",
+      "title": "Futures contract",
+      "text": "Wheat, 3 months from now, at today's agreed price",
+      "tone": "gold",
+      "x": 0.5,
+      "y": 0.5,
+      "vy": 0.62,
+      "w": 0.32,
+      "vw": 0.8,
+      "at": "agree today",
+      "pulseAt": "Both sides"
+     },
+     {
+      "kind": "text",
+      "text": "Both sides now know their price",
+      "tone": "muted",
+      "size": 30,
+      "x": 0.5,
+      "y": 0.88,
+      "vy": 0.92,
+      "w": 0.8,
+      "at": "Both sides"
+     }
+    ]
+   },
+   "host": {
+    "who": "ricky",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "a futures contract",
+      "presentL"
+     ],
+     [
+      "Both sides",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "Both sides",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "option",
+   "component": "Board",
+   "narration": "An option is different. It gives the buyer the right, but not the obligation, to buy or sell at a set price before a set date. The buyer pays for that right.",
+   "onScreen": [
+    {
+     "text": "**Option:** a right, not an obligation",
+     "at": "not the obligation"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "ticket",
+      "title": "Option",
+      "text": "The right to buy or sell at a set price, before a set date",
+      "tone": "gold",
+      "x": 0.5,
+      "y": 0.33,
+      "vy": 0.3,
+      "w": 0.5,
+      "vw": 0.85,
+      "at": "An option"
+     },
+     {
+      "kind": "chip",
+      "icon": "check",
+      "text": "A right",
+      "x": 0.32,
+      "y": 0.72,
+      "vx": 0.5,
+      "vy": 0.6,
+      "at": "the right"
+     },
+     {
+      "kind": "chip",
+      "icon": "lock",
+      "text": "Not an obligation",
+      "x": 0.68,
+      "y": 0.72,
+      "vx": 0.5,
+      "vy": 0.72,
+      "at": "not the obligation"
+     },
+     {
+      "kind": "chip",
+      "icon": "coin",
+      "text": "The buyer pays for it",
+      "tone": "gold",
+      "x": 0.5,
+      "y": 0.9,
+      "vx": 0.5,
+      "vy": 0.86,
+      "at": "The buyer pays"
+     }
+    ]
+   },
+   "host": {
+    "who": "ricky",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "the right",
+      "presentL"
+     ],
+     [
+      "The buyer pays",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "leverage",
+   "component": "Board",
+   "narration": "Many derivatives use leverage: a small amount of money controls a much larger position. Gains are magnified, and so are losses.",
+   "onScreen": [
+    {
+     "text": "**Leverage:** small money, big exposure",
+     "at": "a much larger position"
+    }
+   ],
+   "props": {
+    "dataLabel": "Illustrative",
+    "items": [
+     {
+      "kind": "bars",
+      "x": 0.4,
+      "y": 0.47,
+      "vx": 0.5,
+      "vy": 0.4,
+      "w": 0.55,
+      "vw": 0.85,
+      "h": 0.55,
+      "vh": 0.45,
+      "max": 10000,
+      "bars": [
+       {
+        "label": "Money put in",
+        "value": 1000,
+        "show": "$1,000",
+        "tone": "emerald",
+        "at": "a small amount"
+       },
+       {
+        "label": "Position controlled",
+        "value": 10000,
+        "show": "$10,000",
+        "tone": "gold",
+        "at": "a much larger"
+       }
+      ]
+     },
+     {
+      "kind": "card",
+      "icon": "seesaw",
+      "title": "A 10% move",
+      "text": "is $1,000: all the money put in",
+      "tone": "copper",
+      "x": 0.84,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.86,
+      "w": 0.26,
+      "vw": 0.8,
+      "at": "Gains are magnified"
+     }
+    ]
+   },
+   "host": {
+    "who": "ricky",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "a much larger",
+      "presentL"
+     ],
+     [
+      "so are losses",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "so are losses",
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "lose-more",
+   "component": "Board",
+   "narration": "With some derivatives, you can lose more than you put in. That's why brokers require special approval, and why they're for adults who understand the risks.",
+   "onScreen": [
+    {
+     "text": "You can lose **more than you put in**",
+     "at": "lose more"
+    },
+    {
+     "text": "Adults only, with special approval",
+     "at": "special approval"
+    }
+   ],
+   "props": {
+    "dataLabel": "Illustrative",
+    "items": [
+     {
+      "kind": "icon",
+      "icon": "warn",
+      "size": 120,
+      "x": 0.84,
+      "y": 0.3,
+      "vx": 0.5,
+      "vy": 0.82,
+      "at": 0.2
+     },
+     {
+      "kind": "bars",
+      "x": 0.4,
+      "y": 0.47,
+      "vx": 0.5,
+      "vy": 0.38,
+      "w": 0.55,
+      "vw": 0.85,
+      "h": 0.55,
+      "vh": 0.45,
+      "max": 1500,
+      "bars": [
+       {
+        "label": "Money put in",
+        "value": 1000,
+        "show": "$1,000",
+        "tone": "emerald",
+        "at": 0.4
+       },
+       {
+        "label": "A possible loss",
+        "value": 1500,
+        "show": "−$1,500",
+        "tone": "copper",
+        "at": "lose more"
+       }
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "ricky",
+    "poses": [
+     [
+      0,
+      "clasped"
+     ],
+     [
+      "lose more",
+      "explainL"
+     ],
+     [
+      "special approval",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "concerned"
+     ],
+     [
+      "special approval",
+      "neutral"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "simulation",
+   "component": "Board",
+   "narration": "Businesses use derivatives to manage risk. In this academy, we study them only with simulations.",
+   "onScreen": [
+    {
+     "text": "Learn **in simulation**",
+     "at": "only with simulations"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "wheat",
+      "title": "Farmer",
+      "text": "Grows wheat",
+      "x": 0.18,
+      "y": 0.4,
+      "vx": 0.27,
+      "vy": 0.16,
+      "w": 0.26,
+      "vw": 0.44,
+      "at": 0.2
+     },
+     {
+      "kind": "card",
+      "icon": "bread",
+      "title": "Baker",
+      "text": "Buys wheat",
+      "tone": "gold",
+      "x": 0.82,
+      "y": 0.4,
+      "vx": 0.73,
+      "vy": 0.16,
+      "w": 0.26,
+      "vw": 0.44,
+      "at": 0.2
+     },
+     {
+      "kind": "chip",
+      "icon": "shield",
+      "text": "Managing risk",
+      "x": 0.5,
+      "y": 0.4,
+      "vx": 0.5,
+      "vy": 0.36,
+      "at": "manage risk"
+     },
+     {
+      "kind": "card",
+      "icon": "practice",
+      "title": "In this academy",
+      "value": "Simulations only",
+      "tone": "gold",
+      "x": 0.5,
+      "y": 0.76,
+      "vy": 0.66,
+      "w": 0.4,
+      "vw": 0.8,
+      "at": "In this academy"
+     }
+    ]
+   },
+   "host": {
+    "who": "ricky",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "In this academy",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "In this academy",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   },
+   "hold": 0.8
+  }
+ ]
+}
