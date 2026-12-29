@@ -27,7 +27,7 @@ const sentences = t => t.match(/[^.!?]+[.!?]+["’”)]*|[^.!?]+$/g)?.map(s => s
 function tts(option, items, dir) {
   if (option.engine !== 'kokoro') throw new Error(`Engine ${option.engine} is not set up yet`);
   const job = { model: path.join(models, 'kokoro-v1.0.int8.onnx'), voices: path.join(models, 'voices-v1.0.bin'),
-    voice: option.voice, speed: option.speed ?? 0.95, pause: 0.3, out_dir: dir,
+    voice: option.voice, speed: option.speed ?? 0.95, pause: option.pause ?? 0.3, out_dir: dir,
     scenes: items.map(l => ({ id: l.id, sentences: sentences(l.text) })) };
   const r = spawnSync(process.env.PYTHON ?? 'python3', [path.join(HERE, 'tts.py')], { input: JSON.stringify(job), encoding: 'utf8', stdio: ['pipe', 'pipe', 'inherit'], maxBuffer: 1 << 26 });
   if (r.status) throw new Error('Text to speech failed');

@@ -15,12 +15,22 @@ from kokoro_onnx import Kokoro
 job = json.load(sys.stdin)
 k = Kokoro(job["model"], job["voices"])
 pause = float(job.get("pause", 0.32))
+
+def style(v):
+    """A voice name, or a blend such as "am_puck:0.7,am_onyx:0.3" (weights are normalised)."""
+    if ":" not in v and "," not in v:
+        return v
+    parts = [(n.split(":")[0].strip(), float(n.split(":")[1]) if ":" in n else 1.0) for n in v.split(",")]
+    total = sum(w for _, w in parts)
+    return sum(k.get_voice_style(n) * (w / total) for n, w in parts)
+
+voice = style(job["voice"])
 out = {}
 for sc in job["scenes"]:
     parts, times, t = [], [], 0.0
     sr = 24000
     for i, text in enumerate(sc["sentences"]):
-        samples, sr = k.create(text, voice=job["voice"], speed=float(job.get("speed", 1.0)), lang=job.get("lang", "en-us"))
+        samples, sr = k.create(text, voice=voice, speed=float(job.get("speed", 1.0)), lang=job.get("lang", "en-us"))
         # Trim silence at both ends, keeping 40 ms so words are not clipped.
         loud = np.where(np.abs(samples) > 0.012)[0]
         if len(loud):
