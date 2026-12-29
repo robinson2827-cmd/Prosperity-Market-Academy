@@ -12,7 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { splitCues } from '../src/engine/timeline.ts';
+import { splitCues, normalizeConfig, speakerOf } from '../src/engine/timeline.ts';
 import { validateConfig } from '../src/engine/validate.ts';
 
 const HERE = path.dirname(new URL(import.meta.url).pathname);
@@ -22,7 +22,7 @@ const key = args.find(a => !a.startsWith('--'));
 const opt = n => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i + 1] : undefined; };
 if (!key) { console.error('Usage: npm run narrate -- <video key> [--voice id] [--speed 0.92] [--scene id]'); process.exit(1); }
 const cfgPath = path.join(ROOT, 'configs', `${key}.json`);
-const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
+const cfg = normalizeConfig(JSON.parse(fs.readFileSync(cfgPath, 'utf8')));
 const problems = validateConfig(cfg);
 if (problems.length) { console.error('Fix the config first:\n- ' + problems.join('\n- ')); process.exit(1); }
 
@@ -59,12 +59,25 @@ for (const f of ['kokoro-v1.0.int8.onnx', 'voices-v1.0.bin']) {
 }
 
 const scenes = cfg.scenes.filter(s => !only || s.id === only).filter(s => s.narration?.trim());
+
+// Character voices come from src/characters/voices.json; the narrator from the config (or the CLI).
+const VOICES = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'characters', 'voices.json'), 'utf8'));
+function voiceOf(who) {
+  if (!who) return { who: null, voice, speed };
+  const v = VOICES[who];
+  if (!v) throw new Error(`No voice for "${who}" in src/characters/voices.json`);
+  const o = v.options[v.use];
+  return { who, voice: o.voice, speed: o.speed ?? 0.95, ...(o.pause ? { pause: o.pause } : {}) };
+}
+const partsOf = s => s.lines?.length
+  ? s.lines.map(l => ({ ...voiceOf(l.who), text: l.text }))
+  : [{ ...voiceOf(speakerOf(cfg, s)), text: s.narration }];
 const job = {
   model: path.join(models, 'kokoro-v1.0.int8.onnx'), voices: path.join(models, 'voices-v1.0.bin'),
   voice, speed, pause: 0.32, out_dir: outDir,
-  scenes: scenes.map(s => ({ id: s.id, sentences: sentences(s.narration).map(spoken) })),
+  scenes: scenes.map(s => ({ id: s.id, parts: partsOf(s).map(p => ({ voice: p.voice, speed: p.speed, ...(p.pause ? { pause: p.pause } : {}), sentences: sentences(p.text).map(spoken) })) })),
 };
-console.log(`Narrating ${scenes.length} scene(s) of ${key} with voice ${voice} at speed ${speed}...`);
+console.log(`Narrating ${scenes.length} scene(s) of ${key}...`);
 const py = spawnSync(process.env.PYTHON ?? 'python3', [path.join(HERE, 'tts.py')], { input: JSON.stringify(job), encoding: 'utf8', stdio: ['pipe', 'pipe', 'inherit'], maxBuffer: 1 << 26 });
 if (py.status !== 0) { console.error('Text-to-speech failed. Is kokoro-onnx installed? pip install kokoro-onnx soundfile'); process.exit(1); }
 const res = JSON.parse(py.stdout.trim().split('\n').pop());
@@ -75,18 +88,37 @@ const res = JSON.parse(py.stdout.trim().split('\n').pop());
 const timingPath = path.join(outDir, 'timing.json');
 const timing = fs.existsSync(timingPath) && only ? JSON.parse(fs.readFileSync(timingPath, 'utf8')) : { key, voice, scenes: {} };
 timing.voice = voice; timing.speed = speed; timing.generated = new Date().toISOString();
+// Rhubarb Lip Sync (MIT) gives mouth shapes for scenes a character speaks. Optional: without it
+// the characters keep their mouths closed. RHUBARB=/path/to/rhubarb, or rhubarb on the PATH.
+const rhubarb = process.env.RHUBARB ?? 'rhubarb';
+const hasRhubarb = spawnSync(rhubarb, ['--version'], { encoding: 'utf8' }).status === 0;
+let warned = false;
 for (const s of scenes) {
   const r = res[s.id];
+  const parts = partsOf(s);
   const words = [];
-  sentences(s.narration).forEach((sent, k) => {
-    const { s: t0, e: t1 } = r.sentences[k];
+  let k = 0;
+  for (const p of parts) for (const sent of sentences(p.text)) {
+    const { s: t0, e: t1 } = r.sentences[k++];
     const ws = sent.split(/\s+/).filter(Boolean);
     const wt = ws.map(w => w.replace(/[^A-Za-z0-9]/g, '').length + 2.5 + (/[,;:]$/.test(w) ? 3 : 0));
     const total = wt.reduce((a, b) => a + b, 0);
     let t = t0;
     ws.forEach((w, i) => { const d = (t1 - t0) * wt[i] / total; words.push({ w, s: +t.toFixed(3), e: +(t + d).toFixed(3) }); t += d; });
-  });
-  timing.scenes[s.id] = { audio: `narration/${key}/${s.id}.wav`, duration: r.duration, words, cues: splitCues(words) };
+  }
+  const entry = { audio: `narration/${key}/${s.id}.wav`, duration: r.duration, words, cues: splitCues(words) };
+  if (parts.some(p => p.who)) {
+    entry.lines = parts.map((p, i) => ({ who: p.who, s: r.parts[i].s, e: r.parts[i].e }));
+    if (hasRhubarb) {
+      const dialog = path.join(outDir, `${s.id}.txt`);
+      fs.writeFileSync(dialog, parts.map(p => spoken(p.text)).join('\n'));
+      const rb = spawnSync(rhubarb, ['-f', 'json', '-q', '--extendedShapes', 'GHX', '-d', dialog, path.join(outDir, `${s.id}.wav`)], { encoding: 'utf8', maxBuffer: 1 << 26 });
+      fs.rmSync(dialog);
+      if (rb.status) console.warn(`Lip sync failed for ${s.id}: ${rb.stderr}`);
+      else entry.mouth = JSON.parse(rb.stdout).mouthCues;
+    } else if (!warned) { console.warn('Rhubarb not found: characters will not move their mouths. Set RHUBARB=/path/to/rhubarb.'); warned = true; }
+  }
+  timing.scenes[s.id] = entry;
 }
 // Keep scene order and drop scenes no longer in the config.
 timing.scenes = Object.fromEntries(cfg.scenes.filter(s => timing.scenes[s.id]).map(s => [s.id, timing.scenes[s.id]]));

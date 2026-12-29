@@ -37,3 +37,24 @@ export const blendedReturn = (slices: Slice[]) => slices.reduce((a, s) => a + s.
 
 export const usd = (x: number, cents = false) =>
   (x < 0 ? '-' : '') + '$' + Math.abs(x).toLocaleString('en-US', { minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: cents ? 2 : 0 });
+
+/** A saver who pays `monthly` from age `start` up to (not including) age `stop`, and leaves the
+ *  money invested until `end`. Monthly compounding at the equivalent of `rate` a year, as in growth().
+ *  Returns the value at each whole age from `from` to `end`. */
+export function saverPath(opts: { monthly: number; rate: number; start: number; stop: number; end: number; from?: number }) {
+  const { monthly, rate, start, stop, end, from = start } = opts;
+  const m = (1 + rate) ** (1 / 12) - 1;
+  let v = 0, paid = 0;
+  const out: { age: number; value: number; paid: number }[] = [];
+  for (let age = from; age <= end; age++) {
+    out.push({ age, value: v, paid });
+    if (age === end) break;
+    for (let k = 0; k < 12; k++) { v *= 1 + m; if (age >= start && age < stop) { v += monthly; paid += monthly; } }
+  }
+  return out;
+}
+
+/** Value of `start` after a sequence of yearly returns, year by year (index 0 = the start). */
+export const pathOf = (start: number, returns: number[]) => returns.reduce((a, r) => [...a, a[a.length - 1] * (1 + r)], [start]);
+/** The steady yearly rate that gives the same end value as a sequence of returns. */
+export const steadyRate = (returns: number[]) => returns.reduce((a, r) => a * (1 + r), 1) ** (1 / returns.length) - 1;

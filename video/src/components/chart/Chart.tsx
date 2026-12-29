@@ -359,6 +359,18 @@ const ZonesLayer: React.FC<LayerProps> = ({ l, g, t, cue, shown }) => {
             <line x1={x0} x2={x0 + w} y1={g.y(z.distal)} y2={g.y(z.distal)} stroke={col} strokeWidth={2 * s} strokeDasharray={`${10 * s} ${8 * s}`} />
             <Note x={x0 + 12 * s} y={z.kind === 'demand' ? y1 + 44 * s : y0 - 44 * s} anchor="start" s={s} colour={col} op={appear(t, t0 + 0.5)}
               text={zc.label ?? `${z.kind === 'demand' ? 'Demand' : 'Supply'} zone (${z.formation}: ${name})`} />
+            {zc.linesAt !== undefined && t >= cue(zc.linesAt) && (() => {
+              // Name the two lines: proximal (nearer the current price, at the base's bodies) and
+              // distal (farther away, at the base's extreme wick).
+              const ex = g.plot.x + g.plot.w - 12 * s, d = z.kind === 'demand';
+              const t1 = cue(zc.linesAt);
+              const prox = `Proximal line: ${d ? 'highest' : 'lowest'} body in the base`;
+              const dist = `Distal line: ${d ? 'lowest' : 'highest'} wick in the base`;
+              return <>
+                <Note x={ex} y={g.y(z.proximal) + (d ? -34 : 34) * s} anchor="end" s={s} colour={col} op={appear(t, t1)} text={prox} />
+                <Note x={ex} y={g.y(z.distal) + (d ? 34 : -34) * s} anchor="end" s={s} colour={col} op={appear(t, t1 + 0.7)} text={dist} />
+              </>;
+            })()}
           </g>
         );
       })}

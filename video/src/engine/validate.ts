@@ -1,14 +1,15 @@
 // Checks a video config before narration or rendering, and explains each problem in plain words.
-import { estimateTiming, resolveCue, type VideoConfig } from './timeline.ts';
+import { estimateTiming, resolveCue, normalizeConfig, type VideoConfig } from './timeline.ts';
 import { analyze } from '../data/analyze.ts';
 
-export const SCENE_COMPONENTS = ['Chart', 'Split', 'Bullets', 'TitleCard', 'CandleAnatomy', 'CompoundGrowth', 'PortfolioAllocation', 'PositionSize', 'Screenshot'] as const;
+export const SCENE_COMPONENTS = ['CharacterScene', 'Imbalance', 'TwoSavers', 'RealReturns', 'Chart', 'Split', 'Bullets', 'TitleCard', 'CandleAnatomy', 'CompoundGrowth', 'PortfolioAllocation', 'PositionSize', 'Screenshot'] as const;
 export const LAYER_TYPES = ['structure', 'levels', 'zones', 'openingRange', 'sweep', 'risk', 'highlight', 'marker'] as const;
 /** Property names whose values are cues (a time in seconds, or a phrase from the narration). */
 const CUE_KEYS = new Set(['at', 'until', 'from', 'to', 'zigzag', 'trend', 'steps']);
 
 export function validateConfig(cfg: VideoConfig): string[] {
   const problems: string[] = [];
+  normalizeConfig(cfg);
   if (!/^[a-z0-9-]+$/.test(cfg.key || '')) problems.push('key must use lower-case letters, numbers and dashes.');
   if (!cfg.title) problems.push('title is missing.');
   if (!Array.isArray(cfg.scenes) || !cfg.scenes.length) return [...problems, 'scenes is empty.'];
@@ -40,6 +41,11 @@ export function validateConfig(cfg: VideoConfig): string[] {
       }
     };
     walk(sc.props ?? {}, 'props');
+    // Character tracks: [cue, value] pairs in the cast and the host.
+    const tracks = (o: any, path: string) => { for (const k of ['poses', 'expressions', 'turns', 'gaze']) (o?.[k] ?? []).forEach((e: any, i: number) => cue(e[0], `${path}.${k}[${i}]`)); };
+    (sc.props?.cast ?? []).forEach((c: any, i: number) => { tracks(c, `props.cast[${i}]`); if (c.enter !== undefined) cue(c.enter, `props.cast[${i}].enter`); });
+    if (sc.host) tracks(sc.host, 'host');
+    for (const l of sc.lines ?? []) if (!l.who || !l.text) problems.push(`${where}: every line needs "who" and "text".`);
   }
   return problems;
 }

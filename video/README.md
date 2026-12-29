@@ -217,3 +217,26 @@ This writes `public/cast/<id>.wav` and `public/cast/<id>.json` (timings and mout
 Lip Sync (MIT licence) comes from https://github.com/DanielSWolf/rhubarb-lip-sync/releases.
 `--all-options` also writes every audition voice to `public/cast/auditions/`. `public/cast/` is not
 committed; it is rebuilt from the lines files.
+
+### Characters in lesson videos (Phase 3)
+
+A config can put the cast to work in three ways:
+
+- **Dialogue scenes.** Give a scene `lines` instead of `narration`:
+  `"lines": [{ "who": "nikki", "text": "..." }, { "who": "molly", "text": "..." }]`. Each line is voiced
+  with that character's voice from `voices.json`, and Rhubarb lip sync is matched to whoever is
+  speaking. Use the `CharacterScene` component with `env` (studio, home or street), a `cast` list
+  (who, x, and `poses`, `expressions`, `turns` and `gaze` tracks of `[cue, value]`) and optional
+  `callouts` (floating cards).
+- **A narrator character.** `"voice": { ..., "character": "charlie" }` narrates every scene in that
+  character's voice. A scene's `"speaker"` overrides it.
+- **A host.** `"host": { "who": "molly", "poses": [...], "expressions": [...] }` on any scene shows
+  the character beside the graphic (landscape) or in a bubble below the captions (vertical), lip
+  syncing the narration. `"style": "bubble"` keeps the landscape host to a small bubble.
+
+New graphics: `Imbalance` (buyers against sellers), `TwoSavers` (same monthly saving, different
+start ages) and `RealReturns` (a smooth illustrative return against bumpy made-up returns). The
+`zones` chart layer can name the proximal and distal lines with `linesAt`.
+
+Pilots: `pilot-compounding` (Molly and Nikki), `pilot-supply-demand` (Charlie) and
+`pilot-market-structure-short` (Charlie in a bubble). Narrate them with `RHUBARB` set so mouths move.

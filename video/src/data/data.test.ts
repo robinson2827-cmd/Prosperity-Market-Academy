@@ -22,7 +22,7 @@ for (const { f, cfg } of configs) {
     const problems = validateConfig(cfg);
     assert.deepEqual(problems, []);
   });
-  const all = cfg.datasets as Record<string, DatasetConfig>;
+  const all = (cfg.datasets ?? {}) as Record<string, DatasetConfig>;
   for (const [name, spec] of Object.entries(all)) {
     test(`${f}: dataset "${name}" candles are well formed`, () => {
       const a = analyze(name, all);
@@ -150,4 +150,14 @@ test('R multiples', () => {
   assert.equal(rMultiple('long', 5040, 5030, 5055), 1.5);
   assert.equal(rMultiple('short', 5040, 5050, 5050), -1);
   assert.equal(expectancy(0.4, 2).toFixed(2), '0.20');
+});
+
+test('two savers: ten early years beat thirty later ones at 7%', async () => {
+  const { saverPath } = await import('./finance.ts');
+  const early = saverPath({ monthly: 200, rate: 0.07, start: 25, stop: 35, end: 65 });
+  const late = saverPath({ monthly: 200, rate: 0.07, start: 35, stop: 65, end: 65, from: 25 });
+  const a = early.at(-1)!, b = late.at(-1)!;
+  assert.equal(a.paid, 24000);
+  assert.equal(b.paid, 72000);
+  assert.ok(a.value > b.value, `${a.value} should beat ${b.value}`);
 });

@@ -1,0 +1,798 @@
+{
+ "key": "pilot-supply-demand",
+ "title": "How supply and demand zones form",
+ "course": "Course 3 · The Market Analyst",
+ "module": "Module 4 · Supply and demand",
+ "embedAs": "analyst-4-v1",
+ "style": "character",
+ "status": "pilot",
+ "voice": {
+  "engine": "kokoro",
+  "id": "am_puck",
+  "speed": 0.93,
+  "character": "charlie"
+ },
+ "dataLabel": "Synthetic: made-up prices",
+ "datasets": {
+  "demand": {
+   "kind": "candles",
+   "candles": [
+    [
+     5020,
+     5022,
+     5015,
+     5016
+    ],
+    [
+     5016,
+     5017,
+     5010,
+     5011
+    ],
+    [
+     5011,
+     5013.5,
+     5009.5,
+     5012
+    ],
+    [
+     5012,
+     5013,
+     5010,
+     5011.5
+    ],
+    [
+     5011.5,
+     5013.25,
+     5010.25,
+     5012.5
+    ],
+    [
+     5012.5,
+     5021,
+     5012,
+     5020.5
+    ],
+    [
+     5020.5,
+     5029,
+     5020,
+     5028.5
+    ],
+    [
+     5028.5,
+     5036,
+     5027.5,
+     5035
+    ],
+    [
+     5035,
+     5038,
+     5032,
+     5033
+    ],
+    [
+     5033,
+     5034,
+     5027,
+     5028
+    ],
+    [
+     5028,
+     5029,
+     5021,
+     5022
+    ],
+    [
+     5022,
+     5023,
+     5016,
+     5017
+    ],
+    [
+     5017,
+     5018,
+     5012.25,
+     5014
+    ],
+    [
+     5014,
+     5022,
+     5013.5,
+     5021
+    ],
+    [
+     5021,
+     5028,
+     5020,
+     5027
+    ]
+   ],
+   "start": "9:30",
+   "minutesPerCandle": 5
+  },
+  "supply": {
+   "kind": "candles",
+   "candles": [
+    [
+     5030,
+     5035,
+     5028,
+     5034
+    ],
+    [
+     5034,
+     5040,
+     5033,
+     5039
+    ],
+    [
+     5039,
+     5040.5,
+     5036.5,
+     5038
+    ],
+    [
+     5038,
+     5040,
+     5037,
+     5038.5
+    ],
+    [
+     5038.5,
+     5039.75,
+     5036.75,
+     5037.5
+    ],
+    [
+     5037.5,
+     5038,
+     5029,
+     5029.5
+    ],
+    [
+     5029.5,
+     5030,
+     5021,
+     5021.5
+    ],
+    [
+     5021.5,
+     5022.5,
+     5014,
+     5015
+    ],
+    [
+     5015,
+     5018,
+     5012,
+     5017
+    ],
+    [
+     5017,
+     5023,
+     5016,
+     5022
+    ],
+    [
+     5022,
+     5029,
+     5021,
+     5028
+    ],
+    [
+     5028,
+     5034,
+     5027,
+     5033
+    ],
+    [
+     5033,
+     5037.75,
+     5032,
+     5036
+    ],
+    [
+     5036,
+     5043,
+     5035.5,
+     5042.5
+    ],
+    [
+     5042.5,
+     5048,
+     5041,
+     5047
+    ]
+   ],
+   "start": "9:30",
+   "minutesPerCandle": 5
+  }
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "component": "CharacterScene",
+   "narration": "Why does price sometimes sit still, and then suddenly take off? It usually comes down to an imbalance between buyers and sellers.",
+   "onScreen": [
+    {
+     "text": "Why does price **suddenly** move?",
+     "at": 0.4
+    }
+   ],
+   "props": {
+    "env": "studio",
+    "cast": [
+     {
+      "who": "charlie",
+      "x": 1300,
+      "poses": [
+       [
+        0,
+        "idle"
+       ],
+       [
+        "sit still",
+        "openPalms"
+       ],
+       [
+        "take off",
+        "pointL"
+       ],
+       [
+        "It usually",
+        "explainR"
+       ],
+       [
+        "buyers and sellers",
+        "clasped"
+       ]
+      ],
+      "expressions": [
+       [
+        0,
+        "curious"
+       ],
+       [
+        "It usually",
+        "neutral"
+       ],
+       [
+        "buyers and sellers",
+        "smile"
+       ]
+      ],
+      "turns": [
+       [
+        0,
+        0
+       ],
+       [
+        "take off",
+        -0.6
+       ],
+       [
+        "It usually",
+        0
+       ]
+      ],
+      "gaze": [
+       [
+        0,
+        [
+         0,
+         0
+        ]
+       ],
+       [
+        "take off",
+        [
+         -1,
+         0
+        ]
+       ],
+       [
+        "It usually",
+        [
+         0,
+         0
+        ]
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "imbalance",
+   "component": "Imbalance",
+   "narration": "When buyers and sellers are evenly matched, price barely moves. But when buyers suddenly far outnumber sellers, they compete for what's left, and price moves fast.",
+   "props": {
+    "surgeAt": "But when buyers",
+    "price": 50,
+    "rise": 3.4
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "But when buyers",
+      "openPalms"
+     ],
+     [
+      "price moves fast",
+      "presentL"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "price moves fast",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.25
+     ]
+    ]
+   }
+  },
+  {
+   "id": "base",
+   "component": "Chart",
+   "narration": "On a chart, that pause is called the base. The forceful move away is the departure.",
+   "onScreen": [
+    {
+     "text": "**Base** · **Departure**",
+     "at": "the base"
+    }
+   ],
+   "props": {
+    "data": "demand",
+    "view": [
+     0,
+     15
+    ],
+    "reveal": [
+     {
+      "count": 5,
+      "at": 0.2,
+      "until": "that pause"
+     },
+     {
+      "count": 9,
+      "at": "The forceful",
+      "until": "the departure"
+     }
+    ],
+    "layers": [
+     {
+      "type": "highlight",
+      "candles": [
+       2,
+       4
+      ],
+      "at": "called the base",
+      "text": "Base"
+     },
+     {
+      "type": "highlight",
+      "candles": [
+       5,
+       7
+      ],
+      "at": "the departure",
+      "text": "Departure"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "The forceful",
+      "pointL"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.25
+     ]
+    ]
+   }
+  },
+  {
+   "id": "demand-zone",
+   "transition": "cut",
+   "component": "Chart",
+   "narration": "When price leaves a base upward with force, the base becomes a demand zone. Buyers clearly took control there.",
+   "onScreen": [
+    {
+     "text": "**Demand zone**",
+     "at": "demand zone"
+    }
+   ],
+   "props": {
+    "data": "demand",
+    "view": [
+     0,
+     15
+    ],
+    "reveal": [
+     {
+      "count": 9,
+      "at": 0
+     }
+    ],
+    "layers": [
+     {
+      "type": "zones",
+      "zones": [
+       {
+        "base": [
+         2,
+         4
+        ],
+        "at": "demand zone",
+        "label": "Demand zone"
+       }
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "presentL"
+     ],
+     [
+      "Buyers clearly",
+      "explainL"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.25
+     ]
+    ]
+   }
+  },
+  {
+   "id": "lines",
+   "transition": "cut",
+   "component": "Chart",
+   "narration": "For demand, draw the lower line, the distal line, at the lowest wick of the base, and the upper line, the proximal line, at the highest body in the base.",
+   "onScreen": [
+    {
+     "text": "**Proximal** and **distal** lines",
+     "at": 0.3
+    }
+   ],
+   "props": {
+    "data": "demand",
+    "view": [
+     0,
+     15
+    ],
+    "reveal": [
+     {
+      "count": 9,
+      "at": 0
+     }
+    ],
+    "layers": [
+     {
+      "type": "zones",
+      "zones": [
+       {
+        "base": [
+         2,
+         4
+        ],
+        "at": 0,
+        "label": "Demand zone",
+        "linesAt": "the distal line"
+       }
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "the upper line",
+      "pointL"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.25
+     ]
+    ]
+   }
+  },
+  {
+   "id": "supply",
+   "component": "Chart",
+   "narration": "When price leaves a base downward with force, it's a supply zone. For supply, the lines are the reverse.",
+   "onScreen": [
+    {
+     "text": "**Supply zone**",
+     "at": "supply zone"
+    }
+   ],
+   "props": {
+    "data": "supply",
+    "view": [
+     0,
+     15
+    ],
+    "reveal": [
+     {
+      "count": 9,
+      "at": 0.2,
+      "until": "downward with force"
+     }
+    ],
+    "layers": [
+     {
+      "type": "zones",
+      "zones": [
+       {
+        "base": [
+         2,
+         4
+        ],
+        "at": "supply zone",
+        "label": "Supply zone",
+        "linesAt": "the lines are"
+       }
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "supply zone",
+      "presentL"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.25
+     ]
+    ]
+   }
+  },
+  {
+   "id": "return",
+   "component": "Split",
+   "narration": "Some orders may still be waiting in a zone: traders who missed the move, or large orders that couldn't be filled all at once. When price comes back, they may react again, or they may not.",
+   "onScreen": [
+    {
+     "text": "Orders **may** remain",
+     "at": 0.3
+    },
+    {
+     "text": "Watch, **don't assume**",
+     "at": "or they may not"
+    }
+   ],
+   "props": {
+    "panels": [
+     {
+      "title": "Reacts",
+      "subtitle": "Price bounces from demand",
+      "data": "demand",
+      "at": 0.3,
+      "reveal": [
+       {
+        "count": 12,
+        "at": 0
+       },
+       {
+        "count": "all",
+        "at": "When price comes back",
+        "until": "react again"
+       }
+      ],
+      "layers": [
+       {
+        "type": "zones",
+        "zones": [
+         {
+          "base": [
+           2,
+           4
+          ],
+          "at": 0,
+          "label": "Demand"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Doesn't",
+      "subtitle": "Price slices through supply",
+      "data": "supply",
+      "at": 0.6,
+      "reveal": [
+       {
+        "count": 12,
+        "at": 0
+       },
+       {
+        "count": "all",
+        "at": "or they may not",
+        "until": 2.0
+       }
+      ],
+      "layers": [
+       {
+        "type": "zones",
+        "zones": [
+         {
+          "base": [
+           2,
+           4
+          ],
+          "at": 0,
+          "label": "Supply"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "When price comes back",
+      "openPalms"
+     ],
+     [
+      "or they may not",
+      "clasped"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "or they may not",
+      "thinking"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.25
+     ]
+    ]
+   }
+  },
+  {
+   "id": "close",
+   "component": "CharacterScene",
+   "narration": "So a zone is a reason to watch, never a guarantee. Practise drawing zones in this module's activities.",
+   "onScreen": [
+    {
+     "text": "A reason to watch, **never a guarantee**",
+     "at": 0.3
+    }
+   ],
+   "props": {
+    "env": "studio",
+    "cast": [
+     {
+      "who": "charlie",
+      "x": 1300,
+      "poses": [
+       [
+        0,
+        "clasped"
+       ],
+       [
+        "never a guarantee",
+        "openPalms"
+       ],
+       [
+        "Practise",
+        "presentL"
+       ]
+      ],
+      "expressions": [
+       [
+        0,
+        "neutral"
+       ],
+       [
+        "Practise",
+        "smile"
+       ]
+      ],
+      "turns": [
+       [
+        0,
+        0
+       ]
+      ]
+     }
+    ],
+    "callouts": [
+     {
+      "text": "Try it: Draw zone rectangles",
+      "sub": "In this module's activities",
+      "at": "Practise",
+      "x": 530,
+      "y": 800
+     }
+    ]
+   },
+   "hold": 0.8
+  }
+ ]
+}

@@ -13,14 +13,27 @@ export const LEAD_IN = 0.35, TAIL = 0.75;
 
 export type Word = { w: string; s: number; e: number };
 export type CaptionCue = { text: string; s: number; e: number; words: Word[] };
-export type SceneTiming = { audio: string | null; duration: number; words: Word[]; cues: CaptionCue[] };
+export type MouthCue = { start: number; end: number; value: string };
+/** Who speaks when (seconds in the scene's audio), and Rhubarb mouth shapes for the whole audio. */
+export type SceneTiming = { audio: string | null; duration: number; words: Word[]; cues: CaptionCue[]; lines?: { who: string | null; s: number; e: number }[]; mouth?: MouthCue[] };
 export type Timing = { key: string; voice: string; estimated?: boolean; scenes: Record<string, SceneTiming> };
 
 export type Cue = number | string | { after: string } | { at: string | number; plus: number };
 
+/** A character shown beside (landscape) or in a bubble over (vertical) any scene, speaking its narration. */
+export type HostConfig = {
+  who: string; style?: 'side' | 'bubble';
+  poses?: [Cue, string][]; expressions?: [Cue, string][]; turns?: [Cue, number][]; gaze?: [Cue, [number, number]][];
+};
 export type SceneConfig = {
   id: string;
+  /** Spoken text. For dialogue, give `lines` instead and this is filled in from them. */
   narration: string;
+  /** Dialogue: each line is voiced by its character's voice (src/characters/voices.json). */
+  lines?: { who: string; text: string }[];
+  /** The character who speaks this scene's narration (default: the video's narrator). */
+  speaker?: string;
+  host?: HostConfig;
   onScreen?: string | { text: string; at: Cue }[];
   component: string;
   props?: Record<string, any>;
@@ -32,7 +45,7 @@ export type SceneConfig = {
 };
 export type VideoConfig = {
   key: string; title: string; course?: string; module?: string; embedAs?: string; style?: string; status?: string;
-  voice: { engine: 'kokoro' | 'none'; id: string; speed?: number };
+  voice: { engine: 'kokoro' | 'none'; id: string; speed?: number; /** Narrate in this character's voice. */ character?: string };
   dataLabel?: string;
   /** Burn captions into the picture. Defaults: off for landscape (the academy player shows the
    *  .vtt file), on for vertical (social platforms often play without sound). */
@@ -40,6 +53,14 @@ export type VideoConfig = {
   datasets?: Record<string, any>;
   scenes: SceneConfig[];
 };
+
+/** Fills in `narration` for dialogue scenes. Safe to call more than once. */
+export function normalizeConfig<T extends VideoConfig>(cfg: T): T {
+  for (const sc of cfg.scenes ?? []) if (sc.lines?.length) sc.narration = sc.lines.map(l => l.text).join(' ');
+  return cfg;
+}
+/** Who speaks a single-voice scene: its speaker, else the video's narrator character (or null). */
+export const speakerOf = (cfg: VideoConfig, sc: SceneConfig) => sc.speaker ?? cfg.voice?.character ?? null;
 
 export const words = (s: string) => s.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9.%$-]+/g, ' ').replace(/(?<!\d)\.|\.(?!\d)/g, ' ').trim().split(/\s+/).filter(Boolean);
 

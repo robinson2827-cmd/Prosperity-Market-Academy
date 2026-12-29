@@ -6,13 +6,18 @@ import { REGISTRY, SHOWS_DATA } from './registry.tsx';
 import { SceneProvider, layoutFor, type Layout } from './context.tsx';
 import { buildTimeline, resolveCue, estimateTiming, LEAD_IN, FPS, type Format, type Timing, type VideoConfig, type SceneConfig, type Segment } from './timeline.ts';
 import { appear } from './anim.ts';
+import { Host, HOST_W } from '../components/scenes/People.tsx';
 
 export type VideoProps = { cfg: VideoConfig; format: Format; timing: Timing | null };
 
-const Scene: React.FC<{ cfg: VideoConfig; sc: SceneConfig; seg: Segment; next?: SceneConfig; timing: Timing; layout: Layout; format: Format }> = ({ cfg, sc, seg, next, timing, layout, format }) => {
+const Scene: React.FC<{ cfg: VideoConfig; sc: SceneConfig; seg: Segment; prev?: SceneConfig; next?: SceneConfig; timing: Timing; layout: Layout; format: Format }> = ({ cfg, sc, seg, prev, next, timing, layout: base, format }) => {
   const f = useCurrentFrame();
   const t = f / FPS;
   const st = timing.scenes[sc.id];
+  // A side host takes the right of the stage, so the scene's graphic gets the rest.
+  const side = sc.host && !base.vertical && sc.host.style !== 'bubble';
+  const layout = side ? { ...base, stage: { ...base.stage, w: base.stage.w - HOST_W + 60 } } : base;
+  const sameHost = (o?: SceneConfig) => !!o?.host && o.host.who === sc.host?.who && (o.host.style ?? 'side') === (sc.host?.style ?? 'side');
   const Comp = REGISTRY[sc.component];
   const fadeIn = sc.transition === 'cut' ? 1 : appear(t, 0, 0.35);
   const fadeOut = next?.transition === 'cut' ? 1 : 1 - appear(t, seg.frames / FPS - 0.3, 0.3);
@@ -21,9 +26,11 @@ const Scene: React.FC<{ cfg: VideoConfig; sc: SceneConfig; seg: Segment; next?: 
     <SceneProvider value={{ cfg, scene: sc, timing: st, layout, format, frames: seg.frames }}>
       <AbsoluteFill style={{ opacity: Math.min(fadeIn, fadeOut) }}>
         {Comp ? <Comp {...sc.props} /> : <div style={{ color: 'red', fontSize: 60 }}>Unknown component {sc.component}</div>}
-        <OnScreenText items={onScreen} t={t} layout={layout} />
+        <OnScreenText items={onScreen} t={t} layout={layout} boxed={sc.component === 'CharacterScene'} />
         {SHOWS_DATA.has(sc.component) && <DataBadge text={sc.props?.dataLabel ?? (['Chart', 'Split'].includes(sc.component) && cfg.dataLabel ? cfg.dataLabel : 'Illustrative')} layout={layout} op={1} />}
       </AbsoluteFill>
+      {sc.host && <Host host={sc.host} timing={st} start={seg.from / FPS}
+        opacity={Math.min(sameHost(prev) ? 1 : fadeIn, sameHost(next) ? 1 : fadeOut)} />}
       {st?.audio && <Sequence from={Math.round(LEAD_IN * FPS)} layout="none"><Audio src={staticFile(st.audio)} /></Sequence>}
     </SceneProvider>
   );
@@ -49,7 +56,7 @@ export const Video: React.FC<VideoProps> = ({ cfg, format, timing }) => {
         <Sequence key={seg.id + i} from={seg.from} durationInFrames={seg.frames} name={seg.id}>
           {seg.kind === 'intro' ? <Intro cfg={cfg} layout={layout} />
             : seg.kind === 'outro' ? <Outro cfg={cfg} layout={layout} />
-            : <Scene cfg={cfg} sc={cfg.scenes[seg.index]} next={cfg.scenes[seg.index + 1]} seg={seg} timing={tm} layout={layout} format={format} />}
+            : <Scene cfg={cfg} sc={cfg.scenes[seg.index]} prev={cfg.scenes[seg.index - 1]} next={cfg.scenes[seg.index + 1]} seg={seg} timing={tm} layout={layout} format={format} />}
         </Sequence>
       ))}
       {inScene && <Chrome layout={layout} progress={frame / durationInFrames} title={cfg.title} />}

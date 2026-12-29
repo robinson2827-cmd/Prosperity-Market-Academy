@@ -3,13 +3,13 @@ import { Still } from 'remotion';
 import { MovementTest, loadLine, LEAD, TAIL, CharacterSheet, MouthChart, CastLineup, StyleSheet, EnvStill } from './identity/Identity.tsx';
 import { Composition, Folder, staticFile } from 'remotion';
 import { Video, type VideoProps } from './engine/Video.tsx';
-import { buildTimeline, estimateTiming, FORMATS, type Format, type Timing, type VideoConfig } from './engine/timeline.ts';
+import { buildTimeline, estimateTiming, normalizeConfig, FORMATS, type Format, type Timing, type VideoConfig } from './engine/timeline.ts';
 
 // Every JSON file in configs/ becomes two compositions: "<key>" (1920x1080, for the academy)
 // and "<key>-vertical" (1080x1920, for social media). Adding a video needs no code changes.
 declare const require: { context: (dir: string, deep: boolean, re: RegExp) => { keys(): string[]; (k: string): VideoConfig } };
 const ctx = require.context('../configs', false, /\.json$/);
-const CONFIGS = ctx.keys().map(k => ctx(k)).filter(c => c && c.key);
+const CONFIGS = ctx.keys().map(k => ctx(k)).filter(c => c && c.key).map(c => normalizeConfig(c));
 
 async function loadTiming(key: string): Promise<Timing | null> {
   try {

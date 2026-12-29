@@ -59,7 +59,7 @@ export const Outro: React.FC<{ cfg: VideoConfig; layout: Layout }> = ({ cfg, lay
 };
 
 /** The scene's headline, bold parts in gold. Several headlines can follow each other on cue. */
-export const OnScreenText: React.FC<{ items: { text: string; at: number }[]; t: number; layout: Layout }> = ({ items, t, layout }) => {
+export const OnScreenText: React.FC<{ items: { text: string; at: number }[]; t: number; layout: Layout; boxed?: boolean }> = ({ items, t, layout, boxed }) => {
   const s = layout.s, h = layout.header;
   const cur = [...items].reverse().find(i => t >= i.at);
   if (!cur) return null;
@@ -67,7 +67,7 @@ export const OnScreenText: React.FC<{ items: { text: string; at: number }[]; t: 
   const a = appear(t, cur.at, 0.45);
   return (
     <div key={idx} style={{ position: 'absolute', left: h.x, top: h.y, width: h.w, height: h.h, display: 'flex', alignItems: layout.vertical ? 'flex-end' : 'center', opacity: a, transform: `translateX(${(1 - a) * -24}px)` }}>
-      <div style={{ fontFamily: sans, fontWeight: 600, fontSize: (layout.vertical ? 58 : 50) * s, lineHeight: 1.18, color: C.cream, borderLeft: `${8 * s}px solid ${C.gold}`, paddingLeft: 26 * s }}>
+      <div style={{ fontFamily: sans, fontWeight: 600, fontSize: (layout.vertical ? 58 : 50) * s, lineHeight: 1.18, color: C.cream, borderLeft: `${8 * s}px solid ${C.gold}`, paddingLeft: 26 * s, ...(boxed ? { background: 'rgba(16,16,16,0.85)', padding: `${14 * s}px ${28 * s}px ${14 * s}px ${26 * s}px`, borderRadius: `0 ${14 * s}px ${14 * s}px 0` } : {}) }}>
         {runs(cur.text).map((r, i) => <span key={i} style={{ color: r.b ? C.gold : C.cream, fontWeight: r.b ? 800 : 600 }}>{r.s}</span>)}
       </div>
     </div>

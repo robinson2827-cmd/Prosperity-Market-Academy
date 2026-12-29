@@ -1,0 +1,571 @@
+{
+ "key": "pilot-compounding",
+ "title": "How compounding works",
+ "course": "Course 1 · The Informed Investor",
+ "module": "Module 1 · How money grows",
+ "embedAs": "investor-1-v2",
+ "style": "story",
+ "status": "pilot",
+ "voice": {
+  "engine": "kokoro",
+  "id": "af_heart",
+  "speed": 0.95,
+  "character": "molly"
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "component": "CharacterScene",
+   "lines": [
+    {
+     "who": "nikki",
+     "text": "Molly, everyone says start investing early. Do a few years really matter?"
+    },
+    {
+     "who": "molly",
+     "text": "More than you'd think. Your money earns a return, then that return earns a return too. That's compounding."
+    }
+   ],
+   "onScreen": [
+    {
+     "text": "**Compounding:** growth on growth",
+     "at": "That's compounding"
+    }
+   ],
+   "props": {
+    "env": "home",
+    "cast": [
+     {
+      "who": "nikki",
+      "x": 700,
+      "poses": [
+       [
+        0,
+        "holdPhone"
+       ],
+       [
+        "Do a few years",
+        "openPalms"
+       ],
+       [
+        "More than",
+        "idle"
+       ]
+      ],
+      "expressions": [
+       [
+        0,
+        "curious"
+       ],
+       [
+        "More than",
+        "neutral"
+       ],
+       [
+        "That's compounding",
+        "smile"
+       ]
+      ],
+      "turns": [
+       [
+        0,
+        0.35
+       ]
+      ]
+     },
+     {
+      "who": "molly",
+      "x": 1260,
+      "poses": [
+       [
+        0,
+        "clasped"
+       ],
+       [
+        "More than",
+        "explainL"
+       ],
+       [
+        "then that return",
+        "openPalms"
+       ],
+       [
+        "That's compounding",
+        "clasped"
+       ]
+      ],
+      "expressions": [
+       [
+        0,
+        "smile"
+       ],
+       [
+        "More than",
+        "neutral"
+       ],
+       [
+        "That's compounding",
+        "smile"
+       ]
+      ],
+      "turns": [
+       [
+        0,
+        -0.35
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "year-one",
+   "component": "CompoundGrowth",
+   "narration": "Say one thousand dollars grows seven percent in a year: that's seventy dollars. Next year, seven percent is earned on one thousand seventy, so the growth itself grows.",
+   "onScreen": [
+    {
+     "text": "Year 1: **$1,070**",
+     "at": "seventy dollars"
+    },
+    {
+     "text": "Year 2: **$1,144.90**, growth on growth",
+     "at": "Next year"
+    }
+   ],
+   "props": {
+    "principal": 1000,
+    "rate": 0.07,
+    "years": 2,
+    "at": "grows seven percent",
+    "until": "the growth itself",
+    "milestones": [
+     1,
+     2
+    ],
+    "label": "Illustrative: 7% a year"
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "Next year",
+      "presentL"
+     ],
+     [
+      "the growth itself",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "the growth itself",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "thirty-years",
+   "component": "CompoundGrowth",
+   "narration": "Keep going: about two thousand after ten years, nearly four thousand after twenty, and about seven thousand six hundred after thirty. Later years do most of the work.",
+   "onScreen": [
+    {
+     "text": "10 years ≈ $1,967 · 20 ≈ $3,870 · 30 ≈ $7,612",
+     "at": "Keep going"
+    },
+    {
+     "text": "The curve gets **steeper** with time",
+     "at": "Later years"
+    }
+   ],
+   "props": {
+    "principal": 1000,
+    "rate": 0.07,
+    "years": 30,
+    "at": "Keep going",
+    "until": "after thirty",
+    "milestones": [
+     10,
+     20,
+     30
+    ],
+    "label": "Illustrative: 7% a year"
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "presentL"
+     ],
+     [
+      "Later years",
+      "explainL"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "Later years",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "two-savers",
+   "component": "TwoSavers",
+   "narration": "Now picture two savers, each putting in two hundred dollars a month. Nikki saves from twenty-five to thirty-five, then stops. Her friend saves from thirty-five to sixty-five. Nikki puts in twenty-four thousand dollars, her friend seventy-two thousand. And Nikki still ends up with more.",
+   "onScreen": [
+    {
+     "text": "Same **$200 a month**, different start",
+     "at": "Now picture"
+    },
+    {
+     "text": "**Start early:** time does the heavy lifting",
+     "at": "And Nikki still"
+    }
+   ],
+   "props": {
+    "monthly": 200,
+    "rate": 0.07,
+    "end": 65,
+    "savers": [
+     {
+      "name": "Nikki",
+      "start": 25,
+      "stop": 35,
+      "colour": "gold"
+     },
+     {
+      "name": "Her friend",
+      "start": 35,
+      "stop": 65,
+      "colour": "emerald"
+     }
+    ],
+    "at": "Nikki saves",
+    "until": "to sixty-five",
+    "totalsAt": "Nikki puts in"
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "Nikki saves",
+      "presentL"
+     ],
+     [
+      "Nikki puts in",
+      "openPalms"
+     ],
+     [
+      "And Nikki still",
+      "explainL"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "And Nikki still",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "reaction",
+   "component": "CharacterScene",
+   "lines": [
+    {
+     "who": "nikki",
+     "text": "Wait. A third of the money, and I still come out ahead?"
+    },
+    {
+     "who": "molly",
+     "text": "In this example, yes. That's ten extra years of growth on growth."
+    }
+   ],
+   "props": {
+    "env": "home",
+    "cast": [
+     {
+      "who": "nikki",
+      "x": 700,
+      "poses": [
+       [
+        0,
+        "idle"
+       ],
+       [
+        "A third",
+        "openPalms"
+       ],
+       [
+        "In this example",
+        "think"
+       ]
+      ],
+      "expressions": [
+       [
+        0,
+        "surprised"
+       ],
+       [
+        "A third",
+        "curious"
+       ],
+       [
+        "ten extra years",
+        "smile"
+       ]
+      ],
+      "turns": [
+       [
+        0,
+        0.35
+       ]
+      ]
+     },
+     {
+      "who": "molly",
+      "x": 1260,
+      "poses": [
+       [
+        0,
+        "clasped"
+       ],
+       [
+        "In this example",
+        "explainL"
+       ],
+       [
+        "ten extra years",
+        "openPalms"
+       ]
+      ],
+      "expressions": [
+       [
+        0,
+        "smile"
+       ]
+      ],
+      "turns": [
+       [
+        0,
+        -0.35
+       ]
+      ]
+     }
+    ],
+    "callouts": [
+     {
+      "text": "≈ $260,000 vs ≈ $234,000",
+      "sub": "$24,000 put in vs $72,000 · illustrative 7% a year",
+      "at": "A third",
+      "x": 960,
+      "y": 36
+     }
+    ]
+   }
+  },
+  {
+   "id": "warning",
+   "component": "RealReturns",
+   "narration": "One honest warning: real investments don't grow a smooth seven percent. Some years go down, some a lot. These are illustrations, not promises.",
+   "onScreen": [
+    {
+     "text": "Real returns vary and **can be negative**",
+     "at": "Some years"
+    },
+    {
+     "text": "Illustrations, **not promises**",
+     "at": "These are"
+    }
+   ],
+   "props": {
+    "returns": [
+     0.14,
+     -0.03,
+     0.12,
+     0.21,
+     -0.09,
+     0.08,
+     0.17,
+     -0.24,
+     0.19,
+     0.12,
+     0.09,
+     0.03,
+     0.19,
+     0.11,
+     0.07,
+     0.15,
+     -0.12,
+     0.14,
+     0.1,
+     0.11
+    ],
+    "at": "real investments",
+    "until": "some a lot",
+    "dipAt": "some a lot",
+    "dataLabel": "Illustrative: made-up returns"
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "clasped"
+     ],
+     [
+      "real investments",
+      "explainL"
+     ],
+     [
+      "These are",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "concerned"
+     ],
+     [
+      "These are",
+      "neutral"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "try-it",
+   "component": "CharacterScene",
+   "lines": [
+    {
+     "who": "nikki",
+     "text": "So where can I try this with my own numbers?"
+    },
+    {
+     "who": "molly",
+     "text": "In the compounding lab, right here in this module."
+    }
+   ],
+   "props": {
+    "env": "home",
+    "cast": [
+     {
+      "who": "nikki",
+      "x": 700,
+      "poses": [
+       [
+        0,
+        "holdPhone"
+       ],
+       [
+        "In the compounding",
+        "idle"
+       ]
+      ],
+      "expressions": [
+       [
+        0,
+        "curious"
+       ],
+       [
+        "In the compounding",
+        "smile"
+       ]
+      ],
+      "turns": [
+       [
+        0,
+        0.35
+       ]
+      ]
+     },
+     {
+      "who": "molly",
+      "x": 1260,
+      "poses": [
+       [
+        0,
+        "clasped"
+       ],
+       [
+        "In the compounding",
+        "presentL"
+       ]
+      ],
+      "expressions": [
+       [
+        0,
+        "smile"
+       ]
+      ],
+      "turns": [
+       [
+        0,
+        -0.35
+       ]
+      ]
+     }
+    ],
+    "callouts": [
+     {
+      "text": "Try it: Compounding lab",
+      "sub": "Change the amount, the rate and the years",
+      "at": "In the compounding",
+      "x": 960,
+      "y": 36,
+      "big": true
+     }
+    ]
+   },
+   "hold": 0.8
+  }
+ ]
+}

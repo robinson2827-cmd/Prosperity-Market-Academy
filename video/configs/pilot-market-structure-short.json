@@ -1,0 +1,459 @@
+{
+ "key": "pilot-market-structure-short",
+ "title": "Bullish and bearish market structure",
+ "course": "Course 2 · The Strategic Trader",
+ "module": "Module 4 · Market structure",
+ "embedAs": "trader-4-v1",
+ "style": "chart",
+ "status": "pilot",
+ "voice": {
+  "engine": "kokoro",
+  "id": "am_puck",
+  "speed": 0.93,
+  "character": "charlie"
+ },
+ "dataLabel": "Synthetic: made-up prices",
+ "datasets": {
+  "bullish": {
+   "kind": "swings",
+   "seed": 11,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "pivots": [
+    [
+     0,
+     5000
+    ],
+    [
+     5,
+     5014
+    ],
+    [
+     9,
+     5006
+    ],
+    [
+     15,
+     5024
+    ],
+    [
+     19,
+     5015
+    ],
+    [
+     25,
+     5036
+    ],
+    [
+     29,
+     5027
+    ],
+    [
+     35,
+     5048
+    ]
+   ],
+   "swingThreshold": 5,
+   "expect": {
+    "labels": [
+     "SL",
+     "SH",
+     "HL",
+     "HH",
+     "HL",
+     "HH",
+     "HL",
+     "HH"
+    ],
+    "trend": "bullish"
+   }
+  },
+  "bearish": {
+   "kind": "swings",
+   "seed": 5,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "pivots": [
+    [
+     0,
+     5050
+    ],
+    [
+     5,
+     5036
+    ],
+    [
+     9,
+     5044
+    ],
+    [
+     15,
+     5026
+    ],
+    [
+     19,
+     5035
+    ],
+    [
+     25,
+     5014
+    ],
+    [
+     29,
+     5023
+    ],
+    [
+     35,
+     5002
+    ]
+   ],
+   "swingThreshold": 5,
+   "expect": {
+    "labels": [
+     "SH",
+     "SL",
+     "LH",
+     "LL",
+     "LH",
+     "LL",
+     "LH",
+     "LL"
+    ],
+    "trend": "bearish"
+   }
+  },
+  "range": {
+   "kind": "swings",
+   "seed": 3,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "pivots": [
+    [
+     0,
+     5010
+    ],
+    [
+     4,
+     5024
+    ],
+    [
+     9,
+     5010.5
+    ],
+    [
+     14,
+     5024.5
+    ],
+    [
+     19,
+     5010.25
+    ],
+    [
+     24,
+     5024.25
+    ],
+    [
+     29,
+     5010.75
+    ]
+   ],
+   "swingThreshold": 5,
+   "equalTolerance": 1,
+   "expect": {
+    "labels": [
+     "SL",
+     "SH",
+     "EL",
+     "EH",
+     "EL",
+     "EH",
+     "EL"
+    ],
+    "trend": "range"
+   }
+  }
+ },
+ "scenes": [
+  {
+   "id": "waves",
+   "narration": "Price rarely moves in a straight line. It moves in waves: up, a pause, a pullback, then up again. Reading those waves is called market structure.",
+   "onScreen": "**Market structure:** the pattern of a market's swings",
+   "component": "Chart",
+   "props": {
+    "data": "bullish",
+    "reveal": [
+     {
+      "count": "all",
+      "at": 0.3,
+      "until": {
+       "after": "then up again"
+      }
+     }
+    ],
+    "layers": [
+     {
+      "type": "structure",
+      "zigzag": "Reading those waves"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "style": "bubble",
+    "poses": [
+     [
+      0,
+      "idle"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "smile"
+     ],
+     [
+      "Price rarely",
+      "neutral"
+     ],
+     [
+      "market structure",
+      "smile"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "swings",
+   "transition": "cut",
+   "narration": "Each wave leaves a turning point. A peak, where price turned down, is a swing high. A dip, where price turned up, is a swing low.",
+   "onScreen": "**Swing high** · **Swing low**",
+   "component": "Chart",
+   "props": {
+    "data": "bullish",
+    "layers": [
+     {
+      "type": "structure",
+      "zigzag": 0,
+      "zigzagOpacity": 0.35,
+      "dots": {
+       "H": "A peak",
+       "L": "A dip"
+      },
+      "callouts": [
+       {
+        "pivot": 3,
+        "text": "Swing high",
+        "at": "swing high"
+       },
+       {
+        "pivot": 4,
+        "text": "Swing low",
+        "at": "swing low"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "bullish",
+   "transition": "cut",
+   "narration": "Now compare each swing with the one before it. When each swing high is higher than the last, and each swing low is higher too, the market has bullish structure: higher highs and higher lows.",
+   "onScreen": "**Bullish structure:** higher highs (HH) + higher lows (HL)",
+   "component": "Chart",
+   "props": {
+    "data": "bullish",
+    "layers": [
+     {
+      "type": "structure",
+      "zigzag": 0,
+      "dots": {
+       "H": 0,
+       "L": 0
+      },
+      "labels": {
+       "from": "When each swing high",
+       "to": {
+        "after": "is higher too"
+       }
+      },
+      "trend": "bullish structure"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bearish",
+   "narration": "Bearish structure is the mirror image. Each swing high is lower than the last, and each swing low is lower too: lower highs and lower lows. Sellers are in control.",
+   "onScreen": "**Bearish structure:** lower highs (LH) + lower lows (LL)",
+   "component": "Chart",
+   "props": {
+    "data": "bearish",
+    "reveal": [
+     {
+      "count": "all",
+      "at": 0.2,
+      "until": "Each swing high"
+     }
+    ],
+    "layers": [
+     {
+      "type": "structure",
+      "zigzag": "Each swing high",
+      "dots": {
+       "H": "Each swing high",
+       "L": "Each swing high"
+      },
+      "labels": {
+       "from": "Each swing high",
+       "to": {
+        "after": "is lower too"
+       }
+      },
+      "trend": "Sellers are in control"
+     }
+    ]
+   }
+  },
+  {
+   "id": "compare",
+   "narration": "Side by side, bullish structure steps up like a staircase, and bearish structure steps down.",
+   "component": "Split",
+   "props": {
+    "panels": [
+     {
+      "title": "Bullish",
+      "subtitle": "HH + HL",
+      "data": "bullish",
+      "at": "bullish structure",
+      "layers": [
+       {
+        "type": "structure",
+        "zigzag": 0,
+        "dots": {
+         "H": 0,
+         "L": 0
+        },
+        "labels": {
+         "from": 0
+        },
+        "steps": "steps up"
+       }
+      ]
+     },
+     {
+      "title": "Bearish",
+      "subtitle": "LH + LL",
+      "data": "bearish",
+      "at": "bearish structure",
+      "layers": [
+       {
+        "type": "structure",
+        "zigzag": 0,
+        "dots": {
+         "H": 0,
+         "L": 0
+        },
+        "labels": {
+         "from": 0
+        },
+        "steps": "steps down"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "range",
+   "narration": "When swings keep stopping at about the same prices, there's no trend. That's a range: sellers defend the top, and buyers defend the bottom.",
+   "onScreen": "**Range:** swings stop at similar prices",
+   "component": "Chart",
+   "props": {
+    "data": "range",
+    "reveal": [
+     {
+      "count": "all",
+      "at": 0.2,
+      "until": "the same prices"
+     }
+    ],
+    "layers": [
+     {
+      "type": "structure",
+      "zigzag": "the same prices",
+      "zigzagOpacity": 0.4,
+      "dots": {
+       "H": "the same prices",
+       "L": "the same prices"
+      }
+     },
+     {
+      "type": "levels",
+      "levels": [
+       {
+        "price": "rangeHigh",
+        "label": "Range high: sellers defend",
+        "at": "sellers defend"
+       },
+       {
+        "price": "rangeLow",
+        "label": "Range low: buyers defend",
+        "at": "buyers defend"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "recap",
+   "component": "Bullets",
+   "narration": "So: higher highs and higher lows are bullish. Lower highs and lower lows are bearish. Practise labelling every swing in this module's activities. These charts use made-up prices, and no pattern guarantees what happens next.",
+   "props": {
+    "title": "Reading market structure",
+    "items": [
+     {
+      "icon": "up",
+      "text": "**Bullish:** higher highs + higher lows",
+      "at": "higher highs"
+     },
+     {
+      "icon": "down",
+      "text": "**Bearish:** lower highs + lower lows",
+      "at": "Lower highs"
+     },
+     {
+      "icon": "practice",
+      "text": "Try it: **Label market structure**",
+      "at": "Practise"
+     }
+    ],
+    "footnote": {
+     "text": "Synthetic data for education only. No chart pattern guarantees an outcome.",
+     "at": "These charts use"
+    }
+   },
+   "host": {
+    "who": "charlie",
+    "style": "bubble",
+    "poses": [
+     [
+      0,
+      "idle"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "Practise",
+      "smile"
+     ]
+    ]
+   }
+  }
+ ]
+}

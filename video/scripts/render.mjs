@@ -28,7 +28,7 @@ const formats = opt('format') ? [opt('format')] : Object.keys(FORMATS);
 const out = path.join(ROOT, 'out', key);
 fs.mkdirSync(out, { recursive: true });
 
-fs.writeFileSync(path.join(out, 'transcript.txt'), `${cfg.title}\n\n` + cfg.scenes.map(s => s.narration).filter(Boolean).join('\n\n') + '\n');
+fs.writeFileSync(path.join(out, 'transcript.txt'), `${cfg.title}\n\n` + cfg.scenes.map(s => s.lines?.length ? s.lines.map(l => `${l.who[0].toUpperCase() + l.who.slice(1)}: ${l.text}`).join('\n') : s.narration).filter(Boolean).join('\n\n') + '\n');
 for (const format of formats) {
   const id = format === 'landscape' ? key : `${key}-vertical`;
   const file = path.join(out, `${id}${draft ? '-draft' : ''}.mp4`);
