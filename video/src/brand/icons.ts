@@ -44,6 +44,10 @@ export const ICONS: Record<string, string> = {
   pill: 'M9 25 L25 9 C28 6 34 12 31 15 L15 31 C12 34 6 28 9 25 Z M17 17 L23 23',
   crane: 'M10 36 V5 H34 M10 10 L15 5 M29 5 V17 M26 17 H32 V22 H26 Z M6 36 H16',
   scale: 'M20 6 V34 M10 34 H30 M7 12 H33 M7 12 L3 22 H11 Z M33 12 L29 22 H37 Z',
+  tree: 'M20 36 V22 M20 4 C10 4 6 12 9 18 C4 22 8 30 16 28 H24 C32 30 36 22 31 18 C34 12 30 4 20 4 Z',
+  sail: 'M20 5 V27 M20 7 L32 26 H20 M18 11 L9 26 H18 M5 30 H35 L31 35 H9 Z',
+  stop: 'M14 4 H26 L36 14 V26 L26 36 H14 L4 26 V14 Z M13 20 H27',
+  timer: 'M20 9 A13 13 0 1 0 20.01 9 M20 15 V23 L25 26 M16 4 H24 M31 9 L34 12',
 };
 
 export const iconPath = (name: string) => ICONS[name] ?? ICONS.check;

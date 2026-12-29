@@ -1,0 +1,763 @@
+{
+ "key": "trader-4-v2",
+ "title": "What happens when structure breaks",
+ "course": "Course 2 · The Strategic Trader",
+ "module": "Module 4 · Market structure",
+ "embedAs": "trader-4-v2",
+ "style": "explainer",
+ "status": "draft",
+ "voice": {
+  "engine": "kokoro",
+  "id": "am_puck",
+  "speed": 0.93,
+  "character": "charlie"
+ },
+ "scenes": [
+  {
+   "id": "uptrend",
+   "component": "Chart",
+   "narration": "In an uptrend, each new high breaks above the previous swing high.",
+   "onScreen": [
+    {
+     "text": "Synthetic",
+     "at": "In an uptrend"
+    }
+   ],
+   "props": {
+    "data": "choch",
+    "reveal": [
+     {
+      "count": 27,
+      "at": 0.2,
+      "until": "previous swing high"
+     }
+    ],
+    "layers": [
+     {
+      "type": "structure",
+      "zigzag": 0.4,
+      "zigzagOpacity": 0.4,
+      "dots": {
+       "H": 0.4,
+       "L": 0.4
+      },
+      "labels": {
+       "from": "each new high"
+      }
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "each new high",
+      "presentL"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "each new high",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "bos",
+   "component": "Chart",
+   "narration": "A close beyond the previous swing, in the direction of the trend, is called a break of structure, or B-O-S. It's evidence the trend is continuing.",
+   "onScreen": [
+    {
+     "text": "**BOS:** a close beyond the swing, with the trend",
+     "at": "break of structure"
+    }
+   ],
+   "props": {
+    "data": "choch",
+    "reveal": [
+     {
+      "count": 27,
+      "at": 0
+     }
+    ],
+    "layers": [
+     {
+      "type": "structure",
+      "zigzag": 0,
+      "zigzagOpacity": 0.35,
+      "dots": {
+       "H": 0,
+       "L": 0
+      },
+      "labels": {
+       "from": 0
+      },
+      "breaks": {
+       "at": "A close beyond",
+       "types": [
+        "BOS"
+       ]
+      }
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "A close beyond",
+      "presentL"
+     ],
+     [
+      "the trend is continuing",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "the trend is continuing",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "choch",
+   "component": "Chart",
+   "narration": "Then something changes. A candle closes below the most recent higher low. Buyers failed to defend the dip that kept the trend going. That's a change of character, or CHoCH.",
+   "onScreen": [
+    {
+     "text": "**CHoCH:** the first close against the trend's last swing",
+     "at": "change of character"
+    }
+   ],
+   "props": {
+    "data": "choch",
+    "reveal": [
+     {
+      "count": 27,
+      "at": 0
+     },
+     {
+      "count": "choch",
+      "at": "Then something changes",
+      "until": "A candle closes below"
+     }
+    ],
+    "layers": [
+     {
+      "type": "structure",
+      "zigzag": 0,
+      "zigzagOpacity": 0.35,
+      "dots": {
+       "H": 0,
+       "L": 0
+      },
+      "labels": {
+       "from": 0
+      },
+      "keyLevel": {
+       "at": "the most recent higher low"
+      },
+      "breaks": {
+       "at": "That's a change",
+       "types": [
+        "CHoCH"
+       ]
+      }
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "A candle closes below",
+      "presentL"
+     ],
+     [
+      "That's a change",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "A candle closes below",
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "outcomes",
+   "component": "Split",
+   "narration": "A CHoCH is a warning, not a guarantee. Sometimes a downtrend follows. Sometimes the old trend carries straight on.",
+   "onScreen": [
+    {
+     "text": "A warning, not a guarantee",
+     "at": "not a guarantee"
+    }
+   ],
+   "props": {
+    "panels": [
+     {
+      "title": "Sometimes",
+      "subtitle": "A downtrend follows",
+      "data": "chochA",
+      "view": [
+       14,
+       49
+      ],
+      "at": "a downtrend follows",
+      "reveal": [
+       {
+        "count": "choch",
+        "at": 0
+       },
+       {
+        "count": "all",
+        "at": "a downtrend follows",
+        "until": {
+         "plus": 2.4,
+         "at": "a downtrend follows"
+        }
+       }
+      ],
+      "layers": [
+       {
+        "type": "structure",
+        "zigzag": "a downtrend follows",
+        "zigzagOpacity": 0.4,
+        "breaks": {
+         "at": 0,
+         "types": [
+          "CHoCH"
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "title": "Sometimes",
+      "subtitle": "The old trend carries on",
+      "data": "chochB",
+      "view": [
+       14,
+       47
+      ],
+      "at": "the old trend",
+      "reveal": [
+       {
+        "count": "choch",
+        "at": 0
+       },
+       {
+        "count": "all",
+        "at": "the old trend",
+        "until": {
+         "plus": 2.4,
+         "at": "the old trend"
+        }
+       }
+      ],
+      "layers": [
+       {
+        "type": "structure",
+        "zigzag": "the old trend",
+        "zigzagOpacity": 0.4,
+        "breaks": {
+         "at": 0,
+         "types": [
+          "CHoCH"
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "not a guarantee",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "not a guarantee",
+      "thinking"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 1.4
+  },
+  {
+   "id": "noise",
+   "component": "Chart",
+   "narration": "And a wick through the level, closing back above, isn't a CHoCH at all. Look for the close.",
+   "onScreen": [
+    {
+     "text": "Wick = noise · Close = signal",
+     "at": "Look for the close"
+    }
+   ],
+   "props": {
+    "data": "choch",
+    "view": [
+     12,
+     38
+    ],
+    "reveal": [
+     {
+      "count": 30,
+      "at": 0
+     },
+     {
+      "count": "choch",
+      "at": "Look for the close",
+      "forming": true
+     }
+    ],
+    "layers": [
+     {
+      "type": "structure",
+      "zigzag": 0,
+      "zigzagOpacity": 0.3,
+      "dots": {
+       "H": 0,
+       "L": 0
+      },
+      "keyLevel": {
+       "at": 0
+      },
+      "wicks": {
+       "at": "a wick through",
+       "text": "Wick through, closed above: noise"
+      },
+      "breaks": {
+       "at": {
+        "plus": 1.4,
+        "at": "Look for the close"
+       },
+       "types": [
+        "CHoCH"
+       ],
+       "text": "Close below: CHoCH"
+      }
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "a wick through",
+      "presentL"
+     ],
+     [
+      "Look for the close",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "a wick through",
+      "thinking"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 1.6
+  },
+  {
+   "id": "try",
+   "component": "Demo",
+   "narration": "Practise telling real breaks from noise in this module.",
+   "onScreen": [
+    {
+     "text": "Try it",
+     "at": "Practise"
+    }
+   ],
+   "props": {
+    "frames": [
+     {
+      "src": "captures/c2-noise-a.png",
+      "w": 920,
+      "h": 1574,
+      "vw": 558,
+      "vh": 1558
+     },
+     {
+      "src": "captures/c2-noise-b.png",
+      "w": 920,
+      "h": 1600,
+      "vw": 558,
+      "vh": 1584,
+      "at": {
+       "plus": 0.35,
+       "at": 1.4
+      }
+     },
+     {
+      "src": "captures/c2-noise-c.png",
+      "w": 920,
+      "h": 1627,
+      "vw": 558,
+      "vh": 1610,
+      "at": {
+       "plus": 0.35,
+       "at": 3.0
+      }
+     }
+    ],
+    "cursor": [
+     {
+      "x": 668,
+      "y": 424,
+      "vx": 403,
+      "vy": 316,
+      "at": 1.4
+     },
+     {
+      "x": 252,
+      "y": 816,
+      "vx": 155,
+      "vy": 813,
+      "at": 3.0
+     }
+    ],
+    "title": "Prosperity Market Academy · interactive activity",
+    "start": 0,
+    "vstart": 0
+   },
+   "hold": 2.4
+  }
+ ],
+ "dataLabel": "Synthetic: made-up prices",
+ "datasets": {
+  "choch": {
+   "kind": "swings",
+   "seed": 8,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "pivots": [
+    [
+     0,
+     5000
+    ],
+    [
+     5,
+     5016
+    ],
+    [
+     9,
+     5005
+    ],
+    [
+     15,
+     5028
+    ],
+    [
+     19,
+     5016
+    ],
+    [
+     25,
+     5040
+    ],
+    [
+     29,
+     5013.5
+    ],
+    [
+     31,
+     5019.5
+    ],
+    [
+     37,
+     5002
+    ]
+   ],
+   "overrides": {
+    "28": {
+     "l": 5017.5,
+     "c": 5020
+    },
+    "29": {
+     "o": 5020,
+     "h": 5020.5,
+     "l": 5013.5,
+     "c": 5017.5
+    },
+    "30": {
+     "o": 5017.5,
+     "h": 5019.25,
+     "l": 5016.75,
+     "c": 5018.75
+    },
+    "31": {
+     "o": 5018.75,
+     "h": 5019.5,
+     "l": 5017.25,
+     "c": 5017.75
+    }
+   },
+   "swingThreshold": 6.5,
+   "expect": {
+    "labels": [
+     "SL",
+     "SH",
+     "HL",
+     "HH",
+     "HL",
+     "HH",
+     "LL"
+    ],
+    "breaks": [
+     "BOS up",
+     "BOS up",
+     "CHoCH down"
+    ],
+    "breakLevel": 5016,
+    "wickThrough": {
+     "level": 5016,
+     "side": "below",
+     "candles": [
+      29
+     ]
+    }
+   }
+  },
+  "chochA": {
+   "kind": "swings",
+   "seed": 8,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "pivots": [
+    [
+     0,
+     5000
+    ],
+    [
+     5,
+     5016
+    ],
+    [
+     9,
+     5005
+    ],
+    [
+     15,
+     5028
+    ],
+    [
+     19,
+     5016
+    ],
+    [
+     25,
+     5040
+    ],
+    [
+     29,
+     5013.5
+    ],
+    [
+     31,
+     5019.5
+    ],
+    [
+     37,
+     5002
+    ],
+    [
+     42,
+     5012
+    ],
+    [
+     48,
+     4992
+    ]
+   ],
+   "overrides": {
+    "28": {
+     "l": 5017.5,
+     "c": 5020
+    },
+    "29": {
+     "o": 5020,
+     "h": 5020.5,
+     "l": 5013.5,
+     "c": 5017.5
+    },
+    "30": {
+     "o": 5017.5,
+     "h": 5019.25,
+     "l": 5016.75,
+     "c": 5018.75
+    },
+    "31": {
+     "o": 5018.75,
+     "h": 5019.5,
+     "l": 5017.25,
+     "c": 5017.75
+    }
+   },
+   "swingThreshold": 6.5
+  },
+  "chochB": {
+   "kind": "swings",
+   "seed": 8,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "pivots": [
+    [
+     0,
+     5000
+    ],
+    [
+     5,
+     5016
+    ],
+    [
+     9,
+     5005
+    ],
+    [
+     15,
+     5028
+    ],
+    [
+     19,
+     5016
+    ],
+    [
+     25,
+     5040
+    ],
+    [
+     29,
+     5013.5
+    ],
+    [
+     31,
+     5019.5
+    ],
+    [
+     37,
+     5002
+    ],
+    [
+     46,
+     5046
+    ]
+   ],
+   "overrides": {
+    "28": {
+     "l": 5017.5,
+     "c": 5020
+    },
+    "29": {
+     "o": 5020,
+     "h": 5020.5,
+     "l": 5013.5,
+     "c": 5017.5
+    },
+    "30": {
+     "o": 5017.5,
+     "h": 5019.25,
+     "l": 5016.75,
+     "c": 5018.75
+    },
+    "31": {
+     "o": 5018.75,
+     "h": 5019.5,
+     "l": 5017.25,
+     "c": 5017.75
+    }
+   },
+   "swingThreshold": 6.5
+  }
+ },
+ "pronounce": {
+  "CHoCH": "chock"
+ }
+}

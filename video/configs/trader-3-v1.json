@@ -1,0 +1,597 @@
+{
+ "key": "trader-3-v1",
+ "title": "Watch a candle form in real time",
+ "course": "Course 2 · The Strategic Trader",
+ "module": "Module 3 · Candlesticks for day traders",
+ "embedAs": "trader-3-v1",
+ "style": "explainer",
+ "status": "draft",
+ "voice": {
+  "engine": "kokoro",
+  "id": "am_puck",
+  "speed": 0.93,
+  "character": "charlie"
+ },
+ "scenes": [
+  {
+   "id": "open",
+   "component": "CandleBuild",
+   "narration": "Day traders watch short candles, like five-minute candles. Here's one forming. When the five minutes start, the open is fixed.",
+   "onScreen": [
+    {
+     "text": "Synthetic · 5-minute candle",
+     "at": "Here's one forming"
+    },
+    {
+     "text": "**Open:** 5,010.00",
+     "at": "the open is fixed"
+    }
+   ],
+   "props": {
+    "candle": [
+     5010.0,
+     5013.0,
+     5009.5,
+     5010.5
+    ],
+    "lo": 5008.5,
+    "hi": 5014,
+    "points": true,
+    "period": "5-minute candle",
+    "path": [
+     [
+      "When the five minutes",
+      5010
+     ]
+    ],
+    "live": true,
+    "timer": [
+     "When the five minutes",
+     "the open is fixed"
+    ],
+    "clock": {
+     "start": "10:00",
+     "total": 5,
+     "from": 0,
+     "to": 0.1
+    },
+    "marks": {
+     "open": "the open is fixed"
+    }
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "Here's one forming",
+      "presentL"
+     ],
+     [
+      "the open is fixed",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "the open is fixed",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "push",
+   "component": "CandleBuild",
+   "narration": "Two minutes in, buyers push hard. It looks like a strong up candle.",
+   "onScreen": [
+    {
+     "text": "Still forming",
+     "at": "It looks like"
+    }
+   ],
+   "props": {
+    "candle": [
+     5010.0,
+     5013.0,
+     5009.5,
+     5010.5
+    ],
+    "lo": 5008.5,
+    "hi": 5014,
+    "points": true,
+    "period": "5-minute candle",
+    "path": [
+     [
+      -1,
+      5010
+     ],
+     [
+      "buyers push",
+      5012
+     ],
+     [
+      {
+       "plus": 0.8,
+       "at": "buyers push"
+      },
+      5013
+     ]
+    ],
+    "live": true,
+    "timer": [
+     0,
+     "It looks like"
+    ],
+    "clock": {
+     "start": "10:00",
+     "total": 5,
+     "from": 0.1,
+     "to": 2
+    },
+    "marks": {
+     "open": -1
+    }
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "buyers push",
+      "presentL"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "buyers push",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "slide",
+   "component": "CandleBuild",
+   "narration": "But the candle isn't finished. Sellers push the price back down.",
+   "onScreen": [
+    {
+     "text": "Still forming",
+     "at": -1
+    }
+   ],
+   "props": {
+    "candle": [
+     5010.0,
+     5013.0,
+     5009.5,
+     5010.5
+    ],
+    "lo": 5008.5,
+    "hi": 5014,
+    "points": true,
+    "period": "5-minute candle",
+    "path": [
+     [
+      -1,
+      5013
+     ],
+     [
+      "Sellers push",
+      5011.25
+     ],
+     [
+      {
+       "after": "back down"
+      },
+      5009.5
+     ]
+    ],
+    "live": {
+     "hi": 5013,
+     "lo": 5010
+    },
+    "timer": [
+     0,
+     {
+      "after": "back down"
+     }
+    ],
+    "clock": {
+     "start": "10:00",
+     "total": 5,
+     "from": 2,
+     "to": 4.2
+    },
+    "marks": {
+     "open": -1
+    }
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "Sellers push",
+      "presentL"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "Sellers push",
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 1.0
+  },
+  {
+   "id": "close",
+   "component": "CandleBuild",
+   "narration": "At the last second, it closes at five thousand ten fifty: a small body with a long upper wick. That's a completely different story from two minutes earlier.",
+   "onScreen": [
+    {
+     "text": "**Closed** candle: final",
+     "at": "it closes"
+    }
+   ],
+   "props": {
+    "candle": [
+     5010.0,
+     5013.0,
+     5009.5,
+     5010.5
+    ],
+    "lo": 5008.5,
+    "hi": 5014,
+    "points": true,
+    "period": "5-minute candle",
+    "path": [
+     [
+      -1,
+      5009.5
+     ],
+     [
+      {
+       "plus": -1.0,
+       "at": "it closes"
+      },
+      5010.5
+     ]
+    ],
+    "live": {
+     "hi": 5013,
+     "lo": 5009.5
+    },
+    "timer": [
+     0,
+     "it closes"
+    ],
+    "clock": {
+     "start": "10:00",
+     "total": 5,
+     "from": 4.2,
+     "to": 5
+    },
+    "marks": {
+     "open": -1,
+     "close": "it closes"
+    },
+    "closedAt": "it closes"
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "it closes",
+      "presentL"
+     ],
+     [
+      "completely different story",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "completely different story",
+      "thinking"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "ohlc",
+   "component": "CandleBuild",
+   "narration": "O-H-L-C: open, high, low, close. The wick shows that buyers reached five thousand thirteen, but couldn't hold it.",
+   "onScreen": [
+    {
+     "text": "OHLC",
+     "at": "open, high"
+    }
+   ],
+   "props": {
+    "candle": [
+     5010.0,
+     5013.0,
+     5009.5,
+     5010.5
+    ],
+    "lo": 5008.5,
+    "hi": 5014,
+    "points": true,
+    "period": "5-minute candle",
+    "path": [],
+    "timer": [
+     -5,
+     -4
+    ],
+    "clock": {
+     "start": "10:00",
+     "total": 5,
+     "from": 5,
+     "to": 5
+    },
+    "closedAt": -1,
+    "bodyAt": -2,
+    "wicksAt": -2,
+    "marks": {
+     "open": "open,",
+     "high": "high,",
+     "low": "low,",
+     "close": "close."
+    }
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "buyers reached",
+      "presentL"
+     ],
+     [
+      "couldn't hold it",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "couldn't hold it",
+      "thinking"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "build",
+   "component": "Demo",
+   "narration": "Build your own candles in this module, and watch how the shape depends on the close.",
+   "onScreen": [
+    {
+     "text": "Try it: **Build a candle**",
+     "at": "Build your own"
+    }
+   ],
+   "props": {
+    "frames": [
+     {
+      "src": "captures/c2-build-a.png",
+      "w": 920,
+      "h": 946,
+      "vw": 558,
+      "vh": 1200
+     },
+     {
+      "src": "captures/c2-build-a1.png",
+      "w": 920,
+      "h": 946,
+      "vw": 558,
+      "vh": 1200,
+      "at": {
+       "plus": 0.35,
+       "at": 1.0
+      }
+     },
+     {
+      "src": "captures/c2-build-a2.png",
+      "w": 920,
+      "h": 946,
+      "vw": 558,
+      "vh": 1200,
+      "at": {
+       "plus": 0.35,
+       "at": 2.0
+      }
+     },
+     {
+      "src": "captures/c2-build-b.png",
+      "w": 920,
+      "h": 946,
+      "vw": 558,
+      "vh": 1200,
+      "at": {
+       "plus": 0.35,
+       "at": 3.0
+      }
+     },
+     {
+      "src": "captures/c2-build-c.png",
+      "w": 920,
+      "h": 993,
+      "vw": 558,
+      "vh": 1247,
+      "at": {
+       "plus": 0.35,
+       "at": 4.4
+      }
+     }
+    ],
+    "cursor": [
+     {
+      "x": 775,
+      "y": 452,
+      "vx": 357,
+      "vy": 614,
+      "at": 1.0
+     },
+     {
+      "x": 711,
+      "y": 585,
+      "vx": 253,
+      "vy": 853,
+      "at": 2.0
+     },
+     {
+      "x": 759,
+      "y": 663,
+      "vx": 331,
+      "vy": 930,
+      "at": 3.0
+     },
+     {
+      "x": 636,
+      "y": 779,
+      "vx": 90,
+      "vy": 1047,
+      "at": 4.4
+     }
+    ],
+    "title": "Prosperity Market Academy · interactive activity",
+    "start": 0,
+    "vstart": 0
+   },
+   "hold": 1.8
+  },
+  {
+   "id": "rule",
+   "component": "Board",
+   "narration": "That's why rules in this course depend on where a candle closes, not on where it briefly reached.",
+   "onScreen": [
+    {
+     "text": "Wait for the close",
+     "at": "where a candle closes"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "candle",
+      "title": "The rule",
+      "x": 0.5,
+      "y": 0.42,
+      "vx": 0.5,
+      "vy": 0.4,
+      "w": 0.56,
+      "vw": 0.85,
+      "at": 0.3,
+      "value": "Decide on closed candles, not forming ones",
+      "tone": "gold"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "where a candle closes",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "where a candle closes",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   },
+   "hold": 0.8
+  }
+ ],
+ "dataLabel": "Synthetic: made-up prices"
+}

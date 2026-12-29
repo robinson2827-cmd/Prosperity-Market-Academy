@@ -1,0 +1,236 @@
+[
+ {
+  "route": "#trader-1",
+  "open": "text=Investing or trading?",
+  "steps": [
+   {
+    "shot": "c2-sort-a"
+   },
+   {
+    "click": "article.panel button:has-text(\"Long-term investing\") >> nth=0",
+    "id": "dev"
+   },
+   {
+    "shot": "c2-sort-b"
+   },
+   {
+    "click": "article.panel button:has-text(\"Swing trading\") >> nth=1",
+    "id": "rosa"
+   },
+   {
+    "shot": "c2-sort-c"
+   }
+  ]
+ },
+ {
+  "route": "#trader-1",
+  "open": "text=Market-session clock",
+  "steps": [
+   {
+    "shot": "c2-clock-a",
+    "marks": {
+     "svg": "article.panel svg",
+     "slider": "article.panel input[type=range]",
+     "time": "article.panel >> text=/^9:30 a\\.m\\.$/"
+    }
+   }
+  ]
+ },
+ {
+  "route": "#trader-1",
+  "open": "text=Long or short? Simulate it",
+  "steps": [
+   {
+    "shot": "c2-ls-a"
+   },
+   {
+    "click": "article.panel button:has-text(\"Go short\")",
+    "id": "short"
+   },
+   {
+    "shot": "c2-ls-b"
+   },
+   {
+    "click": "article.panel button:has-text(\"Next 5 candles\")",
+    "id": "next5"
+   },
+   {
+    "shot": "c2-ls-c"
+   },
+   {
+    "click": "article.panel button:has-text(\"Close position\")",
+    "id": "close"
+   },
+   {
+    "shot": "c2-ls-d"
+   }
+  ]
+ },
+ {
+  "route": "#trader-2",
+  "open": "text=Simulated futures P&L",
+  "steps": [
+   {
+    "shot": "c2-fpnl-a"
+   },
+   {
+    "fill": "#fpq input >> nth=0",
+    "value": "82",
+    "id": "t1"
+   },
+   {
+    "shot": "c2-fpnl-a1"
+   },
+   {
+    "fill": "#fpq input >> nth=1",
+    "value": "-46",
+    "id": "t2"
+   },
+   {
+    "shot": "c2-fpnl-a2"
+   },
+   {
+    "fill": "#fpq input >> nth=2",
+    "value": "72",
+    "id": "t3"
+   },
+   {
+    "shot": "c2-fpnl-b"
+   },
+   {
+    "click": "article.panel button:has-text(\"Check my answers\")",
+    "id": "check"
+   },
+   {
+    "shot": "c2-fpnl-c"
+   }
+  ]
+ },
+ {
+  "route": "#trader-2",
+  "open": "text=Match instruments to characteristics",
+  "steps": [
+   {
+    "shot": "c2-instr-a"
+   },
+   {
+    "click": "article.panel button:has-text(\"Stock\") >> nth=0",
+    "id": "stock"
+   },
+   {
+    "shot": "c2-instr-b"
+   },
+   {
+    "click": "article.panel button:has-text(\"Forex\") >> nth=1",
+    "id": "forex"
+   },
+   {
+    "shot": "c2-instr-c"
+   }
+  ]
+ },
+ {
+  "route": "#trader-2",
+  "open": "text=Tick and point calculator",
+  "steps": [
+   {
+    "shot": "c2-tick-a"
+   },
+   {
+    "select": "article.panel select",
+    "value": "ES",
+    "id": "es"
+   },
+   {
+    "shot": "c2-tick-b"
+   },
+   {
+    "set": "article.panel input[type=range] >> nth=0",
+    "value": "16",
+    "id": "ticks"
+   },
+   {
+    "shot": "c2-tick-c"
+   }
+  ]
+ },
+ {
+  "route": "#trader-3",
+  "open": "text=Build a candle",
+  "steps": [
+   {
+    "shot": "c2-build-a"
+   },
+   {
+    "set": "article.panel input[type=range] >> nth=1",
+    "value": "56",
+    "id": "high"
+   },
+   {
+    "shot": "c2-build-a1"
+   },
+   {
+    "set": "article.panel input[type=range] >> nth=2",
+    "value": "48",
+    "id": "low"
+   },
+   {
+    "shot": "c2-build-a2"
+   },
+   {
+    "set": "article.panel input[type=range] >> nth=3",
+    "value": "54",
+    "id": "close"
+   },
+   {
+    "shot": "c2-build-b"
+   },
+   {
+    "click": "article.panel button:has-text(\"Check my candle\")",
+    "id": "check"
+   },
+   {
+    "shot": "c2-build-c"
+   }
+  ]
+ },
+ {
+  "route": "#trader-3",
+  "open": "text=Predict, then reveal",
+  "steps": [
+   {
+    "shot": "c2-predict-a"
+   },
+   {
+    "click": "article.panel button:has-text(\"Higher\")",
+    "id": "higher"
+   },
+   {
+    "shot": "c2-predict-b"
+   }
+  ]
+ },
+ {
+  "route": "#trader-4",
+  "open": "text=Real break or noise?",
+  "steps": [
+   {
+    "shot": "c2-noise-a"
+   },
+   {
+    "click": "article.panel button:has-text(\"Noise: not confirmed\") >> nth=0",
+    "id": "noise1"
+   },
+   {
+    "shot": "c2-noise-b"
+   },
+   {
+    "click": "article.panel button:has-text(\"Confirmed break\") >> nth=1",
+    "id": "break2"
+   },
+   {
+    "shot": "c2-noise-c"
+   }
+  ]
+ }
+]

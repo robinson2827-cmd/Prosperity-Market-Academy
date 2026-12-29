@@ -1,0 +1,702 @@
+{
+ "key": "trader-2-v2",
+ "title": "Ticks, points and contract sizes",
+ "course": "Course 2 · The Strategic Trader",
+ "module": "Module 2 · Futures fundamentals",
+ "embedAs": "trader-2-v2",
+ "style": "explainer",
+ "status": "draft",
+ "voice": {
+  "engine": "kokoro",
+  "id": "am_puck",
+  "speed": 0.93,
+  "character": "charlie"
+ },
+ "scenes": [
+  {
+   "id": "ladder",
+   "component": "Board",
+   "narration": "Futures prices move in fixed small steps. The smallest step is called a tick. For S&P 500 futures, one tick is a quarter of a point.",
+   "onScreen": [
+    {
+     "text": "**Tick:** the smallest price step (0.25)",
+     "at": "called a tick"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "steps",
+      "vertical": true,
+      "x": 0.28,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.34,
+      "w": 0.34,
+      "vw": 0.7,
+      "span": 0.6,
+      "steps": [
+       {
+        "icon": "up",
+        "text": "5,001.00",
+        "at": 1.9
+       },
+       {
+        "icon": "up",
+        "text": "5,000.75",
+        "at": 1.5
+       },
+       {
+        "icon": "up",
+        "text": "5,000.50",
+        "at": 1.1
+       },
+       {
+        "icon": "up",
+        "text": "5,000.25",
+        "at": 0.7
+       },
+       {
+        "icon": "up",
+        "text": "5,000.00",
+        "at": 0.3
+       }
+      ]
+     },
+     {
+      "kind": "card",
+      "icon": "layers",
+      "title": "One tick",
+      "x": 0.74,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.82,
+      "w": 0.36,
+      "vw": 0.8,
+      "at": "called a tick",
+      "value": "0.25 points",
+      "text": "S&P 500 futures",
+      "tone": "gold"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "called a tick",
+      "presentL"
+     ],
+     [
+      "a quarter of a point",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "a quarter of a point",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "point",
+   "component": "Board",
+   "narration": "Four ticks make one point.",
+   "onScreen": [
+    {
+     "text": "4 ticks = 1 point",
+     "at": "one point"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "steps",
+      "vertical": true,
+      "x": 0.28,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.34,
+      "w": 0.34,
+      "vw": 0.7,
+      "span": 0.6,
+      "steps": [
+       {
+        "icon": "up",
+        "text": "5,001.00",
+        "at": -1
+       },
+       {
+        "icon": "up",
+        "text": "5,000.75",
+        "at": -1
+       },
+       {
+        "icon": "up",
+        "text": "5,000.50",
+        "at": -1
+       },
+       {
+        "icon": "up",
+        "text": "5,000.25",
+        "at": -1
+       },
+       {
+        "icon": "up",
+        "text": "5,000.00",
+        "at": -1
+       }
+      ]
+     },
+     {
+      "kind": "card",
+      "icon": "layers",
+      "title": "One tick",
+      "x": 0.74,
+      "y": 0.3,
+      "vx": 0.5,
+      "vy": 0.76,
+      "w": 0.36,
+      "vw": 0.8,
+      "at": -1,
+      "value": "0.25 points",
+      "tone": "muted"
+     },
+     {
+      "kind": "card",
+      "icon": "check",
+      "title": "One point",
+      "x": 0.74,
+      "y": 0.68,
+      "vx": 0.5,
+      "vy": 0.9,
+      "w": 0.36,
+      "vw": 0.8,
+      "at": "one point",
+      "value": "4 ticks",
+      "tone": "gold"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "one point",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "one point",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   },
+   "hold": 0.8
+  },
+  {
+   "id": "contracts",
+   "component": "Board",
+   "narration": "Each contract has a value per point. The E-mini, E-S, is fifty dollars a point. The Micro E-mini, M-E-S, is one tenth of that: five dollars a point.",
+   "onScreen": [
+    {
+     "text": "Micro = one tenth of mini",
+     "at": "one tenth"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "doc",
+      "title": "ES · E-mini S&P 500",
+      "x": 0.27,
+      "y": 0.42,
+      "vx": 0.5,
+      "vy": 0.27,
+      "w": 0.4,
+      "vw": 0.85,
+      "at": "The E-mini",
+      "value": "$50 a point",
+      "text": "$12.50 a tick"
+     },
+     {
+      "kind": "card",
+      "icon": "doc",
+      "title": "MES · Micro E-mini",
+      "x": 0.73,
+      "y": 0.42,
+      "vx": 0.5,
+      "vy": 0.62,
+      "w": 0.4,
+      "vw": 0.85,
+      "at": "The Micro",
+      "value": "$5 a point",
+      "text": "$1.25 a tick",
+      "tone": "gold"
+     },
+     {
+      "kind": "text",
+      "text": "Values per contract",
+      "x": 0.5,
+      "y": 0.85,
+      "vy": 0.88,
+      "w": 0.9,
+      "vw": 0.95,
+      "size": 26,
+      "at": "one tenth",
+      "tone": "muted"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "The E-mini",
+      "presentL"
+     ],
+     [
+      "one tenth",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "one tenth",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "move",
+   "component": "Board",
+   "narration": "Say the price moves from five thousand to five thousand and four. That's four points, or sixteen ticks.",
+   "onScreen": [
+    {
+     "text": "4 points = 16 ticks",
+     "at": "sixteen ticks"
+    }
+   ],
+   "props": {
+    "dataLabel": "Illustrative",
+    "items": [
+     {
+      "kind": "text",
+      "text": "From **5,000.00** to **5,004.00**",
+      "x": 0.5,
+      "y": 0.14,
+      "vy": 0.12,
+      "w": 0.9,
+      "vw": 0.95,
+      "size": 40,
+      "at": 0.3
+     },
+     {
+      "kind": "number",
+      "x": 0.3,
+      "y": 0.55,
+      "vy": 0.4,
+      "to": 4,
+      "label": "points",
+      "size": 120,
+      "at": "four points"
+     },
+     {
+      "kind": "number",
+      "x": 0.7,
+      "y": 0.55,
+      "vy": 0.72,
+      "to": 16,
+      "label": "ticks",
+      "size": 120,
+      "at": "sixteen ticks"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "four points",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "four points",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "sums",
+   "component": "Board",
+   "narration": "On one E-S contract, that's two hundred dollars. On one micro, twenty dollars. Then subtract commissions and fees.",
+   "onScreen": [
+    {
+     "text": "Points × point value × contracts − costs",
+     "at": "commissions"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "bars",
+      "x": 0.5,
+      "y": 0.44,
+      "vy": 0.4,
+      "w": 0.7,
+      "vw": 0.85,
+      "h": 0.62,
+      "vh": 0.5,
+      "max": 220,
+      "bars": [
+       {
+        "label": "1 ES: 4 × $50",
+        "value": 200,
+        "show": "$200",
+        "tone": "emerald",
+        "at": "two hundred"
+       },
+       {
+        "label": "1 MES: 4 × $5",
+        "value": 20,
+        "show": "$20",
+        "tone": "gold",
+        "at": "twenty dollars"
+       }
+      ]
+     },
+     {
+      "kind": "text",
+      "text": "Then subtract **commissions and fees**",
+      "x": 0.5,
+      "y": 0.88,
+      "vy": 0.86,
+      "w": 0.9,
+      "vw": 0.95,
+      "size": 30,
+      "at": "commissions"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "two hundred",
+      "presentL"
+     ],
+     [
+      "commissions",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "two hundred",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "calc",
+   "component": "Demo",
+   "narration": "The calculator in this module lets you try any move on several contracts.",
+   "onScreen": [
+    {
+     "text": "Try it: **Tick and point calculator**",
+     "at": "The calculator"
+    }
+   ],
+   "props": {
+    "frames": [
+     {
+      "src": "captures/c2-tick-a.png",
+      "w": 920,
+      "h": 1071,
+      "vw": 558,
+      "vh": 1277
+     },
+     {
+      "src": "captures/c2-tick-b.png",
+      "w": 920,
+      "h": 1071,
+      "vw": 558,
+      "vh": 1277,
+      "at": {
+       "plus": 0.35,
+       "at": 1.4
+      }
+     },
+     {
+      "src": "captures/c2-tick-c.png",
+      "w": 920,
+      "h": 1071,
+      "vw": 558,
+      "vh": 1277,
+      "at": {
+       "plus": 0.35,
+       "at": 3.0
+      }
+     }
+    ],
+    "cursor": [
+     {
+      "x": 290,
+      "y": 239,
+      "vx": 279,
+      "vy": 105,
+      "at": 1.4
+     },
+     {
+      "x": 341,
+      "y": 367,
+      "vx": 331,
+      "vy": 339,
+      "at": 3.0
+     }
+    ],
+    "title": "Prosperity Market Academy · interactive activity",
+    "start": 0,
+    "vstart": 0
+   },
+   "hold": 2.2
+  },
+  {
+   "id": "against",
+   "component": "Board",
+   "narration": "Micros aren't safer by magic: the percentage move is the same. They just let you match your size to a small risk budget. A twenty-point move against one E-S costs a thousand dollars; against one micro, a hundred.",
+   "onScreen": [
+    {
+     "text": "Smaller size, same market",
+     "at": "the percentage move"
+    },
+    {
+     "text": "A 20-point move against you",
+     "at": "twenty-point move"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "chart",
+      "title": "Same market, same % move",
+      "x": 0.5,
+      "y": 0.15,
+      "vx": 0.5,
+      "vy": 0.12,
+      "w": 0.5,
+      "vw": 0.85,
+      "at": "the percentage move",
+      "text": "Micros let you match size to a small risk budget"
+     },
+     {
+      "kind": "bars",
+      "x": 0.5,
+      "y": 0.6,
+      "vy": 0.6,
+      "w": 0.7,
+      "vw": 0.85,
+      "h": 0.56,
+      "vh": 0.5,
+      "min": -1100,
+      "max": 100,
+      "bars": [
+       {
+        "label": "1 ES",
+        "value": -1000,
+        "show": "−$1,000",
+        "tone": "copper",
+        "at": "a thousand dollars"
+       },
+       {
+        "label": "1 MES",
+        "value": -100,
+        "show": "−$100",
+        "tone": "copper",
+        "at": "a hundred"
+       }
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "by magic",
+      "presentL"
+     ],
+     [
+      "twenty-point move",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "by magic",
+      "thinking"
+     ],
+     [
+      "twenty-point move",
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "specs",
+   "component": "Board",
+   "narration": "Every contract is different, so always check the exchange's official specifications.",
+   "onScreen": [
+    {
+     "text": "Check the specs",
+     "at": "official specifications"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "doc",
+      "title": "Always check",
+      "x": 0.5,
+      "y": 0.42,
+      "vx": 0.5,
+      "vy": 0.4,
+      "w": 0.5,
+      "vw": 0.85,
+      "at": 0.3,
+      "value": "The official exchange specifications",
+      "text": "Every contract is different",
+      "tone": "gold"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "official specifications",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "official specifications",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   },
+   "hold": 0.8
+  }
+ ],
+ "dataLabel": "Synthetic: made-up prices"
+}

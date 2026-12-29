@@ -1,0 +1,620 @@
+{
+ "key": "trader-1-v1",
+ "title": "How traders take part in price moves",
+ "course": "Course 2 · The Strategic Trader",
+ "module": "Module 1 · Investing versus trading",
+ "embedAs": "trader-1-v1",
+ "style": "explainer",
+ "status": "draft",
+ "voice": {
+  "engine": "kokoro",
+  "id": "am_puck",
+  "speed": 0.93,
+  "character": "charlie"
+ },
+ "scenes": [
+  {
+   "id": "jobs",
+   "component": "Board",
+   "narration": "Investors and traders both buy and sell, but they're doing different jobs.",
+   "onScreen": [
+    {
+     "text": "Two different jobs",
+     "at": "different jobs"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "tree",
+      "title": "Investor",
+      "x": 0.27,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.27,
+      "w": 0.34,
+      "vw": 0.8,
+      "at": 0.3,
+      "text": "Plants and waits"
+     },
+     {
+      "kind": "card",
+      "icon": "sail",
+      "title": "Trader",
+      "x": 0.73,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.66,
+      "w": 0.34,
+      "vw": 0.8,
+      "at": "and traders",
+      "text": "Catches a wave"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "different jobs",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "different jobs",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "investor",
+   "component": "Board",
+   "narration": "An investor buys part of a business, or a fund, and holds for years, aiming to benefit as companies and the economy grow.",
+   "onScreen": [
+    {
+     "text": "**Investor:** years",
+     "at": "holds for years"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "tree",
+      "title": "Investor",
+      "x": 0.5,
+      "y": 0.2,
+      "vx": 0.5,
+      "vy": 0.13,
+      "w": 0.4,
+      "vw": 0.8,
+      "at": 0.2,
+      "text": "Owns part of a business, or a fund"
+     },
+     {
+      "kind": "steps",
+      "x": 0.5,
+      "y": 0.62,
+      "vx": 0.55,
+      "vy": 0.55,
+      "vw": 0.75,
+      "steps": [
+       {
+        "icon": "tree",
+        "text": "Year 1",
+        "at": "holds for years"
+       },
+       {
+        "icon": "tree",
+        "text": "Year 10",
+        "at": {
+         "plus": 0.6,
+         "at": "holds for years"
+        }
+       },
+       {
+        "icon": "tree",
+        "text": "Year 30",
+        "at": "companies and the economy"
+       }
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "holds for years",
+      "presentL"
+     ],
+     [
+      "the economy grow",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "holds for years",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "trader",
+   "component": "MarketLine",
+   "narration": "A trader tries to profit from price moves over much shorter periods, and usually closes the position long before the business has changed.",
+   "onScreen": [
+    {
+     "text": "**Trader:** minutes to weeks",
+     "at": "much shorter periods"
+    }
+   ],
+   "props": {
+    "label": "Illustrative: a made-up price",
+    "points": [
+     100.0,
+     100.0,
+     99.7,
+     99.12,
+     98.52,
+     97.51,
+     97.08,
+     95.61,
+     96.0,
+     96.42,
+     98.28,
+     99.88,
+     102.49,
+     103.81,
+     106.2,
+     107.22,
+     108.0,
+     107.72,
+     106.84,
+     104.88,
+     103.9,
+     103.06,
+     103.0,
+     103.63,
+     103.77,
+     103.5,
+     104.87,
+     104.62,
+     105.71,
+     105.41,
+     106
+    ],
+    "reveal": [
+     [
+      0.2,
+      8
+     ],
+     [
+      "price moves",
+      30
+     ]
+    ],
+    "marks": [
+     {
+      "i": 9,
+      "text": "In",
+      "at": "much shorter periods",
+      "tone": "emerald",
+      "below": true
+     },
+     {
+      "i": 16,
+      "text": "Out",
+      "at": "usually closes",
+      "tone": "gold"
+     }
+    ],
+    "items": [
+     {
+      "kind": "text",
+      "text": "One move, then out: **long before the business has changed**",
+      "x": 0.5,
+      "y": 0.9,
+      "vy": 0.92,
+      "w": 0.9,
+      "vw": 0.95,
+      "size": 28,
+      "at": "long before"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "usually closes",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "usually closes",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "styles",
+   "component": "Board",
+   "narration": "Traders are grouped by how long they hold. Scalpers hold for seconds or minutes. Day traders close everything by the end of the day. Swing traders hold for days or weeks.",
+   "onScreen": [
+    {
+     "text": "Holding time defines the style",
+     "at": "how long they hold"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "timer",
+      "title": "Scalper",
+      "x": 0.18,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.17,
+      "w": 0.3,
+      "vw": 0.8,
+      "at": "Scalpers",
+      "value": "Seconds to minutes"
+     },
+     {
+      "kind": "card",
+      "icon": "clock",
+      "title": "Day trader",
+      "x": 0.5,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.5,
+      "w": 0.3,
+      "vw": 0.8,
+      "at": "Day traders",
+      "value": "Within one day"
+     },
+     {
+      "kind": "card",
+      "icon": "calendar",
+      "title": "Swing trader",
+      "x": 0.82,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.83,
+      "w": 0.3,
+      "vw": 0.8,
+      "at": "Swing traders",
+      "value": "Days to weeks"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "Scalpers",
+      "presentL"
+     ],
+     [
+      "Swing traders",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "Swing traders",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "sort",
+   "component": "Demo",
+   "narration": "Try sorting examples like these yourself in Module 1.",
+   "onScreen": [
+    {
+     "text": "Try it: **Investing or trading?**",
+     "at": "Try sorting"
+    }
+   ],
+   "props": {
+    "frames": [
+     {
+      "src": "captures/c2-sort-a.png",
+      "w": 920,
+      "h": 1223,
+      "vw": 558,
+      "vh": 1900
+     },
+     {
+      "src": "captures/c2-sort-b.png",
+      "w": 920,
+      "h": 1249,
+      "vw": 558,
+      "vh": 1926,
+      "at": {
+       "plus": 0.35,
+       "at": 1.6
+      }
+     },
+     {
+      "src": "captures/c2-sort-c.png",
+      "w": 920,
+      "h": 1275,
+      "vw": 558,
+      "vh": 1952,
+      "at": {
+       "plus": 0.35,
+       "at": 3.4
+      }
+     }
+    ],
+    "cursor": [
+     {
+      "x": 149,
+      "y": 262,
+      "vx": 114,
+      "vy": 191,
+      "at": 1.6
+     },
+     {
+      "x": 356,
+      "y": 492,
+      "vx": 279,
+      "vy": 633,
+      "at": 3.4
+     }
+    ],
+    "title": "Prosperity Market Academy · interactive activity",
+    "start": 0,
+    "vstart": 0
+   },
+   "hold": 2.4
+  },
+  {
+   "id": "clock",
+   "component": "Demo",
+   "narration": "Day traders also care about when markets are busiest. This course focuses on the New York morning, starting at nine thirty a.m. Eastern time.",
+   "onScreen": [
+    {
+     "text": "New York open: **9:30 a.m. ET**",
+     "at": "nine thirty"
+    }
+   ],
+   "props": {
+    "frames": [
+     {
+      "src": "captures/c2-clock-a.png",
+      "w": 920,
+      "h": 1185,
+      "vw": 558,
+      "vh": 1370
+     }
+    ],
+    "cursor": [],
+    "title": "Prosperity Market Academy · interactive activity",
+    "start": 60,
+    "vstart": 40,
+    "highlights": [
+     {
+      "x": 20,
+      "y": 176,
+      "w": 880,
+      "h": 262,
+      "vx": 8,
+      "vy": 70,
+      "vw": 542,
+      "vh": 166,
+      "at": "markets are busiest",
+      "until": "nine thirty",
+      "text": "Sessions around the world"
+     },
+     {
+      "x": 20,
+      "y": 418,
+      "w": 880,
+      "h": 74,
+      "vx": 8,
+      "vy": 218,
+      "vw": 542,
+      "vh": 74,
+      "at": "nine thirty",
+      "text": "New York open: 9:30 a.m. ET"
+     }
+    ]
+   }
+  },
+  {
+   "id": "pressure",
+   "component": "Board",
+   "narration": "Shorter holding times mean more decisions, more costs and more pressure. A day trader can be wrong for five minutes and take a real loss. That's why this course is built on rules, and why it treats not trading as a skill.",
+   "onScreen": [
+    {
+     "text": "More decisions, more pressure",
+     "at": "more pressure"
+    },
+    {
+     "text": "Rules first · **Not trading is a skill**",
+     "at": "built on rules"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "dial",
+      "label": "Pressure",
+      "value": 0.15,
+      "caption": "Shorter holding time",
+      "steps": [
+       [
+        "more decisions",
+        0.45
+       ],
+       [
+        "more pressure",
+        0.88
+       ]
+      ],
+      "x": 0.24,
+      "y": 0.42,
+      "vx": 0.5,
+      "vy": 0.22,
+      "w": 0.34,
+      "vw": 0.5,
+      "at": 0.2
+     },
+     {
+      "kind": "chip",
+      "icon": "check",
+      "text": "More decisions",
+      "x": 0.72,
+      "y": 0.18,
+      "vx": 0.5,
+      "vy": 0.47,
+      "at": "more decisions"
+     },
+     {
+      "kind": "chip",
+      "icon": "cash",
+      "text": "More costs",
+      "x": 0.72,
+      "y": 0.33,
+      "vx": 0.5,
+      "vy": 0.55,
+      "at": "more costs"
+     },
+     {
+      "kind": "chip",
+      "icon": "pulse",
+      "text": "More pressure",
+      "x": 0.72,
+      "y": 0.48,
+      "vx": 0.5,
+      "vy": 0.63,
+      "at": "more pressure"
+     },
+     {
+      "kind": "card",
+      "icon": "shield",
+      "title": "Built on rules",
+      "x": 0.72,
+      "y": 0.78,
+      "vx": 0.5,
+      "vy": 0.84,
+      "w": 0.42,
+      "vw": 0.8,
+      "at": "built on rules",
+      "text": "And not trading is a skill",
+      "tone": "gold"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "wrong for five minutes",
+      "presentL"
+     ],
+     [
+      "built on rules",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "wrong for five minutes",
+      "concerned"
+     ],
+     [
+      "built on rules",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   },
+   "hold": 0.8
+  }
+ ],
+ "dataLabel": "Synthetic: made-up prices"
+}

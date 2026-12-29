@@ -1,0 +1,781 @@
+{
+ "key": "trader-1-v2",
+ "title": "How short positions work",
+ "course": "Course 2 · The Strategic Trader",
+ "module": "Module 1 · Investing versus trading",
+ "embedAs": "trader-1-v2",
+ "style": "explainer",
+ "status": "draft",
+ "voice": {
+  "engine": "kokoro",
+  "id": "am_puck",
+  "speed": 0.93,
+  "character": "charlie"
+ },
+ "scenes": [
+  {
+   "id": "long",
+   "component": "Board",
+   "narration": "Going long means buying first and selling later. You profit if the price rises.",
+   "onScreen": [
+    {
+     "text": "**Long:** profit if price rises",
+     "at": "You profit"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "up",
+      "title": "Long",
+      "x": 0.27,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.27,
+      "w": 0.36,
+      "vw": 0.8,
+      "at": 0.3,
+      "text": "Buy first, sell later",
+      "value": "Profit if price rises",
+      "tone": "emerald"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "You profit",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "You profit",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "short",
+   "component": "Board",
+   "narration": "Going short is the reverse: you sell first, and buy back later. You profit if the price falls.",
+   "onScreen": [
+    {
+     "text": "**Short:** profit if price falls",
+     "at": "You profit"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "up",
+      "title": "Long",
+      "x": 0.27,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.27,
+      "w": 0.36,
+      "vw": 0.8,
+      "at": -1,
+      "text": "Buy first, sell later",
+      "value": "Profit if price rises",
+      "tone": "emerald"
+     },
+     {
+      "kind": "card",
+      "icon": "down",
+      "title": "Short",
+      "x": 0.73,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.66,
+      "w": 0.36,
+      "vw": 0.8,
+      "at": "is the reverse",
+      "text": "Sell first, buy back later",
+      "value": "Profit if price falls",
+      "tone": "copper"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "is the reverse",
+      "presentL"
+     ],
+     [
+      "You profit",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "You profit",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "borrow",
+   "component": "Board",
+   "narration": "With shares, the broker lends you shares to sell. With futures, you can simply sell a contract and buy it back later.",
+   "onScreen": [
+    {
+     "text": "Shares are borrowed; futures are just sold",
+     "at": "With futures"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "bank",
+      "title": "Broker",
+      "x": 0.17,
+      "y": 0.3,
+      "vx": 0.27,
+      "vy": 0.13,
+      "w": 0.26,
+      "vw": 0.44,
+      "at": "the broker lends",
+      "text": "Lends 10 shares"
+     },
+     {
+      "kind": "card",
+      "icon": "person",
+      "title": "You",
+      "x": 0.5,
+      "y": 0.3,
+      "vx": 0.73,
+      "vy": 0.13,
+      "w": 0.26,
+      "vw": 0.44,
+      "at": "to sell",
+      "text": "Sell them at $50"
+     },
+     {
+      "kind": "chip",
+      "icon": "doc",
+      "text": "10 shares",
+      "x": 0.17,
+      "y": 0.62,
+      "vx": 0.27,
+      "vy": 0.34,
+      "at": "lends you",
+      "moves": [
+       [
+        "to sell",
+        0.5,
+        0.62,
+        0.73,
+        0.34
+       ]
+      ]
+     },
+     {
+      "kind": "card",
+      "icon": "doc",
+      "title": "Futures",
+      "x": 0.83,
+      "y": 0.3,
+      "vx": 0.5,
+      "vy": 0.65,
+      "w": 0.26,
+      "vw": 0.8,
+      "at": "With futures",
+      "text": "Just sell a contract, buy it back later",
+      "tone": "gold"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "With futures",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "With futures",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "profit",
+   "component": "MarketLine",
+   "narration": "Short ten shares at fifty dollars and buy back at forty-six, and you make four dollars a share: forty dollars, before costs.",
+   "onScreen": [
+    {
+     "text": "Short P&L = (entry − exit) × quantity",
+     "at": "forty dollars"
+    }
+   ],
+   "props": {
+    "label": "Illustrative prices",
+    "points": [
+     50.0,
+     49.93,
+     49.97,
+     50.62,
+     50.4,
+     50.96,
+     51.0,
+     50.77,
+     50.17,
+     49.98,
+     48.91,
+     48.45,
+     47.4,
+     46.72,
+     46.42,
+     46.36,
+     46
+    ],
+    "reveal": [
+     [
+      0.3,
+      2
+     ],
+     [
+      "buy back",
+      16
+     ]
+    ],
+    "marks": [
+     {
+      "i": 0,
+      "text": "Short 10 at $50",
+      "at": 0.3,
+      "tone": "copper"
+     },
+     {
+      "i": 16,
+      "text": "Buy back at $46",
+      "at": "buy back",
+      "tone": "gold",
+      "below": true
+     }
+    ],
+    "items": [
+     {
+      "kind": "text",
+      "text": "(50 − 46) × 10 = **+$40** before costs",
+      "x": 0.5,
+      "y": 0.88,
+      "vy": 0.9,
+      "w": 0.9,
+      "vw": 0.95,
+      "size": 34,
+      "at": "forty dollars"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "forty dollars",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "forty dollars",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "loss",
+   "component": "MarketLine",
+   "narration": "If the price rises to fifty-three instead, you lose thirty dollars.",
+   "onScreen": [
+    {
+     "text": "Illustrative",
+     "at": "If the price"
+    }
+   ],
+   "props": {
+    "label": "Illustrative prices",
+    "points": [
+     50.0,
+     49.72,
+     50.16,
+     49.31,
+     49.62,
+     49.4,
+     49.14,
+     49.48,
+     50.42,
+     50.22,
+     51.06,
+     51.42,
+     51.91,
+     52.37,
+     52.45,
+     53.21,
+     53
+    ],
+    "reveal": [
+     [
+      0.2,
+      16
+     ]
+    ],
+    "marks": [
+     {
+      "i": 0,
+      "text": "Short 10 at $50",
+      "at": -1,
+      "tone": "copper"
+     },
+     {
+      "i": 16,
+      "text": "Price $53",
+      "at": "fifty-three",
+      "tone": "copper"
+     }
+    ],
+    "items": [
+     {
+      "kind": "text",
+      "text": "(50 − 53) × 10 = **−$30**",
+      "x": 0.5,
+      "y": 0.88,
+      "vy": 0.9,
+      "w": 0.9,
+      "vw": 0.95,
+      "size": 34,
+      "at": "you lose"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "you lose",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "you lose",
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 0.6
+  },
+  {
+   "id": "sim",
+   "component": "Demo",
+   "narration": "You can try both sides in the simulator in this module and watch the profit and loss change.",
+   "onScreen": [
+    {
+     "text": "Try it: **Long or short?**",
+     "at": "try both sides"
+    }
+   ],
+   "props": {
+    "frames": [
+     {
+      "src": "captures/c2-ls-a.png",
+      "w": 920,
+      "h": 891,
+      "vw": 558,
+      "vh": 927
+     },
+     {
+      "src": "captures/c2-ls-b.png",
+      "w": 920,
+      "h": 891,
+      "vw": 558,
+      "vh": 927,
+      "at": {
+       "plus": 0.35,
+       "at": 1.4
+      }
+     },
+     {
+      "src": "captures/c2-ls-c.png",
+      "w": 920,
+      "h": 891,
+      "vw": 558,
+      "vh": 927,
+      "at": {
+       "plus": 0.35,
+       "at": 3.0
+      }
+     },
+     {
+      "src": "captures/c2-ls-d.png",
+      "w": 920,
+      "h": 929,
+      "vw": 558,
+      "vh": 988,
+      "at": {
+       "plus": 0.35,
+       "at": 4.6
+      }
+     }
+    ],
+    "cursor": [
+     {
+      "x": 244,
+      "y": 604,
+      "vx": 231,
+      "vy": 460,
+      "at": 1.4
+     },
+     {
+      "x": 503,
+      "y": 623,
+      "vx": 84,
+      "vy": 673,
+      "at": 3.0
+     },
+     {
+      "x": 635,
+      "y": 623,
+      "vx": 216,
+      "vy": 673,
+      "at": 4.6
+     }
+    ],
+    "title": "Prosperity Market Academy · interactive activity",
+    "start": 0,
+    "vstart": 0
+   },
+   "hold": 1.6
+  },
+  {
+   "id": "ceiling",
+   "component": "Board",
+   "narration": "Here's the special risk. When you buy shares with cash, the most you can lose is what you paid, because prices can't fall below zero. When you short, the price can keep rising, so the possible loss has no fixed ceiling.",
+   "onScreen": [
+    {
+     "text": "Short risk has **no fixed ceiling**",
+     "at": "no fixed ceiling"
+    }
+   ],
+   "props": {
+    "dataLabel": "Illustrative",
+    "items": [
+     {
+      "kind": "text",
+      "text": "**Bought** at $50: loss if the price falls to…",
+      "x": 0.25,
+      "y": 0.08,
+      "vy": 0.04,
+      "w": 0.48,
+      "vw": 0.9,
+      "size": 26,
+      "at": "When you buy"
+     },
+     {
+      "kind": "bars",
+      "x": 0.25,
+      "y": 0.5,
+      "vx": 0.5,
+      "vy": 0.27,
+      "w": 0.44,
+      "vw": 0.85,
+      "h": 0.64,
+      "vh": 0.34,
+      "max": 110,
+      "bars": [
+       {
+        "label": "$40",
+        "value": 10,
+        "show": "$10",
+        "tone": "copper",
+        "at": "the most you can lose"
+       },
+       {
+        "label": "$20",
+        "value": 30,
+        "show": "$30",
+        "tone": "copper",
+        "at": {
+         "plus": 0.4,
+         "at": "the most you can lose"
+        }
+       },
+       {
+        "label": "$0",
+        "value": 50,
+        "show": "$50: the floor",
+        "tone": "copper",
+        "at": "can't fall below zero"
+       }
+      ]
+     },
+     {
+      "kind": "text",
+      "text": "**Shorted** at $50: loss if the price rises to…",
+      "x": 0.75,
+      "y": 0.08,
+      "vy": 0.54,
+      "w": 0.48,
+      "vw": 0.9,
+      "size": 26,
+      "at": "When you short"
+     },
+     {
+      "kind": "bars",
+      "x": 0.75,
+      "y": 0.5,
+      "vx": 0.5,
+      "vy": 0.77,
+      "w": 0.44,
+      "vw": 0.85,
+      "h": 0.64,
+      "vh": 0.34,
+      "max": 110,
+      "bars": [
+       {
+        "label": "$60",
+        "value": 10,
+        "show": "$10",
+        "tone": "copper",
+        "at": "can keep rising"
+       },
+       {
+        "label": "$80",
+        "value": 30,
+        "show": "$30",
+        "tone": "copper",
+        "at": {
+         "plus": 0.4,
+         "at": "can keep rising"
+        }
+       },
+       {
+        "label": "$100",
+        "value": 50,
+        "show": "$50",
+        "tone": "copper",
+        "at": {
+         "plus": 0.8,
+         "at": "can keep rising"
+        }
+       },
+       {
+        "label": "$150",
+        "value": 100,
+        "show": "$100 and more ↑",
+        "tone": "copper",
+        "at": "no fixed ceiling"
+       }
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "ricky",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "special risk",
+      "presentL"
+     ],
+     [
+      "no fixed ceiling",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "special risk",
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   },
+   "speaker": "ricky"
+  },
+  {
+   "id": "stop",
+   "component": "Board",
+   "narration": "That's one reason every trade in this course has a planned exit, a stop-loss, written down before it's placed.",
+   "onScreen": [
+    {
+     "text": "Always plan the stop first",
+     "at": "a stop-loss"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "stop",
+      "title": "Stop-loss",
+      "x": 0.5,
+      "y": 0.3,
+      "vx": 0.5,
+      "vy": 0.25,
+      "w": 0.44,
+      "vw": 0.8,
+      "at": "a stop-loss",
+      "value": "Planned first",
+      "text": "Written down before the trade is placed",
+      "tone": "copper"
+     },
+     {
+      "kind": "steps",
+      "x": 0.5,
+      "y": 0.75,
+      "vx": 0.55,
+      "vy": 0.68,
+      "vw": 0.75,
+      "steps": [
+       {
+        "icon": "doc",
+        "text": "1. Write the stop",
+        "at": "written down"
+       },
+       {
+        "icon": "check",
+        "text": "2. Then place the trade",
+        "at": "before it's placed"
+       }
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "ricky",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "a stop-loss",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "a stop-loss",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   },
+   "speaker": "ricky",
+   "hold": 0.8
+  }
+ ],
+ "scriptChanges": [
+  "Scene 7 now says \"When you buy shares with cash\" instead of \"When you buy\", the Phase 1 fix: a leveraged or margin purchase can lose more than was paid.",
+  "Ricky, the risk specialist, presents scenes 7 and 8 (the risk of a short); Charlie presents the rest."
+ ],
+ "dataLabel": "Synthetic: made-up prices"
+}

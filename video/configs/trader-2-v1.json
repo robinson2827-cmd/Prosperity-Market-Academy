@@ -1,0 +1,797 @@
+{
+ "key": "trader-2-v1",
+ "title": "How futures contracts work",
+ "course": "Course 2 · The Strategic Trader",
+ "module": "Module 2 · Futures fundamentals",
+ "embedAs": "trader-2-v1",
+ "style": "explainer",
+ "status": "draft",
+ "voice": {
+  "engine": "kokoro",
+  "id": "am_puck",
+  "speed": 0.93,
+  "character": "charlie"
+ },
+ "scenes": [
+  {
+   "id": "farmer",
+   "component": "Board",
+   "narration": "In Course 1, you met the farmer and the baker who agreed on a price today for wheat delivered later. That's a futures contract.",
+   "onScreen": [
+    {
+     "text": "Agree today, settle later",
+     "at": "futures contract"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "wheat",
+      "title": "Farmer",
+      "x": 0.2,
+      "y": 0.4,
+      "vx": 0.27,
+      "vy": 0.2,
+      "w": 0.28,
+      "vw": 0.44,
+      "at": "the farmer",
+      "text": "Will deliver wheat"
+     },
+     {
+      "kind": "card",
+      "icon": "bread",
+      "title": "Baker",
+      "x": 0.8,
+      "y": 0.4,
+      "vx": 0.73,
+      "vy": 0.2,
+      "w": 0.28,
+      "vw": 0.44,
+      "at": "the baker",
+      "text": "Will pay the agreed price"
+     },
+     {
+      "kind": "icon",
+      "icon": "handshake",
+      "x": 0.5,
+      "y": 0.4,
+      "vy": 0.45,
+      "size": 120,
+      "label": "Price agreed today",
+      "at": "agreed on a price"
+     },
+     {
+      "kind": "card",
+      "icon": "doc",
+      "title": "A futures contract",
+      "x": 0.5,
+      "y": 0.8,
+      "vx": 0.5,
+      "vy": 0.75,
+      "w": 0.46,
+      "vw": 0.8,
+      "at": "futures contract",
+      "text": "Agree today, settle later",
+      "tone": "gold"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "agreed on a price",
+      "presentL"
+     ],
+     [
+      "futures contract",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "agreed on a price",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "standard",
+   "component": "Board",
+   "narration": "Exchange-traded futures are standardised. Every contract of a type tracks the same thing, has the same size and follows the same published rules.",
+   "onScreen": [
+    {
+     "text": "Standardised contracts",
+     "at": "standardised"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "doc",
+      "title": "One contract type",
+      "x": 0.25,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.15,
+      "w": 0.36,
+      "vw": 0.8,
+      "at": 0.3,
+      "text": "The same for everyone who trades it",
+      "tone": "gold"
+     },
+     {
+      "kind": "steps",
+      "vertical": true,
+      "x": 0.72,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.62,
+      "w": 0.44,
+      "vw": 0.8,
+      "span": 0.78,
+      "steps": [
+       {
+        "icon": "chart",
+        "text": "What it tracks",
+        "at": "tracks the same thing"
+       },
+       {
+        "icon": "box",
+        "text": "Size",
+        "at": "the same size"
+       },
+       {
+        "icon": "layers",
+        "text": "Tick size",
+        "at": "published rules"
+       },
+       {
+        "icon": "clock",
+        "text": "Hours",
+        "at": {
+         "plus": 0.3,
+         "at": "published rules"
+        }
+       },
+       {
+        "icon": "calendar",
+        "text": "Expiry",
+        "at": {
+         "plus": 0.6,
+         "at": "published rules"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "published rules",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "published rules",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "index",
+   "component": "Chart",
+   "narration": "Many traders use futures on stock indexes, like the S&P 500, instead of physical goods. They trade almost around the clock on weekdays.",
+   "onScreen": [
+    {
+     "text": "Index futures track a stock index",
+     "at": "stock indexes"
+    },
+    {
+     "text": "**MES:** Micro E-mini S&P 500",
+     "at": "instead of physical goods"
+    }
+   ],
+   "props": {
+    "data": "bullish",
+    "reveal": [
+     {
+      "count": "all",
+      "at": 0.2,
+      "until": "around the clock"
+     }
+    ],
+    "layers": []
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "around the clock",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "around the clock",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "margin",
+   "component": "Board",
+   "narration": "To trade a contract, you don't pay its full value. Your broker holds a deposit, called margin. That's leverage: a small deposit controls a large position.",
+   "onScreen": [
+    {
+     "text": "**Margin:** a deposit, not the price",
+     "at": "called margin"
+    },
+    {
+     "text": "**Leverage:** a small deposit controls a large position",
+     "at": "That's leverage"
+    }
+   ],
+   "props": {
+    "dataLabel": "Illustrative",
+    "items": [
+     {
+      "kind": "bars",
+      "x": 0.36,
+      "y": 0.5,
+      "vx": 0.5,
+      "vy": 0.4,
+      "w": 0.56,
+      "vw": 0.85,
+      "h": 0.7,
+      "vh": 0.5,
+      "max": 100,
+      "bars": [
+       {
+        "label": "Contract value",
+        "value": 100,
+        "show": "Large",
+        "tone": "muted",
+        "at": "its full value"
+       },
+       {
+        "label": "Margin deposit",
+        "value": 8,
+        "show": "Small",
+        "tone": "gold",
+        "at": "called margin"
+       }
+      ]
+     },
+     {
+      "kind": "card",
+      "icon": "coin",
+      "title": "Leverage",
+      "x": 0.82,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.83,
+      "w": 0.3,
+      "vw": 0.8,
+      "at": "That's leverage",
+      "text": "A small deposit controls a large position",
+      "tone": "gold"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "called margin",
+      "presentL"
+     ],
+     [
+      "That's leverage",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "That's leverage",
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pnl",
+   "component": "Demo",
+   "narration": "Because of leverage, gains and losses grow quickly relative to your deposit, and losses can be larger than it.",
+   "onScreen": [
+    {
+     "text": "Losses can exceed the deposit",
+     "at": "larger than it"
+    }
+   ],
+   "props": {
+    "frames": [
+     {
+      "src": "captures/c2-fpnl-a.png",
+      "w": 920,
+      "h": 966,
+      "vw": 558,
+      "vh": 950
+     },
+     {
+      "src": "captures/c2-fpnl-a1.png",
+      "w": 920,
+      "h": 966,
+      "vw": 558,
+      "vh": 950,
+      "at": {
+       "plus": 0.35,
+       "at": 1.0
+      }
+     },
+     {
+      "src": "captures/c2-fpnl-a2.png",
+      "w": 920,
+      "h": 966,
+      "vw": 558,
+      "vh": 950,
+      "at": {
+       "plus": 0.35,
+       "at": 2.0
+      }
+     },
+     {
+      "src": "captures/c2-fpnl-b.png",
+      "w": 920,
+      "h": 966,
+      "vw": 558,
+      "vh": 950,
+      "at": {
+       "plus": 0.35,
+       "at": 3.0
+      }
+     },
+     {
+      "src": "captures/c2-fpnl-c.png",
+      "w": 920,
+      "h": 1074,
+      "vw": 558,
+      "vh": 1080,
+      "at": {
+       "plus": 0.35,
+       "at": 4.3
+      }
+     }
+    ],
+    "cursor": [
+     {
+      "x": 293,
+      "y": 493,
+      "vx": 279,
+      "vy": 384,
+      "at": 1.0
+     },
+     {
+      "x": 293,
+      "y": 661,
+      "vx": 279,
+      "vy": 658,
+      "at": 2.0
+     },
+     {
+      "x": 293,
+      "y": 773,
+      "vx": 279,
+      "vy": 770,
+      "at": 3.0
+     },
+     {
+      "x": 109,
+      "y": 819,
+      "vx": 96,
+      "vy": 817,
+      "at": 4.3
+     }
+    ],
+    "title": "Prosperity Market Academy · interactive activity",
+    "start": 0,
+    "vstart": 0
+   },
+   "hold": 1.6
+  },
+  {
+   "id": "expiry",
+   "component": "Board",
+   "narration": "Futures expire on set dates. Traders who want to keep a position move it to the next contract month before expiry. That's called rolling.",
+   "onScreen": [
+    {
+     "text": "Contracts expire; traders **roll**",
+     "at": "called rolling"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "text",
+      "text": "Stock index futures: quarterly contract months",
+      "x": 0.5,
+      "y": 0.1,
+      "vy": 0.08,
+      "w": 0.9,
+      "vw": 0.95,
+      "size": 28,
+      "at": "set dates",
+      "tone": "muted"
+     },
+     {
+      "kind": "card",
+      "icon": "calendar",
+      "title": "March",
+      "x": 0.14,
+      "y": 0.45,
+      "vx": 0.27,
+      "vy": 0.3,
+      "w": 0.22,
+      "vw": 0.42,
+      "at": "set dates"
+     },
+     {
+      "kind": "card",
+      "icon": "calendar",
+      "title": "June",
+      "x": 0.38,
+      "y": 0.45,
+      "vx": 0.73,
+      "vy": 0.3,
+      "w": 0.22,
+      "vw": 0.42,
+      "at": {
+       "plus": 0.25,
+       "at": "set dates"
+      },
+      "pulseAt": "move it"
+     },
+     {
+      "kind": "card",
+      "icon": "calendar",
+      "title": "September",
+      "x": 0.62,
+      "y": 0.45,
+      "vx": 0.27,
+      "vy": 0.62,
+      "w": 0.22,
+      "vw": 0.42,
+      "at": {
+       "plus": 0.5,
+       "at": "set dates"
+      },
+      "pulseAt": "next contract month"
+     },
+     {
+      "kind": "card",
+      "icon": "calendar",
+      "title": "December",
+      "x": 0.86,
+      "y": 0.45,
+      "vx": 0.73,
+      "vy": 0.62,
+      "w": 0.22,
+      "vw": 0.42,
+      "at": {
+       "plus": 0.75,
+       "at": "set dates"
+      }
+     },
+     {
+      "kind": "arrow",
+      "x": 0.4,
+      "y": 0.72,
+      "to": [
+       0.6,
+       0.72
+      ],
+      "vx": 0.68,
+      "vy": 0.43,
+      "vto": [
+       0.34,
+       0.51
+      ],
+      "label": "Roll before expiry",
+      "at": "move it"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "move it",
+      "presentL"
+     ],
+     [
+      "called rolling",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "called rolling",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "match",
+   "component": "Demo",
+   "narration": "Practise matching instruments to their features in this module.",
+   "onScreen": [
+    {
+     "text": "Try it",
+     "at": "Practise"
+    }
+   ],
+   "props": {
+    "frames": [
+     {
+      "src": "captures/c2-instr-a.png",
+      "w": 920,
+      "h": 1124,
+      "vw": 558,
+      "vh": 1137
+     },
+     {
+      "src": "captures/c2-instr-b.png",
+      "w": 920,
+      "h": 1150,
+      "vw": 558,
+      "vh": 1164,
+      "at": {
+       "plus": 0.35,
+       "at": 1.4
+      }
+     },
+     {
+      "src": "captures/c2-instr-c.png",
+      "w": 920,
+      "h": 1176,
+      "vw": 558,
+      "vh": 1190,
+      "at": {
+       "plus": 0.35,
+       "at": 3.0
+      }
+     }
+    ],
+    "cursor": [
+     {
+      "x": 183,
+      "y": 262,
+      "vx": 114,
+      "vy": 128,
+      "at": 1.4
+     },
+     {
+      "x": 460,
+      "y": 468,
+      "vx": 279,
+      "vy": 440,
+      "at": 3.0
+     }
+    ],
+    "title": "Prosperity Market Academy · interactive activity",
+    "start": 0,
+    "vstart": 0
+   },
+   "hold": 2.2
+  },
+  {
+   "id": "adults",
+   "component": "Board",
+   "narration": "Futures accounts require approval and are only for adults who understand the risks. In this course, every trade is simulated.",
+   "onScreen": [
+    {
+     "text": "**Simulation only**",
+     "at": "every trade is simulated"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "shield",
+      "title": "Futures accounts are for adults",
+      "x": 0.5,
+      "y": 0.32,
+      "vx": 0.5,
+      "vy": 0.3,
+      "w": 0.56,
+      "vw": 0.85,
+      "at": 0.3,
+      "text": "They require approval and an understanding of the risks"
+     },
+     {
+      "kind": "card",
+      "icon": "practice",
+      "title": "In this course",
+      "x": 0.5,
+      "y": 0.72,
+      "vx": 0.5,
+      "vy": 0.68,
+      "w": 0.56,
+      "vw": 0.85,
+      "at": "In this course",
+      "value": "Every trade is simulated",
+      "tone": "gold"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "In this course",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "In this course",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   },
+   "hold": 0.8
+  }
+ ],
+ "dataLabel": "Synthetic: made-up prices",
+ "datasets": {
+  "bullish": {
+   "kind": "swings",
+   "seed": 11,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "pivots": [
+    [
+     0,
+     5000
+    ],
+    [
+     5,
+     5014
+    ],
+    [
+     9,
+     5006
+    ],
+    [
+     15,
+     5024
+    ],
+    [
+     19,
+     5015
+    ],
+    [
+     25,
+     5036
+    ],
+    [
+     29,
+     5027
+    ],
+    [
+     35,
+     5048
+    ]
+   ],
+   "swingThreshold": 5,
+   "expect": {
+    "labels": [
+     "SL",
+     "SH",
+     "HL",
+     "HH",
+     "HL",
+     "HH",
+     "HL",
+     "HH"
+    ],
+    "trend": "bullish"
+   }
+  }
+ }
+}

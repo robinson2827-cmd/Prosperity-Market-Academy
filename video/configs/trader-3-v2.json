@@ -1,0 +1,642 @@
+{
+ "key": "trader-3-v2",
+ "title": "Understanding candle closes",
+ "course": "Course 2 · The Strategic Trader",
+ "module": "Module 3 · Candlesticks for day traders",
+ "embedAs": "trader-3-v2",
+ "style": "explainer",
+ "status": "draft",
+ "voice": {
+  "engine": "kokoro",
+  "id": "am_puck",
+  "speed": 0.93,
+  "character": "charlie"
+ },
+ "scenes": [
+  {
+   "id": "consolidation",
+   "component": "Chart",
+   "narration": "When price moves sideways in a tight area, buyers and sellers are roughly balanced. That's consolidation.",
+   "onScreen": [
+    {
+     "text": "**Consolidation** · synthetic",
+     "at": "That's consolidation"
+    }
+   ],
+   "props": {
+    "data": "consol",
+    "timeAxis": false,
+    "reveal": [
+     {
+      "count": 14,
+      "at": 0.2,
+      "until": "roughly balanced"
+     }
+    ],
+    "layers": [
+     {
+      "type": "levels",
+      "levels": [
+       {
+        "price": 5010,
+        "role": "resistance",
+        "label": "Top of the range: 5,010.00",
+        "at": "in a tight area"
+       }
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "roughly balanced",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "roughly balanced",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "wick",
+   "component": "Chart",
+   "narration": "Here, a candle pokes above the top, but closes back inside. Buyers tested the level, and it held. That's not a breakout.",
+   "onScreen": [
+    {
+     "text": "Wick through ≠ breakout",
+     "at": "not a breakout"
+    }
+   ],
+   "props": {
+    "data": "consol",
+    "timeAxis": false,
+    "reveal": [
+     {
+      "count": 14,
+      "at": 0
+     },
+     {
+      "count": 15,
+      "at": "pokes above",
+      "forming": true
+     }
+    ],
+    "layers": [
+     {
+      "type": "levels",
+      "levels": [
+       {
+        "price": 5010,
+        "role": "resistance",
+        "label": "Top of the range: 5,010.00",
+        "at": -1
+       }
+      ]
+     },
+     {
+      "type": "marker",
+      "i": 14,
+      "text": "Wick through",
+      "side": "above",
+      "at": "closes back inside"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "pokes above",
+      "presentL"
+     ],
+     [
+      "not a breakout",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "not a breakout",
+      "thinking"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "close",
+   "component": "Chart",
+   "narration": "This candle closes clearly above the level, with a big body. That close is the evidence of a breakout.",
+   "onScreen": [
+    {
+     "text": "**Close beyond** = evidence",
+     "at": "the evidence"
+    }
+   ],
+   "props": {
+    "data": "consol",
+    "timeAxis": false,
+    "reveal": [
+     {
+      "count": 15,
+      "at": 0
+     },
+     {
+      "count": 22,
+      "at": 0.1,
+      "until": 0.9
+     },
+     {
+      "count": 23,
+      "at": 1.0,
+      "forming": true
+     },
+     {
+      "count": "all",
+      "at": "the evidence"
+     }
+    ],
+    "layers": [
+     {
+      "type": "levels",
+      "levels": [
+       {
+        "price": 5010,
+        "role": "resistance",
+        "label": "Top of the range: 5,010.00",
+        "at": -1
+       }
+      ]
+     },
+     {
+      "type": "marker",
+      "i": 14,
+      "text": "Wick through",
+      "side": "above",
+      "at": -1
+     },
+     {
+      "type": "marker",
+      "i": 22,
+      "text": "Close beyond",
+      "side": "above",
+      "at": "closes clearly above",
+      "colour": "#2BB88A"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "closes clearly above",
+      "presentL"
+     ],
+     [
+      "the evidence",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "closes clearly above",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "shapes",
+   "component": "CandleMerge",
+   "narration": "Candle shapes tell a story: a large body shows momentum, a long wick shows rejection, and a tiny body shows indecision.",
+   "onScreen": [
+    {
+     "text": "Momentum · Rejection · Indecision",
+     "at": "indecision"
+    }
+   ],
+   "props": {
+    "candles": [
+     {
+      "time": "Large body",
+      "o": 5000.0,
+      "h": 5006.25,
+      "l": 4999.75,
+      "c": 5006.0
+     },
+     {
+      "time": "Long wick",
+      "o": 5006.5,
+      "h": 5010.5,
+      "l": 5004.75,
+      "c": 5005.0
+     },
+     {
+      "time": "Tiny body",
+      "o": 5005.0,
+      "h": 5006.75,
+      "l": 5003.5,
+      "c": 5005.25
+     }
+    ],
+    "lo": 4998.5,
+    "hi": 5012,
+    "points": true,
+    "label": "Three candle shapes · illustrative",
+    "at": "a large body",
+    "names": [
+     {
+      "text": "Momentum",
+      "at": "shows momentum"
+     },
+     {
+      "text": "Rejection",
+      "at": "shows rejection"
+     },
+     {
+      "text": "Indecision",
+      "at": "shows indecision"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "shows momentum",
+      "presentL"
+     ],
+     [
+      "shows indecision",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "shows momentum",
+      "smile"
+     ],
+     [
+      "shows indecision",
+      "thinking"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "predict",
+   "component": "Demo",
+   "narration": "In this module, you can predict the next candle and then reveal it. You'll find that even clear shapes often don't lead where you expected.",
+   "onScreen": [
+    {
+     "text": "Shapes describe; they don't predict",
+     "at": "You'll find"
+    }
+   ],
+   "props": {
+    "frames": [
+     {
+      "src": "captures/c2-predict-a.png",
+      "w": 920,
+      "h": 784,
+      "vw": 558,
+      "vh": 743
+     },
+     {
+      "src": "captures/c2-predict-b.png",
+      "w": 920,
+      "h": 814,
+      "vw": 558,
+      "vh": 772,
+      "at": {
+       "plus": 0.35,
+       "at": "then reveal it"
+      }
+     }
+    ],
+    "cursor": [
+     {
+      "x": 68,
+      "y": 606,
+      "vx": 54,
+      "vy": 578,
+      "at": "then reveal it"
+     }
+    ],
+    "title": "Prosperity Market Academy · interactive activity",
+    "start": 0,
+    "vstart": 0
+   }
+  },
+  {
+   "id": "tradeoff",
+   "component": "Board",
+   "narration": "Waiting for the close means sometimes entering a little later, in exchange for fewer false signals. That trade-off is at the heart of this course.",
+   "onScreen": [
+    {
+     "text": "The close is the habit",
+     "at": "That trade-off"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "warn",
+      "title": "Act on wicks",
+      "x": 0.27,
+      "y": 0.42,
+      "vx": 0.5,
+      "vy": 0.27,
+      "w": 0.4,
+      "vw": 0.85,
+      "at": "Waiting for the close",
+      "value": "Early",
+      "text": "More false signals",
+      "tone": "copper"
+     },
+     {
+      "kind": "card",
+      "icon": "check",
+      "title": "Wait for the close",
+      "x": 0.73,
+      "y": 0.42,
+      "vx": 0.5,
+      "vy": 0.63,
+      "w": 0.4,
+      "vw": 0.85,
+      "at": "a little later",
+      "value": "A bit later",
+      "text": "Fewer false signals",
+      "tone": "emerald",
+      "pulseAt": "fewer false signals"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "fewer false signals",
+      "presentL"
+     ],
+     [
+      "That trade-off",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "fewer false signals",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   },
+   "hold": 0.8
+  }
+ ],
+ "dataLabel": "Synthetic: made-up prices",
+ "datasets": {
+  "consol": {
+   "kind": "candles",
+   "tick": 0.25,
+   "candles": [
+    [
+     4998.0,
+     5001.5,
+     4997.5,
+     5001.25
+    ],
+    [
+     5001.25,
+     5004.75,
+     5000.75,
+     5004.5
+    ],
+    [
+     5004.5,
+     5007.75,
+     5004.0,
+     5007.25
+    ],
+    [
+     5007.25,
+     5009.75,
+     5006.5,
+     5008.75
+    ],
+    [
+     5008.75,
+     5009.25,
+     5006.0,
+     5006.25
+    ],
+    [
+     5006.25,
+     5006.75,
+     5003.5,
+     5004.0
+    ],
+    [
+     5004.0,
+     5005.75,
+     5003.25,
+     5005.5
+    ],
+    [
+     5005.5,
+     5008.0,
+     5005.0,
+     5007.75
+    ],
+    [
+     5007.75,
+     5009.5,
+     5007.0,
+     5009.0
+    ],
+    [
+     5009.0,
+     5009.75,
+     5007.25,
+     5007.5
+    ],
+    [
+     5007.5,
+     5007.75,
+     5004.75,
+     5005.0
+    ],
+    [
+     5005.0,
+     5005.5,
+     5003.0,
+     5003.75
+    ],
+    [
+     5003.75,
+     5006.5,
+     5003.5,
+     5006.25
+    ],
+    [
+     5006.25,
+     5008.75,
+     5006.0,
+     5008.5
+    ],
+    [
+     5008.5,
+     5011.75,
+     5008.25,
+     5009.0
+    ],
+    [
+     5009.0,
+     5009.25,
+     5006.5,
+     5006.75
+    ],
+    [
+     5006.75,
+     5007.0,
+     5004.25,
+     5004.5
+    ],
+    [
+     5004.5,
+     5006.0,
+     5003.75,
+     5005.75
+    ],
+    [
+     5005.75,
+     5007.75,
+     5005.25,
+     5007.5
+    ],
+    [
+     5007.5,
+     5009.25,
+     5007.0,
+     5008.75
+    ],
+    [
+     5008.75,
+     5009.5,
+     5007.5,
+     5008.0
+    ],
+    [
+     5008.0,
+     5009.0,
+     5007.25,
+     5008.75
+    ],
+    [
+     5008.75,
+     5014.25,
+     5008.5,
+     5014.0
+    ],
+    [
+     5014.0,
+     5016.0,
+     5013.25,
+     5015.5
+    ],
+    [
+     5015.5,
+     5017.25,
+     5014.75,
+     5016.75
+    ],
+    [
+     5016.75,
+     5017.5,
+     5015.5,
+     5016.0
+    ]
+   ]
+  }
+ }
+}
