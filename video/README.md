@@ -256,3 +256,15 @@ Add `"dataLabel"` to any scene's props to show the data badge.
 `headlines` drop in made-up news, and `record` draws the flag's history as a line.
 
 A config can list `scriptChanges`: every place its narration differs from the written script.
+
+### Candle scenes (Course 1, batch 2)
+
+`CandleBuild` builds one candle live: a price dot follows `path` (`[cue, price]` keyframes) while a
+`timer` runs, `marks` label the open, high, low and close on cue, and `bodyAt` and `wicksAt` draw the
+candle. `typeAt` labels it as an up candle; `down` with `downAt` adds a down candle beside it.
+`CandleMerge` shows short candles (`candles`: time, o, h, l, c), highlights the ones that set the
+combined open, high, low and close (`glow`), and slides them into one candle at `mergeAt`.
+
+`Board` bars take a `base` for waterfall steps, and `steps` a `span`. Chart `levels` take `band` (a
+zone's height in price) and `relabel` (`{ at, label, role }`, for role reversal), the structure layer
+takes `trendText`, and `breaks` take `text`.

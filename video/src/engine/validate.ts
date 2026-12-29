@@ -2,12 +2,12 @@
 import { estimateTiming, resolveCue, normalizeConfig, type VideoConfig } from './timeline.ts';
 import { analyze } from '../data/analyze.ts';
 
-export const SCENE_COMPONENTS = ['CharacterScene', 'Imbalance', 'TwoSavers', 'RealReturns', 'Chart', 'Split', 'Bullets', 'TitleCard', 'CandleAnatomy', 'CompoundGrowth', 'PortfolioAllocation', 'PositionSize', 'Screenshot', 'Board', 'TugOfWar'] as const;
+export const SCENE_COMPONENTS = ['CharacterScene', 'Imbalance', 'TwoSavers', 'RealReturns', 'Chart', 'Split', 'Bullets', 'TitleCard', 'CandleAnatomy', 'CompoundGrowth', 'PortfolioAllocation', 'PositionSize', 'Screenshot', 'Board', 'TugOfWar', 'CandleBuild', 'CandleMerge'] as const;
 export const LAYER_TYPES = ['structure', 'levels', 'zones', 'openingRange', 'sweep', 'risk', 'highlight', 'marker'] as const;
 /** Property names whose values are cues (a time in seconds, or a phrase from the narration). */
-const CUE_KEYS = new Set(['at', 'until', 'from', 'to', 'zigzag', 'trend', 'steps', 'dimAt', 'undimAt', 'pulseAt', 'strike', 'scaleAt', 'fadeAt', 'recordAt', 'wobbleAt', 'wobbleUntil', 'surgeAt', 'totalsAt', 'dipAt']);
+const CUE_KEYS = new Set(['at', 'until', 'from', 'to', 'zigzag', 'trend', 'steps', 'dimAt', 'undimAt', 'pulseAt', 'strike', 'scaleAt', 'fadeAt', 'recordAt', 'wobbleAt', 'wobbleUntil', 'surgeAt', 'totalsAt', 'dipAt', 'bodyAt', 'wicksAt', 'typeAt', 'downAt', 'mergeAt', 'open', 'high', 'low', 'close', 'relabel']);
 /** Property names whose values are lists of [cue, ...values]. */
-const TRACK_KEYS = new Set(['moves', 'changes', 'prices', 'teams', 'steps']);
+const TRACK_KEYS = new Set(['moves', 'changes', 'prices', 'teams', 'steps', 'path']);
 
 export function validateConfig(cfg: VideoConfig): string[] {
   const problems: string[] = [];
@@ -34,6 +34,7 @@ export function validateConfig(cfg: VideoConfig): string[] {
       for (const [k, x] of Object.entries(v)) {
         const p = `${path}.${k}`;
         if (CUE_KEYS.has(k) && (typeof x === 'string' || typeof x === 'number' || (x && typeof x === 'object' && ('after' in x || 'plus' in x)))) cue(x, p);
+        else if (k === 'timer' && Array.isArray(x)) x.forEach((e: any, i: number) => cue(e, `${p}[${i}]`));
         else if (TRACK_KEYS.has(k) && Array.isArray(x) && x.every(e => Array.isArray(e))) x.forEach((e: any, i: number) => cue(e[0], `${p}[${i}]`));
         else if (k === 'dots' && x && typeof x === 'object') for (const [d, y] of Object.entries(x)) cue(y, `${p}.${d}`);
         else if (k === 'data' && typeof x === 'string') {

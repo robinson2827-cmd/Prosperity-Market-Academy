@@ -21,10 +21,10 @@ export type BoardItem = Base & (
   | { kind: 'chip'; icon?: string; text: string }
   | { kind: 'icon'; icon: string; size?: number; label?: string }
   | { kind: 'arrow'; to: [number, number]; vto?: [number, number]; label?: string; dashed?: boolean }
-  | { kind: 'bars'; h?: number; vh?: number; max?: number; bars: { label: string; value: number; show?: string; tone?: Tone; at?: Cue; ghost?: boolean }[] }
+  | { kind: 'bars'; h?: number; vh?: number; max?: number; bars: { label: string; value: number; base?: number; show?: string; tone?: Tone; at?: Cue; ghost?: boolean }[] }
   | { kind: 'grid'; cols?: number; rows?: number; size?: number; vsize?: number; fills: { n: number; from?: number; tone?: Tone; at?: Cue; label?: string; fadeAt?: Cue }[]; scaleAt?: Cue; scaleTo?: number }
   | { kind: 'number'; from?: number; to: number; prefix?: string; suffix?: string; decimals?: number; dur?: number; label?: string; size?: number; steps?: [Cue, number][] }
-  | { kind: 'steps'; vertical?: boolean; steps: { icon: string; text: string; at?: Cue }[] }
+  | { kind: 'steps'; vertical?: boolean; span?: number; steps: { icon: string; text: string; at?: Cue }[] }
   | { kind: 'text'; text: string; size?: number; serif?: boolean; align?: 'left' | 'center' }
 );
 
@@ -130,10 +130,14 @@ export const Board: React.FC<{ items: BoardItem[]; panel?: boolean }> = ({ items
               const k = easeInOut((t - cue(b.at, 0.4 + j * 0.6)) / 0.9);
               const col = toneOf(b.tone ?? (j % 2 ? 'gold' : 'emerald'));
               const bh = Math.max(2, (b.value / max) * h * k);
+              // Narrow vertical bars show thousands as "k" so neighbouring values don't run together.
+              const shown = v ? (b.show ?? fmt(b.value)).replace(/,000\b/g, 'k') : (b.show ?? fmt(b.value));
+              // A floating bar (a waterfall step) starts at `base` instead of zero.
+              const bb = ((b.base ?? 0) / max) * h;
               return (
                 <div key={j} style={{ position: 'absolute', left: j * gap + gap * 0.18, width: gap * 0.64, bottom: 64 * s, height: h + 40 * s }}>
-                  <div style={{ position: 'absolute', bottom: 0, width: '100%', height: bh, background: b.ghost ? 'rgba(217,115,78,0.14)' : col, border: b.ghost ? `3px dashed ${col}` : undefined, boxSizing: 'border-box', borderRadius: `${10 * s}px ${10 * s}px 0 0`, opacity: b.ghost ? 0.85 : 1 }} />
-                  <div style={{ position: 'absolute', bottom: bh + 8 * s, width: '100%', textAlign: 'center', fontFamily: serif, fontWeight: 700, fontSize: 38 * s, color: col, opacity: k }}>{b.show ?? fmt(b.value)}</div>
+                  <div style={{ position: 'absolute', bottom: bb, width: '100%', height: bh, background: b.ghost ? 'rgba(217,115,78,0.14)' : col, border: b.ghost ? `3px dashed ${col}` : undefined, boxSizing: 'border-box', borderRadius: `${10 * s}px ${10 * s}px 0 0`, opacity: b.ghost ? 0.85 : 1 }} />
+                  <div style={{ position: 'absolute', bottom: bb + bh + 8 * s, left: '-30%', width: '160%', textAlign: 'center', whiteSpace: 'nowrap', fontFamily: serif, fontWeight: 700, fontSize: Math.min(38 * s, (gap * 0.98) / (Math.max(4, shown.length) * 0.56)), color: col, opacity: k }}>{shown}</div>
                   <div style={{ position: 'absolute', top: '100%', marginTop: 12 * s, width: '140%', left: '-20%', textAlign: 'center', fontFamily: sans, fontWeight: 600, fontSize: 23 * s, color: C.cream, lineHeight: 1.2, opacity: appear(t, cue(b.at, 0.4 + j * 0.6)) }}>{b.label}</div>
                 </div>);
             })}
@@ -159,7 +163,7 @@ export const Board: React.FC<{ items: BoardItem[]; panel?: boolean }> = ({ items
         };
         const gw = cols * cell + (cols - 1) * g;
         out.push(
-          <div key={i} style={{ ...box, transform: `${box.transform} scale(${sc})` }}>
+          <div key={i} style={{ ...box, width: gw, transform: `${box.transform} scale(${sc})` }}>
             <div style={{ display: 'grid', gridTemplateColumns: `repeat(${cols}, ${cell}px)`, gap: g, width: gw }}>
               {Array.from({ length: cols * rows }, (_, idx) => { const [c, o] = colour(idx); return <div key={idx} style={{ width: cell, height: cell, borderRadius: 6 * s, background: c, opacity: o }} />; })}
             </div>
@@ -183,7 +187,7 @@ export const Board: React.FC<{ items: BoardItem[]; panel?: boolean }> = ({ items
       case 'steps': {
         const vert = it.vertical ?? v;
         const n = it.steps.length;
-        const span = vert ? st.h * 0.8 : st.w * 0.86;
+        const span = vert ? st.h * (it.span ?? 0.8) : st.w * (it.span ?? 0.86);
         out.push(
           <div key={i} style={{ ...box, width: vert ? w : span, height: vert ? span : undefined, display: 'flex', flexDirection: vert ? 'column' : 'row', justifyContent: 'space-between', alignItems: vert ? 'flex-start' : 'flex-start' }}>
             {it.steps.map((sp, j) => {

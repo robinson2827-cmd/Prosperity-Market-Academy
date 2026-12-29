@@ -1,0 +1,639 @@
+{
+ "key": "investor-8-v2",
+ "title": "How support and resistance develop",
+ "course": "Course 1 · The Independent Investor",
+ "module": "Module 8 · Technical analysis for investors",
+ "embedAs": "investor-8-v2",
+ "style": "explainer",
+ "status": "draft",
+ "voice": {
+  "engine": "kokoro",
+  "id": "af_heart",
+  "speed": 0.95,
+  "character": "molly"
+ },
+ "scenes": [
+  {
+   "id": "bounces",
+   "component": "Chart",
+   "narration": "Watch this price. Three times it falls to about forty-five dollars, and three times buyers step in and it bounces.",
+   "onScreen": [
+    {
+     "text": "Illustrative chart",
+     "at": "Watch this price"
+    }
+   ],
+   "props": {
+    "data": "levels",
+    "view": [
+     0,
+     41
+    ],
+    "timeAxis": false,
+    "reveal": [
+     {
+      "count": 27,
+      "at": 0.2,
+      "until": "it bounces"
+     }
+    ],
+    "layers": [
+     {
+      "type": "structure",
+      "dots": {
+       "L": "buyers step in"
+      }
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "buyers step in",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "buyers step in",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "support",
+   "component": "Chart",
+   "narration": "An area where buying has appeared before is called support. Many buyers may see forty-five as good value.",
+   "onScreen": [
+    {
+     "text": "**Support:** buying has appeared here",
+     "at": "called support"
+    }
+   ],
+   "props": {
+    "data": "levels",
+    "view": [
+     0,
+     41
+    ],
+    "timeAxis": false,
+    "reveal": [
+     {
+      "count": 27,
+      "at": 0
+     }
+    ],
+    "layers": [
+     {
+      "type": "levels",
+      "levels": [
+       {
+        "price": 45.15,
+        "band": 1.0,
+        "role": "support",
+        "label": "Support: buying has appeared here",
+        "at": "called support"
+       }
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "called support",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "called support",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "resistance",
+   "component": "Chart",
+   "narration": "Above, price twice reaches about fifty-five and turns down. Sellers have appeared there. That's resistance.",
+   "onScreen": [
+    {
+     "text": "**Resistance:** selling has appeared here",
+     "at": "That's resistance"
+    }
+   ],
+   "props": {
+    "data": "levels",
+    "view": [
+     0,
+     41
+    ],
+    "timeAxis": false,
+    "reveal": [
+     {
+      "count": 27,
+      "at": 0
+     }
+    ],
+    "layers": [
+     {
+      "type": "levels",
+      "levels": [
+       {
+        "price": 45.15,
+        "band": 1.0,
+        "role": "support",
+        "label": "Support: buying has appeared here",
+        "at": -1
+       },
+       {
+        "price": 55,
+        "band": 1.0,
+        "role": "resistance",
+        "label": "Resistance: selling has appeared here",
+        "at": "Sellers have appeared"
+       }
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "That's resistance",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "That's resistance",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "zones",
+   "component": "Chart",
+   "narration": "These are zones, not exact lines. They're where people remember prices and make decisions.",
+   "onScreen": [
+    {
+     "text": "**Zones**, not exact lines",
+     "at": "not exact lines"
+    }
+   ],
+   "props": {
+    "data": "levels",
+    "view": [
+     0,
+     41
+    ],
+    "timeAxis": false,
+    "reveal": [
+     {
+      "count": 27,
+      "at": 0
+     }
+    ],
+    "layers": [
+     {
+      "type": "levels",
+      "levels": [
+       {
+        "price": 45.15,
+        "band": 1.0,
+        "role": "support",
+        "label": "Buyers decided here before",
+        "at": -1
+       },
+       {
+        "price": 55,
+        "band": 1.0,
+        "role": "resistance",
+        "label": "Sellers decided here before",
+        "at": -1
+       }
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "make decisions",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "make decisions",
+      "thinking"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "breakout",
+   "component": "Chart",
+   "narration": "Levels don't last forever. Here, buyers finally push through fifty-five.",
+   "onScreen": [
+    {
+     "text": "**Breakout**",
+     "at": "push through"
+    }
+   ],
+   "props": {
+    "data": "levels",
+    "view": [
+     0,
+     41
+    ],
+    "timeAxis": false,
+    "reveal": [
+     {
+      "count": 27,
+      "at": 0
+     },
+     {
+      "count": 33,
+      "at": "buyers finally"
+     }
+    ],
+    "layers": [
+     {
+      "type": "levels",
+      "levels": [
+       {
+        "price": 45.15,
+        "band": 1.0,
+        "role": "support",
+        "label": "Support: buying has appeared here",
+        "at": -1
+       },
+       {
+        "price": 55,
+        "band": 1.0,
+        "role": "resistance",
+        "label": "Resistance: selling has appeared here",
+        "at": -1
+       }
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "push through",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "push through",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "flip",
+   "component": "Chart",
+   "narration": "Sometimes an old ceiling then becomes a floor: the price comes back to fifty-five and bounces. This is called role reversal.",
+   "onScreen": [
+    {
+     "text": "Old resistance → **new support**",
+     "at": "role reversal"
+    }
+   ],
+   "props": {
+    "data": "levels",
+    "view": [
+     0,
+     41
+    ],
+    "timeAxis": false,
+    "reveal": [
+     {
+      "count": 33,
+      "at": 0
+     },
+     {
+      "count": "all",
+      "at": "comes back",
+      "until": "role reversal"
+     }
+    ],
+    "layers": [
+     {
+      "type": "levels",
+      "levels": [
+       {
+        "price": 45.15,
+        "band": 1.0,
+        "role": "support",
+        "label": "Support: buying has appeared here",
+        "at": -1
+       },
+       {
+        "price": 55,
+        "band": 1.0,
+        "role": "resistance",
+        "label": "Resistance: selling has appeared here",
+        "at": -1,
+        "relabel": {
+         "at": "role reversal",
+         "role": "support",
+         "label": "Old resistance, now support"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "comes back",
+      "presentL"
+     ],
+     [
+      "role reversal",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "role reversal",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "fails",
+   "component": "Chart",
+   "narration": "And sometimes a level just breaks and doesn't come back. Support and resistance show where decisions happened, not where they must happen again.",
+   "onScreen": [
+    {
+     "text": "Levels **can fail**",
+     "at": "just breaks"
+    }
+   ],
+   "props": {
+    "data": "fails",
+    "timeAxis": false,
+    "reveal": [
+     {
+      "count": 21,
+      "at": 0,
+      "until": 0.6
+     },
+     {
+      "count": "all",
+      "at": "just breaks"
+     }
+    ],
+    "layers": [
+     {
+      "type": "levels",
+      "levels": [
+       {
+        "price": 45.15,
+        "band": 1.0,
+        "role": "support",
+        "label": "Support",
+        "at": 0.3,
+        "relabel": {
+         "at": "doesn't come back",
+         "label": "Support broke",
+         "role": "resistance"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "just breaks",
+      "clasped"
+     ],
+     [
+      "Support and resistance",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "just breaks",
+      "concerned"
+     ],
+     [
+      "Support and resistance",
+      "neutral"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 0.8
+  }
+ ],
+ "datasets": {
+  "levels": {
+   "kind": "swings",
+   "seed": 4,
+   "tick": 0.01,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "pivots": [
+    [
+     0,
+     52
+    ],
+    [
+     4,
+     45.2
+    ],
+    [
+     9,
+     54.8
+    ],
+    [
+     14,
+     45
+    ],
+    [
+     19,
+     55.1
+    ],
+    [
+     24,
+     45.3
+    ],
+    [
+     31,
+     59
+    ],
+    [
+     35,
+     55.3
+    ],
+    [
+     41,
+     60.5
+    ]
+   ],
+   "swingThreshold": 2
+  },
+  "fails": {
+   "kind": "swings",
+   "seed": 6,
+   "tick": 0.01,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "pivots": [
+    [
+     0,
+     50
+    ],
+    [
+     5,
+     45.2
+    ],
+    [
+     10,
+     49.5
+    ],
+    [
+     15,
+     45.1
+    ],
+    [
+     20,
+     48.5
+    ],
+    [
+     29,
+     39
+    ]
+   ],
+   "swingThreshold": 2
+  }
+ },
+ "dataLabel": "Illustrative: made-up prices"
+}

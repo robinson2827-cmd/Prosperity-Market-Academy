@@ -272,7 +272,7 @@ const StructureLayer: React.FC<LayerProps> = ({ l, g, shown, t, cue }) => {
       const y = g.y(b.level), x1 = g.x(b.pivot), x2 = g.x(b.i);
       const k = appear(t, b0, 0.6);
       els.push(<line key={`b${b.i}`} x1={x1} x2={x1 + (x2 - x1 + g.slot) * k} y1={y} y2={y} stroke={C.gold} strokeWidth={4 * s} />);
-      els.push(<Tag key={`bt${b.i}`} x={x2 + g.slot * 1.4} y={y + (b.dir === 'down' ? 52 : -52) * s} text={b.type} colour={C.gold} s={s} op={k} scale={0.6 + 0.4 * pop(t, b0 + 0.2)} size={30} />);
+      els.push(<Tag key={`bt${b.i}`} x={x2 + g.slot * 1.4} y={y + (b.dir === 'down' ? 52 : -52) * s} text={l.breaks.text ?? b.type} colour={C.gold} s={s} op={k} scale={0.6 + 0.4 * pop(t, b0 + 0.2)} size={30} />);
     }
   }
   // Dots and labels on top.
@@ -306,7 +306,7 @@ const StructureLayer: React.FC<LayerProps> = ({ l, g, shown, t, cue }) => {
   }
   if (l.trend !== undefined && a.trend !== 'unclear') {
     const tr0 = cue(l.trend);
-    const text = { bullish: 'Bullish structure ↑', bearish: 'Bearish structure ↓', range: 'Range ↔' }[a.trend];
+    const text = l.trendText ?? { bullish: 'Bullish structure ↑', bearish: 'Bearish structure ↓', range: 'Range ↔' }[a.trend];
     const col = a.trend === 'bullish' ? C.emeraldBright : a.trend === 'bearish' ? C.copper : C.gold;
     if (t >= tr0) els.push(<Tag key="tr" x={g.plot.x + 190 * s} y={g.plot.y + 34 * s} text={text} colour={col} s={s} scale={pop(t, tr0)} size={30} />);
   }
@@ -322,16 +322,22 @@ const LevelsLayer: React.FC<LayerProps> = ({ l, g, t, cue, shown }) => {
         const price = lv.price === 'rangeHigh' ? a.range.high : lv.price === 'rangeLow' ? a.range.low : Number(lv.price);
         const t0 = cue(lv.at);
         if (t < t0) return null;
+        // `relabel` renames a level on cue (role reversal: old resistance becomes support).
+        const re = lv.relabel && t >= cue(lv.relabel.at) ? lv.relabel : null;
+        const role = re?.role ?? lv.role ?? '';
+        const label = re?.label ?? lv.label;
         const y = g.y(price), kk = clamp01((t - t0) / 0.8);
-        const isHigh = lv.price === 'rangeHigh' || (lv.role ?? '') === 'resistance';
+        const isHigh = lv.price === 'rangeHigh' || role === 'resistance';
         const col = lv.colour ?? (isHigh ? C.copper : C.emeraldBright);
+        // `band` (in price) draws the level as a zone rather than a thin line.
+        const bandH = lv.band ? Math.abs(g.y(price - lv.band / 2) - g.y(price + lv.band / 2)) : 14 * s;
         const hits = a.pivots.filter(p => p.i < shown && Math.abs(p.price - price) <= a.threshold * 0.4);
         return (
           <g key={k}>
-            <rect x={g.plot.x} y={y - 7 * s} width={g.plot.w * kk} height={14 * s} fill={col} opacity={0.16} />
+            <rect x={g.plot.x} y={y - bandH / 2} width={g.plot.w * kk} height={bandH} fill={col} opacity={lv.band ? 0.2 : 0.16} />
             <line x1={g.plot.x} x2={g.plot.x + g.plot.w * kk} y1={y} y2={y} stroke={col} strokeWidth={3.5 * s} />
             {hits.map((p, j) => <circle key={j} cx={g.x(p.i)} cy={g.y(p.price)} r={16 * s * pop(t, t0 + 0.5 + j * 0.15)} fill="none" stroke={col} strokeWidth={3 * s} />)}
-            {lv.label && <Note x={g.plot.x + 16 * s} y={y + (isHigh ? -44 : 44) * s} text={lv.label} s={s} anchor="start" colour={col} op={appear(t, t0 + 0.4)} />}
+            {label && <Note key={label} x={g.plot.x + 16 * s} y={y + (isHigh ? -1 : 1) * (bandH / 2 + 34 * s)} text={label} s={s} anchor="start" colour={col} op={appear(t, re ? cue(lv.relabel.at) : t0 + 0.4)} />}
           </g>
         );
       })}

@@ -5,11 +5,12 @@ import { ChartScene, Split, CandleAnatomy } from '../components/scenes/ChartScen
 import { Bullets, TitleCard, Screenshot } from '../components/scenes/Explainers.tsx';
 import { CharacterScene } from '../components/scenes/People.tsx';
 import { Board, TugOfWar } from '../components/scenes/Board.tsx';
+import { CandleBuild, CandleMerge } from '../components/scenes/Candles.tsx';
 import { Imbalance, TwoSavers, RealReturns } from '../components/scenes/Concepts.tsx';
 import { CompoundGrowth, PortfolioAllocation, PositionSize } from '../components/scenes/Money.tsx';
 
 export const REGISTRY: Record<string, React.FC<any>> = {
-  Board, TugOfWar, CharacterScene, Imbalance, TwoSavers, RealReturns, Chart: ChartScene, Split, CandleAnatomy, Bullets, TitleCard, Screenshot, CompoundGrowth, PortfolioAllocation, PositionSize,
+  Board, TugOfWar, CandleBuild, CandleMerge, CharacterScene, Imbalance, TwoSavers, RealReturns, Chart: ChartScene, Split, CandleAnatomy, Bullets, TitleCard, Screenshot, CompoundGrowth, PortfolioAllocation, PositionSize,
 };
 /** Scene components that show data, and so get the "synthetic" or "illustrative" badge. */
-export const SHOWS_DATA = new Set(['TugOfWar', 'Imbalance', 'TwoSavers', 'RealReturns', 'Chart', 'Split', 'CandleAnatomy', 'CompoundGrowth', 'PortfolioAllocation']);
+export const SHOWS_DATA = new Set(['CandleBuild', 'CandleMerge', 'TugOfWar', 'Imbalance', 'TwoSavers', 'RealReturns', 'Chart', 'Split', 'CandleAnatomy', 'CompoundGrowth', 'PortfolioAllocation']);

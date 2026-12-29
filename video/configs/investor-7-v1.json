@@ -1,0 +1,412 @@
+{
+ "key": "investor-7-v1",
+ "title": "How a candle forms",
+ "course": "Course 1 · The Independent Investor",
+ "module": "Module 7 · Reading financial charts",
+ "embedAs": "investor-7-v1",
+ "style": "explainer",
+ "status": "draft",
+ "voice": {
+  "engine": "kokoro",
+  "id": "af_heart",
+  "speed": 0.95,
+  "character": "molly"
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "component": "CandleBuild",
+   "narration": "A candlestick chart sums up each period of trading in one shape. Let's build one day's candle, live.",
+   "onScreen": [
+    {
+     "text": "Illustrative prices",
+     "at": "Let's build"
+    }
+   ],
+   "props": {
+    "candle": [
+     50.0,
+     52.0,
+     49.5,
+     51.5
+    ],
+    "lo": 48.4,
+    "hi": 53.8,
+    "path": []
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "Let's build",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "Let's build",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "build",
+   "component": "CandleBuild",
+   "narration": "Trading begins at fifty dollars. That's the open. Buyers push the price up to fifty-two dollars. Then sellers take over, and it dips to forty-nine fifty. By the end of the day, it settles at fifty-one fifty. That's the close.",
+   "onScreen": [
+    {
+     "text": "**Open:** $50.00",
+     "at": "That's the open"
+    },
+    {
+     "text": "**High:** $52.00",
+     "at": "fifty-two dollars"
+    },
+    {
+     "text": "**Low:** $49.50",
+     "at": "forty-nine fifty"
+    },
+    {
+     "text": "**Close:** $51.50",
+     "at": "That's the close"
+    }
+   ],
+   "props": {
+    "candle": [
+     50.0,
+     52.0,
+     49.5,
+     51.5
+    ],
+    "lo": 48.4,
+    "hi": 53.8,
+    "path": [
+     [
+      0.2,
+      50
+     ],
+     [
+      "Buyers push",
+      52
+     ],
+     [
+      "Then sellers",
+      49.5
+     ],
+     [
+      "By the end",
+      51.5
+     ]
+    ],
+    "timer": [
+     0.2,
+     "That's the close"
+    ],
+    "marks": {
+     "open": "That's the open",
+     "high": "fifty-two dollars",
+     "low": "forty-nine fifty",
+     "close": "That's the close"
+    }
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "Buyers push",
+      "presentL"
+     ],
+     [
+      "By the end",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "Buyers push",
+      "smile"
+     ],
+     [
+      "Then sellers",
+      "concerned"
+     ],
+     [
+      "By the end",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "shape",
+   "component": "CandleBuild",
+   "narration": "The body runs from the open to the close. The thin lines, called wicks, show the high and the low.",
+   "onScreen": [
+    {
+     "text": "Body = open to close · Wicks = high and low",
+     "at": "called wicks"
+    }
+   ],
+   "props": {
+    "candle": [
+     50.0,
+     52.0,
+     49.5,
+     51.5
+    ],
+    "lo": 48.4,
+    "hi": 53.8,
+    "path": [],
+    "timer": [
+     -5,
+     -4
+    ],
+    "marks": {
+     "open": -1,
+     "high": -1,
+     "low": -1,
+     "close": -1
+    },
+    "bodyAt": "The body",
+    "wicksAt": "called wicks"
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "called wicks",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "called wicks",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "types",
+   "component": "CandleBuild",
+   "narration": "Because it closed above where it opened, this is an up candle. Charts often use colour too, but the label and the shape tell the same story.",
+   "onScreen": [
+    {
+     "text": "Up: close > open · Down: close < open",
+     "at": "Charts often"
+    }
+   ],
+   "props": {
+    "candle": [
+     50.0,
+     52.0,
+     49.5,
+     51.5
+    ],
+    "lo": 48.4,
+    "hi": 53.8,
+    "path": [],
+    "timer": [
+     -5,
+     -4
+    ],
+    "bodyAt": -2,
+    "wicksAt": -2,
+    "typeAt": "this is an up candle",
+    "down": [
+     51.5,
+     52.2,
+     49.2,
+     49.8
+    ],
+    "downAt": "Charts often"
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "this is an up candle",
+      "presentL"
+     ],
+     [
+      "the label and the shape",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "this is an up candle",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "row",
+   "component": "Chart",
+   "narration": "Each candle is one period. Put them side by side, and you can see the story of the price.",
+   "props": {
+    "data": "uptrend",
+    "timeAxis": false,
+    "reveal": [
+     {
+      "count": "all",
+      "at": 0.2,
+      "until": "the story"
+     }
+    ],
+    "layers": []
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "the story",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "the story",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 0.8
+  }
+ ],
+ "datasets": {
+  "uptrend": {
+   "kind": "swings",
+   "seed": 11,
+   "tick": 0.01,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "pivots": [
+    [
+     0,
+     40
+    ],
+    [
+     5,
+     44
+    ],
+    [
+     9,
+     42
+    ],
+    [
+     15,
+     46.5
+    ],
+    [
+     19,
+     44.5
+    ],
+    [
+     25,
+     49
+    ],
+    [
+     29,
+     47
+    ],
+    [
+     35,
+     51.5
+    ]
+   ],
+   "swingThreshold": 1,
+   "expect": {
+    "labels": [
+     "SL",
+     "SH",
+     "HL",
+     "HH",
+     "HL",
+     "HH",
+     "HL",
+     "HH"
+    ],
+    "trend": "bullish"
+   }
+  }
+ },
+ "dataLabel": "Illustrative: made-up prices"
+}

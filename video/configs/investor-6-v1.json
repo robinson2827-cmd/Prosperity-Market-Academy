@@ -1,0 +1,695 @@
+{
+ "key": "investor-6-v1",
+ "title": "Following money through a business",
+ "course": "Course 1 · The Independent Investor",
+ "module": "Module 6 · Fundamental analysis",
+ "embedAs": "investor-6-v1",
+ "style": "explainer",
+ "status": "draft",
+ "voice": {
+  "engine": "kokoro",
+  "id": "af_heart",
+  "speed": 0.95,
+  "character": "molly"
+ },
+ "scenes": [
+  {
+   "id": "bakery",
+   "component": "CharacterScene",
+   "narration": "Let's follow a year of money through Maple Street Bakery, a made-up business.",
+   "onScreen": [
+    {
+     "text": "Illustrative numbers",
+     "at": "a made-up business"
+    }
+   ],
+   "props": {
+    "env": "street",
+    "cam": [
+     -0.3,
+     -0.15
+    ],
+    "cast": [
+     {
+      "who": "jo",
+      "x": 1200,
+      "poses": [
+       [
+        0,
+        "idle"
+       ],
+       [
+        "a year of money",
+        "presentL"
+       ]
+      ],
+      "expressions": [
+       [
+        0,
+        "smile"
+       ]
+      ],
+      "turns": [
+       [
+        0,
+        -0.3
+       ]
+      ]
+     }
+    ],
+    "callouts": [
+     {
+      "text": "One year at the bakery",
+      "at": "a year of money",
+      "x": 1450,
+      "y": 150,
+      "big": true,
+      "sub": "Maple Street Bakery (made up)",
+      "vx": 540,
+      "vy": 520
+     }
+    ]
+   }
+  },
+  {
+   "id": "revenue",
+   "component": "Board",
+   "narration": "Everything customers paid for bread and cakes this year is revenue: five hundred thousand dollars.",
+   "onScreen": [
+    {
+     "text": "**Revenue:** money from sales",
+     "at": "is revenue"
+    }
+   ],
+   "props": {
+    "dataLabel": "Illustrative",
+    "items": [
+     {
+      "kind": "bars",
+      "x": 0.5,
+      "y": 0.46,
+      "vy": 0.47,
+      "w": 0.94,
+      "vw": 1.0,
+      "h": 0.56,
+      "vh": 0.6,
+      "max": 500,
+      "bars": [
+       {
+        "label": "Revenue",
+        "value": 500,
+        "base": 0,
+        "tone": "emerald",
+        "show": "$500,000",
+        "at": "is revenue"
+       },
+       {
+        "label": "",
+        "value": 0.001,
+        "tone": "muted",
+        "show": "",
+        "at": 999
+       },
+       {
+        "label": "",
+        "value": 0.001,
+        "tone": "muted",
+        "show": "",
+        "at": 999
+       },
+       {
+        "label": "",
+        "value": 0.001,
+        "tone": "muted",
+        "show": "",
+        "at": 999
+       },
+       {
+        "label": "",
+        "value": 0.001,
+        "tone": "muted",
+        "show": "",
+        "at": 999
+       },
+       {
+        "label": "",
+        "value": 0.001,
+        "tone": "muted",
+        "show": "",
+        "at": 999
+       },
+       {
+        "label": "",
+        "value": 0.001,
+        "tone": "muted",
+        "show": "",
+        "at": 999
+       }
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "five hundred thousand",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "five hundred thousand",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "gross",
+   "component": "Board",
+   "narration": "First, the cost of the ingredients and packaging: two hundred thousand. What's left, three hundred thousand, is gross profit.",
+   "onScreen": [
+    {
+     "text": "$500,000 − $200,000 = **$300,000**",
+     "at": "gross profit"
+    }
+   ],
+   "props": {
+    "dataLabel": "Illustrative",
+    "items": [
+     {
+      "kind": "bars",
+      "x": 0.5,
+      "y": 0.46,
+      "vy": 0.47,
+      "w": 0.94,
+      "vw": 1.0,
+      "h": 0.56,
+      "vh": 0.6,
+      "max": 500,
+      "bars": [
+       {
+        "label": "Revenue",
+        "value": 500,
+        "base": 0,
+        "tone": "emerald",
+        "show": "$500,000",
+        "at": -1
+       },
+       {
+        "label": "Cost of goods",
+        "value": 200,
+        "base": 300,
+        "tone": "copper",
+        "show": "−$200,000",
+        "at": "the cost of"
+       },
+       {
+        "label": "Gross profit",
+        "value": 300,
+        "base": 0,
+        "tone": "emerald",
+        "show": "$300,000",
+        "at": "What's left"
+       },
+       {
+        "label": "",
+        "value": 0.001,
+        "tone": "muted",
+        "show": "",
+        "at": 999
+       },
+       {
+        "label": "",
+        "value": 0.001,
+        "tone": "muted",
+        "show": "",
+        "at": 999
+       },
+       {
+        "label": "",
+        "value": 0.001,
+        "tone": "muted",
+        "show": "",
+        "at": 999
+       },
+       {
+        "label": "",
+        "value": 0.001,
+        "tone": "muted",
+        "show": "",
+        "at": 999
+       }
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "gross profit",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "gross profit",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "operating",
+   "component": "Board",
+   "narration": "Next come the costs of running the shop: wages, rent and electricity, two hundred twenty thousand. That leaves eighty thousand of operating profit.",
+   "onScreen": [
+    {
+     "text": "$300,000 − $220,000 = **$80,000**",
+     "at": "operating profit"
+    }
+   ],
+   "props": {
+    "dataLabel": "Illustrative",
+    "items": [
+     {
+      "kind": "bars",
+      "x": 0.5,
+      "y": 0.46,
+      "vy": 0.47,
+      "w": 0.94,
+      "vw": 1.0,
+      "h": 0.56,
+      "vh": 0.6,
+      "max": 500,
+      "bars": [
+       {
+        "label": "Revenue",
+        "value": 500,
+        "base": 0,
+        "tone": "emerald",
+        "show": "$500,000",
+        "at": -1
+       },
+       {
+        "label": "Cost of goods",
+        "value": 200,
+        "base": 300,
+        "tone": "copper",
+        "show": "−$200,000",
+        "at": -1
+       },
+       {
+        "label": "Gross profit",
+        "value": 300,
+        "base": 0,
+        "tone": "emerald",
+        "show": "$300,000",
+        "at": -1
+       },
+       {
+        "label": "Running costs",
+        "value": 220,
+        "base": 80,
+        "tone": "copper",
+        "show": "−$220,000",
+        "at": "wages, rent"
+       },
+       {
+        "label": "Operating profit",
+        "value": 80,
+        "base": 0,
+        "tone": "emerald",
+        "show": "$80,000",
+        "at": "That leaves"
+       },
+       {
+        "label": "",
+        "value": 0.001,
+        "tone": "muted",
+        "show": "",
+        "at": 999
+       },
+       {
+        "label": "",
+        "value": 0.001,
+        "tone": "muted",
+        "show": "",
+        "at": 999
+       }
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "operating profit",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "operating profit",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "net",
+   "component": "Board",
+   "narration": "Finally, interest on the bakery's loan, and taxes: twenty thousand. The sixty thousand left is net income, the bottom line.",
+   "onScreen": [
+    {
+     "text": "**Net income:** $60,000",
+     "at": "net income"
+    }
+   ],
+   "props": {
+    "dataLabel": "Illustrative",
+    "items": [
+     {
+      "kind": "bars",
+      "x": 0.5,
+      "y": 0.46,
+      "vy": 0.47,
+      "w": 0.94,
+      "vw": 1.0,
+      "h": 0.56,
+      "vh": 0.6,
+      "max": 500,
+      "bars": [
+       {
+        "label": "Revenue",
+        "value": 500,
+        "base": 0,
+        "tone": "emerald",
+        "show": "$500,000",
+        "at": -1
+       },
+       {
+        "label": "Cost of goods",
+        "value": 200,
+        "base": 300,
+        "tone": "copper",
+        "show": "−$200,000",
+        "at": -1
+       },
+       {
+        "label": "Gross profit",
+        "value": 300,
+        "base": 0,
+        "tone": "emerald",
+        "show": "$300,000",
+        "at": -1
+       },
+       {
+        "label": "Running costs",
+        "value": 220,
+        "base": 80,
+        "tone": "copper",
+        "show": "−$220,000",
+        "at": -1
+       },
+       {
+        "label": "Operating profit",
+        "value": 80,
+        "base": 0,
+        "tone": "emerald",
+        "show": "$80,000",
+        "at": -1
+       },
+       {
+        "label": "Interest and taxes",
+        "value": 20,
+        "base": 60,
+        "tone": "copper",
+        "show": "−$20,000",
+        "at": "interest on"
+       },
+       {
+        "label": "Net income",
+        "value": 60,
+        "base": 0,
+        "tone": "gold",
+        "show": "$60,000",
+        "at": "The sixty thousand"
+       }
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "the bottom line",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "the bottom line",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "margin",
+   "component": "Board",
+   "narration": "Sixty thousand out of five hundred thousand is twelve percent. That's the profit margin: twelve cents of profit for every dollar of sales.",
+   "onScreen": [
+    {
+     "text": "**Profit margin:** 12%",
+     "at": "the profit margin"
+    }
+   ],
+   "props": {
+    "dataLabel": "Illustrative",
+    "items": [
+     {
+      "kind": "grid",
+      "cols": 10,
+      "rows": 10,
+      "size": 34,
+      "vsize": 28,
+      "x": 0.3,
+      "y": 0.47,
+      "vx": 0.5,
+      "vy": 0.36,
+      "at": 0.2,
+      "fills": [
+       {
+        "n": 100,
+        "tone": "muted",
+        "at": 0.3,
+        "label": "$1 of sales"
+       },
+       {
+        "n": 12,
+        "tone": "gold",
+        "at": "twelve percent",
+        "label": "12 cents of profit"
+       }
+      ]
+     },
+     {
+      "kind": "number",
+      "from": 0,
+      "to": 12,
+      "suffix": "%",
+      "label": "$60,000 ÷ $500,000",
+      "size": 110,
+      "x": 0.74,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.85,
+      "at": "twelve percent"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "the profit margin",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "the profit margin",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "trend",
+   "component": "Board",
+   "narration": "Investors compare these numbers over years. Rising sales are good news, but not if costs are rising even faster.",
+   "onScreen": [
+    {
+     "text": "Look at **trends**, not one year",
+     "at": "Investors compare"
+    }
+   ],
+   "props": {
+    "dataLabel": "Illustrative",
+    "items": [
+     {
+      "kind": "card",
+      "icon": "calendar",
+      "title": "Year 1",
+      "x": 0.27,
+      "y": 0.42,
+      "vx": 0.5,
+      "vy": 0.2,
+      "w": 0.34,
+      "vw": 0.8,
+      "at": "over years",
+      "value": "12% margin",
+      "text": "Revenue $500,000 · net income $60,000"
+     },
+     {
+      "kind": "card",
+      "icon": "calendar",
+      "title": "Year 2",
+      "x": 0.73,
+      "y": 0.42,
+      "vx": 0.5,
+      "vy": 0.56,
+      "w": 0.34,
+      "vw": 0.8,
+      "at": "Rising sales",
+      "value": "8% margin",
+      "text": "Revenue $560,000 · net income $45,000",
+      "tone": "copper"
+     },
+     {
+      "kind": "text",
+      "text": "Sales up, but costs rose **even faster**",
+      "x": 0.5,
+      "y": 0.84,
+      "vy": 0.88,
+      "w": 0.9,
+      "vw": 0.95,
+      "size": 32,
+      "at": "costs are rising"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "costs are rising",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "costs are rising",
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 0.8
+  }
+ ]
+}

@@ -1,0 +1,640 @@
+{
+ "key": "investor-5-v1",
+ "title": "How stocks represent ownership",
+ "course": "Course 1 · The Independent Investor",
+ "module": "Module 5 · Understanding stocks and funds",
+ "embedAs": "investor-5-v1",
+ "style": "explainer",
+ "status": "draft",
+ "voice": {
+  "engine": "kokoro",
+  "id": "af_heart",
+  "speed": 0.95,
+  "character": "molly"
+ },
+ "scenes": [
+  {
+   "id": "ticker",
+   "component": "Board",
+   "narration": "Every stock is a piece of a real business. Northwind Bikes is a made-up company whose shares trade under the ticker N-W-B-K.",
+   "onScreen": [
+    {
+     "text": "**Ticker:** a short code for a stock",
+     "at": "under the ticker"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "store",
+      "title": "Northwind Bikes",
+      "x": 0.3,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.25,
+      "w": 0.36,
+      "vw": 0.8,
+      "at": "Northwind Bikes",
+      "text": "A made-up company"
+     },
+     {
+      "kind": "card",
+      "icon": "ticket",
+      "title": "Ticker",
+      "x": 0.72,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.68,
+      "w": 0.3,
+      "vw": 0.8,
+      "at": "under the ticker",
+      "value": "NWBK",
+      "text": "made up",
+      "tone": "gold"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "Northwind Bikes",
+      "presentL"
+     ],
+     [
+      "under the ticker",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "under the ticker",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "shares",
+   "component": "Board",
+   "narration": "Northwind is divided into five hundred million shares. Each share is one tiny, equal slice of ownership.",
+   "onScreen": [
+    {
+     "text": "**500,000,000** shares",
+     "at": "five hundred million"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "grid",
+      "cols": 20,
+      "rows": 10,
+      "size": 22,
+      "vsize": 19,
+      "x": 0.32,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.3,
+      "at": 0.2,
+      "fills": [
+       {
+        "n": 200,
+        "tone": "emerald",
+        "at": "divided into",
+        "label": "Each square here stands for 2.5 million shares"
+       }
+      ]
+     },
+     {
+      "kind": "number",
+      "from": 0,
+      "to": 500000000,
+      "dur": 1.8,
+      "label": "shares",
+      "size": 64,
+      "x": 0.78,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.78,
+      "at": "five hundred million"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "Each share",
+      "presentL"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "Each share",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "market-cap",
+   "component": "Board",
+   "narration": "If buyers and sellers agree on forty dollars a share, the whole company is valued at five hundred million times forty: twenty billion dollars.",
+   "onScreen": [
+    {
+     "text": "Price × shares = **market capitalisation**",
+     "at": "twenty billion"
+    }
+   ],
+   "props": {
+    "dataLabel": "Illustrative",
+    "items": [
+     {
+      "kind": "card",
+      "icon": "person",
+      "title": "Price",
+      "x": 0.18,
+      "y": 0.4,
+      "vx": 0.5,
+      "vy": 0.17,
+      "w": 0.24,
+      "vw": 0.6,
+      "at": "forty dollars",
+      "value": "$40",
+      "text": "a share",
+      "tone": "gold"
+     },
+     {
+      "kind": "text",
+      "text": "×",
+      "x": 0.355,
+      "y": 0.4,
+      "vy": 0.32,
+      "w": 0.06,
+      "vw": 0.1,
+      "size": 60,
+      "at": "five hundred million times",
+      "vx": 0.06
+     },
+     {
+      "kind": "card",
+      "icon": "layers",
+      "title": "Shares",
+      "x": 0.53,
+      "y": 0.4,
+      "vx": 0.5,
+      "vy": 0.47,
+      "w": 0.26,
+      "vw": 0.6,
+      "at": "five hundred million times",
+      "value": "500 million"
+     },
+     {
+      "kind": "text",
+      "text": "=",
+      "x": 0.705,
+      "y": 0.4,
+      "vy": 0.62,
+      "w": 0.06,
+      "vw": 0.1,
+      "size": 60,
+      "at": "twenty billion",
+      "vx": 0.06
+     },
+     {
+      "kind": "card",
+      "icon": "coin",
+      "title": "Whole company",
+      "x": 0.85,
+      "y": 0.4,
+      "vx": 0.5,
+      "vy": 0.77,
+      "w": 0.26,
+      "vw": 0.6,
+      "at": "twenty billion",
+      "value": "$20 billion",
+      "tone": "gold",
+      "pulseAt": "twenty billion"
+     },
+     {
+      "kind": "text",
+      "text": "500,000,000 × $40 = $20,000,000,000",
+      "x": 0.5,
+      "y": 0.86,
+      "vy": 0.95,
+      "w": 0.9,
+      "vw": 0.95,
+      "size": 28,
+      "at": "twenty billion",
+      "tone": "muted"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "forty dollars",
+      "presentL"
+     ],
+     [
+      "twenty billion",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "twenty billion",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "cap-term",
+   "component": "TitleCard",
+   "narration": "That total is called market capitalisation, or market cap. It's how the market values the whole company today.",
+   "onScreen": [
+    {
+     "text": "$20 billion (illustrative)",
+     "at": "market cap"
+    }
+   ],
+   "props": {
+    "eyebrow": "Key term",
+    "text": "**Market cap**",
+    "sub": "Share price × number of shares: how the market values the whole company today.",
+    "at": 0.2
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "openPalms"
+     ],
+     [
+      "how the market",
+      "explainL"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "how the market",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "priya",
+   "component": "Board",
+   "narration": "If Priya owns ten shares, she owns a very small slice. But it's a real slice: she shares in the company's successes and its struggles.",
+   "onScreen": [
+    {
+     "text": "Shareholder = **part-owner**",
+     "at": "it's a real slice"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "grid",
+      "cols": 20,
+      "rows": 10,
+      "size": 22,
+      "vsize": 19,
+      "x": 0.32,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.3,
+      "at": -1,
+      "fills": [
+       {
+        "n": 200,
+        "tone": "muted",
+        "at": -1
+       },
+       {
+        "n": 1,
+        "from": 0,
+        "tone": "gold",
+        "at": "owns ten shares",
+        "label": "Priya's 10 shares: far smaller than even one square"
+       }
+      ]
+     },
+     {
+      "kind": "card",
+      "icon": "person",
+      "title": "Priya",
+      "x": 0.78,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.78,
+      "w": 0.32,
+      "vw": 0.8,
+      "at": "Priya owns",
+      "value": "10 shares",
+      "text": "A practice account",
+      "tone": "gold",
+      "pulseAt": "it's a real slice"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "it's a real slice",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "it's a real slice",
+      "smile"
+     ],
+     [
+      "struggles",
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "value",
+   "component": "Board",
+   "narration": "When the share price moves, so does the value of her slice. Ten shares at forty-four dollars is four hundred forty dollars. At thirty-six, it's three hundred sixty.",
+   "onScreen": [
+    {
+     "text": "10 × $44 = **$440**",
+     "at": "four hundred forty"
+    },
+    {
+     "text": "10 × $36 = **$360**",
+     "at": "three hundred sixty"
+    }
+   ],
+   "props": {
+    "dataLabel": "Illustrative",
+    "items": [
+     {
+      "kind": "number",
+      "prefix": "$",
+      "from": 40,
+      "to": 40,
+      "steps": [
+       [
+        "forty-four dollars",
+        44
+       ],
+       [
+        "At thirty-six",
+        36
+       ]
+      ],
+      "label": "Share price",
+      "size": 90,
+      "x": 0.28,
+      "y": 0.42,
+      "vx": 0.5,
+      "vy": 0.22,
+      "at": 0.2
+     },
+     {
+      "kind": "number",
+      "prefix": "$",
+      "from": 400,
+      "to": 400,
+      "steps": [
+       [
+        "four hundred forty",
+        440
+       ],
+       [
+        "it's three hundred sixty",
+        360
+       ]
+      ],
+      "label": "Priya's 10 shares",
+      "size": 90,
+      "tone": "emerald",
+      "x": 0.72,
+      "y": 0.42,
+      "vx": 0.5,
+      "vy": 0.62,
+      "at": 0.2
+     },
+     {
+      "kind": "text",
+      "text": "×10",
+      "x": 0.5,
+      "y": 0.42,
+      "vy": 0.42,
+      "w": 0.1,
+      "vw": 0.3,
+      "size": 48,
+      "at": "the value of her slice",
+      "tone": "muted"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "four hundred forty",
+      "presentL"
+     ],
+     [
+      "At thirty-six",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "four hundred forty",
+      "smile"
+     ],
+     [
+      "At thirty-six",
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "price-alone",
+   "component": "Board",
+   "narration": "A low share price doesn't make a company cheap, and a high one doesn't make it expensive. It depends on how many shares there are and what the business is worth.",
+   "onScreen": [
+    {
+     "text": "Price alone **tells you little**",
+     "at": "It depends"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "person",
+      "title": "$5 a share",
+      "x": 0.27,
+      "y": 0.38,
+      "vx": 0.5,
+      "vy": 0.2,
+      "w": 0.34,
+      "vw": 0.8,
+      "at": "A low share price",
+      "text": "Doesn't mean cheap"
+     },
+     {
+      "kind": "card",
+      "icon": "person",
+      "title": "$500 a share",
+      "x": 0.73,
+      "y": 0.38,
+      "vx": 0.5,
+      "vy": 0.52,
+      "w": 0.34,
+      "vw": 0.8,
+      "at": "a high one",
+      "text": "Doesn't mean expensive",
+      "tone": "gold"
+     },
+     {
+      "kind": "text",
+      "text": "Look at: **number of shares** · **what the business is worth**",
+      "x": 0.5,
+      "y": 0.82,
+      "vy": 0.85,
+      "w": 0.9,
+      "vw": 0.95,
+      "size": 32,
+      "at": "It depends"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "a high one",
+      "presentL"
+     ],
+     [
+      "It depends",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "It depends",
+      "thinking"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   },
+   "hold": 0.8
+  }
+ ],
+ "pronounce": {
+  "N-W-B-K": "N W B K"
+ }
+}

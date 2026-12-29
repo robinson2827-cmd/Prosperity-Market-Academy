@@ -1,0 +1,359 @@
+{
+ "key": "investor-7-v2",
+ "title": "How small candles combine into larger ones",
+ "course": "Course 1 · The Independent Investor",
+ "module": "Module 7 · Reading financial charts",
+ "embedAs": "investor-7-v2",
+ "style": "explainer",
+ "status": "draft",
+ "voice": {
+  "engine": "kokoro",
+  "id": "af_heart",
+  "speed": 0.95,
+  "character": "molly"
+ },
+ "scenes": [
+  {
+   "id": "four",
+   "component": "CandleMerge",
+   "narration": "Here are four fifteen-minute candles. Together, they cover one hour.",
+   "onScreen": [
+    {
+     "text": "Illustrative prices",
+     "at": "Together"
+    }
+   ],
+   "props": {
+    "candles": [
+     {
+      "time": "10:00",
+      "o": 50.0,
+      "h": 50.6,
+      "l": 49.8,
+      "c": 50.4
+     },
+     {
+      "time": "10:15",
+      "o": 50.4,
+      "h": 51.2,
+      "l": 50.3,
+      "c": 51.0
+     },
+     {
+      "time": "10:30",
+      "o": 51.0,
+      "h": 51.1,
+      "l": 50.2,
+      "c": 50.5
+     },
+     {
+      "time": "10:45",
+      "o": 50.5,
+      "h": 50.9,
+      "l": 50.1,
+      "c": 50.8
+     }
+    ],
+    "lo": 49.5,
+    "hi": 51.5,
+    "at": 0.2
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "Together",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "Together",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "ohlc",
+   "component": "CandleMerge",
+   "narration": "The one-hour candle opens where the first fifteen-minute candle opened: fifty dollars. Its high is the highest price in any of the four: fifty-one twenty. Its low is the lowest price in any of them: forty-nine eighty. And it closes where the last one closed: fifty dollars eighty.",
+   "onScreen": [
+    {
+     "text": "Open = first open: **$50.00**",
+     "at": "fifty dollars"
+    },
+    {
+     "text": "High = highest high: **$51.20**",
+     "at": "fifty-one twenty"
+    },
+    {
+     "text": "Low = lowest low: **$49.80**",
+     "at": "forty-nine eighty"
+    },
+    {
+     "text": "Close = last close: **$50.80**",
+     "at": "fifty dollars eighty"
+    }
+   ],
+   "props": {
+    "candles": [
+     {
+      "time": "10:00",
+      "o": 50.0,
+      "h": 50.6,
+      "l": 49.8,
+      "c": 50.4
+     },
+     {
+      "time": "10:15",
+      "o": 50.4,
+      "h": 51.2,
+      "l": 50.3,
+      "c": 51.0
+     },
+     {
+      "time": "10:30",
+      "o": 51.0,
+      "h": 51.1,
+      "l": 50.2,
+      "c": 50.5
+     },
+     {
+      "time": "10:45",
+      "o": 50.5,
+      "h": 50.9,
+      "l": 50.1,
+      "c": 50.8
+     }
+    ],
+    "lo": 49.5,
+    "hi": 51.5,
+    "at": -3,
+    "glow": {
+     "open": "opens where",
+     "high": "Its high",
+     "low": "Its low",
+     "close": "it closes"
+    }
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "Its high",
+      "presentL"
+     ],
+     [
+      "it closes",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "it closes",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "merge",
+   "component": "CandleMerge",
+   "narration": "Put together, the four candles make one up candle. All the back-and-forth inside the hour is hidden.",
+   "onScreen": [
+    {
+     "text": "Four 15-minute candles → **one 1-hour candle**",
+     "at": "one up candle"
+    }
+   ],
+   "props": {
+    "candles": [
+     {
+      "time": "10:00",
+      "o": 50.0,
+      "h": 50.6,
+      "l": 49.8,
+      "c": 50.4
+     },
+     {
+      "time": "10:15",
+      "o": 50.4,
+      "h": 51.2,
+      "l": 50.3,
+      "c": 51.0
+     },
+     {
+      "time": "10:30",
+      "o": 51.0,
+      "h": 51.1,
+      "l": 50.2,
+      "c": 50.5
+     },
+     {
+      "time": "10:45",
+      "o": 50.5,
+      "h": 50.9,
+      "l": 50.1,
+      "c": 50.8
+     }
+    ],
+    "lo": 49.5,
+    "hi": 51.5,
+    "at": -3,
+    "mergeAt": "Put together"
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "one up candle",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "one up candle",
+      "smile"
+     ],
+     [
+      "is hidden",
+      "thinking"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "zoom",
+   "component": "Board",
+   "narration": "The same thing happens all the way up: hours make days, and days make weeks. Longer timeframes show the big picture; shorter ones show the detail.",
+   "onScreen": [
+    {
+     "text": "Choose the **timeframe** for your question",
+     "at": "the big picture"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "steps",
+      "x": 0.5,
+      "y": 0.42,
+      "vx": 0.55,
+      "vy": 0.45,
+      "vw": 0.75,
+      "steps": [
+       {
+        "icon": "candle",
+        "text": "15 minutes",
+        "at": 0.3
+       },
+       {
+        "icon": "candle",
+        "text": "1 hour",
+        "at": 0.8
+       },
+       {
+        "icon": "candle",
+        "text": "1 day",
+        "at": "hours make days"
+       },
+       {
+        "icon": "candle",
+        "text": "1 week",
+        "at": "days make weeks"
+       }
+      ]
+     },
+     {
+      "kind": "text",
+      "text": "Longer: **the big picture** · Shorter: **the detail**",
+      "x": 0.5,
+      "y": 0.84,
+      "vy": 0.92,
+      "w": 0.9,
+      "vw": 0.95,
+      "size": 32,
+      "at": "Longer timeframes"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "Longer timeframes",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "Longer timeframes",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 0.8
+  }
+ ]
+}

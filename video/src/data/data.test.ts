@@ -28,7 +28,7 @@ for (const { f, cfg } of configs) {
       const a = analyze(name, all);
       for (const [i, c] of a.candles.entries()) {
         assert.ok(c.h >= Math.max(c.o, c.c) && c.l <= Math.min(c.o, c.c), `candle ${i} high/low must contain open and close`);
-        for (const x of [c.o, c.h, c.l, c.c]) assert.equal(Math.round(x / a.tick) * a.tick, x, `candle ${i} price ${x} is not on the ${a.tick} tick`);
+        for (const x of [c.o, c.h, c.l, c.c]) assert.ok(Math.abs(Math.round(x / a.tick) * a.tick - x) < 1e-9, `candle ${i} price ${x} is not on the ${a.tick} tick`);
         if (i > 0 && spec.kind === 'swings') assert.equal(c.o, a.candles[i - 1].c, `candle ${i} must open at the previous close`);
       }
     });

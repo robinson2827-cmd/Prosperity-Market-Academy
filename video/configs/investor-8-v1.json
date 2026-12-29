@@ -1,0 +1,710 @@
+{
+ "key": "investor-8-v1",
+ "title": "How trends form",
+ "course": "Course 1 · The Independent Investor",
+ "module": "Module 8 · Technical analysis for investors",
+ "embedAs": "investor-8-v1",
+ "style": "explainer",
+ "status": "draft",
+ "voice": {
+  "engine": "kokoro",
+  "id": "af_heart",
+  "speed": 0.95,
+  "character": "molly"
+ },
+ "scenes": [
+  {
+   "id": "zigzag",
+   "component": "Chart",
+   "narration": "Prices rarely move in straight lines. They zigzag, making peaks and dips.",
+   "onScreen": [
+    {
+     "text": "Illustrative chart",
+     "at": "They zigzag"
+    }
+   ],
+   "props": {
+    "data": "uptrend",
+    "timeAxis": false,
+    "reveal": [
+     {
+      "count": "all",
+      "at": 0.2,
+      "until": "They zigzag"
+     }
+    ],
+    "layers": [
+     {
+      "type": "structure",
+      "zigzag": "They zigzag",
+      "dots": {
+       "H": "making peaks",
+       "L": "and dips"
+      }
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "They zigzag",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "They zigzag",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "uptrend",
+   "component": "Chart",
+   "narration": "When each peak is higher than the one before, and each dip is higher too, that's an uptrend: higher highs and higher lows.",
+   "onScreen": [
+    {
+     "text": "**Uptrend:** higher highs, higher lows",
+     "at": "that's an uptrend"
+    }
+   ],
+   "props": {
+    "data": "uptrend",
+    "timeAxis": false,
+    "layers": [
+     {
+      "type": "structure",
+      "zigzag": 0,
+      "zigzagOpacity": 0.4,
+      "dots": {
+       "H": 0,
+       "L": 0
+      },
+      "labels": {
+       "from": "When each peak",
+       "to": {
+        "after": "is higher too"
+       }
+      },
+      "trend": "that's an uptrend",
+      "trendText": "Uptrend ↑"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "that's an uptrend",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "that's an uptrend",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "downtrend",
+   "component": "Chart",
+   "narration": "When peaks and dips keep getting lower, that's a downtrend: lower highs and lower lows.",
+   "onScreen": [
+    {
+     "text": "**Downtrend:** lower highs, lower lows",
+     "at": "that's a downtrend"
+    }
+   ],
+   "props": {
+    "data": "downtrend",
+    "timeAxis": false,
+    "reveal": [
+     {
+      "count": "all",
+      "at": 0.2,
+      "until": "keep getting lower"
+     }
+    ],
+    "layers": [
+     {
+      "type": "structure",
+      "zigzag": "keep getting lower",
+      "zigzagOpacity": 0.4,
+      "dots": {
+       "H": "keep getting lower",
+       "L": "keep getting lower"
+      },
+      "labels": {
+       "from": "that's a downtrend"
+      },
+      "trend": "lower highs",
+      "trendText": "Downtrend ↓"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "that's a downtrend",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "that's a downtrend",
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "range",
+   "component": "Chart",
+   "narration": "When peaks and dips stay at about the same levels, the price is moving sideways, in a range.",
+   "onScreen": [
+    {
+     "text": "**Range:** sideways",
+     "at": "in a range"
+    }
+   ],
+   "props": {
+    "data": "range",
+    "timeAxis": false,
+    "reveal": [
+     {
+      "count": "all",
+      "at": 0.2,
+      "until": "the same levels"
+     }
+    ],
+    "layers": [
+     {
+      "type": "structure",
+      "zigzag": "the same levels",
+      "zigzagOpacity": 0.4,
+      "dots": {
+       "H": "the same levels",
+       "L": "the same levels"
+      }
+     },
+     {
+      "type": "levels",
+      "levels": [
+       {
+        "price": "rangeHigh",
+        "label": "Peaks at about the same level",
+        "at": "moving sideways"
+       },
+       {
+        "price": "rangeLow",
+        "label": "Dips at about the same level",
+        "at": "moving sideways"
+       }
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "in a range",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "in a range",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "broken",
+   "component": "Chart",
+   "narration": "Trends can end. When an uptrend's price falls below its last higher low, the pattern of higher lows is broken.",
+   "onScreen": [
+    {
+     "text": "A broken pattern is **a warning**",
+     "at": "is broken"
+    }
+   ],
+   "props": {
+    "data": "broken",
+    "timeAxis": false,
+    "reveal": [
+     {
+      "count": 27,
+      "at": 0,
+      "until": 1
+     },
+     {
+      "count": "all",
+      "at": "falls below"
+     }
+    ],
+    "layers": [
+     {
+      "type": "structure",
+      "zigzag": 0.4,
+      "zigzagOpacity": 0.35,
+      "dots": {
+       "H": 0.4,
+       "L": 0.4
+      },
+      "labels": {
+       "from": 0.4
+      },
+      "keyLevel": {
+       "at": "its last higher low",
+       "text": "Last higher low"
+      },
+      "breaks": {
+       "at": "is broken",
+       "types": [
+        "CHoCH"
+       ],
+       "text": "Pattern broken"
+      }
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "falls below",
+      "presentL"
+     ],
+     [
+      "is broken",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "falls below",
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "future",
+   "component": "Board",
+   "narration": "A trend describes what has happened. It doesn't promise what happens next.",
+   "onScreen": [
+    {
+     "text": "Trends describe **the past**",
+     "at": "doesn't promise"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "chart",
+      "title": "What has happened",
+      "x": 0.27,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.22,
+      "w": 0.34,
+      "vw": 0.8,
+      "at": "what has happened",
+      "text": "The trend so far"
+     },
+     {
+      "kind": "card",
+      "icon": "clock",
+      "title": "What happens next",
+      "x": 0.73,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.6,
+      "w": 0.34,
+      "vw": 0.8,
+      "at": "doesn't promise",
+      "value": "?",
+      "text": "Not promised",
+      "tone": "copper"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "doesn't promise",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "doesn't promise",
+      "thinking"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "context",
+   "component": "Board",
+   "narration": "For long-term investors, trends are context, not a reason to abandon a plan.",
+   "onScreen": [
+    {
+     "text": "**Context**, not commands",
+     "at": "trends are context"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "calendar",
+      "title": "A long-term plan",
+      "x": 0.5,
+      "y": 0.4,
+      "vx": 0.5,
+      "vy": 0.35,
+      "w": 0.42,
+      "vw": 0.8,
+      "at": 0.2,
+      "value": "Plan",
+      "text": "Trends are context, not a reason to abandon it",
+      "tone": "gold"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "trends are context",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "trends are context",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 0.8
+  }
+ ],
+ "datasets": {
+  "uptrend": {
+   "kind": "swings",
+   "seed": 11,
+   "tick": 0.01,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "pivots": [
+    [
+     0,
+     40
+    ],
+    [
+     5,
+     44
+    ],
+    [
+     9,
+     42
+    ],
+    [
+     15,
+     46.5
+    ],
+    [
+     19,
+     44.5
+    ],
+    [
+     25,
+     49
+    ],
+    [
+     29,
+     47
+    ],
+    [
+     35,
+     51.5
+    ]
+   ],
+   "swingThreshold": 1,
+   "expect": {
+    "labels": [
+     "SL",
+     "SH",
+     "HL",
+     "HH",
+     "HL",
+     "HH",
+     "HL",
+     "HH"
+    ],
+    "trend": "bullish"
+   }
+  },
+  "downtrend": {
+   "kind": "swings",
+   "seed": 5,
+   "tick": 0.01,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "pivots": [
+    [
+     0,
+     52
+    ],
+    [
+     5,
+     48
+    ],
+    [
+     9,
+     50
+    ],
+    [
+     15,
+     45.5
+    ],
+    [
+     19,
+     47.5
+    ],
+    [
+     25,
+     43
+    ],
+    [
+     29,
+     45
+    ],
+    [
+     35,
+     40.5
+    ]
+   ],
+   "swingThreshold": 1,
+   "expect": {
+    "labels": [
+     "SH",
+     "SL",
+     "LH",
+     "LL",
+     "LH",
+     "LL",
+     "LH",
+     "LL"
+    ],
+    "trend": "bearish"
+   }
+  },
+  "range": {
+   "kind": "swings",
+   "seed": 3,
+   "tick": 0.01,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "pivots": [
+    [
+     0,
+     44
+    ],
+    [
+     4,
+     48
+    ],
+    [
+     9,
+     44.05
+    ],
+    [
+     14,
+     48.05
+    ],
+    [
+     19,
+     43.95
+    ],
+    [
+     24,
+     48.02
+    ],
+    [
+     29,
+     44.03
+    ]
+   ],
+   "swingThreshold": 1,
+   "equalTolerance": 0.3,
+   "expect": {
+    "labels": [
+     "SL",
+     "SH",
+     "EL",
+     "EH",
+     "EL",
+     "EH",
+     "EL"
+    ],
+    "trend": "range"
+   }
+  },
+  "broken": {
+   "kind": "swings",
+   "seed": 8,
+   "tick": 0.01,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "pivots": [
+    [
+     0,
+     40
+    ],
+    [
+     5,
+     44
+    ],
+    [
+     9,
+     42
+    ],
+    [
+     15,
+     46.5
+    ],
+    [
+     19,
+     44.5
+    ],
+    [
+     25,
+     49
+    ],
+    [
+     32,
+     42.5
+    ]
+   ],
+   "swingThreshold": 1
+  }
+ },
+ "dataLabel": "Illustrative: made-up prices"
+}

@@ -1,0 +1,641 @@
+{
+ "key": "investor-6-v2",
+ "title": "Understanding company valuation",
+ "course": "Course 1 · The Independent Investor",
+ "module": "Module 6 · Fundamental analysis",
+ "embedAs": "investor-6-v2",
+ "style": "explainer",
+ "status": "draft",
+ "voice": {
+  "engine": "kokoro",
+  "id": "af_heart",
+  "speed": 0.95,
+  "character": "molly"
+ },
+ "scenes": [
+  {
+   "id": "price",
+   "component": "Board",
+   "narration": "Is thirty dollars a share expensive? On its own, the price can't tell you. You have to compare it with what the company earns.",
+   "onScreen": [
+    {
+     "text": "**Valuation:** price compared with value",
+     "at": "compare it"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "person",
+      "title": "Share price",
+      "x": 0.5,
+      "y": 0.38,
+      "vx": 0.5,
+      "vy": 0.3,
+      "w": 0.36,
+      "vw": 0.8,
+      "at": 0.2,
+      "value": "$30",
+      "text": "Is that a lot?",
+      "tone": "gold"
+     },
+     {
+      "kind": "text",
+      "text": "Compare it with what the company **earns**",
+      "x": 0.5,
+      "y": 0.82,
+      "vy": 0.75,
+      "w": 0.9,
+      "vw": 0.95,
+      "size": 36,
+      "at": "compare it"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "can't tell you",
+      "openPalms"
+     ],
+     [
+      "compare it",
+      "presentL"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "curious"
+     ],
+     [
+      "can't tell you",
+      "neutral"
+     ],
+     [
+      "compare it",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "eps",
+   "component": "Board",
+   "narration": "Say the company earned sixty million dollars last year, and has thirty million shares. That's two dollars of earnings per share.",
+   "onScreen": [
+    {
+     "text": "**EPS:** $60 million ÷ 30 million = $2",
+     "at": "earnings per share"
+    }
+   ],
+   "props": {
+    "dataLabel": "Illustrative",
+    "items": [
+     {
+      "kind": "card",
+      "icon": "coin",
+      "title": "Earnings",
+      "x": 0.17,
+      "y": 0.42,
+      "vx": 0.5,
+      "vy": 0.17,
+      "w": 0.26,
+      "vw": 0.6,
+      "at": "sixty million dollars",
+      "value": "$60 million",
+      "text": "last year"
+     },
+     {
+      "kind": "text",
+      "text": "÷",
+      "x": 0.34,
+      "y": 0.42,
+      "vy": 0.32,
+      "w": 0.06,
+      "vw": 0.1,
+      "size": 60,
+      "at": "thirty million shares",
+      "vx": 0.06
+     },
+     {
+      "kind": "card",
+      "icon": "layers",
+      "title": "Shares",
+      "x": 0.51,
+      "y": 0.42,
+      "vx": 0.5,
+      "vy": 0.47,
+      "w": 0.26,
+      "vw": 0.6,
+      "at": "thirty million shares",
+      "value": "30 million"
+     },
+     {
+      "kind": "text",
+      "text": "=",
+      "x": 0.68,
+      "y": 0.42,
+      "vy": 0.62,
+      "w": 0.06,
+      "vw": 0.1,
+      "size": 60,
+      "at": "two dollars",
+      "vx": 0.06
+     },
+     {
+      "kind": "card",
+      "icon": "ticket",
+      "title": "Earnings per share",
+      "x": 0.85,
+      "y": 0.42,
+      "vx": 0.5,
+      "vy": 0.77,
+      "w": 0.26,
+      "vw": 0.6,
+      "at": "two dollars",
+      "value": "$2",
+      "text": "EPS",
+      "tone": "gold"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "two dollars",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "two dollars",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pe",
+   "component": "Board",
+   "narration": "Divide the price by the earnings per share: thirty divided by two is fifteen. Investors are paying fifteen dollars for each dollar the company earns in a year.",
+   "onScreen": [
+    {
+     "text": "**P/E ratio:** 15",
+     "at": "is fifteen"
+    }
+   ],
+   "props": {
+    "dataLabel": "Illustrative",
+    "items": [
+     {
+      "kind": "card",
+      "icon": "person",
+      "title": "Price",
+      "x": 0.2,
+      "y": 0.4,
+      "vx": 0.5,
+      "vy": 0.17,
+      "w": 0.26,
+      "vw": 0.6,
+      "at": "Divide the price",
+      "value": "$30"
+     },
+     {
+      "kind": "text",
+      "text": "÷",
+      "x": 0.38,
+      "y": 0.4,
+      "vy": 0.32,
+      "w": 0.06,
+      "vw": 0.1,
+      "size": 60,
+      "at": "by the earnings",
+      "vx": 0.06
+     },
+     {
+      "kind": "card",
+      "icon": "ticket",
+      "title": "EPS",
+      "x": 0.55,
+      "y": 0.4,
+      "vx": 0.5,
+      "vy": 0.47,
+      "w": 0.22,
+      "vw": 0.6,
+      "at": "by the earnings",
+      "value": "$2"
+     },
+     {
+      "kind": "text",
+      "text": "=",
+      "x": 0.71,
+      "y": 0.4,
+      "vy": 0.62,
+      "w": 0.06,
+      "vw": 0.1,
+      "size": 60,
+      "at": "is fifteen",
+      "vx": 0.06
+     },
+     {
+      "kind": "card",
+      "icon": "percent",
+      "title": "P/E ratio",
+      "x": 0.86,
+      "y": 0.4,
+      "vx": 0.5,
+      "vy": 0.77,
+      "w": 0.24,
+      "vw": 0.6,
+      "at": "is fifteen",
+      "value": "15",
+      "tone": "gold"
+     },
+     {
+      "kind": "text",
+      "text": "$15 paid for each $1 earned in a year",
+      "x": 0.5,
+      "y": 0.85,
+      "vy": 0.95,
+      "w": 0.9,
+      "vw": 0.95,
+      "size": 30,
+      "at": "Investors are paying",
+      "tone": "muted"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "is fifteen",
+      "presentL"
+     ],
+     [
+      "Investors are paying",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "Investors are paying",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "compare",
+   "component": "Board",
+   "narration": "Now compare two companies. Steady has a P/E of fifteen and grows slowly. Rocket has a P/E of forty, because investors expect its profits to grow fast.",
+   "onScreen": [
+    {
+     "text": "Higher P/E = **higher expectations**",
+     "at": "investors expect"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "shield",
+      "title": "Steady Co.",
+      "x": 0.27,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.22,
+      "w": 0.34,
+      "vw": 0.8,
+      "at": "Steady has",
+      "value": "P/E 15",
+      "text": "Slow growth (made up)"
+     },
+     {
+      "kind": "card",
+      "icon": "up",
+      "title": "Rocket Co.",
+      "x": 0.73,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.62,
+      "w": 0.34,
+      "vw": 0.8,
+      "at": "Rocket has",
+      "value": "P/E 40",
+      "text": "Fast growth expected (made up)",
+      "tone": "gold"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "Rocket has",
+      "presentL"
+     ],
+     [
+      "investors expect",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "investors expect",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "disappoint",
+   "component": "Board",
+   "narration": "If Rocket's growth disappoints, its price can fall a long way, because the high price depended on those expectations.",
+   "onScreen": [
+    {
+     "text": "Expectations **can be wrong**",
+     "at": "depended on"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "shield",
+      "title": "Steady Co.",
+      "x": 0.27,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.22,
+      "w": 0.34,
+      "vw": 0.8,
+      "at": -1,
+      "value": "P/E 15",
+      "text": "Slow growth (made up)",
+      "dimAt": 0.3
+     },
+     {
+      "kind": "card",
+      "icon": "up",
+      "title": "Rocket Co.",
+      "x": 0.73,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.62,
+      "w": 0.34,
+      "vw": 0.8,
+      "at": -1,
+      "value": "P/E 40",
+      "text": "Fast growth expected (made up)",
+      "tone": "gold",
+      "changes": [
+       [
+        "growth disappoints",
+        {
+         "icon": "down",
+         "value": "Price falls",
+         "text": "Growth disappointed",
+         "tone": "copper"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "growth disappoints",
+      "clasped"
+     ],
+     [
+      "depended on",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "growth disappoints",
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "low-pe",
+   "component": "Board",
+   "narration": "And a low P/E isn't automatically a bargain. Sometimes the price is low because the business is in trouble.",
+   "onScreen": [
+    {
+     "text": "Cheap **≠ good**",
+     "at": "in trouble"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "box",
+      "title": "Low P/E",
+      "x": 0.5,
+      "y": 0.42,
+      "vx": 0.5,
+      "vy": 0.35,
+      "w": 0.4,
+      "vw": 0.8,
+      "at": 0.2,
+      "value": "Bargain?",
+      "text": "made up",
+      "changes": [
+       [
+        "in trouble",
+        {
+         "icon": "warn",
+         "value": "Falling profits",
+         "text": "The price is low for a reason",
+         "tone": "copper"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "in trouble",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "in trouble",
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "checklist",
+   "component": "Board",
+   "narration": "Valuation is one clue among many. Compare similar companies, look at trends and debt, and remember that nobody knows future profits for sure.",
+   "onScreen": [
+    {
+     "text": "One clue, **not an answer**",
+     "at": "one clue"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "steps",
+      "vertical": true,
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.6,
+      "vw": 0.85,
+      "steps": [
+       {
+        "icon": "percent",
+        "text": "P/E compared with similar companies",
+        "at": "Compare similar"
+       },
+       {
+        "icon": "chart",
+        "text": "The earnings trend",
+        "at": "look at trends"
+       },
+       {
+        "icon": "doc",
+        "text": "Debt",
+        "at": "and debt"
+       },
+       {
+        "icon": "clock",
+        "text": "Nobody knows future profits for sure",
+        "at": "nobody knows"
+       }
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "nobody knows",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "nobody knows",
+      "thinking"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   },
+   "hold": 0.8
+  }
+ ]
+}
