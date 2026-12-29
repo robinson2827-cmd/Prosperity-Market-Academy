@@ -110,11 +110,12 @@
      },
      {
       "kind": "steps",
+      "vertical": false,
       "x": 0.5,
       "y": 0.62,
-      "vx": 0.55,
-      "vy": 0.55,
-      "vw": 0.75,
+      "vx": 0.5,
+      "vy": 0.62,
+      "vw": 0.9,
       "steps": [
        {
         "icon": "tree",

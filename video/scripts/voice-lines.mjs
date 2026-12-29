@@ -22,7 +22,9 @@ const models = process.env.KOKORO_DIR ?? path.join(ROOT, '.models');
 const rhubarb = process.env.RHUBARB ?? 'rhubarb';
 const outDir = path.join(ROOT, 'public', 'cast');
 fs.mkdirSync(path.join(outDir, 'auditions'), { recursive: true });
-const sentences = t => t.match(/[^.!?]+[.!?]+["’”)]*|[^.!?]+$/g)?.map(s => s.trim()).filter(Boolean) ?? [];
+// A sentence ends at . ! or ? before a space, but not inside abbreviations such as a.m. or e.g.
+const sentences = text => text.split(/(?<=(?<![\s.][a-zA-Z]\.[a-zA-Z])(?<!\b[a-zA-Z]\.[a-zA-Z]\.)[.!?]["’”)]*)\s+/)
+  .map(s => s.trim()).filter(Boolean);
 
 function tts(option, items, dir) {
   if (option.engine !== 'kokoro') throw new Error(`Engine ${option.engine} is not set up yet`);

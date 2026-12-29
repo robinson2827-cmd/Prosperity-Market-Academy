@@ -31,13 +31,15 @@ const SAY = {
   HH: 'higher high', HL: 'higher low', LH: 'lower high', LL: 'lower low', CHoCH: 'change of character', BOS: 'B O S',
   ORB: 'O R B', MES: 'M E S', MNQ: 'M N Q', ES: 'E S', NQ: 'N Q', ETF: 'E T F', ETFs: 'E T Fs', REIT: 'reet', REITs: 'reets',
   'P/E': 'P E', IRA: 'I R A', HSA: 'H S A', '401(k)': 'four oh one K', GDP: 'G D P', POC: 'P O C', HVN: 'H V N', LVN: 'L V N',
-  '1R': 'one R', '2R': 'two R', '3R': 'three R', 'S&P': 'S and P', 'e.g.': 'for example', 'vs.': 'versus',
+  '1R': 'one R', '2R': 'two R', '3R': 'three R', 'S&P': 'S and P', 'e.g.': 'for example', 'vs.': 'versus', 'a.m.': 'A M', 'p.m.': 'P M',
   ...(cfg.pronounce ?? {}),
 };
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const spoken = text => Object.entries(SAY).sort((a, b) => b[0].length - a[0].length)
   .reduce((t, [w, say]) => t.replace(new RegExp(`(?<![\\w/])${esc(w)}(?![\\w/])`, 'g'), say), text);
-const sentences = text => text.match(/[^.!?]+[.!?]+["’”)]*|[^.!?]+$/g)?.map(s => s.trim()).filter(Boolean) ?? [];
+// A sentence ends at . ! or ? before a space, but not inside abbreviations such as a.m. or e.g.
+const sentences = text => text.split(/(?<=(?<![\s.][a-zA-Z]\.[a-zA-Z])(?<!\b[a-zA-Z]\.[a-zA-Z]\.)[.!?]["’”)]*)\s+/)
+  .map(s => s.trim()).filter(Boolean);
 
 const voice = opt('voice') ?? cfg.voice?.id ?? 'am_michael';
 const speed = Number(opt('speed') ?? cfg.voice?.speed ?? 0.92);

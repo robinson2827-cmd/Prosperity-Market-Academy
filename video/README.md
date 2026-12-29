@@ -76,7 +76,7 @@ This writes `configs/trader-5-v1.json` from the storyboard. The narration and on
 | Motion graphics | 15 | `CompoundGrowth`, `PortfolioAllocation`, `PositionSize`, `TitleCard`, `Bullets` |
 | Animated storytelling | 11 | The same components with narrative pacing. Character scenes need illustration assets (see below). |
 | Narrated presentation | 2 | `Bullets` and `TitleCard` |
-| Screen demonstration | 1 | `Screenshot`, using screens captured from the academy with `npm run capture` |
+| Screen demonstration | 1 | `Demo` (or `Screenshot`), using activities captured from the academy with `scripts/capture.mjs --plan` |
 
 The 11 storytelling videos are all in Course 1, apart from `trader-1-v1`, `trader-10-v1` and `trader-10-v2`. They describe faceless characters (Jada with her grocery basket, Sam and Riley, and others). The framework can place images and animate them, but it does not draw characters. Those videos need a small set of flat illustrations: a one-off cost if bought from a stock library, or free if made in Canva. This is the main decision to make before Course 1.
 
@@ -123,6 +123,7 @@ The 11 storytelling videos are all in Course 1, apart from `trader-1-v1`, `trade
 | `Bullets` | Titled checklist that builds on cue | `title`, `items` [{text, icon, at}], `footnote` |
 | `TitleCard` | Large statement or key term | `eyebrow`, `text`, `sub` |
 | `Screenshot` | Captured academy screen, zoom and highlights | `src`, `zoom`, `highlights` |
+| `Demo` | A captured activity in a browser window, with a cursor that clicks on cue | `frames`, `cursor`, `highlights`, `start` |
 
 **Chart layers** go in `"layers"`:
 
@@ -281,3 +282,32 @@ line through `points` as `reveal` keyframes (`[cue, index]`) arrive, with labell
 Board adds `dial` (a gauge whose needle eases through `steps`, 0 to 1), `seesaw` (`tilt` and
 `steps` in degrees), and `pie` (a donut whose `weights` ease through `steps`, with legend `texts`
 and `title` changing on cue). `bars` take a negative `min` to show losses below a zero line.
+
+### Screen demonstrations (Course 2)
+
+Course 2 shows the academy's own activities. A capture plan (`capture-plans/*.json`) lists, for
+each activity, the route, the activity to open and its steps: `shot` (with optional `marks`, CSS
+selectors whose boxes are recorded for highlights), `click`, `fill`, `set` (a slider's value),
+`select`, `press` and `wait`. Run it (it serves the site itself, on a local port):
+
+```bash
+node scripts/capture.mjs --plan capture-plans/course-2-batch-1.json
+python3 scripts/shrink-captures.py public/captures/c2-*.png
+```
+
+Each shot is the whole activity panel, saved twice: `<name>.png` at desktop width for the academy
+video and `<name>-v.png` at phone width for the vertical short, both with a fresh progress state.
+`public/captures/<plan>.json` records each shot's size, its marks, and where every interaction
+happened (as fractions of the shot taken just before it). `shrink-captures.py` saves them as
+256-colour PNGs, a third of the size with no visible change.
+
+`Demo` plays a sequence of shots in a browser-style window: `frames` (`src`, `at`, and the sizes from
+the capture metadata), a `cursor` track of points (`x`, `y`, `vx`, `vy` in CSS pixels, `at`) that the
+pointer glides to and clicks on cue, `highlights` (boxes with labels, `at` and `until`) and a
+starting scroll (`start`, `vstart`). The page scrolls to keep the cursor in view.
+
+`CandleBuild` also takes `points` (futures prices such as 5,010.50 instead of dollars), `live` (the
+candle draws as it forms; `{hi, lo}` carries earlier extremes from scene to scene), a `clock`
+(`start`, `total`, `from` and `to` minutes, for a time readout such as 10:02) and `closedAt` (a
+Closed stamp). `CandleMerge` takes `points` and `names` above each candle. Board `steps` take
+`vspan` for the vertical layout.

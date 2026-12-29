@@ -24,7 +24,7 @@ export type BoardItem = Base & (
   | { kind: 'bars'; h?: number; vh?: number; max?: number; min?: number; bars: { label: string; value: number; base?: number; show?: string; tone?: Tone; at?: Cue; ghost?: boolean }[] }
   | { kind: 'grid'; cols?: number; rows?: number; size?: number; vsize?: number; fills: { n: number; from?: number; tone?: Tone; at?: Cue; label?: string; fadeAt?: Cue }[]; scaleAt?: Cue; scaleTo?: number }
   | { kind: 'number'; from?: number; to: number; prefix?: string; suffix?: string; decimals?: number; dur?: number; label?: string; size?: number; steps?: [Cue, number][] }
-  | { kind: 'steps'; vertical?: boolean; span?: number; steps: { icon: string; text: string; at?: Cue }[] }
+  | { kind: 'steps'; vertical?: boolean; span?: number; vspan?: number; steps: { icon: string; text: string; at?: Cue }[] }
   | { kind: 'text'; text: string; size?: number; serif?: boolean; align?: 'left' | 'center' }
   | { kind: 'dial'; label?: string; value?: number; steps?: [Cue, number][]; low?: string; high?: string; caption?: string; captions?: [Cue, string][] }
   | { kind: 'seesaw'; left: string; right: string; tilt?: number; steps?: [Cue, number][]; leftSub?: string; rightSub?: string }
@@ -192,7 +192,7 @@ export const Board: React.FC<{ items: BoardItem[]; panel?: boolean }> = ({ items
       case 'steps': {
         const vert = it.vertical ?? v;
         const n = it.steps.length;
-        const span = vert ? st.h * (it.span ?? 0.8) : st.w * (it.span ?? 0.86);
+        const span = vert ? st.h * ((v ? it.vspan : undefined) ?? it.span ?? 0.8) : st.w * (it.span ?? 0.86);
         out.push(
           <div key={i} style={{ ...box, width: vert ? w : span, height: vert ? span : undefined, display: 'flex', flexDirection: vert ? 'column' : 'row', justifyContent: 'space-between', alignItems: vert ? 'flex-start' : 'flex-start' }}>
             {it.steps.map((sp, j) => {
