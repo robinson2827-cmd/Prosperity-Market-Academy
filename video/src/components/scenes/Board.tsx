@@ -21,11 +21,14 @@ export type BoardItem = Base & (
   | { kind: 'chip'; icon?: string; text: string }
   | { kind: 'icon'; icon: string; size?: number; label?: string }
   | { kind: 'arrow'; to: [number, number]; vto?: [number, number]; label?: string; dashed?: boolean }
-  | { kind: 'bars'; h?: number; vh?: number; max?: number; bars: { label: string; value: number; base?: number; show?: string; tone?: Tone; at?: Cue; ghost?: boolean }[] }
+  | { kind: 'bars'; h?: number; vh?: number; max?: number; min?: number; bars: { label: string; value: number; base?: number; show?: string; tone?: Tone; at?: Cue; ghost?: boolean }[] }
   | { kind: 'grid'; cols?: number; rows?: number; size?: number; vsize?: number; fills: { n: number; from?: number; tone?: Tone; at?: Cue; label?: string; fadeAt?: Cue }[]; scaleAt?: Cue; scaleTo?: number }
   | { kind: 'number'; from?: number; to: number; prefix?: string; suffix?: string; decimals?: number; dur?: number; label?: string; size?: number; steps?: [Cue, number][] }
   | { kind: 'steps'; vertical?: boolean; span?: number; steps: { icon: string; text: string; at?: Cue }[] }
   | { kind: 'text'; text: string; size?: number; serif?: boolean; align?: 'left' | 'center' }
+  | { kind: 'dial'; label?: string; value?: number; steps?: [Cue, number][]; low?: string; high?: string; caption?: string; captions?: [Cue, string][] }
+  | { kind: 'seesaw'; left: string; right: string; tilt?: number; steps?: [Cue, number][]; leftSub?: string; rightSub?: string }
+  | { kind: 'pie'; slices: { label: string; tone?: Tone }[]; weights: number[]; steps?: [Cue, number[]][]; texts?: string[]; textSteps?: [Cue, string[]][]; title?: string; titleSteps?: [Cue, string][]; legend?: 'right' | 'below' | 'none'; vlegend?: 'right' | 'below' | 'none' }
 );
 
 function usePlace() {
@@ -123,25 +126,27 @@ export const Board: React.FC<{ items: BoardItem[]; panel?: boolean }> = ({ items
       case 'bars': {
         const h = (v && it.vh !== undefined ? it.vh : it.h ?? 0.55) * st.h;
         const max = it.max ?? Math.max(...it.bars.map(b => b.value));
+        // With a negative `min`, bars hang below a zero line (losses); the axis sits at zero.
+        const min = Math.min(0, it.min ?? 0), unit = h / (max - min), zero = -min * unit;
         const n = it.bars.length, gap = w / n;
         out.push(
           <div key={i} style={{ ...box, width: w, height: h + 110 * s }}>
             {it.bars.map((b, j) => {
               const k = easeInOut((t - cue(b.at, 0.4 + j * 0.6)) / 0.9);
               const col = toneOf(b.tone ?? (j % 2 ? 'gold' : 'emerald'));
-              const bh = Math.max(2, (b.value / max) * h * k);
+              const bh = Math.max(2, Math.abs(b.value) * unit * k), neg = b.value < 0;
               // Narrow vertical bars show thousands as "k" so neighbouring values don't run together.
               const shown = v ? (b.show ?? fmt(b.value)).replace(/,000\b/g, 'k') : (b.show ?? fmt(b.value));
               // A floating bar (a waterfall step) starts at `base` instead of zero.
-              const bb = ((b.base ?? 0) / max) * h;
+              const bb = zero + (b.base ?? 0) * unit - (neg ? bh : 0);
               return (
                 <div key={j} style={{ position: 'absolute', left: j * gap + gap * 0.18, width: gap * 0.64, bottom: 64 * s, height: h + 40 * s }}>
-                  <div style={{ position: 'absolute', bottom: bb, width: '100%', height: bh, background: b.ghost ? 'rgba(217,115,78,0.14)' : col, border: b.ghost ? `3px dashed ${col}` : undefined, boxSizing: 'border-box', borderRadius: `${10 * s}px ${10 * s}px 0 0`, opacity: b.ghost ? 0.85 : 1 }} />
-                  <div style={{ position: 'absolute', bottom: bb + bh + 8 * s, left: '-30%', width: '160%', textAlign: 'center', whiteSpace: 'nowrap', fontFamily: serif, fontWeight: 700, fontSize: Math.min(38 * s, (gap * 0.98) / (Math.max(4, shown.length) * 0.56)), color: col, opacity: k }}>{shown}</div>
+                  <div style={{ position: 'absolute', bottom: bb, width: '100%', height: bh, background: b.ghost ? 'rgba(217,115,78,0.14)' : col, border: b.ghost ? `3px dashed ${col}` : undefined, boxSizing: 'border-box', borderRadius: neg ? `0 0 ${10 * s}px ${10 * s}px` : `${10 * s}px ${10 * s}px 0 0`, opacity: b.ghost ? 0.85 : 1 }} />
+                  <div style={{ position: 'absolute', bottom: neg ? bb - 8 * s - Math.min(38 * s, (gap * 0.98) / (Math.max(4, shown.length) * 0.56)) * 1.1 : bb + bh + 8 * s, left: '-30%', width: '160%', textAlign: 'center', whiteSpace: 'nowrap', fontFamily: serif, fontWeight: 700, fontSize: Math.min(38 * s, (gap * 0.98) / (Math.max(4, shown.length) * 0.56)), color: col, opacity: k }}>{shown}</div>
                   <div style={{ position: 'absolute', top: '100%', marginTop: 12 * s, width: '140%', left: '-20%', textAlign: 'center', fontFamily: sans, fontWeight: 600, fontSize: 23 * s, color: C.cream, lineHeight: 1.2, opacity: appear(t, cue(b.at, 0.4 + j * 0.6)) }}>{b.label}</div>
                 </div>);
             })}
-            <div style={{ position: 'absolute', left: 0, right: 0, bottom: 64 * s, height: 2, background: C.panelEdge }} />
+            <div style={{ position: 'absolute', left: 0, right: 0, bottom: 64 * s + zero, height: min < 0 ? 3 : 2, background: min < 0 ? C.muted : C.panelEdge }} />
           </div>);
         break;
       }
@@ -198,6 +203,86 @@ export const Board: React.FC<{ items: BoardItem[]; panel?: boolean }> = ({ items
                   <div style={{ fontFamily: sans, fontWeight: 700, fontSize: (vert ? 32 : 26) * s, color: C.cream, textAlign: vert ? 'left' : 'center', lineHeight: 1.2 }}><Rich text={sp.text} /></div>
                 </div>);
             })}
+          </div>);
+        break;
+      }
+      case 'dial': {
+        // A gauge from low to high; the needle eases between step values (0 to 1).
+        let val = it.value ?? 0.5;
+        for (const [c, n] of it.steps ?? []) val = lerp(val, n, easeInOut((t - cue(c)) / 1.0));
+        let cap = it.caption;
+        for (const [c, txt] of it.captions ?? []) if (t >= cue(c)) cap = txt;
+        const R = w / 2, cx = px, cy = py + R * 0.35;
+        const ang = Math.PI * (1 - val);
+        const arc = (a0: number, a1: number, rr: number) => `M${cx + rr * Math.cos(a0)} ${cy - rr * Math.sin(a0)} A${rr} ${rr} 0 0 1 ${cx + rr * Math.cos(a1)} ${cy - rr * Math.sin(a1)}`;
+        svg.push(
+          <g key={i} opacity={op} fontFamily={sans}>
+            <path d={arc(Math.PI, Math.PI / 2, R)} stroke={C.emeraldBright} strokeWidth={22 * s} fill="none" opacity={0.75} />
+            <path d={arc(Math.PI / 2, 0, R)} stroke={C.copper} strokeWidth={22 * s} fill="none" opacity={0.75} />
+            {Array.from({ length: 11 }, (_, j) => { const a = Math.PI * (1 - j / 10); return <line key={j} x1={cx + (R - 34 * s) * Math.cos(a)} y1={cy - (R - 34 * s) * Math.sin(a)} x2={cx + (R - 50 * s) * Math.cos(a)} y2={cy - (R - 50 * s) * Math.sin(a)} stroke={C.faint} strokeWidth={3 * s} />; })}
+            <line x1={cx} y1={cy} x2={cx + (R - 46 * s) * Math.cos(ang)} y2={cy - (R - 46 * s) * Math.sin(ang)} stroke={C.gold} strokeWidth={9 * s} strokeLinecap="round" />
+            <circle cx={cx} cy={cy} r={18 * s} fill={C.gold} />
+            <text x={cx - R} y={cy + 50 * s} fill={C.emeraldBright} fontSize={26 * s} fontWeight={700} textAnchor="middle">{it.low ?? 'Lower'}</text>
+            <text x={cx + R} y={cy + 50 * s} fill={C.copper} fontSize={26 * s} fontWeight={700} textAnchor="middle">{it.high ?? 'Higher'}</text>
+            {it.label && <text x={cx} y={cy + 70 * s} fill={C.cream} fontSize={34 * s} fontWeight={800} textAnchor="middle">{it.label}</text>}
+            {cap && <text x={cx} y={cy + 112 * s} fill={C.gold} fontSize={28 * s} fontWeight={700} textAnchor="middle">{cap}</text>}
+          </g>);
+        break;
+      }
+      case 'seesaw': {
+        // A plank on a pivot; positive tilt (degrees) puts the right end down.
+        let deg = it.tilt ?? 0;
+        for (const [c, n] of it.steps ?? []) deg = lerp(deg, n, easeInOut((t - cue(c)) / 1.0));
+        const L = w / 2, a = (deg * Math.PI) / 180;
+        const ex = (side: number) => [px + side * L * 0.8 * Math.cos(a), py + side * L * 0.8 * Math.sin(a)];
+        const [lx, ly] = ex(-1), [rx, ry] = ex(1);
+        const end = (x: number, y: number, label: string, sub: string | undefined, col: string, k: number) => (
+          <g key={k}>
+            <rect x={x - 150 * s} y={y - 110 * s} width={300 * s} height={96 * s} rx={16 * s} fill="#121212" stroke={col} strokeWidth={3 * s} />
+            <text x={x} y={y - 70 * s} fill={C.cream} fontSize={26 * s} fontWeight={800} textAnchor="middle">{label}</text>
+            {sub && <text x={x} y={y - 34 * s} fill={col} fontSize={24 * s} fontWeight={700} textAnchor="middle">{sub}</text>}
+          </g>);
+        svg.push(
+          <g key={i} opacity={op} fontFamily={sans}>
+            <path d={`M${px} ${py + 6 * s} L${px - 50 * s} ${py + 96 * s} L${px + 50 * s} ${py + 96 * s} Z`} fill={C.emerald} />
+            <line x1={px - L * Math.cos(a)} y1={py - L * Math.sin(a)} x2={px + L * Math.cos(a)} y2={py + L * Math.sin(a)} stroke={C.gold} strokeWidth={14 * s} strokeLinecap="round" />
+            {end(lx, ly, it.left, it.leftSub, C.emeraldBright, 0)}
+            {end(rx, ry, it.right, it.rightSub, C.gold, 1)}
+          </g>);
+        break;
+      }
+      case 'pie': {
+        // A donut whose weights ease between steps (each list sums to 100), with a legend.
+        let ws = it.weights.slice();
+        for (const [c, n] of it.steps ?? []) { const k = easeInOut((t - cue(c)) / 1.1); ws = ws.map((x, j) => lerp(x, n[j], k)); }
+        let texts = it.texts ?? [];
+        for (const [c, n] of it.textSteps ?? []) if (t >= cue(c)) texts = n;
+        let title = it.title;
+        for (const [c, n] of it.titleSteps ?? []) if (t >= cue(c)) title = n;
+        const R = w / 2, ri = R * 0.58, sweep = clamp01((t - cue(it.at, 0.3 + i * 0.35)) / 0.8);
+        let acc = 0;
+        const pt = (ang: number, rr: number) => `${px + rr * Math.cos(ang)},${py + rr * Math.sin(ang)}`;
+        const legend = (v ? it.vlegend ?? it.legend : it.legend) ?? 'right';
+        svg.push(
+          <g key={i} opacity={op}>
+            {it.slices.map((sl, j) => {
+              const a0 = (acc / 100) * Math.PI * 2 * sweep - Math.PI / 2; acc += ws[j];
+              const a1 = (acc / 100) * Math.PI * 2 * sweep - Math.PI / 2;
+              if (a1 - a0 < 0.001) return null;
+              const large = a1 - a0 > Math.PI ? 1 : 0;
+              return <path key={j} d={`M${pt(a0, R)} A${R},${R} 0 ${large} 1 ${pt(a1, R)} L${pt(a1, ri)} A${ri},${ri} 0 ${large} 0 ${pt(a0, ri)} Z`} fill={toneOf(sl.tone ?? (j ? 'gold' : 'emerald'))} stroke={C.panel} strokeWidth={4} />;
+            })}
+            {title && <text x={px} y={py + 14 * s} fill={C.cream} fontFamily={serif} fontWeight={700} fontSize={Math.min(44 * s, R * 0.34)} textAnchor="middle">{title}</text>}
+          </g>);
+        if (legend !== 'none') out.push(
+          <div key={i} style={{ position: 'absolute', opacity: op, left: legend === 'right' ? px + R + 40 * s : px, top: legend === 'right' ? py : py + R + 26 * s, transform: legend === 'right' ? 'translateY(-50%)' : 'translateX(-50%)', display: 'flex', flexDirection: 'column', gap: 10 * s, whiteSpace: 'nowrap' }}>
+            {it.slices.map((sl, j) => (
+              <div key={j} style={{ display: 'flex', alignItems: 'center', gap: 14 * s, fontFamily: sans, fontSize: 30 * s, color: C.cream, fontWeight: 600 }}>
+                <span style={{ width: 26 * s, height: 26 * s, borderRadius: 6, background: toneOf(sl.tone ?? (j ? 'gold' : 'emerald')), flex: 'none' }} />
+                <span>{sl.label}</span>
+                <span style={{ fontWeight: 800, color: toneOf(sl.tone ?? (j ? 'gold' : 'emerald')) }}>{Math.round(ws[j])}%</span>
+                {texts[j] && <span style={{ color: C.muted }}>{texts[j]}</span>}
+              </div>))}
           </div>);
         break;
       }

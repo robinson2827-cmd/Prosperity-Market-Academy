@@ -1,0 +1,734 @@
+{
+ "key": "investor-9-v1",
+ "title": "How interest rates influence markets",
+ "course": "Course 1 · The Independent Investor",
+ "module": "Module 9 · Economic and market analysis",
+ "embedAs": "investor-9-v1",
+ "style": "explainer",
+ "status": "draft",
+ "voice": {
+  "engine": "kokoro",
+  "id": "af_heart",
+  "speed": 0.95,
+  "character": "molly"
+ },
+ "scenes": [
+  {
+   "id": "price",
+   "component": "Board",
+   "narration": "An interest rate is the price of borrowing money. In the US, the Federal Reserve, the central bank, influences short-term rates across the economy.",
+   "onScreen": [
+    {
+     "text": "**Interest rate:** the price of borrowing",
+     "at": "the price of borrowing"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "dial",
+      "label": "Interest rates",
+      "value": 0.5,
+      "steps": [],
+      "x": 0.24,
+      "y": 0.42,
+      "vx": 0.5,
+      "vy": 0.25,
+      "w": 0.34,
+      "vw": 0.5,
+      "at": 0.2
+     },
+     {
+      "kind": "card",
+      "icon": "bank",
+      "title": "Central bank",
+      "x": 0.76,
+      "y": 0.42,
+      "vx": 0.5,
+      "vy": 0.8,
+      "w": 0.36,
+      "vw": 0.75,
+      "at": "the central bank",
+      "text": "In the US: the Federal Reserve",
+      "tone": "gold"
+     },
+     {
+      "kind": "arrow",
+      "x": 0.57,
+      "y": 0.42,
+      "to": [
+       0.45,
+       0.42
+      ],
+      "vx": 0.5,
+      "vy": 0.68,
+      "vto": [
+       0.5,
+       0.57
+      ],
+      "label": "influences",
+      "at": "influences short-term"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "the central bank",
+      "presentL"
+     ],
+     [
+      "influences",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "influences",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "borrow",
+   "component": "Board",
+   "narration": "When rates rise, borrowing costs more. Loans for cars, homes and businesses get more expensive, so people and companies may borrow and spend less.",
+   "onScreen": [
+    {
+     "text": "Higher rates → **borrowing costs more**",
+     "at": "borrowing costs more"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "dial",
+      "label": "Interest rates",
+      "value": 0.5,
+      "steps": [
+       [
+        "When rates rise",
+        0.82
+       ]
+      ],
+      "x": 0.24,
+      "y": 0.42,
+      "vx": 0.5,
+      "vy": 0.25,
+      "w": 0.34,
+      "vw": 0.5,
+      "at": -1
+     },
+     {
+      "kind": "card",
+      "icon": "car",
+      "title": "Car loans",
+      "x": 0.59,
+      "y": 0.27,
+      "vx": 0.27,
+      "vy": 0.6,
+      "w": 0.19,
+      "vw": 0.44,
+      "at": "Loans for cars",
+      "changes": [
+       [
+        "more expensive",
+        {
+         "value": "Higher",
+         "tone": "copper"
+        }
+       ]
+      ]
+     },
+     {
+      "kind": "card",
+      "icon": "house",
+      "title": "Home loans",
+      "x": 0.83,
+      "y": 0.27,
+      "vx": 0.73,
+      "vy": 0.6,
+      "w": 0.19,
+      "vw": 0.44,
+      "at": "homes",
+      "changes": [
+       [
+        "more expensive",
+        {
+         "value": "Higher",
+         "tone": "copper"
+        }
+       ]
+      ]
+     },
+     {
+      "kind": "card",
+      "icon": "store",
+      "title": "Business loans",
+      "x": 0.71,
+      "y": 0.76,
+      "vx": 0.5,
+      "vy": 0.88,
+      "w": 0.24,
+      "vw": 0.8,
+      "at": "and businesses",
+      "changes": [
+       [
+        "more expensive",
+        {
+         "value": "Higher",
+         "tone": "copper"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "When rates rise",
+      "presentL"
+     ],
+     [
+      "borrow and spend less",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "When rates rise",
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "save",
+   "component": "Board",
+   "narration": "Saving earns more, so some money moves to savings and bonds instead of being spent or invested in stocks.",
+   "onScreen": [
+    {
+     "text": "Saving **pays more**",
+     "at": "Saving earns more"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "dial",
+      "label": "Interest rates",
+      "value": 0.82,
+      "steps": [],
+      "x": 0.24,
+      "y": 0.42,
+      "vx": 0.5,
+      "vy": 0.25,
+      "w": 0.34,
+      "vw": 0.5,
+      "at": -1
+     },
+     {
+      "kind": "card",
+      "icon": "bank",
+      "title": "Savings and bonds",
+      "x": 0.76,
+      "y": 0.3,
+      "vx": 0.5,
+      "vy": 0.62,
+      "w": 0.36,
+      "vw": 0.75,
+      "at": "Saving earns more",
+      "value": "Pay more",
+      "tone": "gold"
+     },
+     {
+      "kind": "card",
+      "icon": "cart",
+      "title": "Spending and stocks",
+      "x": 0.76,
+      "y": 0.75,
+      "vx": 0.5,
+      "vy": 0.86,
+      "w": 0.36,
+      "vw": 0.75,
+      "at": "instead of",
+      "text": "Some money moves away"
+     },
+     {
+      "kind": "chip",
+      "icon": "cash",
+      "text": "Money",
+      "x": 0.76,
+      "y": 0.75,
+      "vx": 0.76,
+      "vy": 0.88,
+      "at": "some money moves",
+      "moves": [
+       [
+        "some money moves",
+        0.76,
+        0.5,
+        0.5,
+        0.75
+       ]
+      ],
+      "until": "instead of"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "some money moves",
+      "presentL"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "some money moves",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "profits",
+   "component": "Board",
+   "narration": "Companies with loans pay more interest, which can squeeze profits.",
+   "onScreen": [
+    {
+     "text": "Bigger interest bill → **smaller profit**",
+     "at": "squeeze profits"
+    }
+   ],
+   "props": {
+    "dataLabel": "Illustrative",
+    "items": [
+     {
+      "kind": "card",
+      "icon": "store",
+      "title": "A company with loans",
+      "x": 0.2,
+      "y": 0.42,
+      "vx": 0.5,
+      "vy": 0.13,
+      "w": 0.3,
+      "vw": 0.7,
+      "at": 0.2,
+      "text": "made up"
+     },
+     {
+      "kind": "bars",
+      "x": 0.66,
+      "y": 0.47,
+      "vx": 0.5,
+      "vy": 0.6,
+      "w": 0.6,
+      "vw": 0.9,
+      "h": 0.5,
+      "vh": 0.5,
+      "max": 100,
+      "bars": [
+       {
+        "label": "Interest bill before",
+        "value": 20,
+        "show": "",
+        "tone": "muted",
+        "at": 0.3
+       },
+       {
+        "label": "Interest bill after",
+        "value": 35,
+        "show": "↑",
+        "tone": "copper",
+        "at": "pay more interest"
+       },
+       {
+        "label": "Profit before",
+        "value": 90,
+        "show": "",
+        "tone": "muted",
+        "at": 0.3
+       },
+       {
+        "label": "Profit after",
+        "value": 75,
+        "show": "↓",
+        "tone": "emerald",
+        "at": "squeeze profits"
+       }
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "squeeze profits",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "squeeze profits",
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "bonds",
+   "component": "Board",
+   "narration": "Bonds react too. If new bonds pay five percent, an older bond paying three percent is less attractive, so its price falls.",
+   "onScreen": [
+    {
+     "text": "Rates up → **existing bond prices down**",
+     "at": "its price falls"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "seesaw",
+      "left": "New bonds pay",
+      "leftSub": "5%",
+      "right": "Old 3% bond's price",
+      "rightSub": "Falls",
+      "tilt": 0,
+      "steps": [
+       [
+        "its price falls",
+        14
+       ]
+      ],
+      "x": 0.5,
+      "y": 0.58,
+      "vy": 0.5,
+      "w": 0.7,
+      "vw": 0.62,
+      "at": 0.2
+     },
+     {
+      "kind": "text",
+      "text": "Why buy the old 3% bond at full price when new ones pay 5%?",
+      "x": 0.5,
+      "y": 0.15,
+      "vy": 0.15,
+      "w": 0.9,
+      "vw": 0.95,
+      "size": 28,
+      "at": "less attractive",
+      "tone": "muted"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "less attractive",
+      "presentL"
+     ],
+     [
+      "its price falls",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "less attractive",
+      "thinking"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "fall",
+   "component": "Board",
+   "narration": "When rates fall, the opposite tends to happen: borrowing is cheaper, saving earns less, and existing bond prices rise.",
+   "onScreen": [
+    {
+     "text": "Rates down → **often the reverse**",
+     "at": "the opposite"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "dial",
+      "label": "Interest rates",
+      "value": 0.82,
+      "steps": [
+       [
+        "When rates fall",
+        0.22
+       ]
+      ],
+      "x": 0.24,
+      "y": 0.42,
+      "vx": 0.5,
+      "vy": 0.25,
+      "w": 0.34,
+      "vw": 0.5,
+      "at": -1
+     },
+     {
+      "kind": "steps",
+      "vertical": true,
+      "x": 0.74,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.73,
+      "w": 0.44,
+      "vw": 0.8,
+      "span": 0.42,
+      "steps": [
+       {
+        "icon": "car",
+        "text": "Borrowing is cheaper",
+        "at": "borrowing is cheaper"
+       },
+       {
+        "icon": "bank",
+        "text": "Saving earns less",
+        "at": "saving earns less"
+       },
+       {
+        "icon": "up",
+        "text": "Existing bond prices rise",
+        "at": "existing bond prices"
+       }
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "the opposite",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "the opposite",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "ahead",
+   "component": "MarketLine",
+   "narration": "But markets look ahead, and many things happen at once. Prices often move on what people expected, so the same news can cause different reactions.",
+   "onScreen": [
+    {
+     "text": "**Tendencies**, not rules",
+     "at": "different reactions"
+    }
+   ],
+   "props": {
+    "label": "Illustrative: a made-up market",
+    "points": [
+     100.0,
+     99.54,
+     99.47,
+     100.38,
+     100.3,
+     100.6,
+     101.8,
+     103.37,
+     103.62,
+     103.96,
+     103.16,
+     104.01,
+     104.0,
+     103.42,
+     102.88,
+     102.26,
+     101.91,
+     102.8,
+     102.11,
+     101.73,
+     101.0,
+     101.74,
+     100.89,
+     101.76,
+     103.27,
+     104.56,
+     106.08,
+     107.54,
+     107.36,
+     110.09,
+     111.88,
+     113.16,
+     114.01,
+     116.21,
+     116.71,
+     119.96,
+     120.87,
+     120.97,
+     121.0,
+     122.87,
+     122
+    ],
+    "reveal": [
+     [
+      0.2,
+      12
+     ],
+     [
+      "many things",
+      40
+     ]
+    ],
+    "marks": [
+     {
+      "i": 12,
+      "text": "Headline: “Rates rise”",
+      "at": 0.8,
+      "tone": "copper"
+     }
+    ],
+    "items": [
+     {
+      "kind": "text",
+      "text": "The same news can cause **different reactions**",
+      "x": 0.5,
+      "y": 0.88,
+      "vy": 0.9,
+      "w": 0.9,
+      "vw": 0.95,
+      "size": 28,
+      "at": "the same news"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "many things",
+      "presentL"
+     ],
+     [
+      "different reactions",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "many things",
+      "thinking"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   },
+   "hold": 0.8
+  }
+ ]
+}

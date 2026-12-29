@@ -1,0 +1,964 @@
+{
+ "key": "investor-11-v2",
+ "title": "Why emotional decisions damage long-term plans",
+ "course": "Course 1 · The Independent Investor",
+ "module": "Module 11 · Managing and monitoring investments",
+ "embedAs": "investor-11-v2",
+ "style": "explainer",
+ "status": "draft",
+ "voice": {
+  "engine": "kokoro",
+  "id": "af_heart",
+  "speed": 0.95,
+  "character": "ricky"
+ },
+ "scenes": [
+  {
+   "id": "jordan",
+   "component": "CharacterScene",
+   "narration": "Markets go up and down, and so do our feelings about them. Let's watch Jordan.",
+   "onScreen": [
+    {
+     "text": "Illustrative story",
+     "at": "Let's watch"
+    }
+   ],
+   "props": {
+    "env": "home",
+    "cast": [
+     {
+      "who": "sam",
+      "x": 900,
+      "poses": [
+       [
+        0,
+        "idle"
+       ],
+       [
+        "so do our feelings",
+        "holdPhone"
+       ]
+      ],
+      "expressions": [
+       [
+        0,
+        "neutral"
+       ],
+       [
+        "so do our feelings",
+        "curious"
+       ]
+      ],
+      "turns": [
+       [
+        0,
+        0.25
+       ]
+      ]
+     }
+    ],
+    "callouts": [
+     {
+      "text": "Jordan · a practice portfolio",
+      "at": "Let's watch",
+      "x": 1400,
+      "y": 260,
+      "big": true,
+      "sub": "A made-up story",
+      "vx": 540,
+      "vy": 520
+     }
+    ]
+   },
+   "host": {
+    "who": "ricky",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "Let's watch",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "Let's watch",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "fomo",
+   "component": "MarketLine",
+   "narration": "Prices soar, everyone's talking about it, and Jordan rushes in near the top. That's fear of missing out.",
+   "onScreen": [
+    {
+     "text": "**FOMO:** buying because others are",
+     "at": "fear of missing out"
+    }
+   ],
+   "props": {
+    "label": "Illustrative: a made-up market",
+    "points": [
+     100.0,
+     99.91,
+     100.2,
+     101.89,
+     102.06,
+     104.06,
+     105.01,
+     105.6,
+     107.25,
+     107.01,
+     108.0,
+     108.6,
+     110.05,
+     113.4,
+     118.36,
+     124.21,
+     128.22,
+     133.84,
+     139.78,
+     144.88,
+     147.37,
+     149.04,
+     150.0,
+     150.37,
+     145.92,
+     144.23,
+     138.28,
+     132.56,
+     126.72,
+     121.3,
+     116.84,
+     111.02,
+     108.16,
+     106.0,
+     105.0,
+     105.12,
+     106.42,
+     107.19,
+     109.31,
+     112.11,
+     115.83,
+     118.36,
+     121.14,
+     124.53,
+     126.82,
+     128.64,
+     131.28,
+     132.08,
+     132.0,
+     132.02,
+     134.37,
+     136.89,
+     141.09,
+     144.76,
+     148.0,
+     153.94,
+     155.79,
+     159.96,
+     163.46,
+     163.52,
+     165
+    ],
+    "reveal": [
+     [
+      0.2,
+      10
+     ],
+     [
+      "Prices soar",
+      22
+     ]
+    ],
+    "marks": [
+     {
+      "i": 22,
+      "text": "Jordan buys",
+      "at": "rushes in",
+      "tone": "gold"
+     }
+    ],
+    "items": [
+     {
+      "kind": "chip",
+      "icon": "news",
+      "text": "“It only goes up!”",
+      "x": 0.28,
+      "y": 0.2,
+      "vx": 0.5,
+      "vy": 0.88,
+      "at": "everyone's talking",
+      "tone": "gold"
+     }
+    ]
+   },
+   "host": {
+    "who": "ricky",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "rushes in",
+      "presentL"
+     ],
+     [
+      "fear of missing out",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "rushes in",
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "fall",
+   "component": "MarketLine",
+   "narration": "Then the market falls thirty percent. Jordan's ten thousand dollars is now worth seven thousand, and it feels terrible.",
+   "onScreen": [
+    {
+     "text": "**−30%**",
+     "at": "falls thirty percent"
+    }
+   ],
+   "props": {
+    "label": "Illustrative: a made-up market",
+    "points": [
+     100.0,
+     99.91,
+     100.2,
+     101.89,
+     102.06,
+     104.06,
+     105.01,
+     105.6,
+     107.25,
+     107.01,
+     108.0,
+     108.6,
+     110.05,
+     113.4,
+     118.36,
+     124.21,
+     128.22,
+     133.84,
+     139.78,
+     144.88,
+     147.37,
+     149.04,
+     150.0,
+     150.37,
+     145.92,
+     144.23,
+     138.28,
+     132.56,
+     126.72,
+     121.3,
+     116.84,
+     111.02,
+     108.16,
+     106.0,
+     105.0,
+     105.12,
+     106.42,
+     107.19,
+     109.31,
+     112.11,
+     115.83,
+     118.36,
+     121.14,
+     124.53,
+     126.82,
+     128.64,
+     131.28,
+     132.08,
+     132.0,
+     132.02,
+     134.37,
+     136.89,
+     141.09,
+     144.76,
+     148.0,
+     153.94,
+     155.79,
+     159.96,
+     163.46,
+     163.52,
+     165
+    ],
+    "reveal": [
+     [
+      -1,
+      22
+     ],
+     [
+      "the market falls",
+      34
+     ]
+    ],
+    "marks": [
+     {
+      "i": 22,
+      "text": "Jordan buys",
+      "at": -1,
+      "tone": "gold"
+     },
+     {
+      "i": 34,
+      "text": "−30%",
+      "at": "thirty percent",
+      "tone": "copper",
+      "below": true
+     }
+    ],
+    "items": [
+     {
+      "kind": "number",
+      "prefix": "$",
+      "from": 10000,
+      "to": 10000,
+      "steps": [
+       [
+        "now worth",
+        7000
+       ]
+      ],
+      "label": "Jordan's portfolio",
+      "size": 70,
+      "tone": "gold",
+      "x": 0.2,
+      "y": 0.25,
+      "vx": 0.3,
+      "vy": 0.87,
+      "at": 0.2
+     },
+     {
+      "kind": "chip",
+      "icon": "pulse",
+      "text": "Heart racing",
+      "x": 0.8,
+      "y": 0.12,
+      "vx": 0.74,
+      "vy": 0.87,
+      "at": "feels terrible",
+      "tone": "copper",
+      "pulseAt": "feels terrible"
+     }
+    ]
+   },
+   "host": {
+    "who": "ricky",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "feels terrible",
+      "clasped"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "sell",
+   "component": "MarketLine",
+   "narration": "Scared of losing more, Jordan sells everything. The temporary drop is now a permanent loss.",
+   "onScreen": [
+    {
+     "text": "Selling turns a drop into **a real loss**",
+     "at": "permanent loss"
+    }
+   ],
+   "props": {
+    "label": "Illustrative: a made-up market",
+    "points": [
+     100.0,
+     99.91,
+     100.2,
+     101.89,
+     102.06,
+     104.06,
+     105.01,
+     105.6,
+     107.25,
+     107.01,
+     108.0,
+     108.6,
+     110.05,
+     113.4,
+     118.36,
+     124.21,
+     128.22,
+     133.84,
+     139.78,
+     144.88,
+     147.37,
+     149.04,
+     150.0,
+     150.37,
+     145.92,
+     144.23,
+     138.28,
+     132.56,
+     126.72,
+     121.3,
+     116.84,
+     111.02,
+     108.16,
+     106.0,
+     105.0,
+     105.12,
+     106.42,
+     107.19,
+     109.31,
+     112.11,
+     115.83,
+     118.36,
+     121.14,
+     124.53,
+     126.82,
+     128.64,
+     131.28,
+     132.08,
+     132.0,
+     132.02,
+     134.37,
+     136.89,
+     141.09,
+     144.76,
+     148.0,
+     153.94,
+     155.79,
+     159.96,
+     163.46,
+     163.52,
+     165
+    ],
+    "reveal": [
+     [
+      -1,
+      34
+     ]
+    ],
+    "marks": [
+     {
+      "i": 22,
+      "text": "Jordan buys",
+      "at": -1,
+      "tone": "gold"
+     },
+     {
+      "i": 34,
+      "text": "Jordan sells everything",
+      "at": "sells everything",
+      "tone": "copper",
+      "below": true
+     }
+    ],
+    "items": [
+     {
+      "kind": "card",
+      "icon": "lock",
+      "title": "Loss locked in",
+      "x": 0.8,
+      "y": 0.3,
+      "vx": 0.5,
+      "vy": 0.86,
+      "w": 0.26,
+      "vw": 0.5,
+      "at": "permanent loss",
+      "value": "−$3,000",
+      "text": "$10,000 → $7,000",
+      "tone": "copper"
+     }
+    ]
+   },
+   "host": {
+    "who": "ricky",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "permanent loss",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "rebound",
+   "component": "MarketLine",
+   "narration": "In this example, the market later recovers. Jordan, waiting for it to \"feel safe\", misses the rebound.",
+   "onScreen": [
+    {
+     "text": "Buy high, sell low: **the costly pattern**",
+     "at": "misses the rebound"
+    }
+   ],
+   "props": {
+    "label": "Illustrative: a made-up market",
+    "points": [
+     100.0,
+     99.91,
+     100.2,
+     101.89,
+     102.06,
+     104.06,
+     105.01,
+     105.6,
+     107.25,
+     107.01,
+     108.0,
+     108.6,
+     110.05,
+     113.4,
+     118.36,
+     124.21,
+     128.22,
+     133.84,
+     139.78,
+     144.88,
+     147.37,
+     149.04,
+     150.0,
+     150.37,
+     145.92,
+     144.23,
+     138.28,
+     132.56,
+     126.72,
+     121.3,
+     116.84,
+     111.02,
+     108.16,
+     106.0,
+     105.0,
+     105.12,
+     106.42,
+     107.19,
+     109.31,
+     112.11,
+     115.83,
+     118.36,
+     121.14,
+     124.53,
+     126.82,
+     128.64,
+     131.28,
+     132.08,
+     132.0,
+     132.02,
+     134.37,
+     136.89,
+     141.09,
+     144.76,
+     148.0,
+     153.94,
+     155.79,
+     159.96,
+     163.46,
+     163.52,
+     165
+    ],
+    "reveal": [
+     [
+      -1,
+      34
+     ],
+     [
+      "later recovers",
+      60
+     ]
+    ],
+    "marks": [
+     {
+      "i": 22,
+      "text": "Jordan buys",
+      "at": -1,
+      "tone": "gold"
+     },
+     {
+      "i": 34,
+      "text": "Jordan sells everything",
+      "at": -1,
+      "tone": "copper",
+      "below": true
+     }
+    ],
+    "cash": {
+     "i": 34,
+     "at": "waiting for it",
+     "label": "Jordan: $7,000 in cash"
+    }
+   },
+   "host": {
+    "who": "ricky",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "later recovers",
+      "presentL"
+     ],
+     [
+      "misses the rebound",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "misses the rebound",
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "ari",
+   "component": "MarketLine",
+   "narration": "Ari has a written plan, made on a calm day. When the market falls, Ari follows the plan instead of the feeling.",
+   "onScreen": [
+    {
+     "text": "A plan made **on a calm day**",
+     "at": "a calm day"
+    }
+   ],
+   "props": {
+    "label": "Illustrative: a made-up market",
+    "points": [
+     100.0,
+     99.91,
+     100.2,
+     101.89,
+     102.06,
+     104.06,
+     105.01,
+     105.6,
+     107.25,
+     107.01,
+     108.0,
+     108.6,
+     110.05,
+     113.4,
+     118.36,
+     124.21,
+     128.22,
+     133.84,
+     139.78,
+     144.88,
+     147.37,
+     149.04,
+     150.0,
+     150.37,
+     145.92,
+     144.23,
+     138.28,
+     132.56,
+     126.72,
+     121.3,
+     116.84,
+     111.02,
+     108.16,
+     106.0,
+     105.0,
+     105.12,
+     106.42,
+     107.19,
+     109.31,
+     112.11,
+     115.83,
+     118.36,
+     121.14,
+     124.53,
+     126.82,
+     128.64,
+     131.28,
+     132.08,
+     132.0,
+     132.02,
+     134.37,
+     136.89,
+     141.09,
+     144.76,
+     148.0,
+     153.94,
+     155.79,
+     159.96,
+     163.46,
+     163.52,
+     165
+    ],
+    "reveal": [
+     [
+      -1,
+      60
+     ]
+    ],
+    "second": {
+     "points": [
+      100.0,
+      99.91,
+      100.2,
+      101.89,
+      102.06,
+      104.06,
+      105.01,
+      105.6,
+      107.25,
+      107.01,
+      108.0,
+      108.6,
+      110.05,
+      113.4,
+      118.36,
+      124.21,
+      128.22,
+      133.84,
+      139.78,
+      144.88,
+      147.37,
+      149.04,
+      150.0,
+      150.37,
+      145.92,
+      144.23,
+      138.28,
+      132.56,
+      126.72,
+      121.3,
+      116.84,
+      111.02,
+      108.16,
+      106.0,
+      105.0,
+      105.12,
+      106.42,
+      107.19,
+      109.31,
+      112.11,
+      115.83,
+      118.36,
+      121.14,
+      124.53,
+      126.82,
+      128.64,
+      131.28,
+      132.08,
+      132.0,
+      132.02,
+      134.37,
+      136.89,
+      141.09,
+      144.76,
+      148.0,
+      153.94,
+      155.79,
+      159.96,
+      163.46,
+      163.52,
+      165
+     ],
+     "label": "Ari stays invested",
+     "at": "follows the plan"
+    },
+    "items": [
+     {
+      "kind": "card",
+      "icon": "doc",
+      "title": "Ari's written plan",
+      "x": 0.6,
+      "y": 0.22,
+      "vx": 0.5,
+      "vy": 0.87,
+      "w": 0.3,
+      "vw": 0.8,
+      "at": "a written plan",
+      "text": "Hold through drops · Rebalance yearly · Only change the plan on review day",
+      "tone": "gold"
+     }
+    ]
+   },
+   "host": {
+    "who": "ricky",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "follows the plan",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "follows the plan",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "honest",
+   "component": "Board",
+   "narration": "Markets have recovered from past falls, but recoveries aren't guaranteed and can take years. That's why the plan matters: money you need soon shouldn't be in investments that can fall.",
+   "onScreen": [
+    {
+     "text": "**No guarantees**",
+     "at": "aren't guaranteed"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "warn",
+      "title": "Recoveries aren't guaranteed",
+      "x": 0.5,
+      "y": 0.3,
+      "vx": 0.5,
+      "vy": 0.25,
+      "w": 0.5,
+      "vw": 0.85,
+      "at": "aren't guaranteed",
+      "text": "They can take years",
+      "tone": "copper"
+     },
+     {
+      "kind": "card",
+      "icon": "calendar",
+      "title": "Money you need soon",
+      "x": 0.5,
+      "y": 0.72,
+      "vx": 0.5,
+      "vy": 0.65,
+      "w": 0.5,
+      "vw": 0.85,
+      "at": "money you need soon",
+      "text": "Shouldn't be in investments that can fall"
+     }
+    ]
+   },
+   "host": {
+    "who": "ricky",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "aren't guaranteed",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "aren't guaranteed",
+      "concerned"
+     ],
+     [
+      "money you need soon",
+      "neutral"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 0.8
+  }
+ ]
+}

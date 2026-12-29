@@ -1,0 +1,656 @@
+{
+ "key": "investor-10-v2",
+ "title": "How asset allocation changes portfolio behaviour",
+ "course": "Course 1 · The Independent Investor",
+ "module": "Module 10 · Building an investment portfolio",
+ "embedAs": "investor-10-v2",
+ "style": "explainer",
+ "status": "draft",
+ "voice": {
+  "engine": "kokoro",
+  "id": "af_heart",
+  "speed": 0.95,
+  "character": "molly"
+ },
+ "scenes": [
+  {
+   "id": "mixes",
+   "component": "Board",
+   "narration": "Asset allocation is how you divide your money between kinds of investments, such as stocks and bonds. Here are three mixes.",
+   "onScreen": [
+    {
+     "text": "**Asset allocation:** stocks / bonds",
+     "at": "three mixes"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "pie",
+      "slices": [
+       {
+        "label": "Stocks",
+        "tone": "emerald"
+       },
+       {
+        "label": "Bonds",
+        "tone": "gold"
+       }
+      ],
+      "weights": [
+       90,
+       10
+      ],
+      "title": "90 / 10",
+      "legend": "below",
+      "vlegend": "right",
+      "x": 0.18,
+      "y": 0.4,
+      "vx": 0.3,
+      "vy": 0.17,
+      "w": 0.22,
+      "vw": 0.34,
+      "at": "such as stocks"
+     },
+     {
+      "kind": "pie",
+      "slices": [
+       {
+        "label": "Stocks",
+        "tone": "emerald"
+       },
+       {
+        "label": "Bonds",
+        "tone": "gold"
+       }
+      ],
+      "weights": [
+       60,
+       40
+      ],
+      "title": "60 / 40",
+      "legend": "below",
+      "vlegend": "right",
+      "x": 0.5,
+      "y": 0.4,
+      "vx": 0.3,
+      "vy": 0.5,
+      "w": 0.22,
+      "vw": 0.34,
+      "at": "such as stocks"
+     },
+     {
+      "kind": "pie",
+      "slices": [
+       {
+        "label": "Stocks",
+        "tone": "emerald"
+       },
+       {
+        "label": "Bonds",
+        "tone": "gold"
+       }
+      ],
+      "weights": [
+       30,
+       70
+      ],
+      "title": "30 / 70",
+      "legend": "below",
+      "vlegend": "right",
+      "x": 0.8200000000000001,
+      "y": 0.4,
+      "vx": 0.3,
+      "vy": 0.8300000000000001,
+      "w": 0.22,
+      "vw": 0.34,
+      "at": "such as stocks"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "three mixes",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "three mixes",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "good",
+   "component": "Board",
+   "narration": "Imagine a good year: stocks up twenty percent, bonds up three.",
+   "onScreen": [
+    {
+     "text": "Illustrative year",
+     "at": "Imagine"
+    }
+   ],
+   "props": {
+    "dataLabel": "Illustrative",
+    "items": [
+     {
+      "kind": "text",
+      "text": "A good year (made up)",
+      "x": 0.5,
+      "y": 0.15,
+      "vy": 0.12,
+      "w": 0.9,
+      "vw": 0.95,
+      "size": 34,
+      "at": "stocks up"
+     },
+     {
+      "kind": "card",
+      "icon": "chart",
+      "title": "Stocks",
+      "x": 0.32,
+      "y": 0.5,
+      "vx": 0.5,
+      "vy": 0.38,
+      "w": 0.28,
+      "vw": 0.6,
+      "at": "stocks up",
+      "value": "+20%",
+      "tone": "emerald"
+     },
+     {
+      "kind": "card",
+      "icon": "doc",
+      "title": "Bonds",
+      "x": 0.68,
+      "y": 0.5,
+      "vx": 0.5,
+      "vy": 0.72,
+      "w": 0.28,
+      "vw": 0.6,
+      "at": {
+       "plus": 0.6,
+       "at": "stocks up"
+      },
+      "value": "+3%",
+      "tone": "gold"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "good-bars",
+   "component": "Board",
+   "narration": "The ninety-ten mix gains about eighteen percent, sixty-forty about thirteen, and thirty-seventy about eight.",
+   "onScreen": [
+    {
+     "text": "More stocks → **bigger gains** in good years",
+     "at": "thirty-seventy"
+    }
+   ],
+   "props": {
+    "dataLabel": "Illustrative",
+    "items": [
+     {
+      "kind": "bars",
+      "x": 0.5,
+      "y": 0.5,
+      "vy": 0.5,
+      "w": 0.8,
+      "vw": 0.95,
+      "h": 0.56,
+      "vh": 0.56,
+      "max": 22,
+      "min": 0,
+      "bars": [
+       {
+        "label": "90 / 10",
+        "value": 18.3,
+        "show": "+18.3%",
+        "tone": "emerald",
+        "at": "The ninety-ten"
+       },
+       {
+        "label": "60 / 40",
+        "value": 13.2,
+        "show": "+13.2%",
+        "tone": "emerald",
+        "at": "sixty-forty"
+       },
+       {
+        "label": "30 / 70",
+        "value": 8.1,
+        "show": "+8.1%",
+        "tone": "emerald",
+        "at": "thirty-seventy"
+       }
+      ]
+     },
+     {
+      "kind": "text",
+      "text": "90 / 10: 0.9 × 20% + 0.1 × 3% = 18.3%",
+      "x": 0.5,
+      "y": 0.08,
+      "vy": 0.08,
+      "w": 0.9,
+      "vw": 0.95,
+      "size": 24,
+      "at": "The ninety-ten",
+      "tone": "muted"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "thirty-seventy",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "thirty-seventy",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "bad",
+   "component": "Board",
+   "narration": "Now a bad year: stocks down thirty percent, bonds up five.",
+   "onScreen": [
+    {
+     "text": "Illustrative year",
+     "at": "Now a bad year"
+    }
+   ],
+   "props": {
+    "dataLabel": "Illustrative",
+    "items": [
+     {
+      "kind": "text",
+      "text": "A bad year (made up)",
+      "x": 0.5,
+      "y": 0.15,
+      "vy": 0.12,
+      "w": 0.9,
+      "vw": 0.95,
+      "size": 34,
+      "at": "stocks down"
+     },
+     {
+      "kind": "card",
+      "icon": "chart",
+      "title": "Stocks",
+      "x": 0.32,
+      "y": 0.5,
+      "vx": 0.5,
+      "vy": 0.38,
+      "w": 0.28,
+      "vw": 0.6,
+      "at": "stocks down",
+      "value": "−30%",
+      "tone": "copper"
+     },
+     {
+      "kind": "card",
+      "icon": "doc",
+      "title": "Bonds",
+      "x": 0.68,
+      "y": 0.5,
+      "vx": 0.5,
+      "vy": 0.72,
+      "w": 0.28,
+      "vw": 0.6,
+      "at": {
+       "plus": 0.6,
+       "at": "stocks down"
+      },
+      "value": "+5%",
+      "tone": "gold"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "bad-bars",
+   "component": "Board",
+   "narration": "The ninety-ten mix falls about twenty-six and a half percent; sixty-forty, sixteen percent; thirty-seventy, about five and a half.",
+   "onScreen": [
+    {
+     "text": "More stocks → **bigger falls** in bad years",
+     "at": "thirty-seventy"
+    }
+   ],
+   "props": {
+    "dataLabel": "Illustrative",
+    "items": [
+     {
+      "kind": "bars",
+      "x": 0.5,
+      "y": 0.5,
+      "vy": 0.5,
+      "w": 0.8,
+      "vw": 0.95,
+      "h": 0.56,
+      "vh": 0.56,
+      "max": 2,
+      "min": -36,
+      "bars": [
+       {
+        "label": "90 / 10",
+        "value": -26.5,
+        "show": "−26.5%",
+        "tone": "copper",
+        "at": "The ninety-ten"
+       },
+       {
+        "label": "60 / 40",
+        "value": -16,
+        "show": "−16%",
+        "tone": "copper",
+        "at": "sixty-forty"
+       },
+       {
+        "label": "30 / 70",
+        "value": -5.5,
+        "show": "−5.5%",
+        "tone": "copper",
+        "at": "thirty-seventy"
+       }
+      ]
+     },
+     {
+      "kind": "text",
+      "text": "90 / 10: 0.9 × (−30%) + 0.1 × 5% = −26.5%",
+      "x": 0.5,
+      "y": 0.08,
+      "vy": 0.08,
+      "w": 0.9,
+      "vw": 0.95,
+      "size": 24,
+      "at": "The ninety-ten",
+      "tone": "muted"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "thirty-seventy",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "horizon",
+   "component": "Board",
+   "narration": "So which is right? It depends on when you need the money and how much falling you can live with, without panicking. Longer time horizons can usually handle more ups and downs.",
+   "onScreen": [
+    {
+     "text": "Match the mix to **the goal and time**",
+     "at": "Longer time horizons"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "arrow",
+      "x": 0.08,
+      "y": 0.3,
+      "to": [
+       0.76,
+       0.3
+      ],
+      "vx": 0.08,
+      "vy": 0.25,
+      "vto": [
+       0.7,
+       0.25
+      ],
+      "at": "when you need"
+     },
+     {
+      "kind": "icon",
+      "icon": "flag",
+      "label": "A goal many years away",
+      "x": 0.82,
+      "y": 0.3,
+      "vx": 0.76,
+      "vy": 0.25,
+      "size": 80,
+      "at": "when you need"
+     },
+     {
+      "kind": "arrow",
+      "x": 0.08,
+      "y": 0.66,
+      "to": [
+       0.3,
+       0.66
+      ],
+      "vx": 0.08,
+      "vy": 0.52,
+      "vto": [
+       0.3,
+       0.52
+      ],
+      "at": "how much falling"
+     },
+     {
+      "kind": "icon",
+      "icon": "flag",
+      "label": "A goal soon",
+      "x": 0.36,
+      "y": 0.66,
+      "vx": 0.4,
+      "vy": 0.52,
+      "size": 80,
+      "tone": "copper",
+      "at": "how much falling"
+     },
+     {
+      "kind": "text",
+      "text": "Longer horizons can usually handle **more ups and downs**",
+      "x": 0.5,
+      "y": 0.9,
+      "vy": 0.85,
+      "w": 0.9,
+      "vw": 0.95,
+      "size": 28,
+      "at": "Longer time horizons"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "Longer time horizons",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "thinking"
+     ],
+     [
+      "Longer time horizons",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "real",
+   "component": "Board",
+   "narration": "These are made-up years. In real life the numbers are different every year, and bonds can fall as well.",
+   "onScreen": [
+    {
+     "text": "Real results **vary**",
+     "at": "different every year"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "warn",
+      "title": "These are made-up years",
+      "x": 0.5,
+      "y": 0.42,
+      "vx": 0.5,
+      "vy": 0.4,
+      "w": 0.5,
+      "vw": 0.85,
+      "at": 0.2,
+      "text": "Real years differ, and bonds can fall too",
+      "tone": "copper"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "bonds can fall",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "bonds can fall",
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 0.8
+  }
+ ]
+}

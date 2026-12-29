@@ -1,0 +1,602 @@
+{
+ "key": "investor-9-v2",
+ "title": "How economic cycles affect businesses",
+ "course": "Course 1 · The Independent Investor",
+ "module": "Module 9 · Economic and market analysis",
+ "embedAs": "investor-9-v2",
+ "style": "explainer",
+ "status": "draft",
+ "voice": {
+  "engine": "kokoro",
+  "id": "af_heart",
+  "speed": 0.95,
+  "character": "molly"
+ },
+ "scenes": [
+  {
+   "id": "wave",
+   "component": "CycleWave",
+   "narration": "The economy moves in long waves of growth and slowdown, called the economic cycle, or business cycle.",
+   "onScreen": [
+    {
+     "text": "Illustrative wave",
+     "at": "long waves"
+    }
+   ],
+   "props": {
+    "draw": "called the economic cycle"
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "called the economic cycle",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "called the economic cycle",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "expansion",
+   "component": "CycleWave",
+   "narration": "In an expansion, businesses sell more, hire more and invest. People feel confident and spend.",
+   "onScreen": [
+    {
+     "text": "**Expansion**",
+     "at": "In an expansion"
+    }
+   ],
+   "props": {
+    "at": -2,
+    "draw": -1,
+    "phases": {
+     "expansion": "In an expansion"
+    },
+    "focus": [
+     [
+      "In an expansion",
+      "expansion"
+     ]
+    ],
+    "items": [
+     {
+      "kind": "chip",
+      "icon": "store",
+      "text": "Selling more",
+      "x": 0.18,
+      "y": 0.88,
+      "vx": 0.5,
+      "vy": 0.73,
+      "at": "sell more"
+     },
+     {
+      "kind": "chip",
+      "icon": "person",
+      "text": "Hiring more",
+      "x": 0.5,
+      "y": 0.88,
+      "vx": 0.5,
+      "vy": 0.82,
+      "at": "hire more"
+     },
+     {
+      "kind": "chip",
+      "icon": "crane",
+      "text": "Investing",
+      "x": 0.8200000000000001,
+      "y": 0.88,
+      "vx": 0.5,
+      "vy": 0.9099999999999999,
+      "at": "and invest"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "peak",
+   "component": "CycleWave",
+   "narration": "At the peak, growth is strong but may be overheating, with prices rising quickly.",
+   "onScreen": [
+    {
+     "text": "**Peak**",
+     "at": "At the peak"
+    }
+   ],
+   "props": {
+    "at": -2,
+    "draw": -1,
+    "phases": {
+     "expansion": -1,
+     "peak": "At the peak"
+    },
+    "focus": [
+     [
+      "At the peak",
+      "peak"
+     ]
+    ],
+    "items": [
+     {
+      "kind": "chip",
+      "icon": "up",
+      "text": "Strong growth",
+      "x": 0.18,
+      "y": 0.88,
+      "vx": 0.5,
+      "vy": 0.73,
+      "at": "growth is strong"
+     },
+     {
+      "kind": "chip",
+      "icon": "warn",
+      "text": "May be overheating",
+      "x": 0.5,
+      "y": 0.88,
+      "vx": 0.5,
+      "vy": 0.82,
+      "at": "overheating"
+     },
+     {
+      "kind": "chip",
+      "icon": "percent",
+      "text": "Prices rising quickly",
+      "x": 0.8200000000000001,
+      "y": 0.88,
+      "vx": 0.5,
+      "vy": 0.9099999999999999,
+      "at": "prices rising"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "overheating",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "overheating",
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "contraction",
+   "component": "CycleWave",
+   "narration": "In a contraction, spending slows, some businesses cut jobs, and profits fall. A deep or long contraction is called a recession.",
+   "onScreen": [
+    {
+     "text": "**Contraction**",
+     "at": "In a contraction"
+    }
+   ],
+   "props": {
+    "at": -2,
+    "draw": -1,
+    "phases": {
+     "expansion": -1,
+     "peak": -1,
+     "contraction": "In a contraction"
+    },
+    "notes": {
+     "contraction": "Deep or long: a recession"
+    },
+    "focus": [
+     [
+      "In a contraction",
+      "contraction"
+     ]
+    ],
+    "items": [
+     {
+      "kind": "chip",
+      "icon": "cart",
+      "text": "Spending slows",
+      "x": 0.18,
+      "y": 0.88,
+      "vx": 0.5,
+      "vy": 0.73,
+      "at": "spending slows"
+     },
+     {
+      "kind": "chip",
+      "icon": "person",
+      "text": "Some job cuts",
+      "x": 0.5,
+      "y": 0.88,
+      "vx": 0.5,
+      "vy": 0.82,
+      "at": "cut jobs"
+     },
+     {
+      "kind": "chip",
+      "icon": "down",
+      "text": "Profits fall",
+      "x": 0.8200000000000001,
+      "y": 0.88,
+      "vx": 0.5,
+      "vy": 0.9099999999999999,
+      "at": "profits fall"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "called a recession",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "trough",
+   "component": "CycleWave",
+   "narration": "At the trough, things stop getting worse, and a recovery begins.",
+   "onScreen": [
+    {
+     "text": "**Trough**",
+     "at": "At the trough"
+    }
+   ],
+   "props": {
+    "at": -2,
+    "draw": -1,
+    "phases": {
+     "expansion": -1,
+     "peak": -1,
+     "contraction": -1,
+     "trough": "At the trough"
+    },
+    "notes": {
+     "contraction": "Deep or long: a recession"
+    },
+    "focus": [
+     [
+      "At the trough",
+      "trough"
+     ]
+    ],
+    "items": [
+     {
+      "kind": "chip",
+      "icon": "check",
+      "text": "Stops getting worse",
+      "x": 0.18,
+      "y": 0.88,
+      "vx": 0.5,
+      "vy": 0.73,
+      "at": "stop getting worse"
+     },
+     {
+      "kind": "chip",
+      "icon": "up",
+      "text": "Recovery begins",
+      "x": 0.5,
+      "y": 0.88,
+      "vx": 0.5,
+      "vy": 0.82,
+      "at": "a recovery begins"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "a recovery begins",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "a recovery begins",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "needs",
+   "component": "Board",
+   "narration": "Businesses aren't all affected the same way. People still buy groceries and medicine in hard times, but they may delay holidays, new cars and luxuries.",
+   "onScreen": [
+    {
+     "text": "**Needs** vs. **wants**",
+     "at": "in hard times"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "text",
+      "text": "Still bought in hard times",
+      "x": 0.27,
+      "y": 0.12,
+      "vy": 0.06,
+      "w": 0.45,
+      "vw": 0.9,
+      "size": 28,
+      "at": "still buy",
+      "tone": "emerald"
+     },
+     {
+      "kind": "card",
+      "icon": "basket",
+      "title": "Groceries",
+      "x": 0.15,
+      "y": 0.45,
+      "vx": 0.27,
+      "vy": 0.26,
+      "w": 0.21,
+      "vw": 0.45,
+      "at": "groceries"
+     },
+     {
+      "kind": "card",
+      "icon": "pill",
+      "title": "Medicine",
+      "x": 0.38,
+      "y": 0.45,
+      "vx": 0.73,
+      "vy": 0.26,
+      "w": 0.21,
+      "vw": 0.45,
+      "at": "and medicine"
+     },
+     {
+      "kind": "text",
+      "text": "Often delayed",
+      "x": 0.78,
+      "y": 0.12,
+      "vy": 0.5,
+      "w": 0.4,
+      "vw": 0.9,
+      "size": 28,
+      "at": "may delay",
+      "tone": "copper"
+     },
+     {
+      "kind": "card",
+      "icon": "flag",
+      "title": "Holidays",
+      "x": 0.64,
+      "y": 0.45,
+      "vx": 0.2,
+      "vy": 0.72,
+      "w": 0.17,
+      "vw": 0.3,
+      "at": "holidays",
+      "tone": "copper"
+     },
+     {
+      "kind": "card",
+      "icon": "car",
+      "title": "New cars",
+      "x": 0.81,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.72,
+      "w": 0.17,
+      "vw": 0.3,
+      "at": "new cars",
+      "tone": "copper"
+     },
+     {
+      "kind": "card",
+      "icon": "ship",
+      "title": "Luxuries",
+      "x": 0.72,
+      "y": 0.8,
+      "vx": 0.8,
+      "vy": 0.72,
+      "w": 0.17,
+      "vw": 0.3,
+      "at": "and luxuries",
+      "tone": "copper"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "may delay",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "may delay",
+      "thinking"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "future",
+   "component": "CycleWave",
+   "narration": "Nobody can reliably say when the next phase will start. Stock prices often move before the economy does. That's why long-term investors plan for every part of the cycle, rather than trying to time it.",
+   "onScreen": [
+    {
+     "text": "Plan for **the whole cycle**",
+     "at": "plan for every part"
+    }
+   ],
+   "props": {
+    "at": -2,
+    "draw": -1,
+    "phases": {
+     "expansion": -1,
+     "peak": -1,
+     "contraction": -1,
+     "trough": -1
+    },
+    "futureAt": "Nobody can reliably",
+    "items": [
+     {
+      "kind": "chip",
+      "icon": "chart",
+      "text": "Stock prices often move first",
+      "x": 0.3,
+      "y": 0.88,
+      "vx": 0.5,
+      "vy": 0.75,
+      "at": "Stock prices often"
+     },
+     {
+      "kind": "chip",
+      "icon": "calendar",
+      "text": "Plan for every part",
+      "x": 0.72,
+      "y": 0.88,
+      "vx": 0.5,
+      "vy": 0.86,
+      "at": "plan for every part"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "plan for every part",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "thinking"
+     ],
+     [
+      "plan for every part",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 0.8
+  }
+ ]
+}

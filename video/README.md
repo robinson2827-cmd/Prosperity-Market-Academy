@@ -268,3 +268,16 @@ combined open, high, low and close (`glow`), and slides them into one candle at 
 `Board` bars take a `base` for waterfall steps, and `steps` a `span`. Chart `levels` take `band` (a
 zone's height in price) and `relabel` (`{ at, label, role }`, for role reversal), the structure layer
 takes `trendText`, and `breaks` take `text`.
+
+### Economy and portfolio scenes (Course 1, batch 3)
+
+`CycleWave` draws one illustrative business cycle (`draw`), labels its phases on cue (`phases`:
+expansion, peak, contraction, trough; `notes` add a line under a label), highlights one with `focus`
+(`[cue, phase]`), and adds a dashed, unknown future at `futureAt`. `MarketLine` draws a made-up
+line through `points` as `reveal` keyframes (`[cue, index]`) arrive, with labelled `marks`, a flat
+`cash` line for someone who sold and waited, and a `second` line for comparison. Both take Board
+`items` on top.
+
+Board adds `dial` (a gauge whose needle eases through `steps`, 0 to 1), `seesaw` (`tilt` and
+`steps` in degrees), and `pie` (a donut whose `weights` ease through `steps`, with legend `texts`
+and `title` changing on cue). `bars` take a negative `min` to show losses below a zero line.

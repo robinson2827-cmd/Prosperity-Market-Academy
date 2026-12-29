@@ -1,0 +1,743 @@
+{
+ "key": "investor-11-v1",
+ "title": "How portfolios drift",
+ "course": "Course 1 · The Independent Investor",
+ "module": "Module 11 · Managing and monitoring investments",
+ "embedAs": "investor-11-v1",
+ "style": "explainer",
+ "status": "draft",
+ "voice": {
+  "engine": "kokoro",
+  "id": "af_heart",
+  "speed": 0.95,
+  "character": "molly"
+ },
+ "scenes": [
+  {
+   "id": "plan",
+   "component": "Board",
+   "narration": "Sam's plan is sixty percent stocks and forty percent bonds. With ten thousand dollars, that's six thousand in stocks and four thousand in bonds.",
+   "onScreen": [
+    {
+     "text": "Target: **60 / 40**",
+     "at": "sixty percent"
+    }
+   ],
+   "props": {
+    "dataLabel": "Illustrative",
+    "items": [
+     {
+      "kind": "pie",
+      "slices": [
+       {
+        "label": "Stocks",
+        "tone": "emerald"
+       },
+       {
+        "label": "Bonds",
+        "tone": "gold"
+       }
+      ],
+      "weights": [
+       60,
+       40
+      ],
+      "texts": [],
+      "title": "$10,000",
+      "legend": "right",
+      "vlegend": "below",
+      "x": 0.24,
+      "y": 0.47,
+      "vx": 0.5,
+      "vy": 0.27,
+      "w": 0.34,
+      "vw": 0.42,
+      "at": "sixty percent",
+      "textSteps": [
+       [
+        "six thousand",
+        [
+         "$6,000",
+         "$4,000"
+        ]
+       ]
+      ]
+     },
+     {
+      "kind": "chip",
+      "icon": "person",
+      "text": "Sam's practice portfolio",
+      "x": 0.24,
+      "y": 0.08,
+      "vx": 0.5,
+      "vy": 0.04,
+      "at": 0.2
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "With ten thousand",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "With ten thousand",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "year",
+   "component": "Board",
+   "narration": "Over a strong year, his stocks grow thirty percent to seven thousand eight hundred. His bonds stay at four thousand.",
+   "onScreen": [
+    {
+     "text": "Illustrative year",
+     "at": "a strong year"
+    }
+   ],
+   "props": {
+    "dataLabel": "Illustrative",
+    "items": [
+     {
+      "kind": "pie",
+      "slices": [
+       {
+        "label": "Stocks",
+        "tone": "emerald"
+       },
+       {
+        "label": "Bonds",
+        "tone": "gold"
+       }
+      ],
+      "weights": [
+       60,
+       40
+      ],
+      "texts": [
+       "$6,000",
+       "$4,000"
+      ],
+      "title": "$10,000",
+      "legend": "right",
+      "vlegend": "below",
+      "x": 0.24,
+      "y": 0.47,
+      "vx": 0.5,
+      "vy": 0.27,
+      "w": 0.34,
+      "vw": 0.42,
+      "at": -1,
+      "textSteps": [
+       [
+        "seven thousand eight hundred",
+        [
+         "$7,800",
+         "$4,000"
+        ]
+       ]
+      ]
+     },
+     {
+      "kind": "chip",
+      "icon": "calendar",
+      "text": "One strong year",
+      "x": 0.24,
+      "y": 0.08,
+      "vx": 0.5,
+      "vy": 0.04,
+      "at": "a strong year"
+     },
+     {
+      "kind": "card",
+      "icon": "chart",
+      "title": "Stocks",
+      "x": 0.84,
+      "y": 0.28,
+      "vx": 0.27,
+      "vy": 0.84,
+      "w": 0.24,
+      "vw": 0.44,
+      "at": "grow thirty percent",
+      "value": "+30%",
+      "text": "$6,000 → $7,800"
+     },
+     {
+      "kind": "card",
+      "icon": "doc",
+      "title": "Bonds",
+      "x": 0.84,
+      "y": 0.72,
+      "vx": 0.73,
+      "vy": 0.84,
+      "w": 0.24,
+      "vw": 0.44,
+      "at": "His bonds",
+      "value": "0%",
+      "text": "Stay at $4,000",
+      "tone": "gold"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "grow thirty percent",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "grow thirty percent",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "drift",
+   "component": "Board",
+   "narration": "His total is now eleven thousand eight hundred, but stocks are about sixty-six percent of it. Without doing anything, his portfolio has become riskier than he planned.",
+   "onScreen": [
+    {
+     "text": "Drift: 60% → **66% stocks**",
+     "at": "sixty-six percent"
+    }
+   ],
+   "props": {
+    "dataLabel": "Illustrative",
+    "items": [
+     {
+      "kind": "pie",
+      "slices": [
+       {
+        "label": "Stocks",
+        "tone": "emerald"
+       },
+       {
+        "label": "Bonds",
+        "tone": "gold"
+       }
+      ],
+      "weights": [
+       60,
+       40
+      ],
+      "texts": [
+       "$7,800",
+       "$4,000"
+      ],
+      "title": "$10,000",
+      "legend": "right",
+      "vlegend": "below",
+      "x": 0.24,
+      "y": 0.47,
+      "vx": 0.5,
+      "vy": 0.27,
+      "w": 0.34,
+      "vw": 0.42,
+      "at": -1,
+      "steps": [
+       [
+        "sixty-six percent",
+        [
+         66.1,
+         33.9
+        ]
+       ]
+      ],
+      "titleSteps": [
+       [
+        "His total is now",
+        "$11,800"
+       ]
+      ]
+     },
+     {
+      "kind": "text",
+      "text": "$7,800 ÷ $11,800 ≈ 66%",
+      "x": 0.24,
+      "y": 0.9,
+      "vy": 0.73,
+      "w": 0.4,
+      "vw": 0.95,
+      "size": 26,
+      "at": "sixty-six percent",
+      "vx": 0.5,
+      "tone": "muted"
+     },
+     {
+      "kind": "card",
+      "icon": "warn",
+      "title": "Riskier than planned",
+      "x": 0.84,
+      "y": 0.47,
+      "vx": 0.5,
+      "vy": 0.88,
+      "w": 0.28,
+      "vw": 0.7,
+      "at": "riskier",
+      "text": "Without doing anything",
+      "tone": "copper"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "riskier",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "riskier",
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "rule",
+   "component": "Board",
+   "narration": "Sam's plan has a rule: rebalance when a part drifts more than five points from its target.",
+   "onScreen": [
+    {
+     "text": "A **written rule**",
+     "at": "has a rule"
+    }
+   ],
+   "props": {
+    "dataLabel": "Illustrative",
+    "items": [
+     {
+      "kind": "pie",
+      "slices": [
+       {
+        "label": "Stocks",
+        "tone": "emerald"
+       },
+       {
+        "label": "Bonds",
+        "tone": "gold"
+       }
+      ],
+      "weights": [
+       66.1,
+       33.9
+      ],
+      "texts": [
+       "$7,800",
+       "$4,000"
+      ],
+      "title": "$11,800",
+      "legend": "right",
+      "vlegend": "below",
+      "x": 0.24,
+      "y": 0.47,
+      "vx": 0.5,
+      "vy": 0.27,
+      "w": 0.34,
+      "vw": 0.42,
+      "at": -1
+     },
+     {
+      "kind": "card",
+      "icon": "doc",
+      "title": "Sam's rule",
+      "x": 0.83,
+      "y": 0.4,
+      "vx": 0.5,
+      "vy": 0.8,
+      "w": 0.3,
+      "vw": 0.8,
+      "at": "has a rule",
+      "text": "Rebalance when a part drifts **more than 5 points** from its target",
+      "tone": "gold"
+     },
+     {
+      "kind": "chip",
+      "icon": "warn",
+      "text": "Stocks: 6 points over",
+      "x": 0.83,
+      "y": 0.8,
+      "vx": 0.5,
+      "vy": 0.96,
+      "at": "more than five points",
+      "tone": "copper"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "has a rule",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "has a rule",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "rebalance",
+   "component": "Board",
+   "narration": "To get back to sixty-forty, he moves seven hundred twenty dollars from stocks to bonds. Now it's seven thousand eighty in stocks and four thousand seven hundred twenty in bonds.",
+   "onScreen": [
+    {
+     "text": "Back to **60 / 40**",
+     "at": "Now it's"
+    }
+   ],
+   "props": {
+    "dataLabel": "Illustrative",
+    "items": [
+     {
+      "kind": "pie",
+      "slices": [
+       {
+        "label": "Stocks",
+        "tone": "emerald"
+       },
+       {
+        "label": "Bonds",
+        "tone": "gold"
+       }
+      ],
+      "weights": [
+       66.1,
+       33.9
+      ],
+      "texts": [
+       "$7,800",
+       "$4,000"
+      ],
+      "title": "$11,800",
+      "legend": "right",
+      "vlegend": "below",
+      "x": 0.24,
+      "y": 0.47,
+      "vx": 0.5,
+      "vy": 0.27,
+      "w": 0.34,
+      "vw": 0.42,
+      "at": -1,
+      "steps": [
+       [
+        "he moves",
+        [
+         60,
+         40
+        ]
+       ]
+      ],
+      "textSteps": [
+       [
+        "Now it's",
+        [
+         "$7,080",
+         "$4,720"
+        ]
+       ]
+      ]
+     },
+     {
+      "kind": "chip",
+      "icon": "cash",
+      "text": "$720",
+      "x": 0.86,
+      "y": 0.3,
+      "vx": 0.3,
+      "vy": 0.8,
+      "at": "he moves",
+      "moves": [
+       [
+        "from stocks to bonds",
+        0.86,
+        0.66,
+        0.7,
+        0.8
+       ]
+      ]
+     },
+     {
+      "kind": "text",
+      "text": "Stocks → bonds",
+      "x": 0.86,
+      "y": 0.48,
+      "vy": 0.88,
+      "w": 0.3,
+      "vw": 0.95,
+      "size": 26,
+      "at": "he moves",
+      "vx": 0.5,
+      "tone": "muted"
+     },
+     {
+      "kind": "text",
+      "text": "60% × $11,800 = $7,080 · 40% = $4,720",
+      "x": 0.5,
+      "y": 0.94,
+      "vy": 0.96,
+      "w": 0.9,
+      "vw": 0.95,
+      "size": 24,
+      "at": "Now it's",
+      "tone": "muted"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "Now it's",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "Now it's",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "how",
+   "component": "Board",
+   "narration": "Rebalancing means selling some of what grew and buying some of what lagged. It keeps the risk where you chose it, and many people do it on a schedule or by a rule like Sam's.",
+   "onScreen": [
+    {
+     "text": "**Schedule** or **threshold**",
+     "at": "on a schedule"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "steps",
+      "vertical": true,
+      "x": 0.5,
+      "y": 0.48,
+      "w": 0.6,
+      "vw": 0.85,
+      "steps": [
+       {
+        "icon": "up",
+        "text": "Sell some of what grew",
+        "at": "selling some"
+       },
+       {
+        "icon": "down",
+        "text": "Buy some of what lagged",
+        "at": "buying some"
+       },
+       {
+        "icon": "shield",
+        "text": "Keeps the risk where you chose it",
+        "at": "keeps the risk"
+       },
+       {
+        "icon": "calendar",
+        "text": "On a schedule, or by a rule",
+        "at": "on a schedule"
+       }
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "on a schedule",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "on a schedule",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "taxes",
+   "component": "Board",
+   "narration": "In a taxable account, selling can cause taxes, so some people rebalance by directing new money to the part that's below target instead.",
+   "onScreen": [
+    {
+     "text": "Check **costs and taxes**",
+     "at": "can cause taxes"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "doc",
+      "title": "Taxable account",
+      "x": 0.27,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.22,
+      "w": 0.34,
+      "vw": 0.75,
+      "at": "In a taxable",
+      "text": "Selling can cause taxes",
+      "tone": "copper"
+     },
+     {
+      "kind": "card",
+      "icon": "cash",
+      "title": "New money",
+      "x": 0.73,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.62,
+      "w": 0.34,
+      "vw": 0.75,
+      "at": "directing new money",
+      "text": "Add it to the part below target"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "directing new money",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "directing new money",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 0.8
+  }
+ ]
+}

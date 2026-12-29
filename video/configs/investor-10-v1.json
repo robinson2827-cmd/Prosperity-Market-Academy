@@ -1,0 +1,962 @@
+{
+ "key": "investor-10-v1",
+ "title": "Why diversification matters",
+ "course": "Course 1 · The Independent Investor",
+ "module": "Module 10 · Building an investment portfolio",
+ "embedAs": "investor-10-v1",
+ "style": "explainer",
+ "status": "draft",
+ "voice": {
+  "engine": "kokoro",
+  "id": "af_heart",
+  "speed": 0.95,
+  "character": "molly"
+ },
+ "scenes": [
+  {
+   "id": "two",
+   "component": "CharacterScene",
+   "narration": "Leah puts a thousand dollars into one company. Omar spreads his thousand across a hundred companies, ten dollars each.",
+   "onScreen": [
+    {
+     "text": "Illustrative · practice accounts",
+     "at": "Leah puts"
+    }
+   ],
+   "props": {
+    "env": "home",
+    "cast": [
+     {
+      "who": "jo",
+      "x": 600,
+      "poses": [
+       [
+        0,
+        "idle"
+       ],
+       [
+        "Leah puts",
+        "presentR"
+       ]
+      ],
+      "expressions": [
+       [
+        0,
+        "smile"
+       ]
+      ],
+      "turns": [
+       [
+        0,
+        0.25
+       ]
+      ],
+      "vx": 720
+     },
+     {
+      "who": "sam",
+      "x": 1340,
+      "poses": [
+       [
+        0,
+        "idle"
+       ],
+       [
+        "Omar spreads",
+        "presentL"
+       ]
+      ],
+      "expressions": [
+       [
+        0,
+        "neutral"
+       ],
+       [
+        "Omar spreads",
+        "smile"
+       ]
+      ],
+      "turns": [
+       [
+        0,
+        -0.25
+       ]
+      ],
+      "vx": 1260
+     }
+    ],
+    "callouts": [
+     {
+      "text": "Leah: $1,000 in one company",
+      "at": "Leah puts",
+      "x": 560,
+      "y": 140,
+      "big": false,
+      "vx": 540,
+      "vy": 520
+     },
+     {
+      "text": "Omar: $10 in each of 100 companies",
+      "at": "Omar spreads",
+      "x": 1360,
+      "y": 140,
+      "big": false,
+      "vx": 540,
+      "vy": 610
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "Omar spreads",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "Omar spreads",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "leah",
+   "component": "Board",
+   "narration": "Leah's company has a terrible year, and its shares fall by half. Her thousand dollars is now five hundred.",
+   "onScreen": [
+    {
+     "text": "Leah: **−$500**",
+     "at": "now five hundred"
+    }
+   ],
+   "props": {
+    "dataLabel": "Illustrative",
+    "items": [
+     {
+      "kind": "card",
+      "icon": "briefcase",
+      "title": "Leah: one company",
+      "x": 0.2,
+      "y": 0.42,
+      "vx": 0.5,
+      "vy": 0.12,
+      "w": 0.3,
+      "vw": 0.7,
+      "at": 0.2,
+      "value": "$1,000",
+      "changes": [
+       [
+        "fall by half",
+        {
+         "value": "$500",
+         "tone": "copper",
+         "text": "Shares fell by half"
+        }
+       ]
+      ]
+     },
+     {
+      "kind": "grid",
+      "cols": 10,
+      "rows": 10,
+      "size": 34,
+      "vsize": 30,
+      "x": 0.66,
+      "y": 0.44,
+      "vx": 0.5,
+      "vy": 0.69,
+      "at": -1,
+      "fills": [
+       {
+        "n": 100,
+        "tone": "emerald",
+        "at": -1
+       },
+       {
+        "n": 1,
+        "from": 0,
+        "tone": "copper",
+        "at": -1
+       }
+      ],
+      "dimAt": 0
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "now five hundred",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "terrible year",
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "omar",
+   "component": "Board",
+   "narration": "That same company is one of Omar's hundred. His ten dollars there becomes five, a loss of five dollars on his thousand.",
+   "onScreen": [
+    {
+     "text": "Omar: **−$5** from that company",
+     "at": "a loss of five"
+    }
+   ],
+   "props": {
+    "dataLabel": "Illustrative",
+    "items": [
+     {
+      "kind": "card",
+      "icon": "briefcase",
+      "title": "Leah: one company",
+      "x": 0.2,
+      "y": 0.42,
+      "vx": 0.5,
+      "vy": 0.12,
+      "w": 0.3,
+      "vw": 0.7,
+      "at": -1,
+      "value": "$500",
+      "tone": "copper",
+      "text": "Shares fell by half",
+      "dimAt": 0.3
+     },
+     {
+      "kind": "grid",
+      "cols": 10,
+      "rows": 10,
+      "size": 34,
+      "vsize": 30,
+      "x": 0.66,
+      "y": 0.44,
+      "vx": 0.5,
+      "vy": 0.69,
+      "at": -1,
+      "fills": [
+       {
+        "n": 100,
+        "tone": "emerald",
+        "at": -1
+       },
+       {
+        "n": 1,
+        "from": 0,
+        "tone": "copper",
+        "at": "That same company",
+        "label": "The same company: $10 → $5"
+       }
+      ]
+     },
+     {
+      "kind": "number",
+      "prefix": "$",
+      "from": 1000,
+      "to": 1000,
+      "steps": [
+       [
+        "a loss of five",
+        995
+       ]
+      ],
+      "label": "Omar's total",
+      "size": 64,
+      "x": 0.2,
+      "y": 0.8,
+      "vx": 0.5,
+      "vy": 0.355,
+      "at": "a loss of five"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "a loss of five",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "a loss of five",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "others",
+   "component": "Board",
+   "narration": "His other ninety-nine companies have good years and bad years. One company's trouble barely moves the total.",
+   "onScreen": [
+    {
+     "text": "One bad company **hurts less**",
+     "at": "barely moves"
+    }
+   ],
+   "props": {
+    "dataLabel": "Illustrative",
+    "items": [
+     {
+      "kind": "card",
+      "icon": "briefcase",
+      "title": "Leah: one company",
+      "x": 0.2,
+      "y": 0.42,
+      "vx": 0.5,
+      "vy": 0.12,
+      "w": 0.3,
+      "vw": 0.7,
+      "at": -1,
+      "value": "$500",
+      "tone": "copper",
+      "text": "Shares fell by half",
+      "dimAt": -1
+     },
+     {
+      "kind": "grid",
+      "cols": 10,
+      "rows": 10,
+      "size": 34,
+      "vsize": 30,
+      "x": 0.66,
+      "y": 0.44,
+      "vx": 0.5,
+      "vy": 0.69,
+      "at": -1,
+      "fills": [
+       {
+        "n": 100,
+        "tone": "emerald",
+        "at": -1
+       },
+       {
+        "n": 1,
+        "from": 0,
+        "tone": "copper",
+        "at": -1
+       },
+       {
+        "n": 1,
+        "from": 4,
+        "tone": "gold",
+        "at": "good years"
+       },
+       {
+        "n": 1,
+        "from": 7,
+        "tone": "gold",
+        "at": "good years"
+       },
+       {
+        "n": 1,
+        "from": 8,
+        "tone": "gold",
+        "at": "good years"
+       },
+       {
+        "n": 1,
+        "from": 12,
+        "tone": "gold",
+        "at": "good years"
+       },
+       {
+        "n": 1,
+        "from": 14,
+        "tone": "gold",
+        "at": "good years"
+       },
+       {
+        "n": 1,
+        "from": 17,
+        "tone": "gold",
+        "at": "good years"
+       },
+       {
+        "n": 1,
+        "from": 22,
+        "tone": "gold",
+        "at": "good years"
+       },
+       {
+        "n": 1,
+        "from": 25,
+        "tone": "gold",
+        "at": "good years"
+       },
+       {
+        "n": 1,
+        "from": 26,
+        "tone": "gold",
+        "at": "good years"
+       },
+       {
+        "n": 1,
+        "from": 30,
+        "tone": "gold",
+        "at": "good years"
+       },
+       {
+        "n": 1,
+        "from": 40,
+        "tone": "gold",
+        "at": "good years"
+       },
+       {
+        "n": 1,
+        "from": 41,
+        "tone": "gold",
+        "at": "good years"
+       },
+       {
+        "n": 1,
+        "from": 44,
+        "tone": "gold",
+        "at": "good years"
+       },
+       {
+        "n": 1,
+        "from": 48,
+        "tone": "gold",
+        "at": "good years"
+       },
+       {
+        "n": 1,
+        "from": 51,
+        "tone": "gold",
+        "at": "good years"
+       },
+       {
+        "n": 1,
+        "from": 56,
+        "tone": "gold",
+        "at": "good years"
+       },
+       {
+        "n": 1,
+        "from": 61,
+        "tone": "gold",
+        "at": "good years"
+       },
+       {
+        "n": 1,
+        "from": 64,
+        "tone": "gold",
+        "at": "good years"
+       },
+       {
+        "n": 1,
+        "from": 68,
+        "tone": "gold",
+        "at": "good years"
+       },
+       {
+        "n": 1,
+        "from": 69,
+        "tone": "gold",
+        "at": "good years"
+       },
+       {
+        "n": 1,
+        "from": 70,
+        "tone": "gold",
+        "at": "good years"
+       },
+       {
+        "n": 1,
+        "from": 71,
+        "tone": "gold",
+        "at": "good years"
+       },
+       {
+        "n": 1,
+        "from": 73,
+        "tone": "gold",
+        "at": "good years"
+       },
+       {
+        "n": 1,
+        "from": 75,
+        "tone": "gold",
+        "at": "good years"
+       },
+       {
+        "n": 1,
+        "from": 83,
+        "tone": "gold",
+        "at": "good years"
+       },
+       {
+        "n": 1,
+        "from": 86,
+        "tone": "gold",
+        "at": "good years"
+       },
+       {
+        "n": 1,
+        "from": 94,
+        "tone": "gold",
+        "at": "good years"
+       },
+       {
+        "n": 1,
+        "from": 97,
+        "tone": "gold",
+        "at": "good years"
+       },
+       {
+        "n": 1,
+        "from": 11,
+        "tone": "copper",
+        "at": "bad years"
+       },
+       {
+        "n": 1,
+        "from": 15,
+        "tone": "copper",
+        "at": "bad years"
+       },
+       {
+        "n": 1,
+        "from": 19,
+        "tone": "copper",
+        "at": "bad years"
+       },
+       {
+        "n": 1,
+        "from": 28,
+        "tone": "copper",
+        "at": "bad years"
+       },
+       {
+        "n": 1,
+        "from": 29,
+        "tone": "copper",
+        "at": "bad years"
+       },
+       {
+        "n": 1,
+        "from": 33,
+        "tone": "copper",
+        "at": "bad years"
+       },
+       {
+        "n": 1,
+        "from": 43,
+        "tone": "copper",
+        "at": "bad years"
+       },
+       {
+        "n": 1,
+        "from": 45,
+        "tone": "copper",
+        "at": "bad years"
+       },
+       {
+        "n": 1,
+        "from": 52,
+        "tone": "copper",
+        "at": "bad years"
+       },
+       {
+        "n": 1,
+        "from": 53,
+        "tone": "copper",
+        "at": "bad years"
+       },
+       {
+        "n": 1,
+        "from": 58,
+        "tone": "copper",
+        "at": "bad years"
+       },
+       {
+        "n": 1,
+        "from": 65,
+        "tone": "copper",
+        "at": "bad years"
+       },
+       {
+        "n": 1,
+        "from": 66,
+        "tone": "copper",
+        "at": "bad years"
+       },
+       {
+        "n": 1,
+        "from": 77,
+        "tone": "copper",
+        "at": "bad years"
+       },
+       {
+        "n": 1,
+        "from": 80,
+        "tone": "copper",
+        "at": "bad years"
+       },
+       {
+        "n": 1,
+        "from": 82,
+        "tone": "copper",
+        "at": "bad years"
+       },
+       {
+        "n": 1,
+        "from": 85,
+        "tone": "copper",
+        "at": "bad years"
+       },
+       {
+        "n": 1,
+        "from": 87,
+        "tone": "copper",
+        "at": "bad years"
+       },
+       {
+        "n": 1,
+        "from": 88,
+        "tone": "copper",
+        "at": "bad years"
+       },
+       {
+        "n": 1,
+        "from": 89,
+        "tone": "copper",
+        "at": "bad years"
+       },
+       {
+        "n": 1,
+        "from": 90,
+        "tone": "copper",
+        "at": "bad years"
+       },
+       {
+        "n": 1,
+        "from": 93,
+        "tone": "copper",
+        "at": "bad years"
+       },
+       {
+        "n": 1,
+        "from": 95,
+        "tone": "copper",
+        "at": "bad years"
+       },
+       {
+        "n": 1,
+        "from": 96,
+        "tone": "copper",
+        "at": "bad years"
+       }
+      ]
+     },
+     {
+      "kind": "text",
+      "text": "Gold: good years · copper: bad years",
+      "x": 0.66,
+      "y": 0.92,
+      "vy": 0.95,
+      "w": 0.5,
+      "vw": 0.9,
+      "size": 22,
+      "at": "bad years",
+      "vx": 0.5,
+      "tone": "muted"
+     },
+     {
+      "kind": "text",
+      "text": "Total: still close to **$1,000**",
+      "x": 0.2,
+      "y": 0.8,
+      "vy": 0.32,
+      "w": 0.34,
+      "vw": 0.9,
+      "size": 30,
+      "at": "barely moves",
+      "vx": 0.5
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "barely moves",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "barely moves",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "market",
+   "component": "Board",
+   "narration": "But diversification can't stop the whole market falling. When most companies drop together, a diversified portfolio drops too.",
+   "onScreen": [
+    {
+     "text": "**Market risk** remains",
+     "at": "drops too"
+    }
+   ],
+   "props": {
+    "dataLabel": "Illustrative",
+    "items": [
+     {
+      "kind": "card",
+      "icon": "briefcase",
+      "title": "Leah: one company",
+      "x": 0.2,
+      "y": 0.42,
+      "vx": 0.5,
+      "vy": 0.12,
+      "w": 0.3,
+      "vw": 0.7,
+      "at": -1,
+      "value": "$500",
+      "tone": "copper",
+      "text": "Falls with the market too"
+     },
+     {
+      "kind": "grid",
+      "cols": 10,
+      "rows": 10,
+      "size": 34,
+      "vsize": 30,
+      "x": 0.66,
+      "y": 0.44,
+      "vx": 0.5,
+      "vy": 0.69,
+      "at": -1,
+      "fills": [
+       {
+        "n": 100,
+        "tone": "emerald",
+        "at": -1
+       },
+       {
+        "n": 1,
+        "from": 0,
+        "tone": "copper",
+        "at": -1
+       },
+       {
+        "n": 100,
+        "tone": "copper",
+        "at": "whole market falling",
+        "label": "Most companies drop together"
+       }
+      ]
+     },
+     {
+      "kind": "chip",
+      "icon": "down",
+      "text": "Whole market falls",
+      "x": 0.66,
+      "y": 0.06,
+      "vx": 0.5,
+      "vy": 0.33,
+      "at": "whole market falling",
+      "tone": "copper"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "drops too",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "can't stop",
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "assets",
+   "component": "Board",
+   "narration": "That's why diversification can also mean owning different kinds of investments, not only many companies.",
+   "onScreen": [
+    {
+     "text": "Spread across **asset types** too",
+     "at": "different kinds"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "chart",
+      "title": "Stocks",
+      "x": 0.2,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.2,
+      "w": 0.24,
+      "vw": 0.6,
+      "at": "different kinds",
+      "text": "Many companies"
+     },
+     {
+      "kind": "card",
+      "icon": "doc",
+      "title": "Bonds",
+      "x": 0.5,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.5,
+      "w": 0.24,
+      "vw": 0.6,
+      "at": {
+       "plus": 0.4,
+       "at": "different kinds"
+      },
+      "text": "Loans to governments and companies",
+      "tone": "gold"
+     },
+     {
+      "kind": "card",
+      "icon": "cash",
+      "title": "Cash",
+      "x": 0.8,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.8,
+      "w": 0.24,
+      "vw": 0.6,
+      "at": {
+       "plus": 0.8,
+       "at": "different kinds"
+      },
+      "text": "Savings"
+     }
+    ]
+   },
+   "host": {
+    "who": "molly",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "different kinds",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "different kinds",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 0.8
+  }
+ ]
+}
