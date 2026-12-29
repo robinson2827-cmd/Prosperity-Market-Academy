@@ -11,7 +11,7 @@
     ]
   },
   "charlie": {
-    "use": 1,
+    "use": 3,
     "options": [
       {
         "engine": "kokoro",
@@ -23,7 +23,7 @@
         "engine": "kokoro",
         "voice": "am_puck",
         "speed": 0.96,
-        "label": "Option 2 (chosen)"
+        "label": "Option 2"
       },
       {
         "engine": "kokoro",
@@ -37,12 +37,12 @@
         "voice": "am_puck:0.6,am_fenrir:0.4",
         "speed": 0.93,
         "pause": 0.42,
-        "label": "Option 2, warmer and fuller"
+        "label": "Option 2B, warmer and fuller (chosen)"
       }
     ]
   },
   "molly": {
-    "use": 0,
+    "use": 2,
     "options": [
       {
         "engine": "kokoro",
@@ -62,7 +62,7 @@
         "voice": "af_heart:0.6,af_kore:0.4",
         "speed": 0.93,
         "pause": 0.4,
-        "label": "Fuller, more grounded"
+        "label": "Option 1B, fuller and more grounded (chosen)"
       },
       {
         "engine": "kokoro",
