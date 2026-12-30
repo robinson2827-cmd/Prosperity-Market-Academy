@@ -51,7 +51,7 @@ select pg_temp.ok((select count(*) from public.discount_codes) = 0, 'a visitor c
 select pg_temp.reset();
 
 select pg_temp.as_user('11111111-1111-4111-8111-111111111111');
-select pg_temp.ok((select count(*) from public.content_items) = (select count(*) from public.free_items),
+select pg_temp.ok((select count(*) from public.content_items) = (select count(*) from public.free_items where kind <> 'video'),
   'a free account gets exactly the free items');
 select pg_temp.ok((select count(*) from public.content_items where module_id = 'trader-6') = 0, 'a free account gets nothing from a paid module');
 select pg_temp.ok((select (public.my_access()->>'signed_in')::boolean and jsonb_array_length(public.my_access()->'courses') = 0), 'my_access shows no courses yet');
@@ -145,7 +145,7 @@ select pg_temp.ok((public.my_access()->>'all')::boolean and (public.my_access()-
 select pg_temp.reset();
 select pg_temp.ok(public.record_invoice_failed('a0000000-0000-4000-8000-000000000003') = 'installment_access_suspended', 'a failed installment suspends access');
 select pg_temp.as_user('11111111-1111-4111-8111-111111111111');
-select pg_temp.ok((select count(*) from public.content_items) = (select count(*) from public.free_items), 'while suspended, only free items open');
+select pg_temp.ok((select count(*) from public.content_items) = (select count(*) from public.free_items where kind <> 'video'), 'while suspended, only free items open');
 select pg_temp.reset();
 select pg_temp.ok(public.record_invoice_payment('a0000000-0000-4000-8000-000000000003', 'in_2', 'pi_i2', 5900, now() + interval '2 months') = 'installment_recorded', 'the retried payment succeeds');
 select pg_temp.ok((select bool_and(status = 'active') from public.entitlements where order_id = 'a0000000-0000-4000-8000-000000000003'), 'and access is restored');
@@ -203,6 +203,35 @@ select pg_temp.reset();
 select pg_temp.as_anon();
 select pg_temp.ok((select count(*) from public.products where id = 'course-bonus') = 0, 'a deactivated product is hidden from visitors');
 select pg_temp.ok((select count(*) from public.prices where product_id = 'course-bonus') = 0, 'and so are its prices');
+select pg_temp.reset();
+
+-- ------------------------------------------------ course videos (checked by the video-access function)
+insert into auth.users (id, email, aud, role, raw_user_meta_data) values
+  ('44444444-4444-4444-8444-444444444444', 'viewer@test.local', 'authenticated', 'authenticated', '{"age_group":"18+"}'),
+  ('55555555-5555-4555-8555-555555555555', 'analyst@test.local', 'authenticated', 'authenticated', '{"age_group":"18+"}');
+insert into public.entitlements (user_id, scope, course_id, source) values ('55555555-5555-4555-8555-555555555555', 'course', 'analyst', 'admin');
+select pg_temp.ok((select count(*) from public.videos) = 60, 'every finished video has a row');
+select pg_temp.ok((select count(*) from public.free_items where kind = 'video') = 7, 'the seven videos in the free modules are free');
+select pg_temp.ok(public.can_watch('44444444-4444-4444-8444-444444444444', 'investor-1-v1'), 'any account can watch a free video');
+select pg_temp.ok(not public.can_watch('44444444-4444-4444-8444-444444444444', 'trader-6-v1'), 'an account without the course cannot watch a paid video');
+select pg_temp.ok(not public.can_watch(null, 'investor-1-v1'), 'nobody signed out can watch, not even a free video');
+select pg_temp.ok(not public.can_watch('44444444-4444-4444-8444-444444444444', 'no-such-video'), 'an unknown video is refused');
+select pg_temp.ok(public.can_watch('55555555-5555-4555-8555-555555555555', 'analyst-9-v1'), 'a granted course opens its videos');
+select pg_temp.ok(not public.can_watch('55555555-5555-4555-8555-555555555555', 'trader-6-v1'), 'but not the videos of another course');
+select pg_temp.ok(not public.can_watch('22222222-2222-4222-8222-222222222222', 'trader-6-v1'), 'a suspended course does not open its videos');
+select pg_temp.ok(public.can_watch('33333333-3333-4333-8333-333333333333', 'trader-6-v1'), 'an admin can watch any video');
+select pg_temp.as_user('44444444-4444-4444-8444-444444444444');
+select pg_temp.fails($$select public.can_watch(auth.uid(), 'trader-6-v1')$$, 'a learner cannot call the video check from the browser');
+select pg_temp.ok((select count(*) from public.videos) = 0, 'a learner cannot read video ids or transcripts directly');
+select pg_temp.fails($$insert into public.free_items (module_id, kind, item_id) values ('trader-6', 'video', 'trader-6-v1')$$, 'a learner cannot make a video free');
+update public.videos set bunny_id = 'learner-swap' where id = 'trader-6-v1';
+select pg_temp.reset();
+select pg_temp.ok((select bunny_id is distinct from 'learner-swap' from public.videos where id = 'trader-6-v1'), 'a learner cannot change a video');
+select pg_temp.as_anon();
+select pg_temp.ok((select count(*) from public.videos) = 0, 'a visitor cannot read the video table');
+select pg_temp.reset();
+select pg_temp.as_user('33333333-3333-4333-8333-333333333333');
+select pg_temp.ok((select count(*) from public.videos) = 60, 'an admin can read the video table');
 select pg_temp.reset();
 
 \echo

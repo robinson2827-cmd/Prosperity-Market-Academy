@@ -485,6 +485,7 @@
     "checkout": { "verify_jwt": false },
     "stripe-webhook": { "verify_jwt": false },
     "billing-portal": { "verify_jwt": false },
+    "video-access": { "verify_jwt": false },
     "admin-billing": { "verify_jwt": false }
   },
 

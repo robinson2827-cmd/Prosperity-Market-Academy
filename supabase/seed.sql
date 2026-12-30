@@ -103,6 +103,811 @@ insert into public.free_items (module_id, kind, item_id) values
   ('bonus-1', 'lab', 'bx-check')
 on conflict do nothing;
 
+insert into public.videos (id, module_id, title, bunny_id, transcript) values
+  ('investor-1-v1', 'investor-1', 'How money loses purchasing power', null, 'Meet Nikki. Today, this basket of groceries costs one hundred dollars.
+
+Prices don''t usually stay still. When prices across the economy rise over time, we call it inflation.
+
+Say prices rise about three percent a year. After ten years, the same basket costs about one hundred thirty-four dollars.
+
+Now imagine Nikki kept a hundred dollars in a jar the whole time. It''s still a hundred dollars, but it only buys about three quarters of the basket.
+
+That''s purchasing power: how much your money can actually buy. Inflation shrinks it, quietly, year after year.
+
+Even money that grows can fall behind. If savings earn one percent while prices rise three percent, you''re losing about two percent of buying power each year.
+
+That''s why long-term goals usually need investments that can grow faster than prices. Higher growth comes with ups and downs, and no investment is guaranteed.
+
+Try the inflation simulator in this module to see how different rates change what your money can buy.'),
+  ('investor-1-v2', 'investor-1', 'How compounding works', null, 'Nikki: Molly, everyone says start investing early. Do a few years really matter?
+Molly: More than you''d think. Your money earns a return, then that return earns a return too. That''s compounding.
+
+Say one thousand dollars grows seven percent in a year: that''s seventy dollars. Next year, seven percent is earned on one thousand seventy, so the growth itself grows.
+
+Keep going: about two thousand after ten years, nearly four thousand after twenty, and about seven thousand six hundred after thirty. Later years do most of the work.
+
+Now picture two savers, each putting in two hundred dollars a month. Nikki saves from twenty-five to thirty-five, then stops. Her friend saves from thirty-five to sixty-five. Nikki puts in twenty-four thousand dollars, her friend seventy-two thousand. And Nikki still ends up with more.
+
+Nikki: Wait. A third of the money, and I still come out ahead?
+Molly: In this example, yes. That''s ten extra years of growth on growth.
+
+One honest warning: real investments don''t grow a smooth seven percent. Some years go down, some a lot. These are illustrations, not promises.
+
+Nikki: So where can I try this with my own numbers?
+Molly: In the compounding lab, right here in this module.'),
+  ('investor-2-v1', 'investor-2', 'The journey of a market order', null, 'Let''s follow one order on its journey. In a practice account, Leo taps "buy" for one share of an ETF.
+
+The order goes first to Leo''s broker, the firm that holds his account. A market order means "buy now, at the best price available". The broker sends the order to a marketplace, such as an exchange, where buyers and sellers meet.
+
+At every moment, there''s a best price buyers are offering, called the bid, and a best price sellers will accept, called the ask. The small gap between them is the spread. A market buy order matches with the best seller, at the ask. Trade done, usually in a fraction of a second.
+
+Leo''s app shows a confirmation: one share at fifty dollars.
+
+Behind the scenes, the money and the share officially change hands one business day later. That''s called settlement.
+
+Phone, broker, marketplace, match, confirmation, settlement. That''s the journey of every market order.'),
+  ('investor-2-v2', 'investor-2', 'The buyer-versus-seller tug-of-war', null, 'A market price is like a tug-of-war between buyers and sellers. The flag in the middle is the price where they last agreed.
+
+When buyers are more eager, willing to pay more, the flag moves up. Sellers can ask for more, and buyers accept.
+
+When sellers are more eager to sell, they accept lower prices, and the flag moves down.
+
+News changes how eager each side feels. Good news about a company can bring in more buyers.
+
+Worrying news can do the opposite.
+
+When both sides pull about equally, the price moves sideways.
+
+Every price chart is a record of this tug-of-war. Nobody knows for sure who will pull harder next.'),
+  ('investor-3-v1', 'investor-3', 'Owning a piece of a company', null, 'Meet Maple Street Bakery. It''s growing and needs money to open a second shop.
+
+One way to raise money is to sell small pieces of ownership, called shares. Picture the company cut into one hundred slices.
+
+If Ana buys five shares, she owns five percent of the bakery. She''s now a shareholder.
+
+If the bakery makes a profit, it might reinvest it to grow, or pay some to shareholders. A payment like that is called a dividend.
+
+If the business grows and becomes more valuable, each share can be worth more too.
+
+But it can go the other way. If the bakery struggles, shares can fall in value, and if it fails, shareholders can lose everything they put in.
+
+Big companies have millions of shares, traded every day on stock exchanges, mostly between investors rather than with the company itself. Owning any one company is risky, which is why many people own many companies at once.'),
+  ('investor-3-v2', 'investor-3', 'Buying a basket of investments', null, 'Imagine you could buy a whole basket of fruit in one go, instead of choosing one apple. That''s the idea behind a fund.
+
+A fund pools money from many people and buys many investments: dozens, hundreds or even thousands of companies.
+
+If one company struggles, it''s only a small part of the basket. Spreading money out like this is called diversification.
+
+An index fund simply copies a list of companies, called an index, instead of trying to pick winners.
+
+Funds come in two common forms. Mutual funds are bought at one price at the end of each day. Exchange-traded funds, or ETFs, trade all day like a stock.
+
+Every fund charges a yearly fee, called the expense ratio. On ten thousand dollars, a 0.05% fee is five dollars a year; a one percent fee is one hundred dollars, every year.
+
+A basket reduces the risk of one company, but not the risk of the whole market falling. Funds can still lose value.'),
+  ('investor-3-v3', 'investor-3', 'Understanding derivative contracts', null, 'A derivative is a contract whose value comes from something else, such as wheat, gold or a stock index. Here''s where the idea started.
+
+A farmer worries that wheat prices will fall before harvest. A baker worries they will rise.
+
+So they agree today on a price for wheat delivered in three months. That agreement is a futures contract. Both sides now know their price.
+
+An option is different. It gives the buyer the right, but not the obligation, to buy or sell at a set price before a set date. The buyer pays for that right.
+
+Many derivatives use leverage: a small amount of money controls a much larger position. Gains are magnified, and so are losses.
+
+With some derivatives, you can lose more than you put in. That''s why brokers require special approval, and why they''re for adults who understand the risks.
+
+Businesses use derivatives to manage risk. In this academy, we study them only with simulations.'),
+  ('investor-4-v1', 'investor-4', 'The account versus the investment inside it', null, 'Here''s a mix-up many people make. An account is a container. Investments are what you put inside it.
+
+Accounts are about rules: taxes, who owns it, and when you can take money out. A retirement account like a Roth IRA has tax benefits and withdrawal rules.
+
+The same index fund could sit inside a Roth IRA, a taxable account or a custodial account. The investment is the same; the rules around it are different.
+
+Here''s the common mistake. Maya puts money into her Roth IRA and thinks she''s invested. But the money is just sitting there as cash.
+
+To invest, she also has to buy investments inside the account. Until she does, the cash may earn very little.
+
+Choose the account for your goal. Add money. Then choose the investments inside it.'),
+  ('investor-4-v2', 'investor-4', 'How employer matching works', null, 'Many employers offer a workplace retirement plan, often called a 401(k). Some add money of their own when you save. That''s an employer match.
+
+Here''s a common kind of rule. The employer matches fifty percent of what you contribute, on up to six percent of your salary.
+
+If Chris contributes six percent of forty thousand dollars, that''s two thousand four hundred dollars a year. The employer adds half of that: one thousand two hundred dollars, on top of Chris''s own savings.
+
+If Chris saved only three percent, the match would be just six hundred dollars, leaving six hundred dollars of possible match unused.
+
+One detail to check is vesting. Some plans make the matched money fully yours only after you''ve worked there a certain time.
+
+And remember: the match goes into an account. You still choose the investments inside it, and investments can go down as well as up.'),
+  ('investor-5-v1', 'investor-5', 'How stocks represent ownership', null, 'Every stock is a piece of a real business. Northwind Bikes is a made-up company whose shares trade under the ticker N-W-B-K.
+
+Northwind is divided into five hundred million shares. Each share is one tiny, equal slice of ownership.
+
+If buyers and sellers agree on forty dollars a share, the whole company is valued at five hundred million times forty: twenty billion dollars.
+
+That total is called market capitalisation, or market cap. It''s how the market values the whole company today.
+
+If Priya owns ten shares, she owns a very small slice. But it''s a real slice: she shares in the company''s successes and its struggles.
+
+When the share price moves, so does the value of her slice. Ten shares at forty-four dollars is four hundred forty dollars. At thirty-six, it''s three hundred sixty.
+
+A low share price doesn''t make a company cheap, and a high one doesn''t make it expensive. It depends on how many shares there are and what the business is worth.'),
+  ('investor-5-v2', 'investor-5', 'How funds bundle investments', null, 'A fund pools money from many investors and uses it to buy many investments.
+
+That pool might buy hundreds of companies. These are the fund''s holdings.
+
+When you buy one share of the fund, you own a tiny piece of every holding at once.
+
+Say the fund''s holdings are worth one million dollars, split into fifty thousand fund shares. Each fund share is worth about twenty dollars. That''s called the net asset value.
+
+Each day, some holdings rise and others fall. The fund''s value is the total of all of them.
+
+Funds charge a yearly fee, the expense ratio, taken from the fund''s assets. Lower fees leave more for you.
+
+Before choosing a fund, check what it holds, how many holdings it has, and what it costs. And remember: funds can still go down.'),
+  ('investor-6-v1', 'investor-6', 'Following money through a business', null, 'Let''s follow a year of money through Maple Street Bakery, a made-up business.
+
+Everything customers paid for bread and cakes this year is revenue: five hundred thousand dollars.
+
+First, the cost of the ingredients and packaging: two hundred thousand. What''s left, three hundred thousand, is gross profit.
+
+Next come the costs of running the shop: wages, rent and electricity, two hundred twenty thousand. That leaves eighty thousand of operating profit.
+
+Finally, interest on the bakery''s loan, and taxes: twenty thousand. The sixty thousand left is net income, the bottom line.
+
+Sixty thousand out of five hundred thousand is twelve percent. That''s the profit margin: twelve cents of profit for every dollar of sales.
+
+Investors compare these numbers over years. Rising sales are good news, but not if costs are rising even faster.'),
+  ('investor-6-v2', 'investor-6', 'Understanding company valuation', null, 'Is thirty dollars a share expensive? On its own, the price can''t tell you. You have to compare it with what the company earns.
+
+Say the company earned sixty million dollars last year, and has thirty million shares. That''s two dollars of earnings per share.
+
+Divide the price by the earnings per share: thirty divided by two is fifteen. Investors are paying fifteen dollars for each dollar the company earns in a year.
+
+Now compare two companies. Steady has a P/E of fifteen and grows slowly. Rocket has a P/E of forty, because investors expect its profits to grow fast.
+
+If Rocket''s growth disappoints, its price can fall a long way, because the high price depended on those expectations.
+
+And a low P/E isn''t automatically a bargain. Sometimes the price is low because the business is in trouble.
+
+Valuation is one clue among many. Compare similar companies, look at trends and debt, and remember that nobody knows future profits for sure.'),
+  ('investor-7-v1', 'investor-7', 'How a candle forms', null, 'A candlestick chart sums up each period of trading in one shape. Let''s build one day''s candle, live.
+
+Trading begins at fifty dollars. That''s the open. Buyers push the price up to fifty-two dollars. Then sellers take over, and it dips to forty-nine fifty. By the end of the day, it settles at fifty-one fifty. That''s the close.
+
+The body runs from the open to the close. The thin lines, called wicks, show the high and the low.
+
+Because it closed above where it opened, this is an up candle. Charts often use colour too, but the label and the shape tell the same story.
+
+Each candle is one period. Put them side by side, and you can see the story of the price.'),
+  ('investor-7-v2', 'investor-7', 'How small candles combine into larger ones', null, 'Here are four fifteen-minute candles. Together, they cover one hour.
+
+The one-hour candle opens where the first fifteen-minute candle opened: fifty dollars. Its high is the highest price in any of the four: fifty-one twenty. Its low is the lowest price in any of them: forty-nine eighty. And it closes where the last one closed: fifty dollars eighty.
+
+Put together, the four candles make one up candle. All the back-and-forth inside the hour is hidden.
+
+The same thing happens all the way up: hours make days, and days make weeks. Longer timeframes show the big picture; shorter ones show the detail.'),
+  ('investor-8-v1', 'investor-8', 'How trends form', null, 'Prices rarely move in straight lines. They zigzag, making peaks and dips.
+
+When each peak is higher than the one before, and each dip is higher too, that''s an uptrend: higher highs and higher lows.
+
+When peaks and dips keep getting lower, that''s a downtrend: lower highs and lower lows.
+
+When peaks and dips stay at about the same levels, the price is moving sideways, in a range.
+
+Trends can end. When an uptrend''s price falls below its last higher low, the pattern of higher lows is broken.
+
+A trend describes what has happened. It doesn''t promise what happens next.
+
+For long-term investors, trends are context, not a reason to abandon a plan.'),
+  ('investor-8-v2', 'investor-8', 'How support and resistance develop', null, 'Watch this price. Three times it falls to about forty-five dollars, and three times buyers step in and it bounces.
+
+An area where buying has appeared before is called support. Many buyers may see forty-five as good value.
+
+Above, price twice reaches about fifty-five and turns down. Sellers have appeared there. That''s resistance.
+
+These are zones, not exact lines. They''re where people remember prices and make decisions.
+
+Levels don''t last forever. Here, buyers finally push through fifty-five.
+
+Sometimes an old ceiling then becomes a floor: the price comes back to fifty-five and bounces. This is called role reversal.
+
+And sometimes a level just breaks and doesn''t come back. Support and resistance show where decisions happened, not where they must happen again.'),
+  ('investor-9-v1', 'investor-9', 'How interest rates influence markets', null, 'An interest rate is the price of borrowing money. In the US, the Federal Reserve, the central bank, influences short-term rates across the economy.
+
+When rates rise, borrowing costs more. Loans for cars, homes and businesses get more expensive, so people and companies may borrow and spend less.
+
+Saving earns more, so some money moves to savings and bonds instead of being spent or invested in stocks.
+
+Companies with loans pay more interest, which can squeeze profits.
+
+Bonds react too. If new bonds pay five percent, an older bond paying three percent is less attractive, so its price falls.
+
+When rates fall, the opposite tends to happen: borrowing is cheaper, saving earns less, and existing bond prices rise.
+
+But markets look ahead, and many things happen at once. Prices often move on what people expected, so the same news can cause different reactions.'),
+  ('investor-9-v2', 'investor-9', 'How economic cycles affect businesses', null, 'The economy moves in long waves of growth and slowdown, called the economic cycle, or business cycle.
+
+In an expansion, businesses sell more, hire more and invest. People feel confident and spend.
+
+At the peak, growth is strong but may be overheating, with prices rising quickly.
+
+In a contraction, spending slows, some businesses cut jobs, and profits fall. A deep or long contraction is called a recession.
+
+At the trough, things stop getting worse, and a recovery begins.
+
+Businesses aren''t all affected the same way. People still buy groceries and medicine in hard times, but they may delay holidays, new cars and luxuries.
+
+Nobody can reliably say when the next phase will start. Stock prices often move before the economy does. That''s why long-term investors plan for every part of the cycle, rather than trying to time it.'),
+  ('investor-10-v1', 'investor-10', 'Why diversification matters', null, 'Leah puts a thousand dollars into one company. Omar spreads his thousand across a hundred companies, ten dollars each.
+
+Leah''s company has a terrible year, and its shares fall by half. Her thousand dollars is now five hundred.
+
+That same company is one of Omar''s hundred. His ten dollars there becomes five, a loss of five dollars on his thousand.
+
+His other ninety-nine companies have good years and bad years. One company''s trouble barely moves the total.
+
+But diversification can''t stop the whole market falling. When most companies drop together, a diversified portfolio drops too.
+
+That''s why diversification can also mean owning different kinds of investments, not only many companies.'),
+  ('investor-10-v2', 'investor-10', 'How asset allocation changes portfolio behaviour', null, 'Asset allocation is how you divide your money between kinds of investments, such as stocks and bonds. Here are three mixes.
+
+Imagine a good year: stocks up twenty percent, bonds up three.
+
+The ninety-ten mix gains about eighteen percent, sixty-forty about thirteen, and thirty-seventy about eight.
+
+Now a bad year: stocks down thirty percent, bonds up five.
+
+The ninety-ten mix falls about twenty-six and a half percent; sixty-forty, sixteen percent; thirty-seventy, about five and a half.
+
+So which is right? It depends on when you need the money and how much falling you can live with, without panicking. Longer time horizons can usually handle more ups and downs.
+
+These are made-up years. In real life the numbers are different every year, and bonds can fall as well.'),
+  ('investor-11-v1', 'investor-11', 'How portfolios drift', null, 'Sam''s plan is sixty percent stocks and forty percent bonds. With ten thousand dollars, that''s six thousand in stocks and four thousand in bonds.
+
+Over a strong year, his stocks grow thirty percent to seven thousand eight hundred. His bonds stay at four thousand.
+
+His total is now eleven thousand eight hundred, but stocks are about sixty-six percent of it. Without doing anything, his portfolio has become riskier than he planned.
+
+Sam''s plan has a rule: rebalance when a part drifts more than five points from its target.
+
+To get back to sixty-forty, he moves seven hundred twenty dollars from stocks to bonds. Now it''s seven thousand eighty in stocks and four thousand seven hundred twenty in bonds.
+
+Rebalancing means selling some of what grew and buying some of what lagged. It keeps the risk where you chose it, and many people do it on a schedule or by a rule like Sam''s.
+
+In a taxable account, selling can cause taxes, so some people rebalance by directing new money to the part that''s below target instead.'),
+  ('investor-11-v2', 'investor-11', 'Why emotional decisions damage long-term plans', null, 'Markets go up and down, and so do our feelings about them. Let''s watch Jordan.
+
+Prices soar, everyone''s talking about it, and Jordan rushes in near the top. That''s fear of missing out.
+
+Then the market falls thirty percent. Jordan''s ten thousand dollars is now worth seven thousand, and it feels terrible.
+
+Scared of losing more, Jordan sells everything. The temporary drop is now a permanent loss.
+
+In this example, the market later recovers. Jordan, waiting for it to "feel safe", misses the rebound.
+
+Ari has a written plan, made on a calm day. When the market falls, Ari follows the plan instead of the feeling.
+
+Markets have recovered from past falls, but recoveries aren''t guaranteed and can take years. That''s why the plan matters: money you need soon shouldn''t be in investments that can fall.'),
+  ('trader-1-v1', 'trader-1', 'How traders take part in price moves', null, 'Investors and traders both buy and sell, but they''re doing different jobs.
+
+An investor buys part of a business, or a fund, and holds for years, aiming to benefit as companies and the economy grow.
+
+A trader tries to profit from price moves over much shorter periods, and usually closes the position long before the business has changed.
+
+Traders are grouped by how long they hold. Scalpers hold for seconds or minutes. Day traders close everything by the end of the day. Swing traders hold for days or weeks.
+
+Try sorting examples like these yourself in Module 1.
+
+Day traders also care about when markets are busiest. This course focuses on the New York morning, starting at nine thirty a.m. Eastern time.
+
+Shorter holding times mean more decisions, more costs and more pressure. A day trader can be wrong for five minutes and take a real loss. That''s why this course is built on rules, and why it treats not trading as a skill.'),
+  ('trader-1-v2', 'trader-1', 'How short positions work', null, 'Going long means buying first and selling later. You profit if the price rises.
+
+Going short is the reverse: you sell first, and buy back later. You profit if the price falls.
+
+With shares, the broker lends you shares to sell. With futures, you can simply sell a contract and buy it back later.
+
+Short ten shares at fifty dollars and buy back at forty-six, and you make four dollars a share: forty dollars, before costs.
+
+If the price rises to fifty-three instead, you lose thirty dollars.
+
+You can try both sides in the simulator in this module and watch the profit and loss change.
+
+Here''s the special risk. When you buy shares with cash, the most you can lose is what you paid, because prices can''t fall below zero. When you short, the price can keep rising, so the possible loss has no fixed ceiling.
+
+That''s one reason every trade in this course has a planned exit, a stop-loss, written down before it''s placed.'),
+  ('trader-2-v1', 'trader-2', 'How futures contracts work', null, 'In Course 1, you met the farmer and the baker who agreed on a price today for wheat delivered later. That''s a futures contract.
+
+Exchange-traded futures are standardised. Every contract of a type tracks the same thing, has the same size and follows the same published rules.
+
+Many traders use futures on stock indexes, like the S&P 500, instead of physical goods. They trade almost around the clock on weekdays.
+
+To trade a contract, you don''t pay its full value. Your broker holds a deposit, called margin. That''s leverage: a small deposit controls a large position.
+
+Because of leverage, gains and losses grow quickly relative to your deposit, and losses can be larger than it.
+
+Futures expire on set dates. Traders who want to keep a position move it to the next contract month before expiry. That''s called rolling.
+
+Practise matching instruments to their features in this module.
+
+Futures accounts require approval and are only for adults who understand the risks. In this course, every trade is simulated.'),
+  ('trader-2-v2', 'trader-2', 'Ticks, points and contract sizes', null, 'Futures prices move in fixed small steps. The smallest step is called a tick. For S&P 500 futures, one tick is a quarter of a point.
+
+Four ticks make one point.
+
+Each contract has a value per point. The E-mini, E-S, is fifty dollars a point. The Micro E-mini, M-E-S, is one tenth of that: five dollars a point.
+
+Say the price moves from five thousand to five thousand and four. That''s four points, or sixteen ticks.
+
+On one E-S contract, that''s two hundred dollars. On one micro, twenty dollars. Then subtract commissions and fees.
+
+The calculator in this module lets you try any move on several contracts.
+
+Micros aren''t safer by magic: the percentage move is the same. They just let you match your size to a small risk budget. A twenty-point move against one E-S costs a thousand dollars; against one micro, a hundred.
+
+Every contract is different, so always check the exchange''s official specifications.'),
+  ('trader-3-v1', 'trader-3', 'Watch a candle form in real time', null, 'Day traders watch short candles, like five-minute candles. Here''s one forming. When the five minutes start, the open is fixed.
+
+Two minutes in, buyers push hard. It looks like a strong up candle.
+
+But the candle isn''t finished. Sellers push the price back down.
+
+At the last second, it closes at five thousand ten fifty: a small body with a long upper wick. That''s a completely different story from two minutes earlier.
+
+O-H-L-C: open, high, low, close. The wick shows that buyers reached five thousand thirteen, but couldn''t hold it.
+
+Build your own candles in this module, and watch how the shape depends on the close.
+
+That''s why rules in this course depend on where a candle closes, not on where it briefly reached.'),
+  ('trader-3-v2', 'trader-3', 'Understanding candle closes', null, 'When price moves sideways in a tight area, buyers and sellers are roughly balanced. That''s consolidation.
+
+Here, a candle pokes above the top, but closes back inside. Buyers tested the level, and it held. That''s not a breakout.
+
+This candle closes clearly above the level, with a big body. That close is the evidence of a breakout.
+
+Candle shapes tell a story: a large body shows momentum, a long wick shows rejection, and a tiny body shows indecision.
+
+In this module, you can predict the next candle and then reveal it. You''ll find that even clear shapes often don''t lead where you expected.
+
+Waiting for the close means sometimes entering a little later, in exchange for fewer false signals. That trade-off is at the heart of this course.'),
+  ('trader-4-v1', 'trader-4', 'How uptrends and downtrends develop', null, 'Price rarely moves in a straight line. It moves in waves: up, a pause, a pullback, then up again. Reading those waves is called market structure.
+
+Each wave leaves a turning point. A peak, where price turned down, is a swing high. A dip, where price turned up, is a swing low.
+
+Now compare each swing with the one before it. When each swing high is higher than the last, and each swing low is higher too, the market has bullish structure: higher highs and higher lows.
+
+Watch the higher lows. On every pullback, buyers step in at a higher price than before. While those lows hold, the uptrend is intact.
+
+Bearish structure is the mirror image. Each swing high is lower than the last, and each swing low is lower too: lower highs and lower lows. Sellers are in control.
+
+Side by side, bullish structure steps up like a staircase, and bearish structure steps down.
+
+When swings keep stopping at about the same prices, there''s no trend. That''s a range: sellers defend the top, and buyers defend the bottom.
+
+Structure can change. In an uptrend, watch the most recent higher low. A wick below it that closes back above is just noise. But a candle that closes below it is a change of character. It warns that the trend may be turning, but it''s not a guarantee.
+
+Always check the bigger picture. On a five-minute chart, this pullback looks like a downtrend. On the one-hour chart, it''s just one higher low inside a bigger uptrend.
+
+To recap: higher highs and higher lows are bullish. Lower highs and lower lows are bearish. Judge breaks by the close, and check the higher timeframe. Then practise labelling structure in this module''s activities. These charts use made-up prices, and no pattern guarantees what happens next.'),
+  ('trader-4-v2', 'trader-4', 'What happens when structure breaks', null, 'In an uptrend, each new high breaks above the previous swing high.
+
+A close beyond the previous swing, in the direction of the trend, is called a break of structure, or B-O-S. It''s evidence the trend is continuing.
+
+Then something changes. A candle closes below the most recent higher low. Buyers failed to defend the dip that kept the trend going. That''s a change of character, or CHoCH.
+
+A CHoCH is a warning, not a guarantee. Sometimes a downtrend follows. Sometimes the old trend carries straight on.
+
+And a wick through the level, closing back above, isn''t a CHoCH at all. Look for the close.
+
+Practise telling real breaks from noise in this module.'),
+  ('trader-5-v1', 'trader-5', 'Building the opening range', null, 'When the US stock market opens at nine thirty a.m. Eastern time, a lot happens at once. Overnight orders fill, big institutions adjust, and pre-market news is priced in.
+
+In this course, the opening range is the first fifteen minutes: nine thirty to nine forty-five. On a five-minute chart, that''s the first three candles.
+
+The highest price in those fifteen minutes is the opening range high, O-R-H.
+
+The lowest is the opening range low, O-R-L.
+
+In this module, you''ll mark these lines yourself on many mornings.
+
+Every morning''s range is different. Some are narrow, some are wide. The width matters for how far the stop will be later.
+
+And the first rule: no trade until the range is complete at nine forty-five.'),
+  ('trader-5-v2', 'trader-5', 'What happens when price breaks the range', null, 'The range is set. Now we watch what price does next.
+
+In this model, a breakout is a five-minute candle that closes beyond the range: above ORH for a possible long, below ORL for a possible short.
+
+A wick that pokes through and closes back inside is not a breakout.
+
+After a breakout, price often comes back to test the level. If it doesn''t close back inside and turns up again, the old ceiling is acting as a floor. That''s a retest that held.
+
+A failed breakout is a close beyond the range followed by a close back inside it. They''re common, especially on choppy days.
+
+Some days have failed breakouts in both directions and no valid trade at all.
+
+Practise classifying breakouts in this module.'),
+  ('trader-6-v1', 'trader-6', 'A complete long ORB setup', null, 'It''s nine forty-five. The opening range is complete: high five thousand and eight, low five thousand and one.
+
+The nine fifty-five candle closes above the range high. Step one: a close beyond the range. That opens the possibility of a long, but we don''t enter yet.
+
+On the ten oh five candle, price pulls back to the old high, dips to five thousand six and a quarter, but closes back above the line. Step two: a retest that holds.
+
+The ten ten candle closes up and away from the level. Step three: confirmation. The entry is at that close: five thousand nine and a half.
+
+The stop goes one tick below the lowest low of the retest, the price that would prove the retest failed: five thousand six.
+
+The risk is three and a half points. A two R target is twice that above the entry: five thousand sixteen fifty.
+
+Size before you click. With a one-hundred-dollar risk limit on M-E-S, each contract risks seventeen fifty. A hundred divided by seventeen fifty is five point seven, rounded down to five contracts.
+
+Entry, stop and target are written down and sent together as a bracket order. Now the plan does the work.
+
+Will it reach the target? Nobody knows. A valid setup can still lose. What we control is following the steps.'),
+  ('trader-6-v2', 'trader-6', 'A complete short ORB setup', null, 'Here''s a short. The range is complete: high five thousand twenty-one, low five thousand fourteen.
+
+The nine fifty candle closes below the range low. A short becomes possible, and we wait for the retest.
+
+Price climbs back to the old low, briefly trades above it at five thousand fourteen seventy-five, but closes below. The old floor is acting as a ceiling.
+
+The next candle closes down and away from the level. We sell short at the close: five thousand twelve.
+
+For a short, the stop goes one tick above the highest high of the retest: five thousand fifteen. That''s three points of risk.
+
+The two R target is six points below the entry: five thousand six.
+
+Sizing: each contract risks fifteen dollars, so a one-hundred-dollar limit allows six contracts.
+
+The rules are the same in both directions. You don''t need an opinion about which way the market will go. The breakout tells you which side to consider.'),
+  ('trader-6-v3', 'trader-6', 'A failed ORB setup', null, 'Same range as before. This time, watch what happens.
+
+The nine fifty candle closes just above the high. Dev is tempted to buy straight away.
+
+The next candle closes back inside the range. The breakout has failed. Under our rules, there''s no setup.
+
+If Dev had jumped in on the first close, he''d have been caught in the failure. Waiting for the retest and confirmation kept him out.
+
+The morning chops sideways, and the eleven o''clock cut-off arrives. No trade today.
+
+Other no-trade situations: entering before the range is complete, entering on a candle that hasn''t closed, chasing a move you missed, or major news due in the next few minutes.
+
+Practise spotting premature entries in this module.
+
+A missed trade costs nothing. A chased trade often does.'),
+  ('trader-7-v1', 'trader-7', 'How confluences work together', null, 'Here''s a valid ORB long. The setup''s rules are met. But is the bigger picture with it, or against it?
+
+First, the higher timeframe. The one-hour chart is making higher highs and higher lows, so the long is with the bigger trend.
+
+Price is above VWAP, the average price weighted by volume, which many intraday traders watch.
+
+The breakout candle came with more volume than the candles before it.
+
+When separate pieces of evidence point the same way, that''s confluence. Traders call a setup like this "clean".
+
+Some traders write a directional bias before the open, based on the bigger picture. A bias is a filter, not a trade: you still wait for the rules.
+
+Build your own short checklist in this module. Keep it short: a few tools you understand well.
+
+Confluence doesn''t guarantee a win. It helps you choose which valid setups are worth taking.'),
+  ('trader-7-v2', 'trader-7', 'Why conflicting signals matter', null, 'Another long breakout. The setup''s rules are met.
+
+But the one-hour trend is down. This breakout is working uphill.
+
+And price is below VWAP.
+
+And there''s an old resistance level between the entry and the target. Price might stall before it gets there.
+
+When the evidence disagrees, the safest plan is usually to skip or wait. A plan can say in advance how many confluences are needed.
+
+Scheduled news, like inflation reports or central bank decisions, can move prices sharply in seconds. Many plans avoid new trades just before and after major releases.
+
+More indicators aren''t better. Five tools that all measure recent price are really one opinion repeated five times. A clean chart makes the price easier to see.'),
+  ('trader-8-v1', 'trader-8', 'How position sizing protects an account', null, 'Two traders each start with a ten-thousand-dollar practice account. Ava risks one percent per trade. Ben risks ten percent.
+
+Every strategy has losing streaks. After ten losses in a row, Ava has about nine thousand and forty dollars. Ben has about three thousand four hundred and ninety.
+
+Ava needs an eleven percent gain to get back to ten thousand. Ben needs to almost triple what''s left.
+
+Position sizing keeps every loss small. The number of contracts is your dollar risk limit, divided by the stop distance times the point value, rounded down.
+
+With a hundred-dollar limit and a six-point stop on M-E-S, each contract risks thirty dollars. That''s three point three three, rounded down to three.
+
+If the answer rounds down to zero, even one contract is too big. The right answer is to skip the trade.
+
+And don''t move the stop closer just to make the size fit. The stop belongs where the chart says the trade is wrong.'),
+  ('trader-8-v2', 'trader-8', 'Understanding 1R, 2R and 3R', null, 'R is a unit of risk: the amount you lose if the stop is hit. If your stop risks fifty dollars, one R is fifty dollars.
+
+A target twice as far as the stop is two R: one hundred dollars. Three times is three R: one hundred fifty.
+
+Measuring every result in R lets you compare trades of different sizes and instruments fairly. A stopped trade is minus one R.
+
+Bigger rewards mean you can be wrong more often and still break even, before costs: fifty percent at one-to-one, thirty-three at one-to-two, and twenty-five at one-to-three.
+
+But bigger targets are reached less often. A higher ratio isn''t automatically better.
+
+Expectancy puts it together: the average result per trade in R. With forty percent wins of two R and sixty percent losses of one R, that''s plus zero point two R per trade, before costs.
+
+Use the activity in this module to see how win rate and reward change expectancy.
+
+Costs reduce that number, and real results vary. Module 11 shows how to measure these numbers honestly.'),
+  ('trader-9-v1', 'trader-9', 'How orders are executed', null, 'Execution means getting your planned orders in correctly and calmly. Let''s look at the main order types, in simulation.
+
+A market order fills straight away at the best available price. It''s fast, but the price can be slightly worse than you saw. That difference is slippage.
+
+A limit order fills only at your price or better. A buy limit below the market waits until price comes down to it, and may never fill.
+
+A stop order becomes a market order once price reaches it. It''s how a stop-loss works: it gets you out, but in a fast market it can fill beyond the stop price.
+
+A bracket sends three orders at once: the entry, a stop-loss and a target. As soon as the entry fills, the stop and target are working.
+
+The stop and target are linked as O-C-O: one cancels the other. When the target fills, the stop is cancelled automatically, so no forgotten order can open a new position.
+
+Before you click, check the side, the quantity, the contract and all three prices against your written plan.'),
+  ('trader-9-v2', 'trader-9', 'The life cycle of a trade', null, 'Every trade has a life cycle, and most of it happens before or after you click.
+
+It starts with a written plan, and waiting for the conditions it describes.
+
+When the setup appears, you size the position and place the bracket.
+
+Then comes management. Your plan might say: at one R, move the stop to break-even; or take part off; or trail the stop; or simply leave the bracket alone.
+
+Each choice has a cost. Moving the stop early protects some trades, but turns others, which would have reached the target, into scratches.
+
+One move is never allowed: moving the stop further away to avoid a loss. That turns a planned small loss into an unplanned large one.
+
+After the exit, you record the trade and, on a schedule, review it. That feeds back into the plan.'),
+  ('trader-10-v1', 'trader-10', 'The emotional cycle of a trader', null, 'Trading brings strong feelings, and they tend to follow a cycle.
+
+Fear of missing out is the urge to jump into a move that''s already running. It leads to chasing: entering late, far from the plan, with a stop that doesn''t make sense.
+
+Fear of losing works the other way: skipping valid setups after a loss, or closing trades at the first dip.
+
+Revenge trading means trying to win a loss back straight away, bigger and faster than the plan allows. It''s one of the quickest ways to turn a normal day into a disaster.
+
+In this module, you''ll learn to spot these patterns in journal entries.
+
+A simple habit helps: after any loss, step away from the screen for a few minutes before considering another trade.
+
+Those feelings are normal. The plan exists so you act the same way whether you feel brave or scared.'),
+  ('trader-10-v2', 'trader-10', 'Why doing nothing is sometimes right', null, 'It''s eleven a.m. Noor hasn''t placed a trade. Has she failed?
+
+No. The setup never formed. Choosing not to trade was the plan working.
+
+Some days the market chops, news is due, or you''re tired or upset. Those are good reasons to sit out too.
+
+Stopping rules decide in advance when you stop for the day: a daily loss limit, a maximum number of trades, any broken rule, or a set time.
+
+When a rule says stop, the platform is closed for the day.
+
+Many traders record no-trade days as carefully as their trades.
+
+Practise these decisions in this module.
+
+If you find yourself arguing with your own stopping rule, that''s usually the clearest sign to follow it.'),
+  ('trader-11-v1', 'trader-11', 'Testing without hindsight', null, 'Looking at a finished chart, good trades look obvious. That''s hindsight, and it makes any strategy look better than it is.
+
+Honest backtesting uses replay: the future is hidden, and you reveal one candle at a time, deciding as you go, exactly as in real time.
+
+Using information you couldn''t have had at the time is called look-ahead bias. Every version of it makes a test look better than reality.
+
+Write the rules first. Then test, and record every trade the rules take, including the ugly ones.
+
+Ten trades tell you almost nothing. The same rules can give two wins or seven in ten trades, just by chance. Aim for fifty to a hundred trades, or more, across different kinds of days.
+
+Tuning rules until they fit the past perfectly is called overfitting. Those rules often fail on new data.
+
+The honest conclusion from a good test is never "this will make money". It''s "these rules behaved like this, on this data, with these costs". Then forward test on new charts.'),
+  ('trader-11-v2', 'trader-11', 'Low win rate, positive expectancy', null, 'Which strategy is better: one that wins seventy percent of the time, or one that wins forty percent?
+
+Strategy A wins often, but its wins are small and its losses are big. Its expectancy is minus zero point one R per trade. It loses over time.
+
+Strategy B loses more often than it wins, but its wins are twice its losses. Its expectancy is plus zero point two R, before costs.
+
+Profit factor compares total wins to total losses. For B, it''s about one point three three: a dollar thirty-three won for every dollar lost, before costs.
+
+Even a positive strategy has painful stretches. The biggest fall from a peak is called maximum drawdown. Could you keep following the rules through it?
+
+Now add costs: commissions and slippage on every trade. A small edge can shrink, or disappear completely.
+
+Use this module''s activities to calculate these numbers from your own simulated trades.
+
+These are made-up numbers. In real life, most day traders lose money, and past results never guarantee future ones. Judge a strategy on enough trades, after costs, and on whether you can follow it.'),
+  ('analyst-1-v1', 'analyst-1', 'Structures inside structures', null, 'In Course 2, you labelled swing highs and lows. Look closer, and every big swing has smaller swings inside it.
+
+The big swings that start and end each large move are external structure. The small ups and downs inside one move are internal structure.
+
+A small pullback inside a rally can make a lower low on a small scale while the bigger trend is still clearly rising. An internal lower low is not a trend change.
+
+Trends move in two kinds of legs. Impulse legs move with the trend, fast and with little overlap. Corrective legs move against it, slower and overlapping.
+
+A very strong impulse, with several large candles closing near their extremes, is called displacement. A break of structure made with displacement carries more weight than one made by a slow drift.
+
+If the last move against the trend was slow and overlapping, it looks corrective. If a move against the trend suddenly shows displacement, the balance may be shifting.
+
+Use external structure to decide direction, and internal structure to time an entry.'),
+  ('analyst-2-v1', 'analyst-2', 'Zooming from context into an entry', null, 'Different timeframes answer different questions. Top-down analysis starts at the top and works down.
+
+On the four-hour chart: is the trend up, down or ranging, and where are the key levels? Here it''s an uptrend, with a key level below price.
+
+On the one-hour: is price pushing or pulling back, and where is the area of interest? Price is pulling back towards that level.
+
+On the fifteen-minute: has price arrived, and how is it behaving?
+
+Only then do we look at the three- or five-minute chart for confirmation.
+
+The result is a written directional bias. Bullish here: look for longs at good locations, and generally ignore shorts, until the four-hour structure says otherwise.
+
+When timeframes conflict, the higher timeframe sets the context, and a strong move against it is a reason to wait.'),
+  ('analyst-3-v1', 'analyst-3', 'Mapping a market before an entry', null, 'Before any entry, map the market. In this course, the important levels come from the four-hour chart.
+
+Look for major swing points, and prices where the market reacted more than once.
+
+A level that was resistance and later held as support has been tested from both sides. That''s a flip, and it''s one of the clearest signs a level matters.
+
+Levels are areas, not exact prices. Here, the old high and the later retest low make a band from five thousand ninety and a half to ninety-five and a quarter.
+
+A chart covered in lines makes every price look important, which means none is. Remove levels price passed straight through, and minor ones far from price.
+
+Then refine: on the fifteen-minute chart, find the exact candles that formed the level, and narrow the band.
+
+Finally, avoid the middle. Halfway between two key levels, there''s no clear place for a stop or a reason for the trade.'),
+  ('analyst-4-v1', 'analyst-4', 'How zones form', null, 'Why does price sometimes sit still, and then suddenly take off? It usually comes down to an imbalance between buyers and sellers.
+
+When buyers and sellers are evenly matched, price barely moves. But when buyers suddenly far outnumber sellers, they compete for what''s left, and price moves fast.
+
+On a chart, that pause is called the base. The forceful move away is the departure.
+
+When price leaves a base upward with force, the base becomes a demand zone. Buyers clearly took control there.
+
+For demand, draw the lower line, the distal line, at the lowest wick of the base, and the upper line, the proximal line, at the highest body in the base.
+
+When price leaves a base downward with force, it''s a supply zone. For supply, the lines are the reverse.
+
+Some orders may still be waiting in a zone: traders who missed the move, or large orders that couldn''t be filled all at once. When price comes back, they may react again, or they may not.
+
+So a zone is a reason to watch, never a guarantee. Practise drawing zones in this module''s activities.'),
+  ('analyst-4-v2', 'analyst-4', 'The four basic formations', null, 'Zones come in four basic formations, named after the move in, the base and the move out.
+
+Rally, base, rally: price rises, pauses, then rises again. That''s a continuation demand zone.
+
+Drop, base, drop: a continuation supply zone.
+
+Drop, base, rally: price falls, pauses, then rallies hard. The direction changed there, so it''s a reversal demand zone.
+
+And rally, base, drop: a reversal supply zone.
+
+A common mistake is drawing the zone over the move in or the move out. Draw on the base only.
+
+Practise naming formations in this module.'),
+  ('analyst-5-v1', 'analyst-5', 'Stronger versus weaker zones', null, 'Not all zones are equal. Here are two demand zones. Which is stronger?
+
+First, the departure. Zone A left with several large candles: displacement. Zone B left with only a moderate push. A stronger departure suggests a bigger imbalance.
+
+Second, time at the base. A short base, one to three candles, suggests orders filled quickly. A long base suggests the market was balanced for a while.
+
+Third, width. A narrow zone gives a precise area and a small stop. A very wide zone gives a vague area and a big stop.
+
+Fourth, freshness. A zone price hasn''t returned to yet is fresh. Each return may use up some of the orders there.
+
+And if price closes clearly through a zone, it''s invalidated. Remove it.
+
+A rubric turns these features into a score, so you judge every zone the same way.
+
+A strong zone is a better place to look for a trade. It still needs confirmation, and it can still fail.'),
+  ('analyst-6-v1', 'analyst-6', 'Moving through liquidity and reversing', null, 'Two lows at almost the same price look like strong support. So many traders put their stops just below them.
+
+That makes the area below a pool of liquidity: a cluster of orders waiting. The previous session''s high and low, and the Asia and London session highs and lows, attract orders in the same way.
+
+A liquidity sweep is a move just beyond the level that fills those stops and then reverses back inside.
+
+A genuine breakdown closes beyond the level and keeps going. While it''s happening, you usually can''t tell which one it is.
+
+That''s why a sweep alone is not an entry. This course''s model waits for confirmation: a change of character on the lower timeframe, a close above the last lower high.
+
+Entering on the sweep wick itself is anticipation: guessing it will reverse. Over many trades, that means taking every sweep, including the ones that become breakdowns.
+
+After confirmation, the stop usually goes beyond the sweep''s extreme, and the target at the opposite pool of liquidity. Module 8 builds the full sequence.'),
+  ('analyst-7-v1', 'analyst-7', 'How volume profile forms', null, 'Ordinary volume bars show how much traded in each period of time.
+
+A volume profile turns that sideways. It shows how much traded at each price.
+
+In this academy, each candle''s volume is spread evenly across its high-to-low range. Real platforms use the actual trades at each price, so they''re more detailed, but the ideas are the same.
+
+Long bars mark prices where a lot of trading happened. Short bars mark prices the market passed through quickly.
+
+A fixed range volume profile measures only the candles you choose. A profile of this morning answers a different question from a profile of the whole week.
+
+The market often slows down around high-volume prices, and moves quickly through low-volume ones.'),
+  ('analyst-7-v2', 'analyst-7', 'Value-area boundaries', null, 'Here''s a completed profile for one session.
+
+The single price with the most volume is the point of control, or P-O-C. It''s where the market spent the most effort.
+
+The band around the POC holding about seventy percent of the volume is the value area. Its top is the value area high, V-A-H, and its bottom is the value area low, V-A-L.
+
+The next day, if price opens above the value area and stays there, the market is accepting higher prices.
+
+If price pokes outside and quickly closes back inside, it''s rejecting those prices, and often moves back towards the POC.
+
+On their own, these are just places where a lot happened. When a VAH or VAL lines up with a key level or a zone, it adds evidence.
+
+Practise classifying these reactions in this module.'),
+  ('analyst-8-v1', 'analyst-8', 'Complete setups, part 1: the long', null, 'Here''s the whole model. Each step must be seen, in order. Skipping steps turns the model into guesswork.
+
+First, a long. The four-hour trend is up, and our area of interest is a four-hour demand zone, from five thousand forty to forty-six.
+
+Price arrives and sweeps the equal lows at five thousand forty-four, dipping to forty-one fifty.
+
+On the three-minute chart, price closes above its last lower high at forty-seven. That''s the change of character.
+
+The small base that move started from is the lower-timeframe demand zone.
+
+Price pulls back into that zone, then a candle closes up and away from it. That''s the confirmation. Entry is at the close: forty-seven fifty.
+
+The stop goes one tick beyond the sweep low: forty-one and a quarter. That''s six and a quarter points of risk: thirty-one twenty-five per micro contract. With a hundred-dollar limit, that''s three contracts.
+
+The target is the next significant level, a one-hour swing high at sixty-two. That''s fourteen and a half points away, about two point three R, so there''s enough room. Less than two R, and we''d skip it.'),
+  ('analyst-8-v2', 'analyst-8', 'Complete setups, part 2: the short', null, 'The short mirrors every step. The four-hour trend is down. Price rises into supply and sweeps the equal highs, reaching twenty-three fifty.
+
+The three-minute chart closes below its last higher low, price retests the small supply zone, and a confirmation candle closes at fifteen and a quarter. The stop goes one tick above the sweep high: eight and a half points of risk.
+
+That''s forty-two fifty per contract, so two contracts. The target is the previous session''s low, about two point one R away.
+
+Will either reach its target? Nobody knows. The model gives a consistent process with a defined risk, not a promise.'),
+  ('analyst-9-v1', 'analyst-9', 'How market evidence fits together', null, 'Confluence means several independent pieces of evidence pointing the same way at the same place. The first is trend alignment: the four-hour, the one-hour and the entry signal all in one direction.
+
+The second is location: a four-hour level, a previous day''s high or low, or a zone. Several at the same price make a stronger area.
+
+Many traders also watch the two-hundred-period exponential moving average. Price above a rising two-hundred EMA is one more sign of an uptrend.
+
+But each piece must be different. Three moving averages that all say "uptrend" are one idea counted three times.
+
+A trend, a level, a sweep and a value-area edge are four different ideas. Your matrix lists which ones you use.
+
+A rubric turns the evidence into a grade, so you decide in advance which setups are worth taking, and at what size.
+
+Conflicting evidence, or no room to the next level, means skip. Skipping is part of the system.'),
+  ('analyst-10-v1', 'analyst-10', 'How management rules change outcomes', null, 'Same entry, same stop, same prices. Only the management rule changes. Watch what happens.
+
+A fixed two R target is reached here. A fixed three R target is reached too, but only after price falls all the way back to the entry first.
+
+Taking half off at one R and leaving half for three R averages two R, not three. Partials smooth results: fewer full losses, but smaller full wins.
+
+Moving the stop to break-even protects against a full loss, but a dip can stop you out at zero before price reaches the target.
+
+A trailing stop follows price. It lets strong trends run, but gives back part of every move before it exits, and in choppy prices it exits early.
+
+Across many paths, no method wins every time. Each one trades some outcomes for others. What matters is that the rule is written before the trade and tested.
+
+One more trap: MES and MNQ often move together. Being long both at once, each at full risk, is close to one position at double the risk.'),
+  ('analyst-11-v1', 'analyst-11', 'Turning knowledge into a system', null, 'A trading system is a written set of rules that decides, ahead of time, what you trade, when, how and how much.
+
+It starts with conditions: the market states where your setup worked when tested. Few setups work equally well in trends and ranges, so the flowchart decides which playbook, if any, applies.
+
+Choose a small number of instruments and learn them well.
+
+Choose your sessions too. For each one, the system says whether you trade, trade smaller, only watch, or don''t trade at all.
+
+When you improve the system, change one thing at a time and test it on enough trades. Change three things at once, and you can''t tell which one mattered.
+
+Then judge the results honestly: enough trades, after costs, including the worst drawdown, and how often you actually followed the rules.
+
+Your system becomes the advanced playbook in the capstone. And before any real money, the bonus course''s readiness plan asks whether you''re truly ready, and what would make you wait.
+
+Every part of this course is simulated, and no system guarantees profit. A good system makes your decisions consistent, which is all a system can do.')
+on conflict (id) do update set module_id = excluded.module_id, title = excluded.title, transcript = excluded.transcript,
+  bunny_id = coalesce(excluded.bunny_id, public.videos.bunny_id), updated_at = now();
+
+insert into public.free_items (module_id, kind, item_id) values
+  ('investor-1', 'video', 'investor-1-v1'),
+  ('investor-1', 'video', 'investor-1-v2'),
+  ('investor-2', 'video', 'investor-2-v1'),
+  ('investor-2', 'video', 'investor-2-v2'),
+  ('trader-1', 'video', 'trader-1-v1'),
+  ('trader-1', 'video', 'trader-1-v2'),
+  ('analyst-1', 'video', 'analyst-1-v1')
+on conflict do nothing;
+
 insert into public.lab_items (module_id, kind, item_id) values
   ('trader-6', 'lab', 'orb-replay'),
   ('trader-11', 'lab', 'bt-journal'),

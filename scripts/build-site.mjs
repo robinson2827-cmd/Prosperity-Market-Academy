@@ -145,6 +145,18 @@ sql.push('insert into public.modules (id, course_id, n, title) values\n' + COURS
   '\non conflict (id) do update set course_id = excluded.course_id, n = excluded.n, title = excluded.title;');
 const free = items.filter(i => FREE_MODULES.includes(i.module_id));
 sql.push('insert into public.free_items (module_id, kind, item_id) values\n' + free.map(i => `  (${q(i.module_id)}, ${q(i.kind)}, ${q(i.item_id)})`).join(',\n') + '\non conflict do nothing;');
+// Course videos: one row per finished video, with its transcript (protected like the video itself).
+// A video's Bunny id comes from video/hosted.json, written by video/scripts/upload-bunny.mjs.
+const videos = videoRows();
+if (videos.length) {
+  sql.push('insert into public.videos (id, module_id, title, bunny_id, transcript) values\n' + videos.map(v =>
+    `  (${q(v.id)}, ${q(v.module_id)}, ${q(v.title)}, ${v.bunny_id ? q(v.bunny_id) : 'null'}, ${q(v.transcript)})`).join(',\n') +
+    '\non conflict (id) do update set module_id = excluded.module_id, title = excluded.title, transcript = excluded.transcript,\n' +
+    '  bunny_id = coalesce(excluded.bunny_id, public.videos.bunny_id), updated_at = now();');
+  const freeVids = videos.filter(v => FREE_MODULES.includes(v.module_id));
+  if (freeVids.length) sql.push('insert into public.free_items (module_id, kind, item_id) values\n' +
+    freeVids.map(v => `  (${q(v.module_id)}, 'video', ${q(v.id)})`).join(',\n') + '\non conflict do nothing;');
+}
 const labs = items.filter(i => i.kind === 'lab' && LAB_ITEMS.includes(i.item_id));
 sql.push('insert into public.lab_items (module_id, kind, item_id) values\n' + labs.map(i => `  (${q(i.module_id)}, ${q(i.kind)}, ${q(i.item_id)})`).join(',\n') + '\non conflict do nothing;');
 sql.push(fs.readFileSync(path.join(ROOT, 'supabase/seed-products.sql'), 'utf8'));
@@ -154,4 +166,20 @@ fs.writeFileSync(path.join(ROOT, 'supabase/seed.sql'), sql.join('\n\n') + '\n');
 console.log(`Public site: ${SITE}`);
 console.log(`Protected items: ${items.length} (${['lesson', 'lab', 'ex'].map(k => items.filter(i => i.kind === k).length + ' ' + k).join(', ')}), ${(fs.statSync(path.join(OUT, 'content-items.json')).size / 1024).toFixed(0)} KB`);
 console.log(`Leak check: ${probes.length} lesson snippets checked, none in the public site. Lab and exercise prose: ${labProbes.length} strings, ${shared.length} also used by shared public helpers.`);
-console.log(`Seed: supabase/seed.sql (${free.length} free items, ${labs.length} Practice Lab items)`);
+console.log(`Seed: supabase/seed.sql (${free.length} free items, ${labs.length} Practice Lab items, ${videos.length} videos, ${videos.filter(v => v.bunny_id).length} uploaded)`);
+
+// The finished video for each slot in the catalog: the config in video/configs whose key or `embedAs`
+// is the slot's key (a pilot's vertical cut-down is skipped). Its transcript is built the same way
+// video/scripts/render.mjs writes transcript.txt.
+function videoRows() {
+  const dir = path.join(ROOT, 'video/configs');
+  if (!fs.existsSync(dir)) return [];
+  const hosted = fs.existsSync(path.join(ROOT, 'video/hosted.json')) ? JSON.parse(rd('video/hosted.json')) : {};
+  const cfgs = fs.readdirSync(dir).filter(f => f.endsWith('.json')).map(f => ({ key: f.slice(0, -5), ...JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) }))
+    .filter(c => !/-short$/.test(c.key));
+  const say = c => c.scenes.map(s => s.lines?.length ? s.lines.map(l => `${l.who[0].toUpperCase() + l.who.slice(1)}: ${l.text}`).join('\n') : s.narration).filter(Boolean).join('\n\n');
+  return COURSES.flatMap(c => c.mods.flatMap(m => (m.vids || []).map((t, k) => {
+    const id = `${m.id}-v${k + 1}`, cfg = cfgs.find(x => (x.embedAs || x.key) === id);
+    return cfg && { id, module_id: m.id, title: t, bunny_id: hosted[id]?.bunny_id || null, transcript: say(cfg) };
+  }))).filter(Boolean);
+}

@@ -8,7 +8,7 @@ import path from 'path';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const SRC = path.join(ROOT, 'supabase/functions'), OUT = path.join(ROOT, 'dist/functions');
-const NAMES = ['checkout', 'stripe-webhook', 'billing-portal', 'admin-billing'];
+const NAMES = ['checkout', 'stripe-webhook', 'billing-portal', 'admin-billing', 'video-access'];
 const SHARED = { 'pricing.ts': fs.readFileSync(path.join(SRC, '_shared/pricing.ts'), 'utf8'), 'common.ts': fs.readFileSync(path.join(SRC, '_shared/common.ts'), 'utf8') };
 const IMPORT = /^import\s+(type\s+)?(.+?)\s+from\s+'([^']+)';\s*$/gm;
 
