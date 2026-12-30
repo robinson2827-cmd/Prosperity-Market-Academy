@@ -1,0 +1,1619 @@
+{
+ "key": "trader-10-v1",
+ "title": "The emotional cycle of a trader",
+ "course": "Course 2 · The Strategic Trader",
+ "module": "Module 10 · Trading psychology and no-trade decisions",
+ "embedAs": "trader-10-v1",
+ "style": "explainer",
+ "status": "draft",
+ "voice": {
+  "engine": "kokoro",
+  "id": "am_puck",
+  "speed": 0.93,
+  "character": "ricky"
+ },
+ "scenes": [
+  {
+   "id": "cycle",
+   "component": "MarketLine",
+   "narration": "Trading brings strong feelings, and they tend to follow a cycle.",
+   "onScreen": [
+    {
+     "text": "The emotional cycle",
+     "at": "follow a cycle"
+    }
+   ],
+   "props": {
+    "label": "Illustrative: feelings, not prices",
+    "points": [
+     100,
+     100.6,
+     101.4,
+     102.4,
+     103.6,
+     105,
+     106.6,
+     108.2,
+     109.6,
+     110.6,
+     111.2,
+     111.4,
+     111,
+     109.4,
+     106.8,
+     104,
+     101.4,
+     99.4,
+     98,
+     97.2,
+     96.6,
+     95.8,
+     95.2,
+     94.8,
+     94.6,
+     94.8,
+     95.4,
+     96.4,
+     97.6,
+     99
+    ],
+    "reveal": [
+     [
+      0.2,
+      0
+     ],
+     [
+      {
+       "plus": 2.6,
+       "at": 0.2
+      },
+      29
+     ]
+    ],
+    "marks": [
+     {
+      "i": 1,
+      "text": "Hope",
+      "at": 0.3,
+      "tone": "emerald",
+      "below": true
+     },
+     {
+      "i": 6,
+      "text": "Excitement",
+      "at": 0.63,
+      "tone": "emerald",
+      "below": false
+     },
+     {
+      "i": 11,
+      "text": "Overconfidence",
+      "at": 0.96,
+      "tone": "gold",
+      "below": false
+     },
+     {
+      "i": 14,
+      "text": "Shock",
+      "at": 1.29,
+      "tone": "copper",
+      "below": false
+     },
+     {
+      "i": 17,
+      "text": "Fear",
+      "at": 1.62,
+      "tone": "copper",
+      "below": true
+     },
+     {
+      "i": 20,
+      "text": "Revenge",
+      "at": 1.9500000000000002,
+      "tone": "copper",
+      "below": true
+     },
+     {
+      "i": 24,
+      "text": "Despair",
+      "at": 2.28,
+      "tone": "copper",
+      "below": true
+     },
+     {
+      "i": 29,
+      "text": "Hope",
+      "at": 2.61,
+      "tone": "emerald",
+      "below": false
+     }
+    ]
+   },
+   "host": {
+    "who": "ricky",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "follow a cycle",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "follow a cycle",
+      "thinking"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 2.2
+  },
+  {
+   "id": "fomo",
+   "component": "Chart",
+   "narration": "Fear of missing out is the urge to jump into a move that's already running. It leads to chasing: entering late, far from the plan, with a stop that doesn't make sense.",
+   "onScreen": [
+    {
+     "text": "**FOMO:** chasing",
+     "at": "Fear of missing out"
+    }
+   ],
+   "props": {
+    "data": "orL",
+    "view": [
+     0,
+     15
+    ],
+    "reveal": [
+     {
+      "count": 9,
+      "at": 0
+     },
+     {
+      "count": 13,
+      "at": "already running",
+      "until": "It leads to chasing"
+     }
+    ],
+    "layers": [
+     {
+      "type": "openingRange",
+      "bars": 3,
+      "at": -1,
+      "highText": "ORH",
+      "lowText": "ORL"
+     },
+     {
+      "type": "marker",
+      "i": 8,
+      "text": "Planned entry 5,009.50",
+      "at": -1,
+      "side": "below",
+      "colour": "#2BB88A"
+     },
+     {
+      "type": "marker",
+      "i": 12,
+      "text": "Kai chases: late, far from the plan",
+      "at": "entering late",
+      "side": "above",
+      "colour": "#D9734E",
+      "anchor": "end"
+     }
+    ]
+   },
+   "host": {
+    "who": "ricky",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "already running",
+      "presentL"
+     ],
+     [
+      "entering late",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "already running",
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "fear",
+   "component": "CharacterScene",
+   "narration": "Fear of losing works the other way: skipping valid setups after a loss, or closing trades at the first dip.",
+   "onScreen": [
+    {
+     "text": "**Fear:** freezing or bailing early",
+     "at": "Fear of losing"
+    }
+   ],
+   "props": {
+    "env": "home",
+    "cast": [
+     {
+      "who": "sam",
+      "x": 760,
+      "poses": [
+       [
+        0,
+        "idle"
+       ],
+       [
+        "skipping valid setups",
+        "think"
+       ],
+       [
+        "closing trades",
+        "clasped"
+       ]
+      ],
+      "expressions": [
+       [
+        0,
+        "neutral"
+       ],
+       [
+        "Fear of losing",
+        "concerned"
+       ]
+      ],
+      "turns": [
+       [
+        0,
+        0.25
+       ]
+      ]
+     }
+    ],
+    "callouts": [
+     {
+      "text": "After a loss: skips a valid setup",
+      "at": "skipping valid setups",
+      "x": 1370,
+      "y": 250,
+      "big": false,
+      "sub": "Kai · fear of losing",
+      "vx": 540,
+      "vy": 1020
+     },
+     {
+      "text": "Closes a good trade at the first dip",
+      "at": "closing trades",
+      "x": 1370,
+      "y": 520,
+      "big": false,
+      "vx": 540,
+      "vy": 1230
+     }
+    ]
+   }
+  },
+  {
+   "id": "revenge",
+   "component": "Board",
+   "narration": "Revenge trading means trying to win a loss back straight away, bigger and faster than the plan allows. It's one of the quickest ways to turn a normal day into a disaster.",
+   "onScreen": [
+    {
+     "text": "**Revenge trading**",
+     "at": "Revenge trading means"
+    }
+   ],
+   "props": {
+    "dataLabel": "Illustrative",
+    "items": [
+     {
+      "kind": "bars",
+      "x": 0.42,
+      "y": 0.48,
+      "vx": 0.5,
+      "vy": 0.33,
+      "w": 0.5,
+      "vw": 0.85,
+      "h": 0.7,
+      "vh": 0.42,
+      "min": -3.4,
+      "max": 0.4,
+      "bars": [
+       {
+        "label": "A normal loss",
+        "value": -1,
+        "show": "−1R",
+        "tone": "muted",
+        "at": "win a loss back"
+       },
+       {
+        "label": "Then doubled size, lost again",
+        "value": -3,
+        "show": "−3R for the day",
+        "tone": "copper",
+        "at": "bigger and faster"
+       }
+      ]
+     },
+     {
+      "kind": "card",
+      "icon": "warn",
+      "title": "Kai",
+      "x": 0.84,
+      "y": 0.4,
+      "vx": 0.5,
+      "vy": 0.86,
+      "w": 0.26,
+      "vw": 0.7,
+      "at": "straight away",
+      "value": "Doubles the size",
+      "text": "Straight after a loss",
+      "tone": "copper"
+     }
+    ]
+   },
+   "host": {
+    "who": "ricky",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "bigger and faster",
+      "presentL"
+     ],
+     [
+      "into a disaster",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "bigger and faster",
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "try",
+   "component": "Demo",
+   "narration": "In this module, you'll learn to spot these patterns in journal entries.",
+   "onScreen": [
+    {
+     "text": "Try it: **Spot emotional trading**",
+     "at": "spot these patterns"
+    }
+   ],
+   "props": {
+    "frames": [
+     {
+      "src": "captures/c3-emo-a.png",
+      "w": 920,
+      "h": 1248,
+      "vw": 558,
+      "vh": 1696
+     },
+     {
+      "src": "captures/c3-emo-b.png",
+      "w": 920,
+      "h": 1274,
+      "vw": 558,
+      "vh": 1722,
+      "at": {
+       "plus": 0.35,
+       "at": 1.2
+      }
+     },
+     {
+      "src": "captures/c3-emo-c.png",
+      "w": 920,
+      "h": 1300,
+      "vw": 558,
+      "vh": 1748,
+      "at": {
+       "plus": 0.35,
+       "at": 2.8
+      }
+     }
+    ],
+    "cursor": [
+     {
+      "x": 128,
+      "y": 306,
+      "vx": 114,
+      "vy": 290,
+      "at": 1.2
+     },
+     {
+      "x": 294,
+      "y": 480,
+      "vx": 279,
+      "vy": 546,
+      "at": 2.8
+     }
+    ],
+    "title": "Prosperity Market Academy · interactive activity",
+    "start": 0,
+    "vstart": 0
+   },
+   "hold": 2.6
+  },
+  {
+   "id": "away",
+   "component": "CharacterScene",
+   "narration": "A simple habit helps: after any loss, step away from the screen for a few minutes before considering another trade.",
+   "onScreen": [
+    {
+     "text": "Step away after a loss",
+     "at": "step away"
+    }
+   ],
+   "props": {
+    "env": "home",
+    "cast": [
+     {
+      "who": "sam",
+      "x": 760,
+      "poses": [
+       [
+        0,
+        "idle"
+       ],
+       [
+        "step away",
+        "waveR"
+       ],
+       [
+        "a few minutes",
+        "idle"
+       ]
+      ],
+      "expressions": [
+       [
+        0,
+        "neutral"
+       ],
+       [
+        "step away",
+        "smile"
+       ]
+      ],
+      "turns": [
+       [
+        0,
+        0.6
+       ]
+      ]
+     }
+    ],
+    "callouts": [
+     {
+      "text": "5-minute break after any loss",
+      "at": "step away",
+      "x": 1370,
+      "y": 300,
+      "big": true,
+      "sub": "Kai steps away from the screen",
+      "vx": 540,
+      "vy": 1100
+     }
+    ]
+   }
+  },
+  {
+   "id": "plan",
+   "component": "Board",
+   "narration": "Those feelings are normal. The plan exists so you act the same way whether you feel brave or scared.",
+   "onScreen": [
+    {
+     "text": "The plan is the same on every day",
+     "at": "The plan exists"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "doc",
+      "title": "The plan",
+      "x": 0.5,
+      "y": 0.42,
+      "vx": 0.5,
+      "vy": 0.4,
+      "w": 0.56,
+      "vw": 0.85,
+      "at": "The plan exists",
+      "value": "Same rules every day",
+      "text": "Whether you feel brave or scared",
+      "tone": "gold"
+     }
+    ]
+   },
+   "host": {
+    "who": "ricky",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "feelings are normal",
+      "openPalms"
+     ],
+     [
+      "brave or scared",
+      "presentL"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "feelings are normal",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   },
+   "hold": 1.0
+  }
+ ],
+ "scriptChanges": [
+  "Kai, as in the script, is played by a silent supporting figure; the production inventory listed Nikki. Ricky narrates."
+ ],
+ "dataLabel": "Synthetic: made-up prices",
+ "datasets": {
+  "orA": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "candles": [
+    [
+     5000,
+     5004.5,
+     4998,
+     5003,
+     5200
+    ],
+    [
+     5003,
+     5006,
+     5001.5,
+     5002.25,
+     3800
+    ],
+    [
+     5002.25,
+     5003.75,
+     4999.5,
+     5001,
+     3500
+    ],
+    [
+     5001,
+     5004,
+     5000.25,
+     5003.5,
+     2600
+    ],
+    [
+     5003.5,
+     5006.75,
+     5002.75,
+     5005.25,
+     2900
+    ],
+    [
+     5005.25,
+     5009.5,
+     5005,
+     5009,
+     5600
+    ],
+    [
+     5009,
+     5010.25,
+     5007.5,
+     5008,
+     3100
+    ],
+    [
+     5008,
+     5008.5,
+     5006.25,
+     5006.75,
+     2400
+    ],
+    [
+     5006.75,
+     5009.75,
+     5006.5,
+     5009.5,
+     3300
+    ],
+    [
+     5009.5,
+     5012,
+     5009,
+     5011.5,
+     2700
+    ],
+    [
+     5011.5,
+     5013.25,
+     5010.75,
+     5012.75,
+     2500
+    ],
+    [
+     5012.75,
+     5014,
+     5011.5,
+     5013.5,
+     2300
+    ],
+    [
+     5013.5,
+     5017,
+     5013,
+     5016.25,
+     3000
+    ],
+    [
+     5016.25,
+     5016.75,
+     5014.5,
+     5015,
+     2200
+    ],
+    [
+     5015,
+     5016,
+     5013.75,
+     5014.25,
+     2000
+    ],
+    [
+     5014.25,
+     5015.5,
+     5013.5,
+     5015,
+     1900
+    ],
+    [
+     5015,
+     5016.25,
+     5014.25,
+     5015.75,
+     2100
+    ],
+    [
+     5015.75,
+     5016.5,
+     5014.75,
+     5015.25,
+     1800
+    ],
+    [
+     5015.25,
+     5015.75,
+     5014,
+     5014.5,
+     1700
+    ]
+   ]
+  },
+  "orL": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "candles": [
+    [
+     5003.0,
+     5006.5,
+     5001.0,
+     5005.75,
+     5400
+    ],
+    [
+     5005.75,
+     5008.0,
+     5004.5,
+     5006.25,
+     3900
+    ],
+    [
+     5006.25,
+     5007.0,
+     5003.25,
+     5004.0,
+     3400
+    ],
+    [
+     5004.0,
+     5006.75,
+     5003.5,
+     5006.5,
+     2800
+    ],
+    [
+     5006.5,
+     5007.75,
+     5005.75,
+     5007.25,
+     3000
+    ],
+    [
+     5007.25,
+     5009.75,
+     5007.0,
+     5009.25,
+     5800
+    ],
+    [
+     5009.25,
+     5010.25,
+     5008.5,
+     5008.75,
+     3200
+    ],
+    [
+     5008.75,
+     5009.0,
+     5006.25,
+     5008.5,
+     2500
+    ],
+    [
+     5008.5,
+     5009.75,
+     5008.25,
+     5009.5,
+     3400
+    ],
+    [
+     5009.5,
+     5011.5,
+     5009.0,
+     5011.0,
+     2900
+    ],
+    [
+     5011.0,
+     5012.75,
+     5010.25,
+     5012.25,
+     2600
+    ],
+    [
+     5012.25,
+     5013.0,
+     5011.0,
+     5011.5,
+     2400
+    ],
+    [
+     5011.5,
+     5014.25,
+     5011.25,
+     5014.0,
+     3100
+    ],
+    [
+     5014.0,
+     5015.5,
+     5013.25,
+     5015.0,
+     2300
+    ],
+    [
+     5015.0,
+     5017.0,
+     5014.5,
+     5016.75,
+     2100
+    ],
+    [
+     5016.75,
+     5017.25,
+     5015.5,
+     5016.0,
+     2000
+    ]
+   ]
+  },
+  "orL2": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "candles": [
+    [
+     5003.0,
+     5006.5,
+     5001.0,
+     5005.75
+    ],
+    [
+     5005.75,
+     5008.0,
+     5004.5,
+     5006.25
+    ],
+    [
+     5006.25,
+     5007.0,
+     5003.25,
+     5004.0
+    ],
+    [
+     5004.0,
+     5006.75,
+     5003.5,
+     5006.5
+    ],
+    [
+     5006.5,
+     5007.75,
+     5005.75,
+     5007.25
+    ],
+    [
+     5007.25,
+     5009.75,
+     5007.0,
+     5009.25
+    ],
+    [
+     5009.25,
+     5010.25,
+     5008.5,
+     5008.75
+    ],
+    [
+     5008.75,
+     5009.0,
+     5006.25,
+     5008.5
+    ],
+    [
+     5008.5,
+     5009.75,
+     5008.25,
+     5009.5
+    ],
+    [
+     5009.5,
+     5010.5,
+     5008.0,
+     5008.25
+    ],
+    [
+     5008.25,
+     5008.75,
+     5006.75,
+     5007.0
+    ],
+    [
+     5007.0,
+     5007.5,
+     5005.25,
+     5005.5
+    ],
+    [
+     5005.5,
+     5006.5,
+     5004.0,
+     5004.75
+    ],
+    [
+     5004.75,
+     5005.5,
+     5003.5,
+     5005.0
+    ],
+    [
+     5005.0,
+     5006.0,
+     5004.25,
+     5005.5
+    ],
+    [
+     5005.5,
+     5006.25,
+     5004.75,
+     5005.75
+    ]
+   ]
+  },
+  "orS": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "candles": [
+    [
+     5018.0,
+     5021.0,
+     5016.5,
+     5017.25
+    ],
+    [
+     5017.25,
+     5019.5,
+     5014.0,
+     5015.0
+    ],
+    [
+     5015.0,
+     5018.25,
+     5014.75,
+     5017.5
+    ],
+    [
+     5017.5,
+     5018.0,
+     5014.5,
+     5015.25
+    ],
+    [
+     5015.25,
+     5015.75,
+     5012.25,
+     5012.75
+    ],
+    [
+     5012.75,
+     5013.5,
+     5011.5,
+     5012.25
+    ],
+    [
+     5012.25,
+     5014.75,
+     5012.0,
+     5013.5
+    ],
+    [
+     5013.5,
+     5013.75,
+     5011.75,
+     5012.0
+    ],
+    [
+     5012.0,
+     5012.5,
+     5010.0,
+     5010.5
+    ],
+    [
+     5010.5,
+     5011.25,
+     5008.75,
+     5009.0
+    ],
+    [
+     5009.0,
+     5010.0,
+     5007.75,
+     5008.25
+    ],
+    [
+     5008.25,
+     5008.5,
+     5005.5,
+     5006.25
+    ],
+    [
+     5006.25,
+     5007.5,
+     5005.75,
+     5007.0
+    ]
+   ]
+  },
+  "orF": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "candles": [
+    [
+     5003.0,
+     5006.5,
+     5001.0,
+     5005.75
+    ],
+    [
+     5005.75,
+     5008.0,
+     5004.5,
+     5006.25
+    ],
+    [
+     5006.25,
+     5007.0,
+     5003.25,
+     5004.0
+    ],
+    [
+     5004.0,
+     5006.75,
+     5003.5,
+     5006.5
+    ],
+    [
+     5006.5,
+     5009.0,
+     5005.75,
+     5008.75
+    ],
+    [
+     5008.75,
+     5009.25,
+     5006.25,
+     5006.5
+    ],
+    [
+     5006.5,
+     5007.0,
+     5004.25,
+     5004.75
+    ],
+    [
+     5004.75,
+     5005.25,
+     5003.0,
+     5003.5
+    ],
+    [
+     5003.5,
+     5005.5,
+     5003.25,
+     5005.0
+    ],
+    [
+     5005.0,
+     5006.75,
+     5004.5,
+     5006.25
+    ],
+    [
+     5006.25,
+     5007.25,
+     5005.0,
+     5005.5
+    ],
+    [
+     5005.5,
+     5006.0,
+     5003.5,
+     5004.0
+    ],
+    [
+     5004.0,
+     5005.75,
+     5003.75,
+     5005.25
+    ],
+    [
+     5005.25,
+     5006.5,
+     5004.75,
+     5006.0
+    ],
+    [
+     5006.0,
+     5006.75,
+     5004.5,
+     5004.75
+    ],
+    [
+     5004.75,
+     5005.25,
+     5003.25,
+     5003.75
+    ],
+    [
+     5003.75,
+     5005.5,
+     5003.5,
+     5005.0
+    ],
+    [
+     5005.0,
+     5006.25,
+     5004.5,
+     5005.75
+    ],
+    [
+     5005.75,
+     5006.5,
+     5004.75,
+     5005.25
+    ],
+    [
+     5005.25,
+     5006.0,
+     5004.5,
+     5005.5
+    ],
+    [
+     5005.5,
+     5006.25,
+     5004.75,
+     5005.0
+    ],
+    [
+     5005.0,
+     5005.75,
+     5004.25,
+     5004.5
+    ]
+   ]
+  },
+  "orC": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "candles": [
+    [
+     5003.0,
+     5006.5,
+     5001.0,
+     5005.75
+    ],
+    [
+     5005.75,
+     5008.0,
+     5004.5,
+     5006.25
+    ],
+    [
+     5006.25,
+     5007.0,
+     5003.25,
+     5004.0
+    ],
+    [
+     5004.0,
+     5006.75,
+     5003.5,
+     5006.5
+    ],
+    [
+     5006.5,
+     5009.0,
+     5005.75,
+     5008.5
+    ],
+    [
+     5008.5,
+     5008.75,
+     5005.5,
+     5006.0
+    ],
+    [
+     5006.0,
+     5006.5,
+     5002.25,
+     5003.0
+    ],
+    [
+     5003.0,
+     5003.25,
+     4999.75,
+     5000.5
+    ],
+    [
+     5000.5,
+     5003.5,
+     5000.25,
+     5003.0
+    ],
+    [
+     5003.0,
+     5005.25,
+     5002.5,
+     5004.75
+    ],
+    [
+     5004.75,
+     5006.0,
+     5003.75,
+     5004.25
+    ],
+    [
+     5004.25,
+     5004.75,
+     5002.0,
+     5002.5
+    ],
+    [
+     5002.5,
+     5004.5,
+     5002.25,
+     5004.0
+    ],
+    [
+     5004.0,
+     5005.5,
+     5003.25,
+     5005.0
+    ]
+   ]
+  },
+  "orN": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "candles": [
+    [
+     5050.0,
+     5051.75,
+     5049.25,
+     5051.0
+    ],
+    [
+     5051.0,
+     5052.25,
+     5050.5,
+     5050.75
+    ],
+    [
+     5050.75,
+     5051.5,
+     5049.75,
+     5051.25
+    ],
+    [
+     5051.25,
+     5052.0,
+     5050.5,
+     5051.75
+    ],
+    [
+     5051.75,
+     5053.5,
+     5051.5,
+     5053.25
+    ],
+    [
+     5053.25,
+     5054.0,
+     5052.5,
+     5053.5
+    ],
+    [
+     5053.5,
+     5054.25,
+     5052.75,
+     5053.0
+    ],
+    [
+     5053.0,
+     5053.75,
+     5052.25,
+     5053.5
+    ],
+    [
+     5053.5,
+     5055.0,
+     5053.25,
+     5054.75
+    ],
+    [
+     5054.75,
+     5055.5,
+     5054.0,
+     5055.25
+    ]
+   ]
+  },
+  "orW": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "candles": [
+    [
+     5100.0,
+     5106.5,
+     5098.5,
+     5105.75
+    ],
+    [
+     5105.75,
+     5108.25,
+     5099.0,
+     5100.5
+    ],
+    [
+     5100.5,
+     5102.0,
+     5096.25,
+     5097.0
+    ],
+    [
+     5097.0,
+     5101.5,
+     5096.75,
+     5100.75
+    ],
+    [
+     5100.75,
+     5104.0,
+     5099.5,
+     5103.25
+    ],
+    [
+     5103.25,
+     5105.5,
+     5101.75,
+     5102.0
+    ],
+    [
+     5102.0,
+     5103.25,
+     5099.25,
+     5099.75
+    ],
+    [
+     5099.75,
+     5102.5,
+     5099.0,
+     5101.75
+    ],
+    [
+     5101.75,
+     5104.75,
+     5101.0,
+     5104.25
+    ],
+    [
+     5104.25,
+     5106.0,
+     5103.0,
+     5103.5
+    ]
+   ]
+  },
+  "h1up": {
+   "kind": "swings",
+   "seed": 11,
+   "start": "9:30",
+   "minutesPerCandle": 60,
+   "pivots": [
+    [
+     0,
+     5000
+    ],
+    [
+     5,
+     5014
+    ],
+    [
+     9,
+     5006
+    ],
+    [
+     15,
+     5024
+    ],
+    [
+     19,
+     5015
+    ],
+    [
+     25,
+     5036
+    ],
+    [
+     29,
+     5027
+    ],
+    [
+     35,
+     5048
+    ]
+   ],
+   "swingThreshold": 5
+  },
+  "h1down": {
+   "kind": "swings",
+   "seed": 5,
+   "start": "9:30",
+   "minutesPerCandle": 60,
+   "pivots": [
+    [
+     0,
+     5050
+    ],
+    [
+     5,
+     5036
+    ],
+    [
+     9,
+     5044
+    ],
+    [
+     15,
+     5026
+    ],
+    [
+     19,
+     5035
+    ],
+    [
+     25,
+     5014
+    ],
+    [
+     29,
+     5023
+    ],
+    [
+     35,
+     5002
+    ]
+   ],
+   "swingThreshold": 5
+  },
+  "orL3": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "candles": [
+    [
+     5003.0,
+     5006.5,
+     5001.0,
+     5005.75
+    ],
+    [
+     5005.75,
+     5008.0,
+     5004.5,
+     5006.25
+    ],
+    [
+     5006.25,
+     5007.0,
+     5003.25,
+     5004.0
+    ],
+    [
+     5004.0,
+     5006.75,
+     5003.5,
+     5006.5
+    ],
+    [
+     5006.5,
+     5007.75,
+     5005.75,
+     5007.25
+    ],
+    [
+     5007.25,
+     5009.75,
+     5007.0,
+     5009.25
+    ],
+    [
+     5009.25,
+     5010.25,
+     5008.5,
+     5008.75
+    ],
+    [
+     5008.75,
+     5009.0,
+     5006.25,
+     5008.5
+    ],
+    [
+     5008.5,
+     5009.75,
+     5008.25,
+     5009.5
+    ],
+    [
+     5009.5,
+     5011.75,
+     5009.25,
+     5011.5
+    ],
+    [
+     5011.5,
+     5011.75,
+     5009.0,
+     5009.75
+    ],
+    [
+     5009.75,
+     5012.5,
+     5009.5,
+     5012.25
+    ],
+    [
+     5012.25,
+     5014.5,
+     5012.0,
+     5014.25
+    ],
+    [
+     5014.25,
+     5016.75,
+     5014.0,
+     5016.5
+    ],
+    [
+     5016.5,
+     5017.25,
+     5015.75,
+     5016.25
+    ],
+    [
+     5016.25,
+     5016.75,
+     5015.5,
+     5016.0
+    ]
+   ]
+  }
+ }
+}

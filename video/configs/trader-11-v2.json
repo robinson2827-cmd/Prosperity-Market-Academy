@@ -1,0 +1,1722 @@
+{
+ "key": "trader-11-v2",
+ "title": "Low win rate, positive expectancy",
+ "course": "Course 2 · The Strategic Trader",
+ "module": "Module 11 · Backtesting, forward testing and journaling",
+ "embedAs": "trader-11-v2",
+ "style": "explainer",
+ "status": "draft",
+ "voice": {
+  "engine": "kokoro",
+  "id": "am_puck",
+  "speed": 0.93,
+  "character": "ricky"
+ },
+ "scenes": [
+  {
+   "id": "which",
+   "component": "Board",
+   "narration": "Which strategy is better: one that wins seventy percent of the time, or one that wins forty percent?",
+   "onScreen": [
+    {
+     "text": "Illustrative strategies",
+     "at": "Which strategy"
+    }
+   ],
+   "props": {
+    "dataLabel": "Illustrative",
+    "items": [
+     {
+      "kind": "card",
+      "icon": "percent",
+      "title": "Strategy A",
+      "x": 0.27,
+      "y": 0.3,
+      "vx": 0.5,
+      "vy": 0.2,
+      "w": 0.4,
+      "vw": 0.85,
+      "at": "seventy percent",
+      "value": "70% win rate",
+      "text": "Average win 0.5R · average loss 1.5R"
+     },
+     {
+      "kind": "card",
+      "icon": "percent",
+      "title": "Strategy B",
+      "x": 0.73,
+      "y": 0.3,
+      "vx": 0.5,
+      "vy": 0.6,
+      "w": 0.4,
+      "vw": 0.85,
+      "at": "forty percent",
+      "value": "40% win rate",
+      "text": "Average win 2R · average loss 1R",
+      "tone": "gold"
+     }
+    ]
+   },
+   "host": {
+    "who": "ricky",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "seventy percent",
+      "presentL"
+     ],
+     [
+      "forty percent",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "forty percent",
+      "curious"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "a",
+   "component": "Board",
+   "narration": "Strategy A wins often, but its wins are small and its losses are big. Its expectancy is minus zero point one R per trade. It loses over time.",
+   "onScreen": [
+    {
+     "text": "A: **−0.10R** per trade",
+     "at": "minus zero point one"
+    }
+   ],
+   "props": {
+    "dataLabel": "Illustrative",
+    "items": [
+     {
+      "kind": "card",
+      "icon": "percent",
+      "title": "Strategy A",
+      "x": 0.27,
+      "y": 0.3,
+      "vx": 0.5,
+      "vy": 0.2,
+      "w": 0.4,
+      "vw": 0.85,
+      "at": -1,
+      "value": "70% win rate",
+      "text": "Average win 0.5R · average loss 1.5R"
+     },
+     {
+      "kind": "text",
+      "text": "0.7 × 0.5R − 0.3 × 1.5R",
+      "x": 0.27,
+      "y": 0.68,
+      "vy": 0.42,
+      "w": 0.9,
+      "vw": 0.95,
+      "size": 36,
+      "at": "Its expectancy"
+     },
+     {
+      "kind": "card",
+      "icon": "down",
+      "title": "Expectancy",
+      "x": 0.73,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.64,
+      "w": 0.4,
+      "vw": 0.8,
+      "at": "minus zero point one",
+      "value": "−0.10R",
+      "text": "Per trade: it loses over time",
+      "tone": "copper"
+     }
+    ]
+   },
+   "host": {
+    "who": "ricky",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "losses are big",
+      "presentL"
+     ],
+     [
+      "It loses over time",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "losses are big",
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "b",
+   "component": "Board",
+   "narration": "Strategy B loses more often than it wins, but its wins are twice its losses. Its expectancy is plus zero point two R, before costs.",
+   "onScreen": [
+    {
+     "text": "B: **+0.20R** per trade",
+     "at": "plus zero point two"
+    }
+   ],
+   "props": {
+    "dataLabel": "Illustrative",
+    "items": [
+     {
+      "kind": "card",
+      "icon": "percent",
+      "title": "Strategy B",
+      "x": 0.27,
+      "y": 0.3,
+      "vx": 0.5,
+      "vy": 0.2,
+      "w": 0.4,
+      "vw": 0.85,
+      "at": -1,
+      "value": "40% win rate",
+      "text": "Average win 2R · average loss 1R",
+      "tone": "gold"
+     },
+     {
+      "kind": "text",
+      "text": "0.4 × 2R − 0.6 × 1R",
+      "x": 0.27,
+      "y": 0.68,
+      "vy": 0.42,
+      "w": 0.9,
+      "vw": 0.95,
+      "size": 36,
+      "at": "Its expectancy"
+     },
+     {
+      "kind": "card",
+      "icon": "up",
+      "title": "Expectancy",
+      "x": 0.73,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.64,
+      "w": 0.4,
+      "vw": 0.8,
+      "at": "plus zero point two",
+      "value": "+0.20R",
+      "text": "Per trade, before costs",
+      "tone": "emerald"
+     }
+    ]
+   },
+   "host": {
+    "who": "ricky",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "twice its losses",
+      "presentL"
+     ],
+     [
+      "plus zero point two",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "plus zero point two",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "pf",
+   "component": "Board",
+   "narration": "Profit factor compares total wins to total losses. For B, it's about one point three three: a dollar thirty-three won for every dollar lost, before costs.",
+   "onScreen": [
+    {
+     "text": "Profit factor **1.33**",
+     "at": "one point three three"
+    }
+   ],
+   "props": {
+    "dataLabel": "Illustrative",
+    "items": [
+     {
+      "kind": "bars",
+      "x": 0.3,
+      "y": 0.46,
+      "vx": 0.5,
+      "vy": 0.3,
+      "w": 0.4,
+      "vw": 0.8,
+      "h": 0.62,
+      "vh": 0.36,
+      "max": 1,
+      "bars": [
+       {
+        "label": "Wins: 0.4 × 2R",
+        "value": 0.8,
+        "show": "0.8R",
+        "tone": "emerald",
+        "at": "total wins"
+       },
+       {
+        "label": "Losses: 0.6 × 1R",
+        "value": 0.6,
+        "show": "0.6R",
+        "tone": "copper",
+        "at": "total losses"
+       }
+      ]
+     },
+     {
+      "kind": "card",
+      "icon": "percent",
+      "title": "Profit factor (B)",
+      "x": 0.74,
+      "y": 0.42,
+      "vx": 0.5,
+      "vy": 0.72,
+      "w": 0.36,
+      "vw": 0.8,
+      "at": "one point three three",
+      "value": "1.33",
+      "text": "$1.33 won per $1 lost, before costs",
+      "tone": "gold"
+     }
+    ]
+   },
+   "host": {
+    "who": "ricky",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "total wins",
+      "presentL"
+     ],
+     [
+      "one point three three",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "one point three three",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "drawdown",
+   "component": "MarketLine",
+   "narration": "Even a positive strategy has painful stretches. The biggest fall from a peak is called maximum drawdown. Could you keep following the rules through it?",
+   "onScreen": [
+    {
+     "text": "**Drawdown:** the worst stretch",
+     "at": "maximum drawdown"
+    }
+   ],
+   "props": {
+    "label": "Illustrative: strategy B, running total in R",
+    "points": [
+     0,
+     2,
+     1,
+     0,
+     2,
+     1,
+     3,
+     2,
+     1,
+     3,
+     5,
+     4,
+     3,
+     2,
+     1,
+     3,
+     2,
+     1,
+     0,
+     2,
+     4,
+     3,
+     5,
+     4,
+     3,
+     5,
+     4,
+     6,
+     8,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2,
+     4,
+     6,
+     5,
+     7,
+     9,
+     8
+    ],
+    "reveal": [
+     [
+      0.2,
+      0
+     ],
+     [
+      "painful stretches",
+      40
+     ]
+    ],
+    "marks": [
+     {
+      "i": 28,
+      "text": "Peak +8R",
+      "at": "from a peak",
+      "tone": "gold"
+     },
+     {
+      "i": 34,
+      "text": "Maximum drawdown −6R",
+      "at": "maximum drawdown",
+      "tone": "copper",
+      "below": true
+     },
+     {
+      "i": 40,
+      "text": "After 40 trades +8R",
+      "at": "Could you keep",
+      "tone": "emerald",
+      "below": true
+     }
+    ]
+   },
+   "host": {
+    "who": "ricky",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "painful stretches",
+      "presentL"
+     ],
+     [
+      "Could you keep",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "painful stretches",
+      "concerned"
+     ],
+     [
+      "Could you keep",
+      "thinking"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 1.0
+  },
+  {
+   "id": "costs",
+   "component": "Demo",
+   "narration": "Now add costs: commissions and slippage on every trade. A small edge can shrink, or disappear completely.",
+   "onScreen": [
+    {
+     "text": "Costs can erase an edge",
+     "at": "disappear completely"
+    }
+   ],
+   "props": {
+    "frames": [
+     {
+      "src": "captures/c3-cst-a.png",
+      "w": 920,
+      "h": 920,
+      "vw": 558,
+      "vh": 1299
+     },
+     {
+      "src": "captures/c3-cst-b.png",
+      "w": 920,
+      "h": 920,
+      "vw": 558,
+      "vh": 1299,
+      "at": {
+       "plus": 0.35,
+       "at": "commissions"
+      }
+     },
+     {
+      "src": "captures/c3-cst-c.png",
+      "w": 920,
+      "h": 920,
+      "vw": 558,
+      "vh": 1299,
+      "at": {
+       "plus": 0.35,
+       "at": "slippage on every"
+      }
+     }
+    ],
+    "cursor": [
+     {
+      "x": 444,
+      "y": 261,
+      "vx": 435,
+      "vy": 258,
+      "at": "commissions"
+     },
+     {
+      "x": 418,
+      "y": 339,
+      "vx": 409,
+      "vy": 336,
+      "at": "slippage on every"
+     }
+    ],
+    "title": "Prosperity Market Academy · interactive activity",
+    "start": 0,
+    "vstart": 0,
+    "highlights": [
+     {
+      "text": "Higher costs: the totals fall",
+      "at": "can shrink",
+      "x": 554,
+      "y": 208,
+      "w": 345,
+      "h": 221,
+      "vx": 8,
+      "vy": 366,
+      "vw": 543,
+      "vh": 196
+     }
+    ]
+   },
+   "hold": 1.8
+  },
+  {
+   "id": "stats",
+   "component": "Demo",
+   "narration": "Use this module's activities to calculate these numbers from your own simulated trades.",
+   "onScreen": [
+    {
+     "text": "Try it: **Strategy statistics**",
+     "at": "calculate these numbers"
+    }
+   ],
+   "props": {
+    "frames": [
+     {
+      "src": "captures/c3-sts-a.png",
+      "w": 920,
+      "h": 1201,
+      "vw": 558,
+      "vh": 1160
+     }
+    ],
+    "cursor": [],
+    "title": "Prosperity Market Academy · interactive activity",
+    "start": 0,
+    "vstart": 0,
+    "highlights": [
+     {
+      "text": "Your 50 logged trades",
+      "at": "calculate these numbers",
+      "x": 21,
+      "y": 260,
+      "w": 878,
+      "h": 165,
+      "vx": 8,
+      "vy": 233,
+      "vw": 543,
+      "vh": 165
+     }
+    ]
+   },
+   "hold": 1.6
+  },
+  {
+   "id": "honest",
+   "component": "Board",
+   "narration": "These are made-up numbers. In real life, most day traders lose money, and past results never guarantee future ones. Judge a strategy on enough trades, after costs, and on whether you can follow it.",
+   "onScreen": [
+    {
+     "text": "Honest numbers",
+     "at": "made-up numbers"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "warn",
+      "title": "Made-up numbers",
+      "x": 0.5,
+      "y": 0.26,
+      "vx": 0.5,
+      "vy": 0.2,
+      "w": 0.6,
+      "vw": 0.85,
+      "at": "most day traders",
+      "value": "Most day traders lose money",
+      "text": "Past results never guarantee future ones",
+      "tone": "copper"
+     },
+     {
+      "kind": "chip",
+      "icon": "check",
+      "text": "Enough trades",
+      "x": 0.2,
+      "y": 0.74,
+      "vx": 0.5,
+      "vy": 0.5,
+      "at": "enough trades"
+     },
+     {
+      "kind": "chip",
+      "icon": "check",
+      "text": "After costs",
+      "x": 0.5,
+      "y": 0.74,
+      "vx": 0.5,
+      "vy": 0.6,
+      "at": "after costs"
+     },
+     {
+      "kind": "chip",
+      "icon": "check",
+      "text": "Can you follow it?",
+      "x": 0.8,
+      "y": 0.74,
+      "vx": 0.5,
+      "vy": 0.7,
+      "at": "whether you can follow it"
+     }
+    ]
+   },
+   "host": {
+    "who": "ricky",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "most day traders",
+      "presentL"
+     ],
+     [
+      "whether you can follow",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "most day traders",
+      "concerned"
+     ],
+     [
+      "whether you can follow",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   },
+   "hold": 1.0
+  }
+ ],
+ "scriptChanges": [
+  "Ricky, the risk specialist, presents this video, as the production inventory lists."
+ ],
+ "dataLabel": "Synthetic: made-up prices",
+ "datasets": {
+  "orA": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "candles": [
+    [
+     5000,
+     5004.5,
+     4998,
+     5003,
+     5200
+    ],
+    [
+     5003,
+     5006,
+     5001.5,
+     5002.25,
+     3800
+    ],
+    [
+     5002.25,
+     5003.75,
+     4999.5,
+     5001,
+     3500
+    ],
+    [
+     5001,
+     5004,
+     5000.25,
+     5003.5,
+     2600
+    ],
+    [
+     5003.5,
+     5006.75,
+     5002.75,
+     5005.25,
+     2900
+    ],
+    [
+     5005.25,
+     5009.5,
+     5005,
+     5009,
+     5600
+    ],
+    [
+     5009,
+     5010.25,
+     5007.5,
+     5008,
+     3100
+    ],
+    [
+     5008,
+     5008.5,
+     5006.25,
+     5006.75,
+     2400
+    ],
+    [
+     5006.75,
+     5009.75,
+     5006.5,
+     5009.5,
+     3300
+    ],
+    [
+     5009.5,
+     5012,
+     5009,
+     5011.5,
+     2700
+    ],
+    [
+     5011.5,
+     5013.25,
+     5010.75,
+     5012.75,
+     2500
+    ],
+    [
+     5012.75,
+     5014,
+     5011.5,
+     5013.5,
+     2300
+    ],
+    [
+     5013.5,
+     5017,
+     5013,
+     5016.25,
+     3000
+    ],
+    [
+     5016.25,
+     5016.75,
+     5014.5,
+     5015,
+     2200
+    ],
+    [
+     5015,
+     5016,
+     5013.75,
+     5014.25,
+     2000
+    ],
+    [
+     5014.25,
+     5015.5,
+     5013.5,
+     5015,
+     1900
+    ],
+    [
+     5015,
+     5016.25,
+     5014.25,
+     5015.75,
+     2100
+    ],
+    [
+     5015.75,
+     5016.5,
+     5014.75,
+     5015.25,
+     1800
+    ],
+    [
+     5015.25,
+     5015.75,
+     5014,
+     5014.5,
+     1700
+    ]
+   ]
+  },
+  "orL": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "candles": [
+    [
+     5003.0,
+     5006.5,
+     5001.0,
+     5005.75,
+     5400
+    ],
+    [
+     5005.75,
+     5008.0,
+     5004.5,
+     5006.25,
+     3900
+    ],
+    [
+     5006.25,
+     5007.0,
+     5003.25,
+     5004.0,
+     3400
+    ],
+    [
+     5004.0,
+     5006.75,
+     5003.5,
+     5006.5,
+     2800
+    ],
+    [
+     5006.5,
+     5007.75,
+     5005.75,
+     5007.25,
+     3000
+    ],
+    [
+     5007.25,
+     5009.75,
+     5007.0,
+     5009.25,
+     5800
+    ],
+    [
+     5009.25,
+     5010.25,
+     5008.5,
+     5008.75,
+     3200
+    ],
+    [
+     5008.75,
+     5009.0,
+     5006.25,
+     5008.5,
+     2500
+    ],
+    [
+     5008.5,
+     5009.75,
+     5008.25,
+     5009.5,
+     3400
+    ],
+    [
+     5009.5,
+     5011.5,
+     5009.0,
+     5011.0,
+     2900
+    ],
+    [
+     5011.0,
+     5012.75,
+     5010.25,
+     5012.25,
+     2600
+    ],
+    [
+     5012.25,
+     5013.0,
+     5011.0,
+     5011.5,
+     2400
+    ],
+    [
+     5011.5,
+     5014.25,
+     5011.25,
+     5014.0,
+     3100
+    ],
+    [
+     5014.0,
+     5015.5,
+     5013.25,
+     5015.0,
+     2300
+    ],
+    [
+     5015.0,
+     5017.0,
+     5014.5,
+     5016.75,
+     2100
+    ],
+    [
+     5016.75,
+     5017.25,
+     5015.5,
+     5016.0,
+     2000
+    ]
+   ]
+  },
+  "orL2": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "candles": [
+    [
+     5003.0,
+     5006.5,
+     5001.0,
+     5005.75
+    ],
+    [
+     5005.75,
+     5008.0,
+     5004.5,
+     5006.25
+    ],
+    [
+     5006.25,
+     5007.0,
+     5003.25,
+     5004.0
+    ],
+    [
+     5004.0,
+     5006.75,
+     5003.5,
+     5006.5
+    ],
+    [
+     5006.5,
+     5007.75,
+     5005.75,
+     5007.25
+    ],
+    [
+     5007.25,
+     5009.75,
+     5007.0,
+     5009.25
+    ],
+    [
+     5009.25,
+     5010.25,
+     5008.5,
+     5008.75
+    ],
+    [
+     5008.75,
+     5009.0,
+     5006.25,
+     5008.5
+    ],
+    [
+     5008.5,
+     5009.75,
+     5008.25,
+     5009.5
+    ],
+    [
+     5009.5,
+     5010.5,
+     5008.0,
+     5008.25
+    ],
+    [
+     5008.25,
+     5008.75,
+     5006.75,
+     5007.0
+    ],
+    [
+     5007.0,
+     5007.5,
+     5005.25,
+     5005.5
+    ],
+    [
+     5005.5,
+     5006.5,
+     5004.0,
+     5004.75
+    ],
+    [
+     5004.75,
+     5005.5,
+     5003.5,
+     5005.0
+    ],
+    [
+     5005.0,
+     5006.0,
+     5004.25,
+     5005.5
+    ],
+    [
+     5005.5,
+     5006.25,
+     5004.75,
+     5005.75
+    ]
+   ]
+  },
+  "orS": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "candles": [
+    [
+     5018.0,
+     5021.0,
+     5016.5,
+     5017.25
+    ],
+    [
+     5017.25,
+     5019.5,
+     5014.0,
+     5015.0
+    ],
+    [
+     5015.0,
+     5018.25,
+     5014.75,
+     5017.5
+    ],
+    [
+     5017.5,
+     5018.0,
+     5014.5,
+     5015.25
+    ],
+    [
+     5015.25,
+     5015.75,
+     5012.25,
+     5012.75
+    ],
+    [
+     5012.75,
+     5013.5,
+     5011.5,
+     5012.25
+    ],
+    [
+     5012.25,
+     5014.75,
+     5012.0,
+     5013.5
+    ],
+    [
+     5013.5,
+     5013.75,
+     5011.75,
+     5012.0
+    ],
+    [
+     5012.0,
+     5012.5,
+     5010.0,
+     5010.5
+    ],
+    [
+     5010.5,
+     5011.25,
+     5008.75,
+     5009.0
+    ],
+    [
+     5009.0,
+     5010.0,
+     5007.75,
+     5008.25
+    ],
+    [
+     5008.25,
+     5008.5,
+     5005.5,
+     5006.25
+    ],
+    [
+     5006.25,
+     5007.5,
+     5005.75,
+     5007.0
+    ]
+   ]
+  },
+  "orF": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "candles": [
+    [
+     5003.0,
+     5006.5,
+     5001.0,
+     5005.75
+    ],
+    [
+     5005.75,
+     5008.0,
+     5004.5,
+     5006.25
+    ],
+    [
+     5006.25,
+     5007.0,
+     5003.25,
+     5004.0
+    ],
+    [
+     5004.0,
+     5006.75,
+     5003.5,
+     5006.5
+    ],
+    [
+     5006.5,
+     5009.0,
+     5005.75,
+     5008.75
+    ],
+    [
+     5008.75,
+     5009.25,
+     5006.25,
+     5006.5
+    ],
+    [
+     5006.5,
+     5007.0,
+     5004.25,
+     5004.75
+    ],
+    [
+     5004.75,
+     5005.25,
+     5003.0,
+     5003.5
+    ],
+    [
+     5003.5,
+     5005.5,
+     5003.25,
+     5005.0
+    ],
+    [
+     5005.0,
+     5006.75,
+     5004.5,
+     5006.25
+    ],
+    [
+     5006.25,
+     5007.25,
+     5005.0,
+     5005.5
+    ],
+    [
+     5005.5,
+     5006.0,
+     5003.5,
+     5004.0
+    ],
+    [
+     5004.0,
+     5005.75,
+     5003.75,
+     5005.25
+    ],
+    [
+     5005.25,
+     5006.5,
+     5004.75,
+     5006.0
+    ],
+    [
+     5006.0,
+     5006.75,
+     5004.5,
+     5004.75
+    ],
+    [
+     5004.75,
+     5005.25,
+     5003.25,
+     5003.75
+    ],
+    [
+     5003.75,
+     5005.5,
+     5003.5,
+     5005.0
+    ],
+    [
+     5005.0,
+     5006.25,
+     5004.5,
+     5005.75
+    ],
+    [
+     5005.75,
+     5006.5,
+     5004.75,
+     5005.25
+    ],
+    [
+     5005.25,
+     5006.0,
+     5004.5,
+     5005.5
+    ],
+    [
+     5005.5,
+     5006.25,
+     5004.75,
+     5005.0
+    ],
+    [
+     5005.0,
+     5005.75,
+     5004.25,
+     5004.5
+    ]
+   ]
+  },
+  "orC": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "candles": [
+    [
+     5003.0,
+     5006.5,
+     5001.0,
+     5005.75
+    ],
+    [
+     5005.75,
+     5008.0,
+     5004.5,
+     5006.25
+    ],
+    [
+     5006.25,
+     5007.0,
+     5003.25,
+     5004.0
+    ],
+    [
+     5004.0,
+     5006.75,
+     5003.5,
+     5006.5
+    ],
+    [
+     5006.5,
+     5009.0,
+     5005.75,
+     5008.5
+    ],
+    [
+     5008.5,
+     5008.75,
+     5005.5,
+     5006.0
+    ],
+    [
+     5006.0,
+     5006.5,
+     5002.25,
+     5003.0
+    ],
+    [
+     5003.0,
+     5003.25,
+     4999.75,
+     5000.5
+    ],
+    [
+     5000.5,
+     5003.5,
+     5000.25,
+     5003.0
+    ],
+    [
+     5003.0,
+     5005.25,
+     5002.5,
+     5004.75
+    ],
+    [
+     5004.75,
+     5006.0,
+     5003.75,
+     5004.25
+    ],
+    [
+     5004.25,
+     5004.75,
+     5002.0,
+     5002.5
+    ],
+    [
+     5002.5,
+     5004.5,
+     5002.25,
+     5004.0
+    ],
+    [
+     5004.0,
+     5005.5,
+     5003.25,
+     5005.0
+    ]
+   ]
+  },
+  "orN": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "candles": [
+    [
+     5050.0,
+     5051.75,
+     5049.25,
+     5051.0
+    ],
+    [
+     5051.0,
+     5052.25,
+     5050.5,
+     5050.75
+    ],
+    [
+     5050.75,
+     5051.5,
+     5049.75,
+     5051.25
+    ],
+    [
+     5051.25,
+     5052.0,
+     5050.5,
+     5051.75
+    ],
+    [
+     5051.75,
+     5053.5,
+     5051.5,
+     5053.25
+    ],
+    [
+     5053.25,
+     5054.0,
+     5052.5,
+     5053.5
+    ],
+    [
+     5053.5,
+     5054.25,
+     5052.75,
+     5053.0
+    ],
+    [
+     5053.0,
+     5053.75,
+     5052.25,
+     5053.5
+    ],
+    [
+     5053.5,
+     5055.0,
+     5053.25,
+     5054.75
+    ],
+    [
+     5054.75,
+     5055.5,
+     5054.0,
+     5055.25
+    ]
+   ]
+  },
+  "orW": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "candles": [
+    [
+     5100.0,
+     5106.5,
+     5098.5,
+     5105.75
+    ],
+    [
+     5105.75,
+     5108.25,
+     5099.0,
+     5100.5
+    ],
+    [
+     5100.5,
+     5102.0,
+     5096.25,
+     5097.0
+    ],
+    [
+     5097.0,
+     5101.5,
+     5096.75,
+     5100.75
+    ],
+    [
+     5100.75,
+     5104.0,
+     5099.5,
+     5103.25
+    ],
+    [
+     5103.25,
+     5105.5,
+     5101.75,
+     5102.0
+    ],
+    [
+     5102.0,
+     5103.25,
+     5099.25,
+     5099.75
+    ],
+    [
+     5099.75,
+     5102.5,
+     5099.0,
+     5101.75
+    ],
+    [
+     5101.75,
+     5104.75,
+     5101.0,
+     5104.25
+    ],
+    [
+     5104.25,
+     5106.0,
+     5103.0,
+     5103.5
+    ]
+   ]
+  },
+  "h1up": {
+   "kind": "swings",
+   "seed": 11,
+   "start": "9:30",
+   "minutesPerCandle": 60,
+   "pivots": [
+    [
+     0,
+     5000
+    ],
+    [
+     5,
+     5014
+    ],
+    [
+     9,
+     5006
+    ],
+    [
+     15,
+     5024
+    ],
+    [
+     19,
+     5015
+    ],
+    [
+     25,
+     5036
+    ],
+    [
+     29,
+     5027
+    ],
+    [
+     35,
+     5048
+    ]
+   ],
+   "swingThreshold": 5
+  },
+  "h1down": {
+   "kind": "swings",
+   "seed": 5,
+   "start": "9:30",
+   "minutesPerCandle": 60,
+   "pivots": [
+    [
+     0,
+     5050
+    ],
+    [
+     5,
+     5036
+    ],
+    [
+     9,
+     5044
+    ],
+    [
+     15,
+     5026
+    ],
+    [
+     19,
+     5035
+    ],
+    [
+     25,
+     5014
+    ],
+    [
+     29,
+     5023
+    ],
+    [
+     35,
+     5002
+    ]
+   ],
+   "swingThreshold": 5
+  },
+  "orL3": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "candles": [
+    [
+     5003.0,
+     5006.5,
+     5001.0,
+     5005.75
+    ],
+    [
+     5005.75,
+     5008.0,
+     5004.5,
+     5006.25
+    ],
+    [
+     5006.25,
+     5007.0,
+     5003.25,
+     5004.0
+    ],
+    [
+     5004.0,
+     5006.75,
+     5003.5,
+     5006.5
+    ],
+    [
+     5006.5,
+     5007.75,
+     5005.75,
+     5007.25
+    ],
+    [
+     5007.25,
+     5009.75,
+     5007.0,
+     5009.25
+    ],
+    [
+     5009.25,
+     5010.25,
+     5008.5,
+     5008.75
+    ],
+    [
+     5008.75,
+     5009.0,
+     5006.25,
+     5008.5
+    ],
+    [
+     5008.5,
+     5009.75,
+     5008.25,
+     5009.5
+    ],
+    [
+     5009.5,
+     5011.75,
+     5009.25,
+     5011.5
+    ],
+    [
+     5011.5,
+     5011.75,
+     5009.0,
+     5009.75
+    ],
+    [
+     5009.75,
+     5012.5,
+     5009.5,
+     5012.25
+    ],
+    [
+     5012.25,
+     5014.5,
+     5012.0,
+     5014.25
+    ],
+    [
+     5014.25,
+     5016.75,
+     5014.0,
+     5016.5
+    ],
+    [
+     5016.5,
+     5017.25,
+     5015.75,
+     5016.25
+    ],
+    [
+     5016.25,
+     5016.75,
+     5015.5,
+     5016.0
+    ]
+   ]
+  }
+ }
+}

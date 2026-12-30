@@ -26,6 +26,7 @@ export type BoardItem = Base & (
   | { kind: 'number'; from?: number; to: number; prefix?: string; suffix?: string; decimals?: number; dur?: number; label?: string; size?: number; steps?: [Cue, number][] }
   | { kind: 'steps'; vertical?: boolean; span?: number; vspan?: number; steps: { icon: string; text: string; at?: Cue }[] }
   | { kind: 'text'; text: string; size?: number; serif?: boolean; align?: 'left' | 'center' }
+  | { kind: 'ring'; nodes: string[]; r?: number; vr?: number; lit?: [Cue, number[]][]; centre?: string }
   | { kind: 'dial'; label?: string; value?: number; steps?: [Cue, number][]; low?: string; high?: string; caption?: string; captions?: [Cue, string][] }
   | { kind: 'seesaw'; left: string; right: string; tilt?: number; steps?: [Cue, number][]; leftSub?: string; rightSub?: string }
   | { kind: 'pie'; slices: { label: string; tone?: Tone }[]; weights: number[]; steps?: [Cue, number[]][]; texts?: string[]; textSteps?: [Cue, string[]][]; title?: string; titleSteps?: [Cue, string][]; legend?: 'right' | 'below' | 'none'; vlegend?: 'right' | 'below' | 'none' }
@@ -204,6 +205,35 @@ export const Board: React.FC<{ items: BoardItem[]; panel?: boolean }> = ({ items
                 </div>);
             })}
           </div>);
+        break;
+      }
+      case 'ring': {
+        // Nodes round a circle with arrows between them (a repeating process). `lit` brightens
+        // groups of nodes on cue; until the first cue, all nodes are lit.
+        const n = it.nodes.length, R = (v && it.vr !== undefined ? it.vr : it.r ?? 0.36) * st.h;
+        let on: number[] | null = null;
+        for (const [c, idx] of it.lit ?? []) if (t >= cue(c)) on = idx;
+        const pos = (j: number) => { const ang = -Math.PI / 2 + (j / n) * Math.PI * 2; return [px + R * 1.25 * Math.cos(ang) * (v ? 0.95 : 1.25), py + R * Math.sin(ang)]; };
+        const fs = 26 * gs;
+        svg.push(
+          <g key={i} opacity={op} fontFamily={sans}>
+            <defs><marker id={`ra${i}`} viewBox="0 0 10 10" refX={8} refY={5} markerWidth={6} markerHeight={6} orient="auto"><path d="M0 0 L10 5 L0 10 z" fill={C.faint} /></marker></defs>
+            {it.nodes.map((_, j) => {
+              const [x0, y0] = pos(j), [x1, y1] = pos((j + 1) % n);
+              const f0 = 0.3, f1 = 0.7;
+              return <line key={'l' + j} x1={x0 + (x1 - x0) * f0} y1={y0 + (y1 - y0) * f0} x2={x0 + (x1 - x0) * f1} y2={y0 + (y1 - y0) * f1} stroke={C.faint} strokeWidth={3 * gs} markerEnd={`url(#ra${i})`} />;
+            })}
+            {it.nodes.map((label, j) => {
+              const [x, y] = pos(j), lit = !on || on.includes(j);
+              const w2 = label.length * fs * 0.56 + 36 * gs, h2 = fs + 26 * gs;
+              return (
+                <g key={j} opacity={lit ? 1 : 0.35}>
+                  <rect x={x - w2 / 2} y={y - h2 / 2} width={w2} height={h2} rx={h2 / 2} fill={lit && on ? C.gold : C.panel} stroke={C.gold} strokeWidth={2.5 * gs} />
+                  <text x={x} y={y + fs * 0.36} fill={lit && on ? C.black : C.cream} fontSize={fs} fontWeight={800} textAnchor="middle">{label}</text>
+                </g>);
+            })}
+            {it.centre && <text x={px} y={py + 12 * gs} fill={C.gold} fontFamily={serif} fontSize={40 * gs} fontWeight={700} textAnchor="middle">{it.centre}</text>}
+          </g>);
         break;
       }
       case 'dial': {

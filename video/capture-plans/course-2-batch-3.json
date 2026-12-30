@@ -1,0 +1,75 @@
+[
+ {"route": "#trader-8", "open": "text=Contract quantity calculator", "steps": [
+  {"shot": "c3-qty-a", "marks": {"result": "article.panel .tkd", "sliders": "article.panel .ctl"}}]},
+ {"route": "#trader-8", "open": "text=Risk-to-reward and win rate", "steps": [
+  {"shot": "c3-rr-a", "marks": {"result": "article.panel .tkd"}},
+  {"set": "#rrr", "value": "2", "id": "reward"},
+  {"shot": "c3-rr-b"},
+  {"set": "#rrw", "value": "40", "id": "win"},
+  {"shot": "c3-rr-c", "marks": {"result": "article.panel .tkd"}}]},
+ {"route": "#trader-9", "open": "text=Place simulated orders", "steps": [
+  {"shot": "c3-ord-a"},
+  {"click": "article.panel [data-sd=\"buy\"]", "id": "buy"},
+  {"shot": "c3-ord-b"},
+  {"click": "article.panel [data-ty=\"mkt\"]", "id": "mkt"},
+  {"shot": "c3-ord-c"},
+  {"click": "#ots", "id": "send"},
+  {"shot": "c3-ord-d"}]},
+ {"route": "#trader-9", "open": "text=Build a bracket order", "steps": [
+  {"shot": "c3-brk-a"},
+  {"click": "article.panel [data-bs=\"sell\"]", "id": "sell"},
+  {"fill": "#brq", "value": "2", "id": "qty"},
+  {"fill": "#brs", "value": "5196", "id": "stop"},
+  {"fill": "#brt", "value": "5181.75", "id": "target"},
+  {"shot": "c3-brk-b"},
+  {"click": "#brgo", "id": "go"},
+  {"shot": "c3-brk-c", "marks": {"chart": "#brc", "why": "#brw"}}]},
+ {"route": "#trader-9", "open": "text=Manage a developing trade", "steps": [
+  {"shot": "c3-mng-a", "marks": {"plan": "article.panel .stmt", "opts": "#mgo"}},
+  {"click": "#mgo [data-m=\"0\"]", "id": "leave"},
+  {"shot": "c3-mng-b"}]},
+ {"route": "#trader-9", "open": "text=Proper or improper stop move?", "steps": [
+  {"shot": "c3-stp-a"},
+  {"click": "article.panel button:has-text(\"Improper move\") >> nth=0", "id": "q1"},
+  {"shot": "c3-stp-b"},
+  {"click": "article.panel button:has-text(\"Follows a sound plan\") >> nth=1", "id": "q2"},
+  {"shot": "c3-stp-c"}]},
+ {"route": "#trader-10", "open": "text=Spot emotional trading", "steps": [
+  {"shot": "c3-emo-a"},
+  {"click": "article.panel button:has-text(\"FOMO\") >> nth=0", "id": "q1"},
+  {"shot": "c3-emo-b"},
+  {"click": "article.panel button:has-text(\"Revenge trading\") >> nth=1", "id": "q2"},
+  {"shot": "c3-emo-c"}]},
+ {"route": "#trader-10", "open": "text=Trade, wait or no trade?", "steps": [
+  {"shot": "c3-tnt-a"},
+  {"click": "article.panel button:has-text(\"Wait\") >> nth=0", "id": "q1"},
+  {"shot": "c3-tnt-b"},
+  {"click": "article.panel button.opt:text-is(\"Trade\") >> nth=1", "id": "q2"},
+  {"shot": "c3-tnt-c"}]},
+ {"route": "#trader-10", "open": "text=Build your stopping rules", "steps": [
+  {"shot": "c3-rul-a"},
+  {"click": "article.panel label:has-text(\"daily loss limit\") input", "id": "r1"},
+  {"shot": "c3-rul-b"},
+  {"click": "article.panel label:has-text(\"maximum number of trades\") input", "id": "r2"},
+  {"shot": "c3-rul-c"},
+  {"click": "article.panel label:has-text(\"after breaking any rule\") input", "id": "r3"},
+  {"shot": "c3-rul-d"},
+  {"click": "article.panel label:has-text(\"11:00\") input", "id": "r4"},
+  {"shot": "c3-rul-e", "marks": {"slider": "article.panel .ctl"}}]},
+ {"route": "#trader-11", "open": "text=Guided backtest", "steps": [
+  {"shot": "c3-bt-a", "marks": {"chart": "#bgc"}},
+  {"click": "article.panel [data-g=\"short\"]", "id": "short"},
+  {"shot": "c3-bt-b", "marks": {"log": "#bgl"}},
+  {"click": "#bgx", "id": "next"},
+  {"shot": "c3-bt-c"},
+  {"click": "article.panel [data-g=\"none\"]", "id": "none"},
+  {"shot": "c3-bt-d", "marks": {"log": "#bgl"}}]},
+ {"route": "#trader-11", "open": "text=Strategy statistics", "steps": [
+  {"shot": "c3-sts-a", "marks": {"data": "article.panel .tkd"}}]},
+ {"route": "#trader-11", "open": "text=The effect of commissions and slippage", "steps": [
+  {"shot": "c3-cst-a", "marks": {"result": "article.panel .tkd"}},
+  {"set": "#bcf", "value": "4", "id": "fees"},
+  {"shot": "c3-cst-b"},
+  {"set": "#bcs", "value": "3", "id": "slip"},
+  {"shot": "c3-cst-c", "marks": {"result": "article.panel .tkd"}}]}
+]

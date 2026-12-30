@@ -1,0 +1,1665 @@
+{
+ "key": "trader-9-v1",
+ "title": "How orders are executed",
+ "course": "Course 2 · The Strategic Trader",
+ "module": "Module 9 · Executing and managing a trade",
+ "embedAs": "trader-9-v1",
+ "style": "explainer",
+ "status": "draft",
+ "voice": {
+  "engine": "kokoro",
+  "id": "am_puck",
+  "speed": 0.93,
+  "character": "charlie"
+ },
+ "scenes": [
+  {
+   "id": "sim",
+   "component": "Demo",
+   "narration": "Execution means getting your planned orders in correctly and calmly. Let's look at the main order types, in simulation.",
+   "onScreen": [
+    {
+     "text": "**Simulation only**",
+     "at": "in simulation"
+    }
+   ],
+   "props": {
+    "frames": [
+     {
+      "src": "captures/c3-ord-a.png",
+      "w": 920,
+      "h": 785,
+      "vw": 558,
+      "vh": 799
+     },
+     {
+      "src": "captures/c3-ord-b.png",
+      "w": 920,
+      "h": 785,
+      "vw": 558,
+      "vh": 799,
+      "at": {
+       "plus": 0.35,
+       "at": "correctly"
+      }
+     },
+     {
+      "src": "captures/c3-ord-c.png",
+      "w": 920,
+      "h": 785,
+      "vw": 558,
+      "vh": 799,
+      "at": {
+       "plus": 0.35,
+       "at": "main order types"
+      }
+     },
+     {
+      "src": "captures/c3-ord-d.png",
+      "w": 920,
+      "h": 847,
+      "vw": 558,
+      "vh": 907,
+      "at": {
+       "plus": 0.35,
+       "at": "in simulation"
+      }
+     }
+    ],
+    "cursor": [
+     {
+      "x": 79,
+      "y": 368,
+      "vx": 66,
+      "vy": 340,
+      "at": "correctly"
+     },
+     {
+      "x": 91,
+      "y": 465,
+      "vx": 77,
+      "vy": 437,
+      "at": "main order types"
+     },
+     {
+      "x": 138,
+      "y": 618,
+      "vx": 125,
+      "vy": 591,
+      "at": "in simulation"
+     }
+    ],
+    "title": "Prosperity Market Academy · interactive activity",
+    "start": 0,
+    "vstart": 0
+   },
+   "hold": 2.0
+  },
+  {
+   "id": "market",
+   "component": "Board",
+   "narration": "A market order fills straight away at the best available price. It's fast, but the price can be slightly worse than you saw. That difference is slippage.",
+   "onScreen": [
+    {
+     "text": "**Market:** fast, price not guaranteed",
+     "at": "A market order"
+    }
+   ],
+   "props": {
+    "dataLabel": "Illustrative",
+    "items": [
+     {
+      "kind": "card",
+      "icon": "pulse",
+      "title": "Market order",
+      "x": 0.27,
+      "y": 0.42,
+      "vx": 0.5,
+      "vy": 0.2,
+      "w": 0.38,
+      "vw": 0.8,
+      "at": "A market order",
+      "value": "Fills now",
+      "text": "At the best available price"
+     },
+     {
+      "kind": "chip",
+      "icon": "doc",
+      "text": "You saw: 5,008.50",
+      "x": 0.72,
+      "y": 0.25,
+      "vx": 0.5,
+      "vy": 0.5,
+      "at": "than you saw"
+     },
+     {
+      "kind": "chip",
+      "icon": "check",
+      "text": "Filled: 5,008.75",
+      "x": 0.72,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.6,
+      "at": {
+       "plus": 0.5,
+       "at": "than you saw"
+      }
+     },
+     {
+      "kind": "card",
+      "icon": "warn",
+      "title": "Slippage",
+      "x": 0.72,
+      "y": 0.74,
+      "vx": 0.5,
+      "vy": 0.8,
+      "w": 0.34,
+      "vw": 0.7,
+      "at": "That difference",
+      "value": "1 tick",
+      "tone": "copper"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "straight away",
+      "presentL"
+     ],
+     [
+      "That difference",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "That difference",
+      "thinking"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "limit",
+   "component": "Chart",
+   "narration": "A limit order fills only at your price or better. A buy limit below the market waits until price comes down to it, and may never fill.",
+   "onScreen": [
+    {
+     "text": "**Limit:** your price or better",
+     "at": "A limit order"
+    }
+   ],
+   "props": {
+    "data": "orA",
+    "view": [
+     0,
+     18
+    ],
+    "reveal": [
+     {
+      "count": 10,
+      "at": 0
+     },
+     {
+      "count": "all",
+      "at": "waits until price",
+      "until": "may never fill"
+     }
+    ],
+    "layers": [
+     {
+      "type": "levels",
+      "levels": [
+       {
+        "price": 5008.0,
+        "role": "support",
+        "label": "Buy limit 5,008.00: waiting",
+        "at": "A buy limit"
+       }
+      ]
+     },
+     {
+      "type": "marker",
+      "i": 18,
+      "text": "Never filled",
+      "at": "may never fill",
+      "side": "below",
+      "colour": "#D4AF37",
+      "anchor": "end"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "A buy limit",
+      "presentL"
+     ],
+     [
+      "may never fill",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "may never fill",
+      "thinking"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "stop",
+   "component": "Chart",
+   "narration": "A stop order becomes a market order once price reaches it. It's how a stop-loss works: it gets you out, but in a fast market it can fill beyond the stop price.",
+   "onScreen": [
+    {
+     "text": "**Stop:** triggers at a price",
+     "at": "A stop order"
+    }
+   ],
+   "props": {
+    "data": "orL2",
+    "view": [
+     0,
+     15
+    ],
+    "reveal": [
+     {
+      "count": 9,
+      "at": 0
+     },
+     {
+      "count": 12,
+      "at": "once price reaches",
+      "until": "It's how a stop-loss"
+     }
+    ],
+    "layers": [
+     {
+      "type": "openingRange",
+      "bars": 3,
+      "at": -1,
+      "highText": "ORH",
+      "lowText": "ORL"
+     },
+     {
+      "type": "risk",
+      "side": "long",
+      "entry": 5009.5,
+      "stop": 5006.0,
+      "targets": [],
+      "from": 8,
+      "at": -1,
+      "entryText": "Long"
+     },
+     {
+      "type": "marker",
+      "i": 11,
+      "text": "Stop triggered: now a market order",
+      "at": {
+       "plus": 0.2,
+       "at": "It's how a stop-loss"
+      },
+      "side": "below",
+      "colour": "#D9734E"
+     },
+     {
+      "type": "highlight",
+      "candles": [
+       11,
+       11
+      ],
+      "text": "Can fill past the stop",
+      "at": "in a fast market"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "once price reaches",
+      "presentL"
+     ],
+     [
+      "in a fast market",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "in a fast market",
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "bracket",
+   "component": "Demo",
+   "narration": "A bracket sends three orders at once: the entry, a stop-loss and a target. As soon as the entry fills, the stop and target are working.",
+   "onScreen": [
+    {
+     "text": "**Bracket:** entry + stop + target",
+     "at": "three orders at once"
+    }
+   ],
+   "props": {
+    "frames": [
+     {
+      "src": "captures/c3-brk-a.png",
+      "w": 920,
+      "h": 715,
+      "vw": 558,
+      "vh": 850
+     },
+     {
+      "src": "captures/c3-brk-b.png",
+      "w": 920,
+      "h": 715,
+      "vw": 558,
+      "vh": 850,
+      "at": {
+       "plus": 0.6,
+       "at": "and a target"
+      }
+     },
+     {
+      "src": "captures/c3-brk-c.png",
+      "w": 920,
+      "h": 1195,
+      "vw": 558,
+      "vh": 1196,
+      "at": {
+       "plus": 0.35,
+       "at": "As soon as the entry"
+      }
+     }
+    ],
+    "cursor": [
+     {
+      "x": 134,
+      "y": 361,
+      "vx": 121,
+      "vy": 355,
+      "at": "the entry,"
+     },
+     {
+      "x": 182,
+      "y": 460,
+      "vx": 154,
+      "vy": 454,
+      "at": {
+       "plus": 0.7,
+       "at": "the entry,"
+      }
+     },
+     {
+      "x": 460,
+      "y": 460,
+      "vx": 404,
+      "vy": 454,
+      "at": "a stop-loss"
+     },
+     {
+      "x": 738,
+      "y": 460,
+      "vx": 154,
+      "vy": 554,
+      "at": "and a target"
+     },
+     {
+      "x": 146,
+      "y": 515,
+      "vx": 132,
+      "vy": 608,
+      "at": "As soon as the entry"
+     }
+    ],
+    "title": "Prosperity Market Academy · interactive activity",
+    "start": 0,
+    "vstart": 0
+   },
+   "hold": 1.4
+  },
+  {
+   "id": "oco",
+   "component": "Demo",
+   "narration": "The stop and target are linked as O-C-O: one cancels the other. When the target fills, the stop is cancelled automatically, so no forgotten order can open a new position.",
+   "onScreen": [
+    {
+     "text": "**OCO:** one cancels the other",
+     "at": "one cancels the other"
+    }
+   ],
+   "props": {
+    "frames": [
+     {
+      "src": "captures/c3-brk-c.png",
+      "w": 920,
+      "h": 1195,
+      "vw": 558,
+      "vh": 1196
+     }
+    ],
+    "cursor": [],
+    "title": "Prosperity Market Academy · interactive activity",
+    "start": 423,
+    "vstart": 476,
+    "highlights": [
+     {
+      "text": "Entry, stop and target together",
+      "at": 0.3,
+      "until": "When the target fills",
+      "x": 21,
+      "y": 626,
+      "w": 878,
+      "h": 424,
+      "vx": 8,
+      "vy": 743,
+      "vw": 543,
+      "vh": 267
+     },
+     {
+      "text": "Target filled: the stop was cancelled",
+      "at": "When the target fills",
+      "x": 37,
+      "y": 531,
+      "w": 667,
+      "h": 94,
+      "vx": 24,
+      "vy": 624,
+      "vw": 511,
+      "vh": 117
+     }
+    ]
+   },
+   "hold": 1.0
+  },
+  {
+   "id": "check",
+   "component": "Board",
+   "narration": "Before you click, check the side, the quantity, the contract and all three prices against your written plan.",
+   "onScreen": [
+    {
+     "text": "Check before you click",
+     "at": "Before you click"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "chip",
+      "icon": "check",
+      "text": "Side",
+      "x": 0.2,
+      "y": 0.25,
+      "vx": 0.27,
+      "vy": 0.14,
+      "at": "the side"
+     },
+     {
+      "kind": "chip",
+      "icon": "check",
+      "text": "Quantity",
+      "x": 0.2,
+      "y": 0.45,
+      "vx": 0.27,
+      "vy": 0.24,
+      "at": "the quantity"
+     },
+     {
+      "kind": "chip",
+      "icon": "check",
+      "text": "Contract",
+      "x": 0.2,
+      "y": 0.65,
+      "vx": 0.27,
+      "vy": 0.34,
+      "at": "the contract"
+     },
+     {
+      "kind": "chip",
+      "icon": "check",
+      "text": "Entry",
+      "x": 0.45,
+      "y": 0.25,
+      "vx": 0.73,
+      "vy": 0.14,
+      "at": "all three prices"
+     },
+     {
+      "kind": "chip",
+      "icon": "check",
+      "text": "Stop",
+      "x": 0.45,
+      "y": 0.45,
+      "vx": 0.73,
+      "vy": 0.24,
+      "at": {
+       "plus": 0.3,
+       "at": "all three prices"
+      }
+     },
+     {
+      "kind": "chip",
+      "icon": "check",
+      "text": "Target",
+      "x": 0.45,
+      "y": 0.65,
+      "vx": 0.73,
+      "vy": 0.34,
+      "at": {
+       "plus": 0.6,
+       "at": "all three prices"
+      }
+     },
+     {
+      "kind": "card",
+      "icon": "doc",
+      "title": "Against",
+      "x": 0.76,
+      "y": 0.45,
+      "vx": 0.5,
+      "vy": 0.62,
+      "w": 0.3,
+      "vw": 0.8,
+      "at": "written plan",
+      "value": "Your written plan",
+      "tone": "gold"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "the side",
+      "presentL"
+     ],
+     [
+      "written plan",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "written plan",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   },
+   "hold": 1.0
+  }
+ ],
+ "dataLabel": "Synthetic: made-up prices",
+ "datasets": {
+  "orA": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "candles": [
+    [
+     5000,
+     5004.5,
+     4998,
+     5003,
+     5200
+    ],
+    [
+     5003,
+     5006,
+     5001.5,
+     5002.25,
+     3800
+    ],
+    [
+     5002.25,
+     5003.75,
+     4999.5,
+     5001,
+     3500
+    ],
+    [
+     5001,
+     5004,
+     5000.25,
+     5003.5,
+     2600
+    ],
+    [
+     5003.5,
+     5006.75,
+     5002.75,
+     5005.25,
+     2900
+    ],
+    [
+     5005.25,
+     5009.5,
+     5005,
+     5009,
+     5600
+    ],
+    [
+     5009,
+     5010.25,
+     5007.5,
+     5008,
+     3100
+    ],
+    [
+     5008,
+     5008.5,
+     5006.25,
+     5006.75,
+     2400
+    ],
+    [
+     5006.75,
+     5009.75,
+     5006.5,
+     5009.5,
+     3300
+    ],
+    [
+     5009.5,
+     5012,
+     5009,
+     5011.5,
+     2700
+    ],
+    [
+     5011.5,
+     5013.25,
+     5010.75,
+     5012.75,
+     2500
+    ],
+    [
+     5012.75,
+     5014,
+     5011.5,
+     5013.5,
+     2300
+    ],
+    [
+     5013.5,
+     5017,
+     5013,
+     5016.25,
+     3000
+    ],
+    [
+     5016.25,
+     5016.75,
+     5014.5,
+     5015,
+     2200
+    ],
+    [
+     5015,
+     5016,
+     5013.75,
+     5014.25,
+     2000
+    ],
+    [
+     5014.25,
+     5015.5,
+     5013.5,
+     5015,
+     1900
+    ],
+    [
+     5015,
+     5016.25,
+     5014.25,
+     5015.75,
+     2100
+    ],
+    [
+     5015.75,
+     5016.5,
+     5014.75,
+     5015.25,
+     1800
+    ],
+    [
+     5015.25,
+     5015.75,
+     5014,
+     5014.5,
+     1700
+    ]
+   ]
+  },
+  "orL": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "candles": [
+    [
+     5003.0,
+     5006.5,
+     5001.0,
+     5005.75,
+     5400
+    ],
+    [
+     5005.75,
+     5008.0,
+     5004.5,
+     5006.25,
+     3900
+    ],
+    [
+     5006.25,
+     5007.0,
+     5003.25,
+     5004.0,
+     3400
+    ],
+    [
+     5004.0,
+     5006.75,
+     5003.5,
+     5006.5,
+     2800
+    ],
+    [
+     5006.5,
+     5007.75,
+     5005.75,
+     5007.25,
+     3000
+    ],
+    [
+     5007.25,
+     5009.75,
+     5007.0,
+     5009.25,
+     5800
+    ],
+    [
+     5009.25,
+     5010.25,
+     5008.5,
+     5008.75,
+     3200
+    ],
+    [
+     5008.75,
+     5009.0,
+     5006.25,
+     5008.5,
+     2500
+    ],
+    [
+     5008.5,
+     5009.75,
+     5008.25,
+     5009.5,
+     3400
+    ],
+    [
+     5009.5,
+     5011.5,
+     5009.0,
+     5011.0,
+     2900
+    ],
+    [
+     5011.0,
+     5012.75,
+     5010.25,
+     5012.25,
+     2600
+    ],
+    [
+     5012.25,
+     5013.0,
+     5011.0,
+     5011.5,
+     2400
+    ],
+    [
+     5011.5,
+     5014.25,
+     5011.25,
+     5014.0,
+     3100
+    ],
+    [
+     5014.0,
+     5015.5,
+     5013.25,
+     5015.0,
+     2300
+    ],
+    [
+     5015.0,
+     5017.0,
+     5014.5,
+     5016.75,
+     2100
+    ],
+    [
+     5016.75,
+     5017.25,
+     5015.5,
+     5016.0,
+     2000
+    ]
+   ]
+  },
+  "orL2": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "candles": [
+    [
+     5003.0,
+     5006.5,
+     5001.0,
+     5005.75
+    ],
+    [
+     5005.75,
+     5008.0,
+     5004.5,
+     5006.25
+    ],
+    [
+     5006.25,
+     5007.0,
+     5003.25,
+     5004.0
+    ],
+    [
+     5004.0,
+     5006.75,
+     5003.5,
+     5006.5
+    ],
+    [
+     5006.5,
+     5007.75,
+     5005.75,
+     5007.25
+    ],
+    [
+     5007.25,
+     5009.75,
+     5007.0,
+     5009.25
+    ],
+    [
+     5009.25,
+     5010.25,
+     5008.5,
+     5008.75
+    ],
+    [
+     5008.75,
+     5009.0,
+     5006.25,
+     5008.5
+    ],
+    [
+     5008.5,
+     5009.75,
+     5008.25,
+     5009.5
+    ],
+    [
+     5009.5,
+     5010.5,
+     5008.0,
+     5008.25
+    ],
+    [
+     5008.25,
+     5008.75,
+     5006.75,
+     5007.0
+    ],
+    [
+     5007.0,
+     5007.5,
+     5005.25,
+     5005.5
+    ],
+    [
+     5005.5,
+     5006.5,
+     5004.0,
+     5004.75
+    ],
+    [
+     5004.75,
+     5005.5,
+     5003.5,
+     5005.0
+    ],
+    [
+     5005.0,
+     5006.0,
+     5004.25,
+     5005.5
+    ],
+    [
+     5005.5,
+     5006.25,
+     5004.75,
+     5005.75
+    ]
+   ]
+  },
+  "orS": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "candles": [
+    [
+     5018.0,
+     5021.0,
+     5016.5,
+     5017.25
+    ],
+    [
+     5017.25,
+     5019.5,
+     5014.0,
+     5015.0
+    ],
+    [
+     5015.0,
+     5018.25,
+     5014.75,
+     5017.5
+    ],
+    [
+     5017.5,
+     5018.0,
+     5014.5,
+     5015.25
+    ],
+    [
+     5015.25,
+     5015.75,
+     5012.25,
+     5012.75
+    ],
+    [
+     5012.75,
+     5013.5,
+     5011.5,
+     5012.25
+    ],
+    [
+     5012.25,
+     5014.75,
+     5012.0,
+     5013.5
+    ],
+    [
+     5013.5,
+     5013.75,
+     5011.75,
+     5012.0
+    ],
+    [
+     5012.0,
+     5012.5,
+     5010.0,
+     5010.5
+    ],
+    [
+     5010.5,
+     5011.25,
+     5008.75,
+     5009.0
+    ],
+    [
+     5009.0,
+     5010.0,
+     5007.75,
+     5008.25
+    ],
+    [
+     5008.25,
+     5008.5,
+     5005.5,
+     5006.25
+    ],
+    [
+     5006.25,
+     5007.5,
+     5005.75,
+     5007.0
+    ]
+   ]
+  },
+  "orF": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "candles": [
+    [
+     5003.0,
+     5006.5,
+     5001.0,
+     5005.75
+    ],
+    [
+     5005.75,
+     5008.0,
+     5004.5,
+     5006.25
+    ],
+    [
+     5006.25,
+     5007.0,
+     5003.25,
+     5004.0
+    ],
+    [
+     5004.0,
+     5006.75,
+     5003.5,
+     5006.5
+    ],
+    [
+     5006.5,
+     5009.0,
+     5005.75,
+     5008.75
+    ],
+    [
+     5008.75,
+     5009.25,
+     5006.25,
+     5006.5
+    ],
+    [
+     5006.5,
+     5007.0,
+     5004.25,
+     5004.75
+    ],
+    [
+     5004.75,
+     5005.25,
+     5003.0,
+     5003.5
+    ],
+    [
+     5003.5,
+     5005.5,
+     5003.25,
+     5005.0
+    ],
+    [
+     5005.0,
+     5006.75,
+     5004.5,
+     5006.25
+    ],
+    [
+     5006.25,
+     5007.25,
+     5005.0,
+     5005.5
+    ],
+    [
+     5005.5,
+     5006.0,
+     5003.5,
+     5004.0
+    ],
+    [
+     5004.0,
+     5005.75,
+     5003.75,
+     5005.25
+    ],
+    [
+     5005.25,
+     5006.5,
+     5004.75,
+     5006.0
+    ],
+    [
+     5006.0,
+     5006.75,
+     5004.5,
+     5004.75
+    ],
+    [
+     5004.75,
+     5005.25,
+     5003.25,
+     5003.75
+    ],
+    [
+     5003.75,
+     5005.5,
+     5003.5,
+     5005.0
+    ],
+    [
+     5005.0,
+     5006.25,
+     5004.5,
+     5005.75
+    ],
+    [
+     5005.75,
+     5006.5,
+     5004.75,
+     5005.25
+    ],
+    [
+     5005.25,
+     5006.0,
+     5004.5,
+     5005.5
+    ],
+    [
+     5005.5,
+     5006.25,
+     5004.75,
+     5005.0
+    ],
+    [
+     5005.0,
+     5005.75,
+     5004.25,
+     5004.5
+    ]
+   ]
+  },
+  "orC": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "candles": [
+    [
+     5003.0,
+     5006.5,
+     5001.0,
+     5005.75
+    ],
+    [
+     5005.75,
+     5008.0,
+     5004.5,
+     5006.25
+    ],
+    [
+     5006.25,
+     5007.0,
+     5003.25,
+     5004.0
+    ],
+    [
+     5004.0,
+     5006.75,
+     5003.5,
+     5006.5
+    ],
+    [
+     5006.5,
+     5009.0,
+     5005.75,
+     5008.5
+    ],
+    [
+     5008.5,
+     5008.75,
+     5005.5,
+     5006.0
+    ],
+    [
+     5006.0,
+     5006.5,
+     5002.25,
+     5003.0
+    ],
+    [
+     5003.0,
+     5003.25,
+     4999.75,
+     5000.5
+    ],
+    [
+     5000.5,
+     5003.5,
+     5000.25,
+     5003.0
+    ],
+    [
+     5003.0,
+     5005.25,
+     5002.5,
+     5004.75
+    ],
+    [
+     5004.75,
+     5006.0,
+     5003.75,
+     5004.25
+    ],
+    [
+     5004.25,
+     5004.75,
+     5002.0,
+     5002.5
+    ],
+    [
+     5002.5,
+     5004.5,
+     5002.25,
+     5004.0
+    ],
+    [
+     5004.0,
+     5005.5,
+     5003.25,
+     5005.0
+    ]
+   ]
+  },
+  "orN": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "candles": [
+    [
+     5050.0,
+     5051.75,
+     5049.25,
+     5051.0
+    ],
+    [
+     5051.0,
+     5052.25,
+     5050.5,
+     5050.75
+    ],
+    [
+     5050.75,
+     5051.5,
+     5049.75,
+     5051.25
+    ],
+    [
+     5051.25,
+     5052.0,
+     5050.5,
+     5051.75
+    ],
+    [
+     5051.75,
+     5053.5,
+     5051.5,
+     5053.25
+    ],
+    [
+     5053.25,
+     5054.0,
+     5052.5,
+     5053.5
+    ],
+    [
+     5053.5,
+     5054.25,
+     5052.75,
+     5053.0
+    ],
+    [
+     5053.0,
+     5053.75,
+     5052.25,
+     5053.5
+    ],
+    [
+     5053.5,
+     5055.0,
+     5053.25,
+     5054.75
+    ],
+    [
+     5054.75,
+     5055.5,
+     5054.0,
+     5055.25
+    ]
+   ]
+  },
+  "orW": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "candles": [
+    [
+     5100.0,
+     5106.5,
+     5098.5,
+     5105.75
+    ],
+    [
+     5105.75,
+     5108.25,
+     5099.0,
+     5100.5
+    ],
+    [
+     5100.5,
+     5102.0,
+     5096.25,
+     5097.0
+    ],
+    [
+     5097.0,
+     5101.5,
+     5096.75,
+     5100.75
+    ],
+    [
+     5100.75,
+     5104.0,
+     5099.5,
+     5103.25
+    ],
+    [
+     5103.25,
+     5105.5,
+     5101.75,
+     5102.0
+    ],
+    [
+     5102.0,
+     5103.25,
+     5099.25,
+     5099.75
+    ],
+    [
+     5099.75,
+     5102.5,
+     5099.0,
+     5101.75
+    ],
+    [
+     5101.75,
+     5104.75,
+     5101.0,
+     5104.25
+    ],
+    [
+     5104.25,
+     5106.0,
+     5103.0,
+     5103.5
+    ]
+   ]
+  },
+  "h1up": {
+   "kind": "swings",
+   "seed": 11,
+   "start": "9:30",
+   "minutesPerCandle": 60,
+   "pivots": [
+    [
+     0,
+     5000
+    ],
+    [
+     5,
+     5014
+    ],
+    [
+     9,
+     5006
+    ],
+    [
+     15,
+     5024
+    ],
+    [
+     19,
+     5015
+    ],
+    [
+     25,
+     5036
+    ],
+    [
+     29,
+     5027
+    ],
+    [
+     35,
+     5048
+    ]
+   ],
+   "swingThreshold": 5
+  },
+  "h1down": {
+   "kind": "swings",
+   "seed": 5,
+   "start": "9:30",
+   "minutesPerCandle": 60,
+   "pivots": [
+    [
+     0,
+     5050
+    ],
+    [
+     5,
+     5036
+    ],
+    [
+     9,
+     5044
+    ],
+    [
+     15,
+     5026
+    ],
+    [
+     19,
+     5035
+    ],
+    [
+     25,
+     5014
+    ],
+    [
+     29,
+     5023
+    ],
+    [
+     35,
+     5002
+    ]
+   ],
+   "swingThreshold": 5
+  },
+  "orL3": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "candles": [
+    [
+     5003.0,
+     5006.5,
+     5001.0,
+     5005.75
+    ],
+    [
+     5005.75,
+     5008.0,
+     5004.5,
+     5006.25
+    ],
+    [
+     5006.25,
+     5007.0,
+     5003.25,
+     5004.0
+    ],
+    [
+     5004.0,
+     5006.75,
+     5003.5,
+     5006.5
+    ],
+    [
+     5006.5,
+     5007.75,
+     5005.75,
+     5007.25
+    ],
+    [
+     5007.25,
+     5009.75,
+     5007.0,
+     5009.25
+    ],
+    [
+     5009.25,
+     5010.25,
+     5008.5,
+     5008.75
+    ],
+    [
+     5008.75,
+     5009.0,
+     5006.25,
+     5008.5
+    ],
+    [
+     5008.5,
+     5009.75,
+     5008.25,
+     5009.5
+    ],
+    [
+     5009.5,
+     5011.75,
+     5009.25,
+     5011.5
+    ],
+    [
+     5011.5,
+     5011.75,
+     5009.0,
+     5009.75
+    ],
+    [
+     5009.75,
+     5012.5,
+     5009.5,
+     5012.25
+    ],
+    [
+     5012.25,
+     5014.5,
+     5012.0,
+     5014.25
+    ],
+    [
+     5014.25,
+     5016.75,
+     5014.0,
+     5016.5
+    ],
+    [
+     5016.5,
+     5017.25,
+     5015.75,
+     5016.25
+    ],
+    [
+     5016.25,
+     5016.75,
+     5015.5,
+     5016.0
+    ]
+   ]
+  }
+ }
+}

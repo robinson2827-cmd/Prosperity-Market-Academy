@@ -344,6 +344,9 @@ const LevelsLayer: React.FC<LayerProps> = ({ l, g, t, cue, shown }) => {
         const price = lv.price === 'rangeHigh' ? a.range.high : lv.price === 'rangeLow' ? a.range.low : Number(lv.price);
         const t0 = cue(lv.at);
         if (t < t0) return null;
+        // `until` fades a level out on its own cue.
+        const gone = lv.until !== undefined ? appear(t, cue(lv.until), 0.4) : 0;
+        if (gone >= 1) return null;
         // `relabel` renames a level on cue (role reversal: old resistance becomes support).
         const re = lv.relabel && t >= cue(lv.relabel.at) ? lv.relabel : null;
         const role = re?.role ?? lv.role ?? '';
@@ -355,7 +358,7 @@ const LevelsLayer: React.FC<LayerProps> = ({ l, g, t, cue, shown }) => {
         const bandH = lv.band ? Math.abs(g.y(price - lv.band / 2) - g.y(price + lv.band / 2)) : 14 * s;
         const hits = a.pivots.filter(p => p.i < shown && Math.abs(p.price - price) <= a.threshold * 0.4);
         return (
-          <g key={k}>
+          <g key={k} opacity={1 - gone}>
             <rect x={g.plot.x} y={y - bandH / 2} width={g.plot.w * kk} height={bandH} fill={col} opacity={lv.band ? 0.2 : 0.16} />
             <line x1={g.plot.x} x2={g.plot.x + g.plot.w * kk} y1={y} y2={y} stroke={col} strokeWidth={3.5 * s} />
             {hits.map((p, j) => <circle key={j} cx={g.x(p.i)} cy={g.y(p.price)} r={16 * s * pop(t, t0 + 0.5 + j * 0.15)} fill="none" stroke={col} strokeWidth={3 * s} />)}

@@ -271,7 +271,7 @@ candle. `typeAt` labels it as an up candle; `down` with `downAt` adds a down can
 combined open, high, low and close (`glow`), and slides them into one candle at `mergeAt`.
 
 `Board` bars take a `base` for waterfall steps, and `steps` a `span`. Chart `levels` take `band` (a
-zone's height in price) and `relabel` (`{ at, label, role }`, for role reversal), the structure layer
+zone's height in price), `until` (fades the level out) and `relabel` (`{ at, label, role }`, for role reversal), the structure layer
 takes `trendText`, and `breaks` take `text`.
 
 ### Economy and portfolio scenes (Course 1, batch 3)
@@ -286,6 +286,9 @@ line through `points` as `reveal` keyframes (`[cue, index]`) arrive, with labell
 Board adds `dial` (a gauge whose needle eases through `steps`, 0 to 1), `seesaw` (`tilt` and
 `steps` in degrees), and `pie` (a donut whose `weights` ease through `steps`, with legend `texts`
 and `title` changing on cue). `bars` take a negative `min` to show losses below a zero line.
+`ring` places `nodes` round a circle with arrows between them (a repeating process, such as the
+life cycle of a trade); `lit` (`[cue, [indexes]]`) highlights groups of nodes on cue, `r` and `vr`
+set the radius as a fraction of the stage height, and `centre` adds a label in the middle.
 
 ### Screen demonstrations (Course 2)
 
