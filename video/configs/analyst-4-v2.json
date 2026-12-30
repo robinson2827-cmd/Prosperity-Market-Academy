@@ -1,0 +1,933 @@
+{
+ "key": "analyst-4-v2",
+ "title": "The four zone formations",
+ "course": "Course 3 · The Market Analyst",
+ "module": "Module 4 · Supply and demand foundations",
+ "embedAs": "analyst-4-v2",
+ "style": "explainer",
+ "status": "draft",
+ "voice": {
+  "engine": "kokoro",
+  "id": "am_puck",
+  "speed": 0.93,
+  "character": "charlie"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "component": "Split",
+   "narration": "Zones come in four basic formations, named after the move in, the base and the move out.",
+   "props": {
+    "grid": true,
+    "panels": [
+     {
+      "title": "RBR",
+      "subtitle": " ",
+      "data": "rbr",
+      "at": 0.2,
+      "layers": []
+     },
+     {
+      "title": "DBD",
+      "subtitle": " ",
+      "data": "dbd",
+      "at": 0.55,
+      "layers": []
+     },
+     {
+      "title": "DBR",
+      "subtitle": " ",
+      "data": "dbr",
+      "at": 0.8999999999999999,
+      "layers": []
+     },
+     {
+      "title": "RBD",
+      "subtitle": " ",
+      "data": "rbd",
+      "at": 1.2499999999999998,
+      "layers": []
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "named after",
+      "presentL"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "named after",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "s2",
+   "component": "Split",
+   "narration": "Rally, base, rally: price rises, pauses, then rises again. That's a continuation demand zone.",
+   "onScreen": [
+    {
+     "text": "**RBR**",
+     "at": "Rally, base, rally"
+    }
+   ],
+   "props": {
+    "grid": true,
+    "panels": [
+     {
+      "title": "RBR",
+      "subtitle": "Continuation demand",
+      "data": "rbr",
+      "at": -1,
+      "layers": [
+       {
+        "type": "zones",
+        "zones": [
+         {
+          "base": [
+           4,
+           6
+          ],
+          "at": "continuation demand zone",
+          "label": "Continuation demand"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "title": "DBD",
+      "subtitle": " ",
+      "data": "dbd",
+      "at": -1,
+      "layers": []
+     },
+     {
+      "title": "DBR",
+      "subtitle": " ",
+      "data": "dbr",
+      "at": -1,
+      "layers": []
+     },
+     {
+      "title": "RBD",
+      "subtitle": " ",
+      "data": "rbd",
+      "at": -1,
+      "layers": []
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "continuation demand",
+      "presentL"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "continuation demand",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "s3",
+   "component": "Split",
+   "narration": "Drop, base, drop: a continuation supply zone.",
+   "onScreen": [
+    {
+     "text": "**DBD**",
+     "at": "Drop, base, drop"
+    }
+   ],
+   "props": {
+    "grid": true,
+    "panels": [
+     {
+      "title": "RBR",
+      "subtitle": "Continuation demand",
+      "data": "rbr",
+      "at": -1,
+      "layers": [
+       {
+        "type": "zones",
+        "zones": [
+         {
+          "base": [
+           4,
+           6
+          ],
+          "at": -1,
+          "label": "Continuation demand"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "title": "DBD",
+      "subtitle": "Continuation supply",
+      "data": "dbd",
+      "at": -1,
+      "layers": [
+       {
+        "type": "zones",
+        "zones": [
+         {
+          "base": [
+           4,
+           6
+          ],
+          "at": "continuation supply",
+          "label": "Continuation supply"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "title": "DBR",
+      "subtitle": " ",
+      "data": "dbr",
+      "at": -1,
+      "layers": []
+     },
+     {
+      "title": "RBD",
+      "subtitle": " ",
+      "data": "rbd",
+      "at": -1,
+      "layers": []
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "presentL"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "s4",
+   "component": "Split",
+   "narration": "Drop, base, rally: price falls, pauses, then rallies hard. The direction changed there, so it's a reversal demand zone.",
+   "onScreen": [
+    {
+     "text": "**DBR**",
+     "at": "Drop, base, rally"
+    }
+   ],
+   "props": {
+    "grid": true,
+    "panels": [
+     {
+      "title": "RBR",
+      "subtitle": "Continuation demand",
+      "data": "rbr",
+      "at": -1,
+      "layers": [
+       {
+        "type": "zones",
+        "zones": [
+         {
+          "base": [
+           4,
+           6
+          ],
+          "at": -1,
+          "label": "Continuation demand"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "title": "DBD",
+      "subtitle": "Continuation supply",
+      "data": "dbd",
+      "at": -1,
+      "layers": [
+       {
+        "type": "zones",
+        "zones": [
+         {
+          "base": [
+           4,
+           6
+          ],
+          "at": -1,
+          "label": "Continuation supply"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "title": "DBR",
+      "subtitle": "Reversal demand",
+      "data": "dbr",
+      "at": -1,
+      "layers": [
+       {
+        "type": "zones",
+        "zones": [
+         {
+          "base": [
+           4,
+           6
+          ],
+          "at": "reversal demand",
+          "label": "Reversal demand"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "title": "RBD",
+      "subtitle": " ",
+      "data": "rbd",
+      "at": -1,
+      "layers": []
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "direction changed",
+      "presentL"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "direction changed",
+      "curious"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "s5",
+   "component": "Split",
+   "narration": "And rally, base, drop: a reversal supply zone.",
+   "onScreen": [
+    {
+     "text": "**RBD**",
+     "at": "rally, base, drop"
+    }
+   ],
+   "props": {
+    "grid": true,
+    "panels": [
+     {
+      "title": "RBR",
+      "subtitle": "Continuation demand",
+      "data": "rbr",
+      "at": -1,
+      "layers": [
+       {
+        "type": "zones",
+        "zones": [
+         {
+          "base": [
+           4,
+           6
+          ],
+          "at": -1,
+          "label": "Continuation demand"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "title": "DBD",
+      "subtitle": "Continuation supply",
+      "data": "dbd",
+      "at": -1,
+      "layers": [
+       {
+        "type": "zones",
+        "zones": [
+         {
+          "base": [
+           4,
+           6
+          ],
+          "at": -1,
+          "label": "Continuation supply"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "title": "DBR",
+      "subtitle": "Reversal demand",
+      "data": "dbr",
+      "at": -1,
+      "layers": [
+       {
+        "type": "zones",
+        "zones": [
+         {
+          "base": [
+           4,
+           6
+          ],
+          "at": -1,
+          "label": "Reversal demand"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "title": "RBD",
+      "subtitle": "Reversal supply",
+      "data": "rbd",
+      "at": -1,
+      "layers": [
+       {
+        "type": "zones",
+        "zones": [
+         {
+          "base": [
+           4,
+           6
+          ],
+          "at": "reversal supply",
+          "label": "Reversal supply"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "presentL"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 1.0
+  },
+  {
+   "id": "s6",
+   "component": "Demo",
+   "narration": "A common mistake is drawing the zone over the move in or the move out. Draw on the base only.",
+   "onScreen": [
+    {
+     "text": "Base only",
+     "at": "Draw on the base only"
+    }
+   ],
+   "props": {
+    "frames": [
+     {
+      "src": "captures/c4-bad-a.png",
+      "w": 920,
+      "h": 2861,
+      "vw": 558,
+      "vh": 2633
+     },
+     {
+      "src": "captures/c4-bad-b.png",
+      "w": 920,
+      "h": 2887,
+      "vw": 558,
+      "vh": 2659,
+      "at": {
+       "plus": 0.2,
+       "at": "the move in or the move out"
+      }
+     },
+     {
+      "src": "captures/c4-bad-c.png",
+      "w": 920,
+      "h": 2913,
+      "vw": 558,
+      "vh": 2686,
+      "at": {
+       "plus": 0.4,
+       "at": "Draw on the base only"
+      }
+     }
+    ],
+    "cursor": [
+     {
+      "x": 149,
+      "y": 683,
+      "vx": 114,
+      "vy": 523,
+      "at": "A common mistake"
+     },
+     {
+      "x": 356,
+      "y": 1209,
+      "vx": 279,
+      "vy": 1013,
+      "at": "Draw on the base only"
+     }
+    ],
+    "title": "Prosperity Market Academy · interactive activity",
+    "start": 0,
+    "vstart": 0
+   },
+   "hold": 2.4
+  },
+  {
+   "id": "s7",
+   "component": "Demo",
+   "narration": "Practise naming formations in this module.",
+   "onScreen": [
+    {
+     "text": "Try it",
+     "at": "Practise naming"
+    }
+   ],
+   "props": {
+    "frames": [
+     {
+      "src": "captures/c4-form-a.png",
+      "w": 920,
+      "h": 2614,
+      "vw": 558,
+      "vh": 2179
+     },
+     {
+      "src": "captures/c4-form-b.png",
+      "w": 920,
+      "h": 2640,
+      "vw": 558,
+      "vh": 2205,
+      "at": {
+       "plus": 0.6,
+       "at": "Practise naming"
+      }
+     },
+     {
+      "src": "captures/c4-form-c.png",
+      "w": 920,
+      "h": 2667,
+      "vw": 558,
+      "vh": 2231,
+      "at": {
+       "plus": 0.4,
+       "at": "in this module"
+      }
+     }
+    ],
+    "cursor": [
+     {
+      "x": 460,
+      "y": 626,
+      "vx": 444,
+      "vy": 462,
+      "at": "Practise naming"
+     },
+     {
+      "x": 128,
+      "y": 1108,
+      "vx": 114,
+      "vy": 866,
+      "at": "in this module"
+     }
+    ],
+    "title": "Prosperity Market Academy · interactive activity",
+    "start": 0,
+    "vstart": 0
+   },
+   "hold": 2.6
+  }
+ ],
+ "dataLabel": "Synthetic: made-up prices",
+ "datasets": {
+  "rbr": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "10:00",
+   "minutesPerCandle": 15,
+   "candles": [
+    [
+     5000.0,
+     5004.5,
+     4999.5,
+     5004.0
+    ],
+    [
+     5004.0,
+     5009.5,
+     5003.75,
+     5009.0
+    ],
+    [
+     5009.0,
+     5014.25,
+     5008.5,
+     5013.5
+    ],
+    [
+     5013.5,
+     5017.5,
+     5013.0,
+     5017.0
+    ],
+    [
+     5017.0,
+     5018.0,
+     5015.0,
+     5015.75
+    ],
+    [
+     5015.75,
+     5017.25,
+     5014.25,
+     5016.5
+    ],
+    [
+     5016.5,
+     5017.5,
+     5015.25,
+     5016.0
+    ],
+    [
+     5016.0,
+     5022.75,
+     5015.75,
+     5022.5
+    ],
+    [
+     5022.5,
+     5030.0,
+     5022.25,
+     5029.5
+    ],
+    [
+     5029.5,
+     5036.0,
+     5029.0,
+     5035.5
+    ],
+    [
+     5035.5,
+     5041.25,
+     5035.0,
+     5040.5
+    ]
+   ]
+  },
+  "dbd": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "10:00",
+   "minutesPerCandle": 15,
+   "candles": [
+    [
+     5000.0,
+     5000.5,
+     4995.5,
+     4996.0
+    ],
+    [
+     4996.0,
+     4996.25,
+     4990.5,
+     4991.0
+    ],
+    [
+     4991.0,
+     4991.5,
+     4985.75,
+     4986.5
+    ],
+    [
+     4986.5,
+     4987.0,
+     4982.5,
+     4983.0
+    ],
+    [
+     4983.0,
+     4984.0,
+     4981.0,
+     4981.75
+    ],
+    [
+     4981.75,
+     4983.25,
+     4980.25,
+     4982.5
+    ],
+    [
+     4982.5,
+     4983.5,
+     4981.25,
+     4982.0
+    ],
+    [
+     4982.0,
+     4982.25,
+     4975.25,
+     4975.5
+    ],
+    [
+     4975.5,
+     4975.75,
+     4968.0,
+     4968.5
+    ],
+    [
+     4968.5,
+     4969.0,
+     4962.0,
+     4962.5
+    ],
+    [
+     4962.5,
+     4963.0,
+     4956.75,
+     4957.5
+    ]
+   ]
+  },
+  "dbr": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "10:00",
+   "minutesPerCandle": 15,
+   "candles": [
+    [
+     5000.0,
+     5000.5,
+     4995.5,
+     4996.0
+    ],
+    [
+     4996.0,
+     4996.25,
+     4990.5,
+     4991.0
+    ],
+    [
+     4991.0,
+     4991.5,
+     4985.75,
+     4986.5
+    ],
+    [
+     4986.5,
+     4987.0,
+     4982.5,
+     4983.0
+    ],
+    [
+     4983.0,
+     4984.0,
+     4981.0,
+     4981.75
+    ],
+    [
+     4981.75,
+     4983.25,
+     4980.25,
+     4982.5
+    ],
+    [
+     4982.5,
+     4983.5,
+     4981.25,
+     4982.0
+    ],
+    [
+     4982.0,
+     4988.75,
+     4981.75,
+     4988.5
+    ],
+    [
+     4988.5,
+     4996.0,
+     4988.25,
+     4995.5
+    ],
+    [
+     4995.5,
+     5002.0,
+     4995.0,
+     5001.5
+    ],
+    [
+     5001.5,
+     5007.25,
+     5001.0,
+     5006.5
+    ]
+   ]
+  },
+  "rbd": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "10:00",
+   "minutesPerCandle": 15,
+   "candles": [
+    [
+     5000.0,
+     5004.5,
+     4999.5,
+     5004.0
+    ],
+    [
+     5004.0,
+     5009.5,
+     5003.75,
+     5009.0
+    ],
+    [
+     5009.0,
+     5014.25,
+     5008.5,
+     5013.5
+    ],
+    [
+     5013.5,
+     5017.5,
+     5013.0,
+     5017.0
+    ],
+    [
+     5017.0,
+     5018.0,
+     5015.0,
+     5015.75
+    ],
+    [
+     5015.75,
+     5017.25,
+     5014.25,
+     5016.5
+    ],
+    [
+     5016.5,
+     5017.5,
+     5015.25,
+     5016.0
+    ],
+    [
+     5016.0,
+     5016.25,
+     5009.25,
+     5009.5
+    ],
+    [
+     5009.5,
+     5009.75,
+     5002.0,
+     5002.5
+    ],
+    [
+     5002.5,
+     5003.0,
+     4996.0,
+     4996.5
+    ],
+    [
+     4996.5,
+     4997.0,
+     4990.75,
+     4991.5
+    ]
+   ]
+  }
+ }
+}

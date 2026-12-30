@@ -115,7 +115,7 @@ The 11 storytelling videos are all in Course 1, apart from `trader-1-v1`, `trade
 | Component | What it shows | Main props |
 |---|---|---|
 | `Chart` | Candlestick chart with teaching layers | `data`, `view` [first, last candle], `reveal` steps, `layers` |
-| `Split` | Two or three charts side by side (stacked when vertical) | `panels`: each a chart plus `title`, `subtitle`, `at` |
+| `Split` | Two or three charts side by side (stacked when vertical), or four in a two-by-two grid | `panels`: each a chart plus `title`, `subtitle`, `at`; `grid: true` for two by two |
 | `CandleAnatomy` | One candle forming, then O/H/L/C labelled | `candle` [o, h, l, c], `at`, `dur`, `labelsAt` |
 | `CompoundGrowth` | Yearly bars: money put in, and growth | `principal`, `rate`, `years`, `monthly`, `milestones` |
 | `PortfolioAllocation` | Donut chart and legend (must add up to 100%) | `slices` [{label, weight, expectedReturn}], `showReturn` |
@@ -131,7 +131,7 @@ The 11 storytelling videos are all in Course 1, apart from `trader-1-v1`, `trade
 |---|---|
 | `structure` | Swing dots, HH/HL/LH/LL labels, zigzag, trend badge, rising-lows line, trend arrow, the key level, wicks that are noise, and BOS/CHoCH breaks |
 | `levels` | Support, resistance or range edges (`price`: a number, `rangeHigh` or `rangeLow`), with the swings that touched them |
-| `zones` | Supply and demand zones from their base candles, named by formation (RBR, DBR, RBD, DBD) |
+| `zones` | Supply and demand zones from their base candles, named by formation (RBR, DBR, RBD, DBD); `label: ''` hides the name |
 | `openingRange` | Opening-range box, extended edges, and the first close outside it. `lowAt` draws the low edge on its own cue; `highText`/`lowText` rename the labels (e.g. ORH, ORL) |
 | `sweep` | Equal highs or lows, where stops cluster, and the wick that sweeps them |
 | `risk` | Entry, stop, R-multiple targets and an optional position size (`contract`, `riskDollars`). `stopAt` and `targetsAt` add the stop and targets on later cues |

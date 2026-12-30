@@ -1,0 +1,1044 @@
+{
+ "key": "analyst-5-v1",
+ "title": "Which zone is stronger?",
+ "course": "Course 3 · The Market Analyst",
+ "module": "Module 5 · Evaluating and refining zones",
+ "embedAs": "analyst-5-v1",
+ "style": "explainer",
+ "status": "draft",
+ "voice": {
+  "engine": "kokoro",
+  "id": "am_puck",
+  "speed": 0.93,
+  "character": "charlie"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "component": "Chart",
+   "narration": "Not all zones are equal. Here are two demand zones. Which is stronger?",
+   "props": {
+    "data": "z",
+    "reveal": [
+     {
+      "count": 37,
+      "at": 0.2,
+      "until": "two demand zones"
+     }
+    ],
+    "layers": [
+     {
+      "type": "zones",
+      "zones": [
+       {
+        "base": [
+         6,
+         7
+        ],
+        "at": "two demand zones",
+        "label": "A"
+       },
+       {
+        "base": [
+         15,
+         23
+        ],
+        "at": {
+         "plus": 0.4,
+         "at": "two demand zones"
+        },
+        "label": "B"
+       }
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "Not all zones",
+      "presentL"
+     ],
+     [
+      "Which is stronger",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "Not all zones",
+      "curious"
+     ],
+     [
+      "Which is stronger",
+      "thinking"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "s2",
+   "component": "Chart",
+   "narration": "First, the departure. Zone A left with several large candles: displacement. Zone B left with only a moderate push. A stronger departure suggests a bigger imbalance.",
+   "onScreen": [
+    {
+     "text": "Departure: A ✓",
+     "at": "First, the departure"
+    }
+   ],
+   "props": {
+    "data": "z",
+    "reveal": [
+     {
+      "count": 37,
+      "at": 0
+     }
+    ],
+    "layers": [
+     {
+      "type": "zones",
+      "zones": [
+       {
+        "base": [
+         6,
+         7
+        ],
+        "at": -1,
+        "label": ""
+       },
+       {
+        "base": [
+         15,
+         23
+        ],
+        "at": -1,
+        "label": ""
+       }
+      ]
+     },
+     {
+      "type": "highlight",
+      "candles": [
+       8,
+       10
+      ],
+      "text": "A: displacement",
+      "at": "Zone A left"
+     },
+     {
+      "type": "highlight",
+      "candles": [
+       24,
+       27
+      ],
+      "text": "B: a moderate push",
+      "at": "Zone B left"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "Zone A left",
+      "presentL"
+     ],
+     [
+      "a bigger imbalance",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "Zone A left",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "s3",
+   "component": "Chart",
+   "narration": "Second, time at the base. A short base, one to three candles, suggests orders filled quickly. A long base suggests the market was balanced for a while.",
+   "onScreen": [
+    {
+     "text": "Short base: A ✓",
+     "at": "time at the base"
+    }
+   ],
+   "props": {
+    "data": "z",
+    "reveal": [
+     {
+      "count": 37,
+      "at": 0
+     }
+    ],
+    "layers": [
+     {
+      "type": "zones",
+      "zones": [
+       {
+        "base": [
+         6,
+         7
+        ],
+        "at": -1,
+        "label": ""
+       },
+       {
+        "base": [
+         15,
+         23
+        ],
+        "at": -1,
+        "label": ""
+       }
+      ]
+     },
+     {
+      "type": "marker",
+      "i": 6,
+      "text": "A: 2 candles",
+      "at": "A short base",
+      "side": "below",
+      "colour": "#2BB88A",
+      "anchor": "start",
+      "vtext": "A: 2"
+     },
+     {
+      "type": "marker",
+      "i": 19,
+      "text": "B: 9 candles",
+      "at": "A long base",
+      "side": "below",
+      "colour": "#D9734E",
+      "vtext": "B: 9"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "A short base",
+      "presentL"
+     ],
+     [
+      "A long base",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "A short base",
+      "smile"
+     ],
+     [
+      "A long base",
+      "thinking"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "s4",
+   "component": "Chart",
+   "narration": "Third, width. A narrow zone gives a precise area and a small stop. A very wide zone gives a vague area and a big stop.",
+   "onScreen": [
+    {
+     "text": "Narrow: A ✓",
+     "at": "Third, width"
+    }
+   ],
+   "props": {
+    "data": "z",
+    "reveal": [
+     {
+      "count": 37,
+      "at": 0
+     }
+    ],
+    "layers": [
+     {
+      "type": "zones",
+      "zones": [
+       {
+        "base": [
+         6,
+         7
+        ],
+        "at": -1,
+        "label": ""
+       },
+       {
+        "base": [
+         15,
+         23
+        ],
+        "at": -1,
+        "label": ""
+       }
+      ]
+     },
+     {
+      "type": "marker",
+      "i": 6,
+      "text": "A: 3 points wide",
+      "at": "A narrow zone",
+      "side": "below",
+      "colour": "#2BB88A",
+      "anchor": "start",
+      "vtext": "A: 3 pts"
+     },
+     {
+      "type": "marker",
+      "i": 19,
+      "text": "B: 14 points wide",
+      "at": "A very wide zone",
+      "side": "below",
+      "colour": "#D9734E",
+      "vtext": "B: 14 pts"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "A narrow zone",
+      "presentL"
+     ],
+     [
+      "A very wide zone",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "A narrow zone",
+      "smile"
+     ],
+     [
+      "A very wide zone",
+      "thinking"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "s5",
+   "component": "Chart",
+   "narration": "Fourth, freshness. A zone price hasn't returned to yet is fresh. Each return may use up some of the orders there.",
+   "onScreen": [
+    {
+     "text": "Fresh vs tested",
+     "at": "Fourth, freshness"
+    }
+   ],
+   "props": {
+    "data": "z",
+    "reveal": [
+     {
+      "count": 37,
+      "at": 0
+     }
+    ],
+    "layers": [
+     {
+      "type": "zones",
+      "zones": [
+       {
+        "base": [
+         6,
+         7
+        ],
+        "at": -1,
+        "label": ""
+       },
+       {
+        "base": [
+         15,
+         23
+        ],
+        "at": -1,
+        "label": ""
+       }
+      ]
+     },
+     {
+      "type": "marker",
+      "i": 6,
+      "text": "A: fresh",
+      "at": "hasn't returned to yet",
+      "side": "below",
+      "colour": "#2BB88A",
+      "anchor": "start"
+     },
+     {
+      "type": "marker",
+      "i": 29,
+      "text": "B: test 1",
+      "at": "Each return",
+      "side": "below",
+      "colour": "#D9734E"
+     },
+     {
+      "type": "marker",
+      "i": 34,
+      "text": "B: test 2",
+      "at": {
+       "plus": 0.4,
+       "at": "Each return"
+      },
+      "side": "below",
+      "colour": "#D9734E"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "hasn't returned to yet",
+      "presentL"
+     ],
+     [
+      "Each return",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "hasn't returned to yet",
+      "smile"
+     ],
+     [
+      "Each return",
+      "thinking"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "s6",
+   "component": "Chart",
+   "narration": "And if price closes clearly through a zone, it's invalidated. Remove it.",
+   "onScreen": [
+    {
+     "text": "Invalidated",
+     "at": "closes clearly through"
+    }
+   ],
+   "props": {
+    "data": "z",
+    "reveal": [
+     {
+      "count": 37,
+      "at": 0
+     },
+     {
+      "count": "all",
+      "at": "closes clearly through",
+      "until": "it's invalidated"
+     }
+    ],
+    "layers": [
+     {
+      "type": "zones",
+      "zones": [
+       {
+        "base": [
+         6,
+         7
+        ],
+        "at": -1,
+        "label": "A"
+       },
+       {
+        "base": [
+         15,
+         23
+        ],
+        "at": -1,
+        "label": "B"
+       }
+      ]
+     },
+     {
+      "type": "marker",
+      "i": 39,
+      "text": "✗ B invalidated",
+      "at": "it's invalidated",
+      "side": "below",
+      "colour": "#D9734E",
+      "anchor": "end",
+      "vtext": "✗ B"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "it's invalidated",
+      "presentL"
+     ],
+     [
+      "Remove it",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "it's invalidated",
+      "thinking"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "s7",
+   "component": "Demo",
+   "narration": "A rubric turns these features into a score, so you judge every zone the same way.",
+   "onScreen": [
+    {
+     "text": "Try it: the zone rubric",
+     "at": "A rubric"
+    }
+   ],
+   "props": {
+    "frames": [
+     {
+      "src": "captures/c4-rank-a.png",
+      "w": 920,
+      "h": 1396,
+      "vw": 558,
+      "vh": 1971
+     },
+     {
+      "src": "captures/c4-rank-b.png",
+      "w": 920,
+      "h": 1396,
+      "vw": 558,
+      "vh": 1971,
+      "at": {
+       "plus": 0.2,
+       "at": "into a score"
+      }
+     },
+     {
+      "src": "captures/c4-rank-c.png",
+      "w": 920,
+      "h": 1396,
+      "vw": 558,
+      "vh": 1971,
+      "at": {
+       "plus": 1.4,
+       "at": "into a score"
+      }
+     },
+     {
+      "src": "captures/c4-rank-d.png",
+      "w": 920,
+      "h": 1396,
+      "vw": 558,
+      "vh": 1971,
+      "at": {
+       "plus": 0.1,
+       "at": "every zone the same way"
+      }
+     },
+     {
+      "src": "captures/c4-rank-e.png",
+      "w": 920,
+      "h": 1686,
+      "vw": 558,
+      "vh": 2310,
+      "at": {
+       "plus": 0.9,
+       "at": "every zone the same way"
+      }
+     }
+    ],
+    "cursor": [
+     {
+      "x": 114,
+      "y": 615,
+      "vx": 103,
+      "vy": 835,
+      "at": "A rubric"
+     },
+     {
+      "x": 806,
+      "y": 615,
+      "vx": 279,
+      "vy": 916,
+      "at": "into a score"
+     },
+     {
+      "x": 806,
+      "y": 862,
+      "vx": 279,
+      "vy": 1268,
+      "at": {
+       "plus": 0.9,
+       "at": "into a score"
+      }
+     },
+     {
+      "x": 806,
+      "y": 1108,
+      "vx": 279,
+      "vy": 1620,
+      "at": "every zone the same way"
+     },
+     {
+      "x": 91,
+      "y": 1218,
+      "vx": 78,
+      "vy": 1729,
+      "at": {
+       "plus": 0.6,
+       "at": "every zone the same way"
+      }
+     }
+    ],
+    "title": "Prosperity Market Academy · interactive activity",
+    "start": 0,
+    "vstart": 0
+   },
+   "hold": 2.8
+  },
+  {
+   "id": "s8",
+   "component": "Board",
+   "narration": "A strong zone is a better place to look for a trade. It still needs confirmation, and it can still fail.",
+   "onScreen": [
+    {
+     "text": "No guarantees",
+     "at": "A strong zone"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "shield",
+      "title": "A strong zone is a better location, not a guarantee.",
+      "x": 0.5,
+      "y": 0.4,
+      "vx": 0.5,
+      "vy": 0.34,
+      "w": 0.62,
+      "vw": 0.9,
+      "at": "A strong zone"
+     },
+     {
+      "kind": "chip",
+      "icon": "check",
+      "text": "Still needs confirmation",
+      "x": 0.33,
+      "y": 0.72,
+      "vx": 0.5,
+      "vy": 0.62,
+      "at": "needs confirmation"
+     },
+     {
+      "kind": "chip",
+      "icon": "warn",
+      "text": "Can still fail",
+      "x": 0.67,
+      "y": 0.72,
+      "vx": 0.5,
+      "vy": 0.74,
+      "at": "it can still fail",
+      "tone": "copper"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "needs confirmation",
+      "presentL"
+     ],
+     [
+      "it can still fail",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "it can still fail",
+      "thinking"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   },
+   "hold": 1.2
+  }
+ ],
+ "dataLabel": "Synthetic: made-up prices",
+ "datasets": {
+  "z": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "6:00",
+   "minutesPerCandle": 60,
+   "candles": [
+    [
+     5060.0,
+     5061.0,
+     5049.5,
+     5050.25
+    ],
+    [
+     5050.25,
+     5051.0,
+     5038.0,
+     5038.75
+    ],
+    [
+     5038.75,
+     5041.0,
+     5030.5,
+     5031.5
+    ],
+    [
+     5031.5,
+     5033.0,
+     5019.25,
+     5020.0
+    ],
+    [
+     5020.0,
+     5021.5,
+     5007.5,
+     5008.25
+    ],
+    [
+     5008.25,
+     5009.0,
+     4992.5,
+     4993.0
+    ],
+    [
+     4993.0,
+     4994.75,
+     4990.25,
+     4991.5
+    ],
+    [
+     4991.5,
+     4993.5,
+     4990.0,
+     4993.0
+    ],
+    [
+     4993.0,
+     5008.5,
+     4992.75,
+     5008.25
+    ],
+    [
+     5008.25,
+     5023.5,
+     5008.0,
+     5023.0
+    ],
+    [
+     5023.0,
+     5038.5,
+     5022.5,
+     5038.25
+    ],
+    [
+     5038.25,
+     5046.5,
+     5036.75,
+     5045.75
+    ],
+    [
+     5045.75,
+     5052.5,
+     5044.75,
+     5051.75
+    ],
+    [
+     5051.75,
+     5052.25,
+     5046.0,
+     5047.0
+    ],
+    [
+     5047.0,
+     5047.75,
+     5043.5,
+     5044.0
+    ],
+    [
+     5044.0,
+     5044.75,
+     5036.0,
+     5038.5
+    ],
+    [
+     5038.5,
+     5041.5,
+     5031.5,
+     5040.0
+    ],
+    [
+     5040.0,
+     5043.5,
+     5034.0,
+     5035.5
+    ],
+    [
+     5035.5,
+     5041.0,
+     5030.0,
+     5039.25
+    ],
+    [
+     5039.25,
+     5044.0,
+     5035.25,
+     5037.0
+    ],
+    [
+     5037.0,
+     5042.5,
+     5032.75,
+     5041.75
+    ],
+    [
+     5041.75,
+     5043.75,
+     5033.5,
+     5034.75
+    ],
+    [
+     5034.75,
+     5040.5,
+     5031.25,
+     5039.5
+    ],
+    [
+     5039.5,
+     5044.0,
+     5036.25,
+     5043.25
+    ],
+    [
+     5043.25,
+     5048.5,
+     5042.5,
+     5047.75
+    ],
+    [
+     5047.75,
+     5052.0,
+     5045.75,
+     5051.25
+    ],
+    [
+     5051.25,
+     5056.75,
+     5049.5,
+     5055.5
+    ],
+    [
+     5055.5,
+     5060.0,
+     5053.25,
+     5058.75
+    ],
+    [
+     5058.75,
+     5059.5,
+     5052.0,
+     5053.0
+    ],
+    [
+     5053.0,
+     5054.0,
+     5045.5,
+     5046.25
+    ],
+    [
+     5046.25,
+     5048.75,
+     5042.25,
+     5047.5
+    ],
+    [
+     5047.5,
+     5053.25,
+     5046.75,
+     5052.5
+    ],
+    [
+     5052.5,
+     5058.5,
+     5051.75,
+     5057.25
+    ],
+    [
+     5057.25,
+     5059.0,
+     5050.5,
+     5051.25
+    ],
+    [
+     5051.25,
+     5052.0,
+     5041.25,
+     5046.0
+    ],
+    [
+     5046.0,
+     5051.75,
+     5045.25,
+     5051.0
+    ],
+    [
+     5051.0,
+     5055.5,
+     5049.75,
+     5054.25
+    ],
+    [
+     5054.25,
+     5054.75,
+     5044.5,
+     5045.25
+    ],
+    [
+     5045.25,
+     5046.0,
+     5033.5,
+     5034.25
+    ],
+    [
+     5034.25,
+     5035.0,
+     5022.75,
+     5023.5
+    ],
+    [
+     5023.5,
+     5027.75,
+     5019.5,
+     5021.75
+    ]
+   ]
+  }
+ }
+}

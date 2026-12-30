@@ -1,0 +1,486 @@
+[
+ {
+  "route": "#analyst-1",
+  "open": "text=Label internal and external structure",
+  "steps": [
+   {
+    "shot": "c4-ie-a"
+   },
+   {
+    "click": "article.panel button:text-is(\"External (major)\") >> nth=0",
+    "id": "q1"
+   },
+   {
+    "shot": "c4-ie-b"
+   },
+   {
+    "click": "article.panel button:text-is(\"Internal (minor)\") >> nth=1",
+    "id": "q2"
+   },
+   {
+    "shot": "c4-ie-c"
+   }
+  ]
+ },
+ {
+  "route": "#analyst-1",
+  "open": "text=Continuation or reversal?",
+  "steps": [
+   {
+    "shot": "c4-cont-a"
+   },
+   {
+    "click": "article.panel button:text-is(\"Continuation\") >> nth=0",
+    "id": "q1"
+   },
+   {
+    "shot": "c4-cont-b"
+   },
+   {
+    "click": "article.panel button:text-is(\"Reversal\") >> nth=1",
+    "id": "q2"
+   },
+   {
+    "shot": "c4-cont-c"
+   }
+  ]
+ },
+ {
+  "route": "#analyst-2",
+  "open": "text=Synchronised charts",
+  "steps": [
+   {
+    "shot": "c4-sync-a",
+    "marks": {
+     "h4": "#mta",
+     "h1": "#mtb",
+     "m15": "#mtc"
+    }
+   },
+   {
+    "click": "article.panel [data-c=\"13\"]",
+    "id": "a"
+   },
+   {
+    "shot": "c4-sync-b",
+    "marks": {
+     "h4": "#mta",
+     "h1": "#mtb",
+     "m15": "#mtc"
+    }
+   }
+  ]
+ },
+ {
+  "route": "#analyst-2",
+  "open": "text=Build a top-down analysis",
+  "steps": [
+   {
+    "shot": "c4-top-a",
+    "marks": {
+     "l1": "#td1c"
+    }
+   },
+   {
+    "click": "article.panel button:has-text(\"Bullish: higher highs\") >> nth=0",
+    "id": "t1"
+   },
+   {
+    "shot": "c4-top-b"
+   },
+   {
+    "click": "article.panel button:has-text(\"The old high near\") >> nth=0",
+    "id": "t2"
+   },
+   {
+    "shot": "c4-top-c",
+    "marks": {
+     "l2": "#td2c"
+    }
+   },
+   {
+    "click": "article.panel button:has-text(\"Pulling back with lower highs\") >> nth=0",
+    "id": "t3"
+   },
+   {
+    "shot": "c4-top-d"
+   },
+   {
+    "click": "article.panel button:has-text(\"No: it is a pullback\") >> nth=0",
+    "id": "t4"
+   },
+   {
+    "shot": "c4-top-e",
+    "marks": {
+     "l3": "#td3c"
+    }
+   },
+   {
+    "click": "article.panel button:has-text(\"A CHoCH up\") >> nth=0",
+    "id": "t5"
+   },
+   {
+    "shot": "c4-top-f"
+   },
+   {
+    "click": "article.panel button:has-text(\"Bullish bias: look for a long\") >> nth=0",
+    "id": "t6"
+   },
+   {
+    "shot": "c4-top-g",
+    "marks": {
+     "sum": "#tds"
+    }
+   }
+  ]
+ },
+ {
+  "route": "#analyst-3",
+  "open": "text=Draw the 4H key levels",
+  "steps": [
+   {
+    "shot": "c4-draw-a",
+    "marks": {
+     "chart": "#sdw"
+    }
+   },
+   {
+    "fill": "#sdi",
+    "value": "5093",
+    "id": "p1"
+   },
+   {
+    "click": "#sda",
+    "id": "add1"
+   },
+   {
+    "shot": "c4-draw-b"
+   },
+   {
+    "fill": "#sdi",
+    "value": "5131.5",
+    "id": "p2"
+   },
+   {
+    "click": "#sda",
+    "id": "add2"
+   },
+   {
+    "shot": "c4-draw-c",
+    "marks": {
+     "chart": "#sdw",
+     "list": "#sdl"
+    }
+   }
+  ]
+ },
+ {
+  "route": "#analyst-3",
+  "open": "text=Remove unnecessary levels",
+  "steps": [
+   {
+    "shot": "c4-clean-a",
+    "marks": {
+     "chart": "#scc"
+    }
+   },
+   {
+    "click": "article.panel input[data-v=\"5012\"]",
+    "id": "u1"
+   },
+   {
+    "click": "article.panel input[data-v=\"5027\"]",
+    "id": "u2"
+   },
+   {
+    "shot": "c4-clean-b"
+   },
+   {
+    "click": "article.panel input[data-v=\"5054\"]",
+    "id": "u3"
+   },
+   {
+    "click": "article.panel input[data-v=\"5110\"]",
+    "id": "u4"
+   },
+   {
+    "shot": "c4-clean-c"
+   },
+   {
+    "click": "article.panel input[data-v=\"5165\"]",
+    "id": "u5"
+   },
+   {
+    "shot": "c4-clean-d",
+    "marks": {
+     "chart": "#scc",
+     "why": "#scw"
+    }
+   }
+  ]
+ },
+ {
+  "route": "#analyst-3",
+  "open": "text=Refine a 4H level on the 15-minute chart",
+  "steps": [
+   {
+    "shot": "c4-ref-a"
+   },
+   {
+    "fill": "#nq0",
+    "value": "5095.25",
+    "id": "n1"
+   },
+   {
+    "fill": "#nq1",
+    "value": "5090.5",
+    "id": "n2"
+   },
+   {
+    "fill": "#nq2",
+    "value": "4.75",
+    "id": "n3"
+   },
+   {
+    "shot": "c4-ref-b"
+   },
+   {
+    "click": "#nqc",
+    "id": "chk"
+   },
+   {
+    "shot": "c4-ref-c",
+    "marks": {
+     "why": "#nqw"
+    }
+   }
+  ]
+ },
+ {
+  "route": "#analyst-4",
+  "open": "text=Identify the formations",
+  "steps": [
+   {
+    "shot": "c4-form-a"
+   },
+   {
+    "click": "article.panel button:text-is(\"Drop-base-rally\") >> nth=0",
+    "id": "q1"
+   },
+   {
+    "shot": "c4-form-b"
+   },
+   {
+    "click": "article.panel button:text-is(\"Rally-base-rally\") >> nth=1",
+    "id": "q2"
+   },
+   {
+    "shot": "c4-form-c"
+   }
+  ]
+ },
+ {
+  "route": "#analyst-4",
+  "open": "text=Spot badly drawn zones",
+  "steps": [
+   {
+    "shot": "c4-bad-a"
+   },
+   {
+    "click": "article.panel button:text-is(\"Well drawn\") >> nth=0",
+    "id": "q1"
+   },
+   {
+    "shot": "c4-bad-b"
+   },
+   {
+    "click": "article.panel button:text-is(\"Too wide\") >> nth=1",
+    "id": "q2"
+   },
+   {
+    "shot": "c4-bad-c"
+   }
+  ]
+ },
+ {
+  "route": "#analyst-5",
+  "open": "text=Rank zones with a rubric",
+  "steps": [
+   {
+    "shot": "c4-rank-a"
+   },
+   {
+    "select": "#rb00",
+    "value": "2",
+    "id": "s00"
+   },
+   {
+    "select": "#rb01",
+    "value": "2",
+    "id": "s01"
+   },
+   {
+    "select": "#rb02",
+    "value": "2",
+    "id": "s02"
+   },
+   {
+    "select": "#rb03",
+    "value": "2",
+    "id": "s03"
+   },
+   {
+    "select": "#rb04",
+    "value": "2",
+    "id": "s04"
+   },
+   {
+    "shot": "c4-rank-b"
+   },
+   {
+    "select": "#rb10",
+    "value": "0",
+    "id": "s10"
+   },
+   {
+    "select": "#rb11",
+    "value": "1",
+    "id": "s11"
+   },
+   {
+    "select": "#rb12",
+    "value": "1",
+    "id": "s12"
+   },
+   {
+    "select": "#rb13",
+    "value": "1",
+    "id": "s13"
+   },
+   {
+    "select": "#rb14",
+    "value": "1",
+    "id": "s14"
+   },
+   {
+    "shot": "c4-rank-c"
+   },
+   {
+    "select": "#rb20",
+    "value": "1",
+    "id": "s20"
+   },
+   {
+    "select": "#rb21",
+    "value": "2",
+    "id": "s21"
+   },
+   {
+    "select": "#rb22",
+    "value": "2",
+    "id": "s22"
+   },
+   {
+    "select": "#rb23",
+    "value": "0",
+    "id": "s23"
+   },
+   {
+    "select": "#rb24",
+    "value": "1",
+    "id": "s24"
+   },
+   {
+    "shot": "c4-rank-d"
+   },
+   {
+    "click": "#rbc",
+    "id": "chk"
+   },
+   {
+    "shot": "c4-rank-e",
+    "marks": {
+     "why": "#rbw"
+    }
+   },
+   {
+    "click": "article.panel button:text-is(\"Zone A\") >> nth=0",
+    "id": "pick"
+   },
+   {
+    "shot": "c4-rank-f"
+   }
+  ]
+ },
+ {
+  "route": "#analyst-6",
+  "open": "text=Replay a sweep with confirmation",
+  "steps": [
+   {
+    "shot": "c4-rep-a",
+    "marks": {
+     "chart": "#lrc"
+    }
+   },
+   {
+    "click": "article.panel [data-r=\"w\"]",
+    "id": "w0"
+   },
+   {
+    "click": "article.panel [data-r=\"w\"]",
+    "id": "w1"
+   },
+   {
+    "click": "article.panel [data-r=\"w\"]",
+    "id": "w2"
+   },
+   {
+    "click": "article.panel [data-r=\"w\"]",
+    "id": "w3"
+   },
+   {
+    "click": "article.panel [data-r=\"w\"]",
+    "id": "w4"
+   },
+   {
+    "click": "article.panel [data-r=\"w\"]",
+    "id": "w5"
+   },
+   {
+    "click": "article.panel [data-r=\"w\"]",
+    "id": "w6"
+   },
+   {
+    "shot": "c4-rep-b",
+    "marks": {
+     "chart": "#lrc"
+    }
+   },
+   {
+    "click": "article.panel [data-r=\"w\"]",
+    "id": "w7"
+   },
+   {
+    "click": "article.panel [data-r=\"w\"]",
+    "id": "w8"
+   },
+   {
+    "shot": "c4-rep-c",
+    "marks": {
+     "chart": "#lrc"
+    }
+   },
+   {
+    "click": "article.panel [data-r=\"l\"]",
+    "id": "long"
+   },
+   {
+    "shot": "c4-rep-d",
+    "marks": {
+     "chart": "#lrc",
+     "why": "#lrw"
+    }
+   }
+  ]
+ }
+]

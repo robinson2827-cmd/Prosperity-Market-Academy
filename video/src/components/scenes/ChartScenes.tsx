@@ -13,8 +13,8 @@ export const ChartScene: React.FC<ChartProps> = props => {
 };
 
 type Panel = ChartProps & { title: string; subtitle?: string; at?: Cue };
-/** Two charts side by side (stacked on vertical video), each with a title. */
-export const Split: React.FC<{ panels: Panel[] }> = ({ panels }) => {
+/** Two charts side by side (stacked on vertical video), each with a title. `grid` lays four out two by two. */
+export const Split: React.FC<{ panels: Panel[]; grid?: boolean }> = ({ panels, grid }) => {
   const { layout, scene } = useScene();
   const t = useT();
   const cue = useCue();
@@ -22,9 +22,12 @@ export const Split: React.FC<{ panels: Panel[] }> = ({ panels }) => {
   const st = layout.vertical && !scene.onScreen ? { ...layout.stage, y: layout.header.y, h: layout.stage.h + layout.stage.y - layout.header.y } : layout.stage;
   const n = panels.length, gap = layout.vertical && n > 2 ? 24 : 36;
   // Three stacked panels on vertical video get a slimmer title row, so the charts keep their height.
-  const slim = layout.vertical && n > 2;
+  const slim = (layout.vertical && n > 2) || !!grid;
   const head = (slim ? 66 : 96) * layout.s;
-  const boxes: Box[] = layout.vertical
+  const cols = 2, rows = Math.ceil(n / cols);
+  const boxes: Box[] = grid
+    ? panels.map((_, i) => ({ x: st.x + (i % cols) * ((st.w + gap) / cols), y: st.y + Math.floor(i / cols) * ((st.h + gap) / rows), w: (st.w + gap) / cols - gap, h: (st.h + gap) / rows - gap }))
+    : layout.vertical
     ? panels.map((_, i) => ({ x: st.x, y: st.y + i * ((st.h + gap) / n), w: st.w, h: (st.h + gap) / n - gap }))
     : panels.map((_, i) => ({ x: st.x + i * ((st.w + gap) / n), y: st.y, w: (st.w + gap) / n - gap, h: st.h }));
   return (

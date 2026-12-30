@@ -1,0 +1,884 @@
+{
+ "key": "analyst-6-v1",
+ "title": "Liquidity and sweeps",
+ "course": "Course 3 · The Market Analyst",
+ "module": "Module 6 · Liquidity and liquidity sweeps",
+ "embedAs": "analyst-6-v1",
+ "style": "explainer",
+ "status": "draft",
+ "voice": {
+  "engine": "kokoro",
+  "id": "am_puck",
+  "speed": 0.93,
+  "character": "charlie"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "component": "Chart",
+   "narration": "Two lows at almost the same price look like strong support. So many traders put their stops just below them.",
+   "onScreen": [
+    {
+     "text": "**Equal lows**",
+     "at": "Two lows"
+    }
+   ],
+   "props": {
+    "data": "liq",
+    "reveal": [
+     {
+      "count": 17,
+      "at": 0
+     }
+    ],
+    "layers": [
+     {
+      "type": "sweep",
+      "side": "below",
+      "at": "Two lows",
+      "text": "Equal lows"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "strong support",
+      "presentL"
+     ],
+     [
+      "put their stops",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "strong support",
+      "curious"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "s2",
+   "component": "Chart",
+   "narration": "That makes the area below a pool of liquidity: a cluster of orders waiting. The previous session's high and low, and the Asia and London session highs and lows, attract orders in the same way.",
+   "onScreen": [
+    {
+     "text": "**Liquidity pool**",
+     "at": "a pool of liquidity"
+    }
+   ],
+   "props": {
+    "data": "liq",
+    "reveal": [
+     {
+      "count": 17,
+      "at": 0
+     }
+    ],
+    "layers": [
+     {
+      "type": "sweep",
+      "side": "below",
+      "at": -1,
+      "text": "Sell-side liquidity: stops rest below"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "a pool of liquidity",
+      "presentL"
+     ],
+     [
+      "previous session's high",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "a pool of liquidity",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "s3",
+   "component": "Chart",
+   "narration": "A liquidity sweep is a move just beyond the level that fills those stops and then reverses back inside.",
+   "onScreen": [
+    {
+     "text": "**Sweep:** beyond, then back inside",
+     "at": "A liquidity sweep"
+    }
+   ],
+   "props": {
+    "data": "liq",
+    "reveal": [
+     {
+      "count": 17,
+      "at": 0
+     },
+     {
+      "count": 19,
+      "at": "just beyond the level",
+      "until": "reverses back inside"
+     }
+    ],
+    "layers": [
+     {
+      "type": "sweep",
+      "side": "below",
+      "at": -1,
+      "text": "Equal lows",
+      "sweepAt": "fills those stops",
+      "sweepText": "Sweep: beyond, then back inside"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "just beyond the level",
+      "presentL"
+     ],
+     [
+      "reverses back inside",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "just beyond the level",
+      "curious"
+     ],
+     [
+      "reverses back inside",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "s4",
+   "component": "Chart",
+   "narration": "A genuine breakdown closes beyond the level and keeps going. While it's happening, you usually can't tell which one it is.",
+   "onScreen": [
+    {
+     "text": "Sweep or breakdown?",
+     "at": "A genuine breakdown"
+    }
+   ],
+   "props": {
+    "data": "bd",
+    "reveal": [
+     {
+      "count": 15,
+      "at": 0
+     },
+     {
+      "count": "all",
+      "at": "closes beyond the level",
+      "until": "keeps going"
+     }
+    ],
+    "layers": [
+     {
+      "type": "levels",
+      "levels": [
+       {
+        "price": 5038.5,
+        "role": "support",
+        "label": "Equal lows",
+        "at": -1,
+        "relabel": {
+         "at": "keeps going",
+         "role": "resistance",
+         "label": "Breakdown: closed below, retest held"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "keeps going",
+      "presentL"
+     ],
+     [
+      "you usually can't tell",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "you usually can't tell",
+      "thinking"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "s5",
+   "component": "Demo",
+   "narration": "That's why a sweep alone is not an entry. This course's model waits for confirmation: a change of character on the lower timeframe, a close above the last lower high.",
+   "onScreen": [
+    {
+     "text": "Sweep + CHoCH",
+     "at": "not an entry"
+    }
+   ],
+   "props": {
+    "frames": [
+     {
+      "src": "captures/c4-rep-a.png",
+      "w": 920,
+      "h": 925,
+      "vw": 558,
+      "vh": 816
+     },
+     {
+      "src": "captures/c4-rep-b.png",
+      "w": 920,
+      "h": 925,
+      "vw": 558,
+      "vh": 816,
+      "at": {
+       "plus": 1.2,
+       "at": "a sweep alone"
+      }
+     },
+     {
+      "src": "captures/c4-rep-c.png",
+      "w": 920,
+      "h": 925,
+      "vw": 558,
+      "vh": 816,
+      "at": {
+       "plus": 0.6,
+       "at": "waits for confirmation"
+      }
+     },
+     {
+      "src": "captures/c4-rep-d.png",
+      "w": 920,
+      "h": 1047,
+      "vw": 558,
+      "vh": 985,
+      "at": {
+       "plus": 0.3,
+       "at": "the last lower high"
+      }
+     }
+    ],
+    "cursor": [
+     {
+      "x": 106,
+      "y": 725,
+      "vx": 93,
+      "vy": 575,
+      "at": "a sweep alone"
+     },
+     {
+      "x": 106,
+      "y": 725,
+      "vx": 93,
+      "vy": 575,
+      "at": {
+       "plus": 0.9,
+       "at": "a sweep alone"
+      }
+     },
+     {
+      "x": 106,
+      "y": 725,
+      "vx": 93,
+      "vy": 575,
+      "at": "waits for confirmation"
+     },
+     {
+      "x": 244,
+      "y": 725,
+      "vx": 231,
+      "vy": 575,
+      "at": "the last lower high"
+     }
+    ],
+    "title": "Prosperity Market Academy · interactive activity",
+    "start": 0,
+    "vstart": 0,
+    "highlights": [
+     {
+      "text": "CHoCH ✓: closed above the last lower high",
+      "at": {
+       "plus": 1.0,
+       "at": "the last lower high"
+      },
+      "x": 21,
+      "y": 741,
+      "w": 667,
+      "h": 140,
+      "vx": 8,
+      "vy": 591,
+      "vw": 543,
+      "vh": 187
+     }
+    ]
+   },
+   "hold": 2.6
+  },
+  {
+   "id": "s6",
+   "component": "Chart",
+   "narration": "Entering on the sweep wick itself is anticipation: guessing it will reverse. Over many trades, that means taking every sweep, including the ones that become breakdowns.",
+   "onScreen": [
+    {
+     "text": "Confirmation over anticipation",
+     "at": "Entering on the sweep wick"
+    }
+   ],
+   "props": {
+    "data": "liq",
+    "reveal": [
+     {
+      "count": 18,
+      "at": 0
+     }
+    ],
+    "layers": [
+     {
+      "type": "sweep",
+      "side": "below",
+      "at": -1,
+      "text": "Equal lows",
+      "sweepAt": -1,
+      "sweepText": " "
+     },
+     {
+      "type": "marker",
+      "i": 17,
+      "text": "✗ Anticipation: entry on the wick",
+      "at": "is anticipation",
+      "side": "below",
+      "colour": "#D9734E",
+      "vtext": "✗ Anticipation"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "is anticipation",
+      "presentL"
+     ],
+     [
+      "become breakdowns",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "is anticipation",
+      "thinking"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "s7",
+   "component": "Chart",
+   "narration": "After confirmation, the stop usually goes beyond the sweep's extreme, and the target at the opposite pool of liquidity. Module 8 builds the full sequence.",
+   "props": {
+    "data": "liq",
+    "reveal": [
+     {
+      "count": 20,
+      "at": 0
+     },
+     {
+      "count": "all",
+      "at": "the opposite pool",
+      "until": "Module 8"
+     }
+    ],
+    "layers": [
+     {
+      "type": "risk",
+      "side": "long",
+      "entry": 5051,
+      "stop": 5037.25,
+      "targets": [],
+      "from": 19,
+      "at": "After confirmation",
+      "stopAt": "stop usually goes",
+      "entryText": "Entry after CHoCH"
+     },
+     {
+      "type": "sweep",
+      "side": "above",
+      "at": "the opposite pool",
+      "text": "Target: equal highs (buy-side liquidity)"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "stop usually goes",
+      "presentL"
+     ],
+     [
+      "the opposite pool",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "the opposite pool",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 1.4
+  }
+ ],
+ "dataLabel": "Synthetic: made-up prices",
+ "datasets": {
+  "liq": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 15,
+   "candles": [
+    [
+     5050.0,
+     5053.0,
+     5048.5,
+     5052.5
+    ],
+    [
+     5052.5,
+     5058.0,
+     5052.0,
+     5057.25
+    ],
+    [
+     5057.25,
+     5062.0,
+     5056.0,
+     5059.5
+    ],
+    [
+     5059.5,
+     5060.25,
+     5054.0,
+     5055.0
+    ],
+    [
+     5055.0,
+     5056.0,
+     5049.5,
+     5050.25
+    ],
+    [
+     5050.25,
+     5051.0,
+     5045.0,
+     5046.0
+    ],
+    [
+     5046.0,
+     5047.0,
+     5040.0,
+     5042.75
+    ],
+    [
+     5042.75,
+     5049.0,
+     5042.25,
+     5048.5
+    ],
+    [
+     5048.5,
+     5055.5,
+     5048.0,
+     5055.0
+    ],
+    [
+     5055.0,
+     5061.0,
+     5054.5,
+     5060.25
+    ],
+    [
+     5060.25,
+     5062.25,
+     5057.5,
+     5058.0
+    ],
+    [
+     5058.0,
+     5058.75,
+     5052.0,
+     5052.75
+    ],
+    [
+     5052.75,
+     5053.5,
+     5046.5,
+     5047.25
+    ],
+    [
+     5047.25,
+     5048.0,
+     5040.25,
+     5041.5
+    ],
+    [
+     5041.5,
+     5046.5,
+     5041.0,
+     5045.75
+    ],
+    [
+     5045.75,
+     5050.0,
+     5044.75,
+     5046.5
+    ],
+    [
+     5046.5,
+     5047.0,
+     5042.0,
+     5042.75
+    ],
+    [
+     5042.75,
+     5043.5,
+     5037.5,
+     5041.5
+    ],
+    [
+     5041.5,
+     5046.0,
+     5041.0,
+     5045.5
+    ],
+    [
+     5045.5,
+     5051.5,
+     5045.0,
+     5051.0
+    ],
+    [
+     5051.0,
+     5052.0,
+     5047.5,
+     5049.0
+    ],
+    [
+     5049.0,
+     5056.0,
+     5048.5,
+     5055.5
+    ],
+    [
+     5055.5,
+     5061.5,
+     5055.0,
+     5061.0
+    ],
+    [
+     5061.0,
+     5064.5,
+     5060.0,
+     5063.75
+    ],
+    [
+     5063.75,
+     5067.0,
+     5062.5,
+     5066.25
+    ],
+    [
+     5066.25,
+     5070.5,
+     5065.5,
+     5069.75
+    ],
+    [
+     5069.75,
+     5070.25,
+     5065.0,
+     5066.0
+    ],
+    [
+     5066.0,
+     5068.0,
+     5063.5,
+     5064.0
+    ]
+   ],
+   "swingThreshold": 7
+  },
+  "bd": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 15,
+   "candles": [
+    [
+     5062.0,
+     5063.25,
+     5057.0,
+     5057.25
+    ],
+    [
+     5057.25,
+     5058.25,
+     5051.5,
+     5051.75
+    ],
+    [
+     5051.75,
+     5053.0,
+     5046.75,
+     5047.0
+    ],
+    [
+     5047.0,
+     5048.25,
+     5040.75,
+     5041.0
+    ],
+    [
+     5041.0,
+     5042.5,
+     5038.25,
+     5039.25
+    ],
+    [
+     5039.25,
+     5046.25,
+     5037.75,
+     5045.0
+    ],
+    [
+     5045.0,
+     5046.75,
+     5043.5,
+     5044.5
+    ],
+    [
+     5044.5,
+     5053.0,
+     5043.75,
+     5052.0
+    ],
+    [
+     5052.0,
+     5053.25,
+     5048.5,
+     5048.75
+    ],
+    [
+     5048.75,
+     5049.75,
+     5045.25,
+     5045.5
+    ],
+    [
+     5045.5,
+     5046.25,
+     5042.75,
+     5043.0
+    ],
+    [
+     5043.0,
+     5044.0,
+     5040.5,
+     5040.75
+    ],
+    [
+     5040.75,
+     5042.75,
+     5039.0,
+     5040.25
+    ],
+    [
+     5040.25,
+     5048.75,
+     5039.25,
+     5047.0
+    ],
+    [
+     5047.0,
+     5051.75,
+     5045.75,
+     5049.75
+    ],
+    [
+     5049.75,
+     5050.5,
+     5043.0,
+     5043.25
+    ],
+    [
+     5043.25,
+     5044.0,
+     5036.75,
+     5037.0
+    ],
+    [
+     5037.0,
+     5037.5,
+     5030.5,
+     5030.75
+    ],
+    [
+     5030.75,
+     5031.75,
+     5026.75,
+     5028.5
+    ],
+    [
+     5028.5,
+     5034.75,
+     5026.75,
+     5032.75
+    ],
+    [
+     5032.75,
+     5037.5,
+     5031.0,
+     5035.75
+    ],
+    [
+     5035.75,
+     5037.0,
+     5031.5,
+     5031.75
+    ],
+    [
+     5031.75,
+     5032.75,
+     5028.0,
+     5028.25
+    ],
+    [
+     5028.25,
+     5029.0,
+     5023.5,
+     5023.75
+    ],
+    [
+     5023.75,
+     5025.25,
+     5019.5,
+     5019.75
+    ]
+   ]
+  }
+ }
+}
