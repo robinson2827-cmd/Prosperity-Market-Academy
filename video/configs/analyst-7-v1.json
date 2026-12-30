@@ -257,12 +257,14 @@
        {
         "price": 5045.5,
         "text": "High-volume node: the market spent time here",
+        "vtext": "HVN: time spent",
         "at": "Long bars",
         "tone": "gold"
        },
        {
         "price": 5062.5,
         "text": "Low-volume node: the market moved through quickly",
+        "vtext": "LVN: passed quickly",
         "at": "Short bars",
         "tone": "copper"
        }
@@ -429,7 +431,8 @@
        16
       ],
       "text": "Slows and chops near the HVN",
-      "at": "slows down"
+      "at": "slows down",
+      "vtext": "Chops at HVN"
      },
      {
       "type": "highlight",
@@ -438,7 +441,8 @@
        25
       ],
       "text": "Moves quickly through the LVN",
-      "at": "moves quickly"
+      "at": "moves quickly",
+      "vtext": "Fast via LVN"
      }
     ]
    },

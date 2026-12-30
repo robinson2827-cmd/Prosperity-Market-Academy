@@ -28,15 +28,18 @@
      {
       "kind": "steps",
       "vertical": true,
-      "x": 0.36,
+      "x": 0.18,
       "y": 0.5,
+      "w": 0.3,
+      "span": 0.62,
       "vx": 0.5,
-      "vy": 0.5,
-      "vw": 0.9,
+      "vy": 0.2,
+      "vw": 0.8,
+      "vspan": 0.167,
       "steps": [
        {
         "icon": "check",
-        "text": "4H bias",
+        "text": "1. 4H bias",
         "at": {
          "plus": 0.0,
          "at": "Here's the whole model"
@@ -44,7 +47,7 @@
        },
        {
         "icon": "check",
-        "text": "Area of interest",
+        "text": "2. Area of interest",
         "at": {
          "plus": 0.25,
          "at": "Here's the whole model"
@@ -52,15 +55,29 @@
        },
        {
         "icon": "check",
-        "text": "Arrival",
+        "text": "3. Arrival",
         "at": {
          "plus": 0.5,
          "at": "Here's the whole model"
         }
-       },
+       }
+      ]
+     },
+     {
+      "kind": "steps",
+      "vertical": true,
+      "x": 0.5,
+      "y": 0.5,
+      "w": 0.3,
+      "span": 0.62,
+      "vx": 0.5,
+      "vy": 0.45,
+      "vw": 0.8,
+      "vspan": 0.167,
+      "steps": [
        {
         "icon": "check",
-        "text": "Sweep",
+        "text": "4. Sweep",
         "at": {
          "plus": 0.75,
          "at": "Here's the whole model"
@@ -68,7 +85,7 @@
        },
        {
         "icon": "check",
-        "text": "CHoCH",
+        "text": "5. CHoCH",
         "at": {
          "plus": 1.0,
          "at": "Here's the whole model"
@@ -76,15 +93,29 @@
        },
        {
         "icon": "check",
-        "text": "LTF zone",
+        "text": "6. LTF zone",
         "at": {
          "plus": 1.25,
          "at": "Here's the whole model"
         }
-       },
+       }
+      ]
+     },
+     {
+      "kind": "steps",
+      "vertical": true,
+      "x": 0.8200000000000001,
+      "y": 0.5,
+      "w": 0.3,
+      "span": 0.62,
+      "vx": 0.5,
+      "vy": 0.7,
+      "vw": 0.8,
+      "vspan": 0.167,
+      "steps": [
        {
         "icon": "check",
-        "text": "Retest",
+        "text": "7. Retest",
         "at": {
          "plus": 1.5,
          "at": "Here's the whole model"
@@ -92,7 +123,7 @@
        },
        {
         "icon": "check",
-        "text": "Confirmation",
+        "text": "8. Confirmation",
         "at": {
          "plus": 1.75,
          "at": "Here's the whole model"
@@ -100,7 +131,7 @@
        },
        {
         "icon": "check",
-        "text": "Entry, stop, target",
+        "text": "9. Entry, stop, target",
         "at": {
          "plus": 2.0,
          "at": "Here's the whole model"
@@ -436,7 +467,8 @@
          16
         ],
         "at": "The small base",
-        "label": "LTF demand 5,044.75–5,046.25"
+        "label": "LTF demand 5,044.75–5,046.25",
+        "vlabel": "LTF demand"
        }
       ]
      }
@@ -511,7 +543,8 @@
          16
         ],
         "at": -1,
-        "label": "LTF demand 5,044.75–5,046.25"
+        "label": "LTF demand 5,044.75–5,046.25",
+        "vlabel": "LTF demand"
        }
       ]
      },
@@ -585,7 +618,8 @@
          16
         ],
         "at": -1,
-        "label": "LTF demand 5,044.75–5,046.25"
+        "label": "LTF demand 5,044.75–5,046.25",
+        "vlabel": "LTF demand"
        }
       ]
      },

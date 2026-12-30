@@ -150,7 +150,7 @@
         "i": 12,
         "text": "+3R",
         "at": "reached too",
-        "side": "above",
+        "side": "below",
         "colour": "#2BB88A",
         "anchor": "end"
        }
@@ -233,7 +233,7 @@
       "i": 12,
       "text": "Half at +3R: average +2R",
       "at": "averages two R",
-      "side": "above",
+      "side": "below",
       "colour": "#2BB88A",
       "anchor": "end",
       "vtext": "½ at +3R"
@@ -339,7 +339,7 @@
       "i": 12,
       "text": "Target reached without you",
       "at": "before price reaches the target",
-      "side": "above",
+      "side": "below",
       "colour": "#2BB88A",
       "anchor": "end",
       "vtext": "Target, without you"
@@ -601,6 +601,10 @@
     {
      "text": "Count combined exposure",
      "at": "One more trap"
+    },
+    {
+     "text": "≈ one position, **double risk**",
+     "at": "double the risk"
     }
    ],
    "props": {

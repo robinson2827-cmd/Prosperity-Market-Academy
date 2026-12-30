@@ -370,7 +370,7 @@
         "price": 5041,
         "band": 1.5,
         "role": "support",
-        "label": "4H key level",
+        "label": "",
         "at": "a key level",
         "colour": "#D4AF37"
        }
@@ -390,10 +390,20 @@
      {
       "type": "marker",
       "i": 4,
-      "text": "Confluence: VAL on a 4H key level",
-      "at": "adds evidence",
+      "text": "VAL on a 4H key level",
+      "at": "a key level",
       "side": "below",
       "colour": "#D4AF37",
+      "vtext": "VAL + 4H level"
+     },
+     {
+      "type": "marker",
+      "i": 9,
+      "text": "Confluence adds evidence",
+      "at": "adds evidence",
+      "side": "below",
+      "colour": "#2BB88A",
+      "anchor": "end",
       "vtext": "Confluence"
      }
     ]

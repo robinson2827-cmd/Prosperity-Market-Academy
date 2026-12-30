@@ -100,30 +100,32 @@
       ]
      },
      {
-      "type": "marker",
-      "i": 5,
-      "text": "4H level",
-      "at": "a four-hour level",
-      "side": "below",
-      "colour": "#D4AF37"
-     },
-     {
-      "type": "marker",
-      "i": 11,
-      "text": "Previous day's low",
-      "at": "a previous day's high or low",
-      "side": "below",
-      "colour": "#D4AF37",
-      "vtext": "PDL"
-     },
-     {
-      "type": "marker",
-      "i": 18,
-      "text": "Demand zone",
-      "at": "or a zone",
-      "side": "below",
-      "colour": "#2BB88A",
-      "vtext": "Zone"
+      "type": "levels",
+      "levels": [
+       {
+        "price": 5044.5,
+        "role": "support",
+        "label": "4H level",
+        "at": "a four-hour level",
+        "until": "a previous day's high or low",
+        "colour": "#D4AF37"
+       },
+       {
+        "price": 5044.5,
+        "role": "support",
+        "label": "4H level + previous day's low",
+        "at": "a previous day's high or low",
+        "until": "or a zone",
+        "colour": "#D4AF37"
+       },
+       {
+        "price": 5044.5,
+        "role": "support",
+        "label": "4H level + previous day's low + demand zone",
+        "at": "or a zone",
+        "colour": "#D4AF37"
+       }
+      ]
      },
      {
       "type": "marker",
@@ -248,10 +250,10 @@
       "title": "20 EMA",
       "x": 0.22,
       "y": 0.38,
-      "vx": 0.5,
-      "vy": 0.18,
+      "vx": 0.18,
+      "vy": 0.4,
       "w": 0.22,
-      "vw": 0.7,
+      "vw": 0.3,
       "at": "Three moving averages",
       "value": "Up",
       "dimAt": "one idea counted"
@@ -263,9 +265,9 @@
       "x": 0.5,
       "y": 0.38,
       "vx": 0.5,
-      "vy": 0.36,
+      "vy": 0.4,
       "w": 0.22,
-      "vw": 0.7,
+      "vw": 0.3,
       "at": {
        "plus": 0.3,
        "at": "Three moving averages"
@@ -279,10 +281,10 @@
       "title": "200 EMA",
       "x": 0.78,
       "y": 0.38,
-      "vx": 0.5,
-      "vy": 0.54,
+      "vx": 0.82,
+      "vy": 0.4,
       "w": 0.22,
-      "vw": 0.7,
+      "vw": 0.3,
       "at": {
        "plus": 0.6,
        "at": "Three moving averages"
@@ -297,7 +299,7 @@
       "x": 0.5,
       "y": 0.75,
       "vx": 0.5,
-      "vy": 0.74,
+      "vy": 0.78,
       "at": "one idea counted",
       "tone": "gold"
      }
@@ -574,34 +576,30 @@
        {
         "price": 5049.5,
         "band": 4,
-        "role": "resistance",
-        "label": "4H supply zone",
-        "at": -1
-       }
-      ]
-     },
-     {
-      "type": "risk",
-      "side": "long",
-      "entry": 5045.0,
-      "stop": 5040.0,
-      "from": 17,
-      "at": "no room",
-      "targets": [
-       {
-        "price": 5047.5,
-        "text": "Supply after only 0.5R"
+        "role": "support",
+        "label": "4H supply zone just above",
+        "at": -1,
+        "colour": "#D9734E"
        }
       ]
      },
      {
       "type": "marker",
       "i": 19,
+      "text": "No room: supply 2.5 points away",
+      "at": "no room",
+      "side": "below",
+      "colour": "#D9734E",
+      "anchor": "end",
+      "vtext": "No room"
+     },
+     {
+      "type": "marker",
+      "i": 14,
       "text": "✗ Skip",
       "at": "Skipping is part",
       "side": "below",
-      "colour": "#D9734E",
-      "anchor": "end"
+      "colour": "#D9734E"
      }
     ]
    },
@@ -645,6 +643,9 @@
    },
    "hold": 1.2
   }
+ ],
+ "scriptChanges": [
+  "Scene 6's recording shows the site's Setup-quality rubric as it is: it grades A (take), B (half size) or C (skip), and its three practice setups score 10, 5 and 3. The script describes the grade as A, B or Skip; the meaning is the same and the narration is unchanged."
  ],
  "dataLabel": "Synthetic: made-up prices",
  "datasets": {

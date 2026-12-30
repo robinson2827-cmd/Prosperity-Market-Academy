@@ -29,8 +29,8 @@
       "kind": "chip",
       "icon": "layers",
       "text": "Structure",
-      "x": 0.14,
-      "y": 0.25,
+      "x": 0.2,
+      "y": 0.17,
       "vx": 0.2,
       "vy": 0.16,
       "at": 0.2,
@@ -40,8 +40,8 @@
       "kind": "chip",
       "icon": "chart",
       "text": "Timeframes",
-      "x": 0.30000000000000004,
-      "y": 0.25,
+      "x": 0.5,
+      "y": 0.17,
       "vx": 0.5,
       "vy": 0.16,
       "at": 0.38,
@@ -51,8 +51,8 @@
       "kind": "chip",
       "icon": "flag",
       "text": "Levels",
-      "x": 0.46,
-      "y": 0.25,
+      "x": 0.8,
+      "y": 0.17,
       "vx": 0.8,
       "vy": 0.16,
       "at": 0.56,
@@ -62,8 +62,8 @@
       "kind": "chip",
       "icon": "box",
       "text": "Zones",
-      "x": 0.14,
-      "y": 0.42000000000000004,
+      "x": 0.2,
+      "y": 0.32,
       "vx": 0.2,
       "vy": 0.24,
       "at": 0.74,
@@ -73,8 +73,8 @@
       "kind": "chip",
       "icon": "pulse",
       "text": "Liquidity",
-      "x": 0.30000000000000004,
-      "y": 0.42000000000000004,
+      "x": 0.5,
+      "y": 0.32,
       "vx": 0.5,
       "vy": 0.24,
       "at": 0.9199999999999999,
@@ -84,8 +84,8 @@
       "kind": "chip",
       "icon": "basket",
       "text": "Volume profile",
-      "x": 0.46,
-      "y": 0.42000000000000004,
+      "x": 0.8,
+      "y": 0.32,
       "vx": 0.8,
       "vy": 0.24,
       "at": 1.0999999999999999,
@@ -95,8 +95,8 @@
       "kind": "chip",
       "icon": "check",
       "text": "Entry model",
-      "x": 0.14,
-      "y": 0.5900000000000001,
+      "x": 0.2,
+      "y": 0.47,
       "vx": 0.2,
       "vy": 0.32,
       "at": 1.28,
@@ -106,8 +106,8 @@
       "kind": "chip",
       "icon": "scale",
       "text": "Confluence",
-      "x": 0.30000000000000004,
-      "y": 0.5900000000000001,
+      "x": 0.5,
+      "y": 0.47,
       "vx": 0.5,
       "vy": 0.32,
       "at": 1.46,
@@ -117,8 +117,8 @@
       "kind": "chip",
       "icon": "shield",
       "text": "Management",
-      "x": 0.46,
-      "y": 0.5900000000000001,
+      "x": 0.8,
+      "y": 0.47,
       "vx": 0.8,
       "vy": 0.32,
       "at": 1.64,
@@ -128,14 +128,14 @@
       "kind": "card",
       "icon": "doc",
       "title": "My trading system",
-      "x": 0.66,
-      "y": 0.42,
+      "x": 0.5,
+      "y": 0.76,
       "vx": 0.5,
       "vy": 0.6,
-      "w": 0.34,
+      "w": 0.4,
       "vw": 0.8,
       "at": "decides, ahead of time",
-      "value": "What · when · how · how much",
+      "text": "What, when, how and how much",
       "tone": "gold"
      }
     ]
@@ -287,7 +287,7 @@
       "w": 0.3,
       "vw": 0.75,
       "at": "small number of instruments",
-      "value": "Micro E-mini S&P 500"
+      "text": "Micro E-mini S&P 500"
      },
      {
       "kind": "card",
@@ -300,7 +300,7 @@
       "w": 0.3,
       "vw": 0.75,
       "at": "learn them well",
-      "value": "Treated as one position with MES",
+      "text": "Treated as one position with MES",
       "tone": "gold"
      }
     ]
@@ -606,7 +606,7 @@
       "vw": 0.8,
       "at": "readiness plan",
       "tone": "gold",
-      "value": "Am I truly ready?"
+      "text": "Am I truly ready?"
      }
     ]
    },
@@ -715,6 +715,9 @@
    },
    "hold": 1.6
   }
+ ],
+ "scriptChanges": [
+  "Scene 2's recording shows the site's Trading-system flowchart, which puts the system's checks in order and then tests setups against them, stopping at the first one that fails. The script describes a Trend? then Range? branch; the activity makes the same point, that conditions come first, and the narration is unchanged."
  ],
  "dataLabel": "Synthetic: made-up prices"
 }

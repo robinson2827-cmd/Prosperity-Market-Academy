@@ -19,7 +19,7 @@
    "narration": "The short mirrors every step. The four-hour trend is down. Price rises into supply and sweeps the equal highs, reaching twenty-three fifty.",
    "onScreen": [
     {
-     "text": "Synthetic · AOI 5,118–5,124",
+     "text": "Synthetic · 4H trend down · AOI 5,118–5,124",
      "at": "The short mirrors"
     }
    ],
@@ -45,6 +45,7 @@
         "band": 6,
         "role": "resistance",
         "label": "Supply zone (AOI) 5,118–5,124",
+        "vlabel": "Supply AOI",
         "at": -1
        }
       ]
@@ -57,15 +58,6 @@
       "text": "Equal highs 5,121.00",
       "sweepAt": "reaching twenty-three fifty",
       "sweepText": "Sweep to 5,123.50"
-     },
-     {
-      "type": "marker",
-      "i": 4,
-      "text": "4H trend: down",
-      "at": "trend is down",
-      "side": "below",
-      "colour": "#D9734E",
-      "anchor": "start"
      }
     ]
    },
@@ -155,7 +147,8 @@
          16
         ],
         "at": "retests the small supply zone",
-        "label": "LTF supply 5,119.50–5,121.25"
+        "label": "LTF supply 5,119.50–5,121.25",
+        "vlabel": "LTF supply"
        }
       ]
      },
@@ -238,7 +231,8 @@
          16
         ],
         "at": -1,
-        "label": "LTF supply 5,119.50–5,121.25"
+        "label": "LTF supply 5,119.50–5,121.25",
+        "vlabel": "LTF supply"
        }
       ]
      },

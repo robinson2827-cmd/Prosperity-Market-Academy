@@ -209,7 +209,7 @@ const Layer: React.FC<LayerProps> = p => {
   if (l.type === 'marker' && !back) return <MarkerLayer {...p} />;
   if (l.type === 'indicator' && !back) return <IndicatorLayer {...p} />;
   if (l.type === 'volume' && back) return <VolumeLayer {...p} />;
-  if (l.type === 'profile' && back) return <ProfileLayer {...p} />;
+  if (l.type === 'profile') return <ProfileLayer {...p} />;
   return null;
 };
 
@@ -364,7 +364,8 @@ const LevelsLayer: React.FC<LayerProps> = ({ l, g, t, cue, shown }) => {
         // `relabel` renames a level on cue (role reversal: old resistance becomes support).
         const re = lv.relabel && t >= cue(lv.relabel.at) ? lv.relabel : null;
         const role = re?.role ?? lv.role ?? '';
-        const label = re?.label ?? lv.label;
+        // `vlabel` is a shorter label for vertical video.
+        const label = re?.label ?? (g.vertical && lv.vlabel !== undefined ? lv.vlabel : lv.label);
         const y = g.y(price), kk = clamp01((t - t0) / 0.8);
         const isHigh = lv.price === 'rangeHigh' || role === 'resistance';
         const col = lv.colour ?? (isHigh ? C.copper : C.emeraldBright);
@@ -397,14 +398,16 @@ const ZonesLayer: React.FC<LayerProps> = ({ l, g, t, cue, shown }) => {
         const x0 = g.x(z.from) - g.slot / 2, y0 = g.y(Math.max(z.proximal, z.distal)), y1 = g.y(Math.min(z.proximal, z.distal));
         const w = (g.plot.x + g.plot.w - x0) * clamp01((t - t0) / 0.9);
         const name = { RBR: 'rally-base-rally', DBR: 'drop-base-rally', RBD: 'rally-base-drop', DBD: 'drop-base-drop' }[z.formation];
+        // `vlabel` is a shorter label for vertical video.
+        const zlabel: string | undefined = g.vertical && zc.vlabel !== undefined ? zc.vlabel : zc.label;
         return (
           <g key={k}>
             <rect x={x0} y={y0} width={w} height={y1 - y0} fill={col} opacity={0.17} />
             <line x1={x0} x2={x0 + w} y1={g.y(z.proximal)} y2={g.y(z.proximal)} stroke={col} strokeWidth={3 * s} />
             <line x1={x0} x2={x0 + w} y1={g.y(z.distal)} y2={g.y(z.distal)} stroke={col} strokeWidth={2 * s} strokeDasharray={`${10 * s} ${8 * s}`} />
             {/* An empty label hides the note, for scenes whose markers name the zone. */}
-            {zc.label !== '' && <Note x={x0 + 12 * s} y={z.kind === 'demand' ? y1 + 44 * s : y0 - 44 * s} anchor="start" s={s} colour={col} op={appear(t, t0 + 0.5)}
-              text={zc.label ?? `${z.kind === 'demand' ? 'Demand' : 'Supply'} zone (${z.formation}: ${name})`} />}
+            {zlabel !== '' && <Note x={x0 + 12 * s} y={z.kind === 'demand' ? y1 + 44 * s : y0 - 44 * s} anchor="start" s={s} colour={col} op={appear(t, t0 + 0.5)}
+              text={zlabel ?? `${z.kind === 'demand' ? 'Demand' : 'Supply'} zone (${z.formation}: ${name})`} />}
             {zc.linesAt !== undefined && t >= cue(zc.linesAt) && (() => {
               // Name the two lines: proximal (nearer the current price, at the base's bodies) and
               // distal (farther away, at the base's extreme wick).
@@ -509,13 +512,16 @@ const RiskLayer: React.FC<LayerProps> = ({ l, g, t, cue, back }) => {
       <Note x={x1 - 8 * s} y={g.y(p) - 30 * s} anchor="end" s={s} colour={col} op={appear(t, from + 0.4)} text={label} size={24} />
     </g>
   );
+  // A risk box in the right half of the plot puts its sizing note against the right edge, so it is not cut off,
+  // and, when it has targets, halfway to the farthest one, clear of the stop and target labels.
+  const rightHalf = x0 > g.plot.x + g.plot.w / 2;
   return (
     <g>
       {line(l.entry, C.cream, `${l.entryText ?? 'Entry'} ${fmtPrice(l.entry)}`)}
       {line(l.stop, C.copper, `Stop ${fmtPrice(l.stop)} (−1R)`, false, ts, ws)}
       {targets.map(r => line(targetPrice(l, r), C.emeraldBright, targetLabel(l, r), true, tt, wt))}
-      {size && t >= Math.max(ts, tt) && <Note x={x0 + 16 * s} y={g.plot.y + 40 * s} anchor="start" s={s} colour={C.gold} op={appear(t, Math.max(ts, tt) + 0.8)}
-        text={`$${l.riskDollars} risk ÷ $${size.perContract} a ${l.contract} contract = ${size.contracts} contracts`} />}
+      {size && t >= Math.max(ts, tt) && <Note x={rightHalf ? g.plot.x + g.plot.w - 16 * s : x0 + 16 * s} y={rightHalf && targets.length > 0 ? g.y((l.entry + far) / 2) : g.plot.y + (rightHalf ? 80 : 40) * s} anchor={rightHalf ? 'end' : 'start'} s={s} colour={C.gold} op={appear(t, Math.max(ts, tt) + 0.8)}
+        text={`$${l.riskDollars} risk ÷ $${Number.isInteger(size.perContract) ? size.perContract : size.perContract.toFixed(2)} a ${l.contract} contract = ${size.contracts} contracts`} />}
     </g>
   );
 };
@@ -570,7 +576,8 @@ const VolumeLayer: React.FC<LayerProps> = ({ l, g, t, cue, shown }) => {
  * `build` grows it with the candles shown. `pocAt` lights the point of control, `vaAt` shades the
  * value area and draws VAH, POC and VAL across the chart; `nodes` label prices by the bars.
  */
-const ProfileLayer: React.FC<LayerProps> = ({ l, g, t, cue, shown }) => {
+// Bars and the value-area band draw behind the candles; lines and notes draw in front of them.
+const ProfileLayer: React.FC<LayerProps> = ({ l, g, t, cue, shown, back }) => {
   const t0 = cue(l.at);
   if (t < t0) return null;
   const from = l.from ?? 0, to = Math.min(l.to ?? g.a.candles.length - 1, l.build ? shown - 1 : Infinity);
@@ -580,7 +587,7 @@ const ProfileLayer: React.FC<LayerProps> = ({ l, g, t, cue, shown }) => {
   const mx = Math.max(...P.bins.map(b => b.v)) || 1, grow = clamp01((t - t0) / 0.8);
   const pa = l.pocAt !== undefined ? cue(l.pocAt) : Infinity, va = l.vaAt !== undefined ? cue(l.vaAt) : Infinity;
   const bin = l.bin ?? 1;
-  return (
+  if (back) return (
     <g>
       {t >= va && <rect x={g.plot.x} y={g.y(P.vah)} width={g.plot.w} height={g.y(P.val) - g.y(P.vah)} fill={C.emeraldSoft} opacity={appear(t, va, 0.6) * 0.55} />}
       {P.bins.map((b, i) => {
@@ -588,6 +595,10 @@ const ProfileLayer: React.FC<LayerProps> = ({ l, g, t, cue, shown }) => {
         return <rect key={i} x={x0} y={y1 + 1} width={(b.v / mx) * bw * grow} height={Math.max(1, y2 - y1 - 2)} rx={2}
           fill={poc ? C.gold : inVA ? C.emeraldBright : C.muted} opacity={poc ? 1 : inVA ? 0.75 : 0.5} />;
       })}
+    </g>
+  );
+  return (
+    <g>
       {t >= va && ([[P.vah, 'VAH'], [P.poc, 'POC'], [P.val, 'VAL']] as [number, string][]).map(([p, name], k) => (
         <g key={name} opacity={appear(t, va + 0.3 + k * 0.25)}>
           <line x1={g.plot.x} x2={x0 - 8 * s} y1={g.y(p)} y2={g.y(p)} stroke={name === 'POC' ? C.gold : C.emeraldBright} strokeWidth={2.5 * s} strokeDasharray={`${10 * s} ${8 * s}`} />
@@ -596,7 +607,7 @@ const ProfileLayer: React.FC<LayerProps> = ({ l, g, t, cue, shown }) => {
       ))}
       {t >= pa && t < va && <Note x={x0 - 16 * s} y={g.y(P.poc)} anchor="end" s={s} colour={C.gold} op={appear(t, pa + 0.2)} text={l.pocText ?? `POC ${fmtPrice(P.poc)}: most volume`} />}
       {(l.nodes ?? []).map((n: any, k: number) => t >= cue(n.at) && (
-        <Note key={k} x={x0 - 16 * s} y={g.y(n.price)} anchor="end" s={s} colour={n.tone === 'copper' ? C.copper : n.tone === 'gold' ? C.gold : C.cream} op={appear(t, cue(n.at))} text={n.text} />
+        <Note key={k} x={x0 - 16 * s} y={g.y(n.price)} anchor="end" s={s} colour={n.tone === 'copper' ? C.copper : n.tone === 'gold' ? C.gold : C.cream} op={appear(t, cue(n.at))} text={g.vertical && n.vtext !== undefined ? n.vtext : n.text} />
       ))}
     </g>
   );
@@ -607,10 +618,12 @@ const HighlightLayer: React.FC<LayerProps> = ({ l, g, t, cue }) => {
   if (t < t0) return null;
   const [i0, i1] = l.candles;
   const x0 = g.x(i0) - g.slot / 2, x1 = g.x(i1) + g.slot / 2;
+  // `vtext` is a shorter label for vertical video.
+  const text = g.vertical && l.vtext !== undefined ? l.vtext : l.text;
   return (
     <g opacity={appear(t, t0)}>
       <rect x={x0} y={g.plot.y} width={x1 - x0} height={g.plot.h} fill={C.goldSoft} stroke={C.gold} strokeWidth={2 * g.s} strokeDasharray={`${10 * g.s} ${8 * g.s}`} rx={10 * g.s} />
-      {l.text && <text x={(x0 + x1) / 2} y={g.plot.y + g.plot.h - 16 * g.s} fill={C.gold} fontFamily={sans} fontWeight={700} fontSize={24 * g.s} textAnchor="middle">{l.text}</text>}
+      {text && <text x={(x0 + x1) / 2} y={g.plot.y + g.plot.h - 16 * g.s} fill={C.gold} fontFamily={sans} fontWeight={700} fontSize={24 * g.s} textAnchor="middle">{text}</text>}
     </g>
   );
 };
