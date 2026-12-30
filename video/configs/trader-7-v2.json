@@ -1,0 +1,1643 @@
+{
+ "key": "trader-7-v2",
+ "title": "Why conflicting signals matter",
+ "course": "Course 2 · The Strategic Trader",
+ "module": "Module 7 · ORB confluences and filters",
+ "embedAs": "trader-7-v2",
+ "style": "explainer",
+ "status": "draft",
+ "voice": {
+  "engine": "kokoro",
+  "id": "am_puck",
+  "speed": 0.93,
+  "character": "charlie"
+ },
+ "scenes": [
+  {
+   "id": "setup",
+   "component": "Chart",
+   "narration": "Another long breakout. The setup's rules are met.",
+   "onScreen": [
+    {
+     "text": "Synthetic · another long breakout",
+     "at": "Another long"
+    }
+   ],
+   "props": {
+    "data": "orL",
+    "view": [
+     0,
+     12
+    ],
+    "reveal": [
+     {
+      "count": 3,
+      "at": 0
+     },
+     {
+      "count": 9,
+      "at": 0.2,
+      "until": "rules are met"
+     }
+    ],
+    "layers": [
+     {
+      "type": "openingRange",
+      "bars": 3,
+      "at": -1,
+      "highText": "ORH",
+      "lowText": "ORL"
+     },
+     {
+      "type": "marker",
+      "i": 5,
+      "text": "Breakout",
+      "at": 0.8,
+      "side": "above",
+      "colour": "#2BB88A",
+      "vtext": "1"
+     },
+     {
+      "type": "marker",
+      "i": 8,
+      "text": "Confirmation",
+      "at": "rules are met",
+      "side": "above",
+      "colour": "#2BB88A",
+      "vtext": "3"
+     },
+     {
+      "type": "risk",
+      "side": "long",
+      "entry": 5009.5,
+      "stop": 5006.0,
+      "targets": [
+       2
+      ],
+      "from": 8,
+      "at": "rules are met"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "rules are met",
+      "presentL"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "rules are met",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 0.6
+  },
+  {
+   "id": "htf",
+   "component": "Chart",
+   "narration": "But the one-hour trend is down. This breakout is working uphill.",
+   "onScreen": [
+    {
+     "text": "Higher timeframe: **against ✗**",
+     "at": "working uphill"
+    }
+   ],
+   "props": {
+    "data": "h1down",
+    "timeAxis": false,
+    "dataLabel": "Synthetic · 1-hour candles",
+    "reveal": [
+     {
+      "count": "all",
+      "at": 0.2,
+      "until": "is down"
+     }
+    ],
+    "layers": [
+     {
+      "type": "structure",
+      "zigzag": "is down",
+      "zigzagOpacity": 0.4,
+      "dots": {
+       "H": "is down",
+       "L": "is down"
+      },
+      "labels": {
+       "from": "is down"
+      }
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "is down",
+      "presentL"
+     ],
+     [
+      "working uphill",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "is down",
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 0.8
+  },
+  {
+   "id": "vwap",
+   "component": "Chart",
+   "narration": "And price is below VWAP.",
+   "onScreen": [
+    {
+     "text": "Below VWAP ✗",
+     "at": "below VWAP"
+    }
+   ],
+   "props": {
+    "data": "orL",
+    "view": [
+     0,
+     12
+    ],
+    "reveal": [
+     {
+      "count": 9,
+      "at": 0
+     }
+    ],
+    "layers": [
+     {
+      "type": "openingRange",
+      "bars": 3,
+      "at": -1,
+      "highText": "ORH",
+      "lowText": "ORL"
+     },
+     {
+      "type": "risk",
+      "side": "long",
+      "entry": 5009.5,
+      "stop": 5006.0,
+      "targets": [
+       2
+      ],
+      "from": 8,
+      "at": -1
+     },
+     {
+      "type": "indicator",
+      "kind": "vwap",
+      "prior": [
+       5016.5,
+       60000
+      ],
+      "label": "VWAP (session from 6 p.m. ET)",
+      "labelBelow": false,
+      "at": 0.2
+     },
+     {
+      "type": "marker",
+      "i": 8,
+      "text": "Entry below VWAP",
+      "at": "below VWAP",
+      "side": "below",
+      "colour": "#D9734E"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "below VWAP",
+      "presentL"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "below VWAP",
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 1.4
+  },
+  {
+   "id": "room",
+   "component": "Demo",
+   "narration": "And there's an old resistance level between the entry and the target. Price might stall before it gets there.",
+   "onScreen": [
+    {
+     "text": "No room to the target ✗",
+     "at": "old resistance level"
+    }
+   ],
+   "props": {
+    "frames": [
+     {
+      "src": "captures/c2-trap-a.png",
+      "w": 920,
+      "h": 1476,
+      "vw": 558,
+      "vh": 1497
+     },
+     {
+      "src": "captures/c2-trap-b.png",
+      "w": 920,
+      "h": 1502,
+      "vw": 558,
+      "vh": 1523,
+      "at": {
+       "plus": 0.35,
+       "at": "might stall"
+      }
+     }
+    ],
+    "cursor": [
+     {
+      "x": 668,
+      "y": 642,
+      "vx": 403,
+      "vy": 580,
+      "at": "might stall"
+     }
+    ],
+    "title": "Prosperity Market Academy · interactive activity",
+    "start": 0,
+    "vstart": 0,
+    "highlights": [
+     {
+      "text": "Yesterday's high sits between entry and target",
+      "at": "old resistance level",
+      "until": "might stall",
+      "x": 37,
+      "y": 253,
+      "w": 664,
+      "h": 324,
+      "vx": 24,
+      "vy": 225,
+      "vw": 511,
+      "vh": 252
+     }
+    ]
+   },
+   "hold": 1.8
+  },
+  {
+   "id": "mixed",
+   "component": "Board",
+   "narration": "When the evidence disagrees, the safest plan is usually to skip or wait. A plan can say in advance how many confluences are needed.",
+   "onScreen": [
+    {
+     "text": "Decide the rule **in advance**",
+     "at": "in advance"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "chip",
+      "icon": "check",
+      "text": "Setup rules met",
+      "x": 0.28,
+      "y": 0.16,
+      "vx": 0.5,
+      "vy": 0.12,
+      "at": 0.2,
+      "tone": "emerald"
+     },
+     {
+      "kind": "chip",
+      "icon": "warn",
+      "text": "Higher timeframe: against",
+      "x": 0.28,
+      "y": 0.34,
+      "vx": 0.5,
+      "vy": 0.21,
+      "at": "the evidence disagrees",
+      "tone": "copper"
+     },
+     {
+      "kind": "chip",
+      "icon": "warn",
+      "text": "Below VWAP",
+      "x": 0.28,
+      "y": 0.52,
+      "vx": 0.5,
+      "vy": 0.3,
+      "at": {
+       "plus": 0.4,
+       "at": "the evidence disagrees"
+      },
+      "tone": "copper"
+     },
+     {
+      "kind": "chip",
+      "icon": "warn",
+      "text": "No room to the target",
+      "x": 0.28,
+      "y": 0.7,
+      "vx": 0.5,
+      "vy": 0.39,
+      "at": {
+       "plus": 0.8,
+       "at": "the evidence disagrees"
+      },
+      "tone": "copper"
+     },
+     {
+      "kind": "card",
+      "icon": "stop",
+      "title": "Conflicting",
+      "x": 0.72,
+      "y": 0.36,
+      "vx": 0.5,
+      "vy": 0.6,
+      "w": 0.4,
+      "vw": 0.8,
+      "at": "skip or wait",
+      "value": "Skip or wait",
+      "tone": "copper"
+     },
+     {
+      "kind": "text",
+      "text": "Your plan sets **how many must agree**",
+      "x": 0.72,
+      "y": 0.76,
+      "vy": 0.84,
+      "w": 0.42,
+      "vw": 0.9,
+      "size": 28,
+      "at": "in advance",
+      "vx": 0.5
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "the evidence disagrees",
+      "presentL"
+     ],
+     [
+      "in advance",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "the evidence disagrees",
+      "concerned"
+     ],
+     [
+      "in advance",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "news",
+   "component": "MarketLine",
+   "narration": "Scheduled news, like inflation reports or central bank decisions, can move prices sharply in seconds. Many plans avoid new trades just before and after major releases.",
+   "onScreen": [
+    {
+     "text": "Check the **news calendar**",
+     "at": "Scheduled news"
+    }
+   ],
+   "props": {
+    "label": "Illustrative: a made-up price",
+    "points": [
+     100,
+     100.1,
+     99.95,
+     100.05,
+     100.15,
+     100.05,
+     100.1,
+     100.2,
+     100.1,
+     100.0,
+     100.1,
+     100.05,
+     100.15,
+     100.1,
+     100.1,
+     103.4,
+     101.2,
+     102.6,
+     101.6,
+     102.1,
+     101.8,
+     102.0,
+     101.9,
+     102.05,
+     101.95,
+     102.0,
+     102.1,
+     102.0,
+     102.05,
+     102.1
+    ],
+    "reveal": [
+     [
+      0.2,
+      13
+     ],
+     [
+      "move prices sharply",
+      18
+     ],
+     [
+      "Many plans",
+      29
+     ]
+    ],
+    "marks": [
+     {
+      "i": 14,
+      "text": "Release",
+      "at": "move prices sharply",
+      "tone": "gold"
+     }
+    ],
+    "items": [
+     {
+      "kind": "chip",
+      "icon": "calendar",
+      "text": "CPI · 8:30 a.m. ET",
+      "x": 0.3,
+      "y": 0.2,
+      "vx": 0.5,
+      "vy": 0.12,
+      "at": "inflation reports"
+     },
+     {
+      "kind": "chip",
+      "icon": "calendar",
+      "text": "Fed decision · 2:00 p.m. ET",
+      "x": 0.68,
+      "y": 0.2,
+      "vx": 0.5,
+      "vy": 0.2,
+      "at": "central bank"
+     },
+     {
+      "kind": "text",
+      "text": "Many plans: **no new trades around major releases**",
+      "x": 0.5,
+      "y": 0.92,
+      "vy": 0.93,
+      "w": 0.9,
+      "vw": 0.95,
+      "size": 28,
+      "at": "Many plans avoid"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "move prices sharply",
+      "presentL"
+     ],
+     [
+      "Many plans",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "move prices sharply",
+      "surprised"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "clutter",
+   "component": "Chart",
+   "narration": "More indicators aren't better. Five tools that all measure recent price are really one opinion repeated five times. A clean chart makes the price easier to see.",
+   "onScreen": [
+    {
+     "text": "Fewer, better tools",
+     "at": "A clean chart"
+    }
+   ],
+   "props": {
+    "data": "orA",
+    "view": [
+     0,
+     18
+    ],
+    "reveal": [
+     {
+      "count": "all",
+      "at": 0
+     }
+    ],
+    "layers": [
+     {
+      "type": "indicator",
+      "kind": "ema",
+      "period": 3,
+      "colour": "#8FA3B8",
+      "at": "More indicators",
+      "until": "A clean chart"
+     },
+     {
+      "type": "indicator",
+      "kind": "sma",
+      "period": 4,
+      "colour": "#B48EAD",
+      "at": {
+       "plus": 0.4,
+       "at": "More indicators"
+      },
+      "until": "A clean chart"
+     },
+     {
+      "type": "indicator",
+      "kind": "ema",
+      "period": 6,
+      "colour": "#7FB3A0",
+      "at": {
+       "plus": 0.8,
+       "at": "More indicators"
+      },
+      "until": "A clean chart"
+     },
+     {
+      "type": "indicator",
+      "kind": "sma",
+      "period": 8,
+      "colour": "#C9A27E",
+      "at": "Five tools",
+      "until": "A clean chart"
+     },
+     {
+      "type": "indicator",
+      "kind": "ema",
+      "period": 12,
+      "colour": "#9AA5B1",
+      "at": {
+       "plus": 0.4,
+       "at": "Five tools"
+      },
+      "until": "A clean chart"
+     },
+     {
+      "type": "indicator",
+      "kind": "vwap",
+      "label": "VWAP",
+      "at": "A clean chart"
+     },
+     {
+      "type": "volume",
+      "at": "A clean chart"
+     },
+     {
+      "type": "openingRange",
+      "bars": 3,
+      "at": "A clean chart",
+      "highText": "ORH",
+      "lowText": "ORL"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "one opinion",
+      "openPalms"
+     ],
+     [
+      "A clean chart",
+      "presentL"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "one opinion",
+      "thinking"
+     ],
+     [
+      "A clean chart",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 1.2
+  }
+ ],
+ "dataLabel": "Synthetic: made-up prices",
+ "datasets": {
+  "orA": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "candles": [
+    [
+     5000,
+     5004.5,
+     4998,
+     5003,
+     5200
+    ],
+    [
+     5003,
+     5006,
+     5001.5,
+     5002.25,
+     3800
+    ],
+    [
+     5002.25,
+     5003.75,
+     4999.5,
+     5001,
+     3500
+    ],
+    [
+     5001,
+     5004,
+     5000.25,
+     5003.5,
+     2600
+    ],
+    [
+     5003.5,
+     5006.75,
+     5002.75,
+     5005.25,
+     2900
+    ],
+    [
+     5005.25,
+     5009.5,
+     5005,
+     5009,
+     5600
+    ],
+    [
+     5009,
+     5010.25,
+     5007.5,
+     5008,
+     3100
+    ],
+    [
+     5008,
+     5008.5,
+     5006.25,
+     5006.75,
+     2400
+    ],
+    [
+     5006.75,
+     5009.75,
+     5006.5,
+     5009.5,
+     3300
+    ],
+    [
+     5009.5,
+     5012,
+     5009,
+     5011.5,
+     2700
+    ],
+    [
+     5011.5,
+     5013.25,
+     5010.75,
+     5012.75,
+     2500
+    ],
+    [
+     5012.75,
+     5014,
+     5011.5,
+     5013.5,
+     2300
+    ],
+    [
+     5013.5,
+     5017,
+     5013,
+     5016.25,
+     3000
+    ],
+    [
+     5016.25,
+     5016.75,
+     5014.5,
+     5015,
+     2200
+    ],
+    [
+     5015,
+     5016,
+     5013.75,
+     5014.25,
+     2000
+    ],
+    [
+     5014.25,
+     5015.5,
+     5013.5,
+     5015,
+     1900
+    ],
+    [
+     5015,
+     5016.25,
+     5014.25,
+     5015.75,
+     2100
+    ],
+    [
+     5015.75,
+     5016.5,
+     5014.75,
+     5015.25,
+     1800
+    ],
+    [
+     5015.25,
+     5015.75,
+     5014,
+     5014.5,
+     1700
+    ]
+   ]
+  },
+  "orL": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "candles": [
+    [
+     5003.0,
+     5006.5,
+     5001.0,
+     5005.75,
+     5400
+    ],
+    [
+     5005.75,
+     5008.0,
+     5004.5,
+     5006.25,
+     3900
+    ],
+    [
+     5006.25,
+     5007.0,
+     5003.25,
+     5004.0,
+     3400
+    ],
+    [
+     5004.0,
+     5006.75,
+     5003.5,
+     5006.5,
+     2800
+    ],
+    [
+     5006.5,
+     5007.75,
+     5005.75,
+     5007.25,
+     3000
+    ],
+    [
+     5007.25,
+     5009.75,
+     5007.0,
+     5009.25,
+     5800
+    ],
+    [
+     5009.25,
+     5010.25,
+     5008.5,
+     5008.75,
+     3200
+    ],
+    [
+     5008.75,
+     5009.0,
+     5006.25,
+     5008.5,
+     2500
+    ],
+    [
+     5008.5,
+     5009.75,
+     5008.25,
+     5009.5,
+     3400
+    ],
+    [
+     5009.5,
+     5011.5,
+     5009.0,
+     5011.0,
+     2900
+    ],
+    [
+     5011.0,
+     5012.75,
+     5010.25,
+     5012.25,
+     2600
+    ],
+    [
+     5012.25,
+     5013.0,
+     5011.0,
+     5011.5,
+     2400
+    ],
+    [
+     5011.5,
+     5014.25,
+     5011.25,
+     5014.0,
+     3100
+    ],
+    [
+     5014.0,
+     5015.5,
+     5013.25,
+     5015.0,
+     2300
+    ],
+    [
+     5015.0,
+     5017.0,
+     5014.5,
+     5016.75,
+     2100
+    ],
+    [
+     5016.75,
+     5017.25,
+     5015.5,
+     5016.0,
+     2000
+    ]
+   ]
+  },
+  "orL2": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "candles": [
+    [
+     5003.0,
+     5006.5,
+     5001.0,
+     5005.75
+    ],
+    [
+     5005.75,
+     5008.0,
+     5004.5,
+     5006.25
+    ],
+    [
+     5006.25,
+     5007.0,
+     5003.25,
+     5004.0
+    ],
+    [
+     5004.0,
+     5006.75,
+     5003.5,
+     5006.5
+    ],
+    [
+     5006.5,
+     5007.75,
+     5005.75,
+     5007.25
+    ],
+    [
+     5007.25,
+     5009.75,
+     5007.0,
+     5009.25
+    ],
+    [
+     5009.25,
+     5010.25,
+     5008.5,
+     5008.75
+    ],
+    [
+     5008.75,
+     5009.0,
+     5006.25,
+     5008.5
+    ],
+    [
+     5008.5,
+     5009.75,
+     5008.25,
+     5009.5
+    ],
+    [
+     5009.5,
+     5010.5,
+     5008.0,
+     5008.25
+    ],
+    [
+     5008.25,
+     5008.75,
+     5006.75,
+     5007.0
+    ],
+    [
+     5007.0,
+     5007.5,
+     5005.25,
+     5005.5
+    ],
+    [
+     5005.5,
+     5006.5,
+     5004.0,
+     5004.75
+    ],
+    [
+     5004.75,
+     5005.5,
+     5003.5,
+     5005.0
+    ],
+    [
+     5005.0,
+     5006.0,
+     5004.25,
+     5005.5
+    ],
+    [
+     5005.5,
+     5006.25,
+     5004.75,
+     5005.75
+    ]
+   ]
+  },
+  "orS": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "candles": [
+    [
+     5018.0,
+     5021.0,
+     5016.5,
+     5017.25
+    ],
+    [
+     5017.25,
+     5019.5,
+     5014.0,
+     5015.0
+    ],
+    [
+     5015.0,
+     5018.25,
+     5014.75,
+     5017.5
+    ],
+    [
+     5017.5,
+     5018.0,
+     5014.5,
+     5015.25
+    ],
+    [
+     5015.25,
+     5015.75,
+     5012.25,
+     5012.75
+    ],
+    [
+     5012.75,
+     5013.5,
+     5011.5,
+     5012.25
+    ],
+    [
+     5012.25,
+     5014.75,
+     5012.0,
+     5013.5
+    ],
+    [
+     5013.5,
+     5013.75,
+     5011.75,
+     5012.0
+    ],
+    [
+     5012.0,
+     5012.5,
+     5010.0,
+     5010.5
+    ],
+    [
+     5010.5,
+     5011.25,
+     5008.75,
+     5009.0
+    ],
+    [
+     5009.0,
+     5010.0,
+     5007.75,
+     5008.25
+    ],
+    [
+     5008.25,
+     5008.5,
+     5005.5,
+     5006.25
+    ],
+    [
+     5006.25,
+     5007.5,
+     5005.75,
+     5007.0
+    ]
+   ]
+  },
+  "orF": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "candles": [
+    [
+     5003.0,
+     5006.5,
+     5001.0,
+     5005.75
+    ],
+    [
+     5005.75,
+     5008.0,
+     5004.5,
+     5006.25
+    ],
+    [
+     5006.25,
+     5007.0,
+     5003.25,
+     5004.0
+    ],
+    [
+     5004.0,
+     5006.75,
+     5003.5,
+     5006.5
+    ],
+    [
+     5006.5,
+     5009.0,
+     5005.75,
+     5008.75
+    ],
+    [
+     5008.75,
+     5009.25,
+     5006.25,
+     5006.5
+    ],
+    [
+     5006.5,
+     5007.0,
+     5004.25,
+     5004.75
+    ],
+    [
+     5004.75,
+     5005.25,
+     5003.0,
+     5003.5
+    ],
+    [
+     5003.5,
+     5005.5,
+     5003.25,
+     5005.0
+    ],
+    [
+     5005.0,
+     5006.75,
+     5004.5,
+     5006.25
+    ],
+    [
+     5006.25,
+     5007.25,
+     5005.0,
+     5005.5
+    ],
+    [
+     5005.5,
+     5006.0,
+     5003.5,
+     5004.0
+    ],
+    [
+     5004.0,
+     5005.75,
+     5003.75,
+     5005.25
+    ],
+    [
+     5005.25,
+     5006.5,
+     5004.75,
+     5006.0
+    ],
+    [
+     5006.0,
+     5006.75,
+     5004.5,
+     5004.75
+    ],
+    [
+     5004.75,
+     5005.25,
+     5003.25,
+     5003.75
+    ],
+    [
+     5003.75,
+     5005.5,
+     5003.5,
+     5005.0
+    ],
+    [
+     5005.0,
+     5006.25,
+     5004.5,
+     5005.75
+    ],
+    [
+     5005.75,
+     5006.5,
+     5004.75,
+     5005.25
+    ],
+    [
+     5005.25,
+     5006.0,
+     5004.5,
+     5005.5
+    ],
+    [
+     5005.5,
+     5006.25,
+     5004.75,
+     5005.0
+    ],
+    [
+     5005.0,
+     5005.75,
+     5004.25,
+     5004.5
+    ]
+   ]
+  },
+  "orC": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "candles": [
+    [
+     5003.0,
+     5006.5,
+     5001.0,
+     5005.75
+    ],
+    [
+     5005.75,
+     5008.0,
+     5004.5,
+     5006.25
+    ],
+    [
+     5006.25,
+     5007.0,
+     5003.25,
+     5004.0
+    ],
+    [
+     5004.0,
+     5006.75,
+     5003.5,
+     5006.5
+    ],
+    [
+     5006.5,
+     5009.0,
+     5005.75,
+     5008.5
+    ],
+    [
+     5008.5,
+     5008.75,
+     5005.5,
+     5006.0
+    ],
+    [
+     5006.0,
+     5006.5,
+     5002.25,
+     5003.0
+    ],
+    [
+     5003.0,
+     5003.25,
+     4999.75,
+     5000.5
+    ],
+    [
+     5000.5,
+     5003.5,
+     5000.25,
+     5003.0
+    ],
+    [
+     5003.0,
+     5005.25,
+     5002.5,
+     5004.75
+    ],
+    [
+     5004.75,
+     5006.0,
+     5003.75,
+     5004.25
+    ],
+    [
+     5004.25,
+     5004.75,
+     5002.0,
+     5002.5
+    ],
+    [
+     5002.5,
+     5004.5,
+     5002.25,
+     5004.0
+    ],
+    [
+     5004.0,
+     5005.5,
+     5003.25,
+     5005.0
+    ]
+   ]
+  },
+  "orN": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "candles": [
+    [
+     5050.0,
+     5051.75,
+     5049.25,
+     5051.0
+    ],
+    [
+     5051.0,
+     5052.25,
+     5050.5,
+     5050.75
+    ],
+    [
+     5050.75,
+     5051.5,
+     5049.75,
+     5051.25
+    ],
+    [
+     5051.25,
+     5052.0,
+     5050.5,
+     5051.75
+    ],
+    [
+     5051.75,
+     5053.5,
+     5051.5,
+     5053.25
+    ],
+    [
+     5053.25,
+     5054.0,
+     5052.5,
+     5053.5
+    ],
+    [
+     5053.5,
+     5054.25,
+     5052.75,
+     5053.0
+    ],
+    [
+     5053.0,
+     5053.75,
+     5052.25,
+     5053.5
+    ],
+    [
+     5053.5,
+     5055.0,
+     5053.25,
+     5054.75
+    ],
+    [
+     5054.75,
+     5055.5,
+     5054.0,
+     5055.25
+    ]
+   ]
+  },
+  "orW": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "candles": [
+    [
+     5100.0,
+     5106.5,
+     5098.5,
+     5105.75
+    ],
+    [
+     5105.75,
+     5108.25,
+     5099.0,
+     5100.5
+    ],
+    [
+     5100.5,
+     5102.0,
+     5096.25,
+     5097.0
+    ],
+    [
+     5097.0,
+     5101.5,
+     5096.75,
+     5100.75
+    ],
+    [
+     5100.75,
+     5104.0,
+     5099.5,
+     5103.25
+    ],
+    [
+     5103.25,
+     5105.5,
+     5101.75,
+     5102.0
+    ],
+    [
+     5102.0,
+     5103.25,
+     5099.25,
+     5099.75
+    ],
+    [
+     5099.75,
+     5102.5,
+     5099.0,
+     5101.75
+    ],
+    [
+     5101.75,
+     5104.75,
+     5101.0,
+     5104.25
+    ],
+    [
+     5104.25,
+     5106.0,
+     5103.0,
+     5103.5
+    ]
+   ]
+  },
+  "h1up": {
+   "kind": "swings",
+   "seed": 11,
+   "start": "9:30",
+   "minutesPerCandle": 60,
+   "pivots": [
+    [
+     0,
+     5000
+    ],
+    [
+     5,
+     5014
+    ],
+    [
+     9,
+     5006
+    ],
+    [
+     15,
+     5024
+    ],
+    [
+     19,
+     5015
+    ],
+    [
+     25,
+     5036
+    ],
+    [
+     29,
+     5027
+    ],
+    [
+     35,
+     5048
+    ]
+   ],
+   "swingThreshold": 5
+  },
+  "h1down": {
+   "kind": "swings",
+   "seed": 5,
+   "start": "9:30",
+   "minutesPerCandle": 60,
+   "pivots": [
+    [
+     0,
+     5050
+    ],
+    [
+     5,
+     5036
+    ],
+    [
+     9,
+     5044
+    ],
+    [
+     15,
+     5026
+    ],
+    [
+     19,
+     5035
+    ],
+    [
+     25,
+     5014
+    ],
+    [
+     29,
+     5023
+    ],
+    [
+     35,
+     5002
+    ]
+   ],
+   "swingThreshold": 5
+  }
+ },
+ "pronounce": {
+  "VWAP": "vee-wop"
+ }
+}

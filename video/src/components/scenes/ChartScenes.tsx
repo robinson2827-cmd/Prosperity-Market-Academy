@@ -20,10 +20,13 @@ export const Split: React.FC<{ panels: Panel[] }> = ({ panels }) => {
   const cue = useCue();
   // On vertical video with no headline, the panels also use the headline's space.
   const st = layout.vertical && !scene.onScreen ? { ...layout.stage, y: layout.header.y, h: layout.stage.h + layout.stage.y - layout.header.y } : layout.stage;
-  const gap = 36, head = 96 * layout.s;
+  const n = panels.length, gap = layout.vertical && n > 2 ? 24 : 36;
+  // Three stacked panels on vertical video get a slimmer title row, so the charts keep their height.
+  const slim = layout.vertical && n > 2;
+  const head = (slim ? 66 : 96) * layout.s;
   const boxes: Box[] = layout.vertical
-    ? panels.map((_, i) => ({ x: st.x, y: st.y + i * (st.h / 2 + gap / 2), w: st.w, h: st.h / 2 - gap / 2 }))
-    : panels.map((_, i) => ({ x: st.x + i * (st.w / 2 + gap / 2), y: st.y, w: st.w / 2 - gap / 2, h: st.h }));
+    ? panels.map((_, i) => ({ x: st.x, y: st.y + i * ((st.h + gap) / n), w: st.w, h: (st.h + gap) / n - gap }))
+    : panels.map((_, i) => ({ x: st.x + i * ((st.w + gap) / n), y: st.y, w: (st.w + gap) / n - gap, h: st.h }));
   return (
     <>
       {panels.map((p, i) => {
@@ -33,8 +36,13 @@ export const Split: React.FC<{ panels: Panel[] }> = ({ panels }) => {
           <React.Fragment key={i}>
             <Chart {...p} enter={at} compact box={{ x: b.x, y: b.y + head, w: b.w, h: b.h - head }} timeAxis={!layout.vertical} />
             <div style={{ position: 'absolute', left: b.x + 8, top: b.y, width: b.w, opacity: op, transform: `translateY(${(1 - op) * 14}px)` }}>
-              <div style={{ fontFamily: serif, fontWeight: 700, fontSize: 46 * layout.s, color: C.cream, lineHeight: 1.1 }}>{p.title}</div>
-              {p.subtitle && <div style={{ fontFamily: sans, fontWeight: 600, fontSize: 26 * layout.s, color: C.gold, marginTop: 6 }}>{p.subtitle}</div>}
+              {slim
+                ? <div style={{ fontFamily: serif, fontWeight: 700, fontSize: 38 * layout.s, color: C.cream, lineHeight: 1.1 }}>{p.title}
+                    {p.subtitle && <span style={{ fontFamily: sans, fontWeight: 600, fontSize: 26 * layout.s, color: C.gold, marginLeft: 16 }}>{p.subtitle}</span>}</div>
+                : <>
+                    <div style={{ fontFamily: serif, fontWeight: 700, fontSize: 46 * layout.s, color: C.cream, lineHeight: 1.1 }}>{p.title}</div>
+                    {p.subtitle && <div style={{ fontFamily: sans, fontWeight: 600, fontSize: 26 * layout.s, color: C.gold, marginTop: 6 }}>{p.subtitle}</div>}
+                  </>}
             </div>
           </React.Fragment>
         );

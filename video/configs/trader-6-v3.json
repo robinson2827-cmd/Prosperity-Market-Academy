@@ -1,0 +1,1579 @@
+{
+ "key": "trader-6-v3",
+ "title": "A failed ORB setup",
+ "course": "Course 2 · The Strategic Trader",
+ "module": "Module 6 · The ORB entry model",
+ "embedAs": "trader-6-v3",
+ "style": "explainer",
+ "status": "draft",
+ "voice": {
+  "engine": "kokoro",
+  "id": "am_puck",
+  "speed": 0.93,
+  "character": "charlie"
+ },
+ "scenes": [
+  {
+   "id": "range",
+   "component": "Chart",
+   "narration": "Same range as before. This time, watch what happens.",
+   "onScreen": [
+    {
+     "text": "Synthetic · ORH 5,008.00 · ORL 5,001.00",
+     "at": "Same range"
+    }
+   ],
+   "props": {
+    "data": "orF",
+    "view": [
+     0,
+     21
+    ],
+    "reveal": [
+     {
+      "count": 3,
+      "at": 0.1
+     },
+     {
+      "count": 4,
+      "at": "watch what happens"
+     }
+    ],
+    "layers": [
+     {
+      "type": "openingRange",
+      "bars": 3,
+      "at": 0.3,
+      "highText": "ORH",
+      "lowText": "ORL"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "watch what happens",
+      "presentL"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "watch what happens",
+      "curious"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "dev",
+   "component": "CharacterScene",
+   "narration": "The nine fifty candle closes just above the high. Dev is tempted to buy straight away.",
+   "onScreen": [
+    {
+     "text": "Step 1 only",
+     "at": "Dev is tempted"
+    }
+   ],
+   "props": {
+    "env": "home",
+    "cast": [
+     {
+      "who": "sam",
+      "x": 760,
+      "poses": [
+       [
+        0,
+        "idle"
+       ],
+       [
+        "Dev is tempted",
+        "think"
+       ],
+       [
+        "buy straight away",
+        "pointR"
+       ]
+      ],
+      "expressions": [
+       [
+        0,
+        "neutral"
+       ],
+       [
+        "closes just above",
+        "curious"
+       ],
+       [
+        "buy straight away",
+        "smile"
+       ]
+      ],
+      "turns": [
+       [
+        0,
+        0.25
+       ]
+      ]
+     }
+    ],
+    "callouts": [
+     {
+      "text": "9:50 candle closes at 5,008.75",
+      "at": "closes just above",
+      "x": 1370,
+      "y": 250,
+      "big": false,
+      "sub": "Just above ORH 5,008.00 · synthetic",
+      "vx": 540,
+      "vy": 1020
+     },
+     {
+      "text": "Buy now?",
+      "at": "Dev is tempted",
+      "x": 1370,
+      "y": 560,
+      "big": true,
+      "sub": "Only step 1 is met",
+      "vx": 540,
+      "vy": 1230
+     }
+    ]
+   }
+  },
+  {
+   "id": "failed",
+   "component": "Chart",
+   "narration": "The next candle closes back inside the range. The breakout has failed. Under our rules, there's no setup.",
+   "onScreen": [
+    {
+     "text": "**Failed breakout:** no trade",
+     "at": "The breakout has failed"
+    }
+   ],
+   "props": {
+    "data": "orF",
+    "view": [
+     0,
+     21
+    ],
+    "reveal": [
+     {
+      "count": 5,
+      "at": 0
+     },
+     {
+      "count": 6,
+      "at": 0.2,
+      "forming": true
+     }
+    ],
+    "layers": [
+     {
+      "type": "openingRange",
+      "bars": 3,
+      "at": -1,
+      "highText": "ORH",
+      "lowText": "ORL"
+     },
+     {
+      "type": "marker",
+      "i": 4,
+      "text": "Close above",
+      "at": -1,
+      "side": "above",
+      "colour": "#2BB88A"
+     },
+     {
+      "type": "marker",
+      "i": 5,
+      "text": "Closed back inside: failed",
+      "at": "The breakout has failed",
+      "side": "below",
+      "colour": "#D9734E"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "The breakout has failed",
+      "presentL"
+     ],
+     [
+      "there's no setup",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "The breakout has failed",
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "ghost",
+   "component": "Chart",
+   "narration": "If Dev had jumped in on the first close, he'd have been caught in the failure. Waiting for the retest and confirmation kept him out.",
+   "onScreen": [
+    {
+     "text": "Breakout-only entry: **stopped out**",
+     "at": "caught in the failure"
+    }
+   ],
+   "props": {
+    "data": "orF",
+    "view": [
+     0,
+     21
+    ],
+    "reveal": [
+     {
+      "count": 6,
+      "at": 0
+     },
+     {
+      "count": 7,
+      "at": "caught in the failure",
+      "forming": true
+     }
+    ],
+    "layers": [
+     {
+      "type": "openingRange",
+      "bars": 3,
+      "at": -1,
+      "highText": "ORH",
+      "lowText": "ORL"
+     },
+     {
+      "type": "risk",
+      "side": "long",
+      "entry": 5008.75,
+      "stop": 5005.5,
+      "targets": [],
+      "from": 4,
+      "at": "jumped in",
+      "entryText": "Dev's entry",
+      "stopAt": "the first close"
+     },
+     {
+      "type": "marker",
+      "i": 6,
+      "text": "Stop hit",
+      "at": {
+       "plus": 1.3,
+       "at": "caught in the failure"
+      },
+      "side": "below",
+      "colour": "#D9734E"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "caught in the failure",
+      "presentL"
+     ],
+     [
+      "kept him out",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "caught in the failure",
+      "concerned"
+     ],
+     [
+      "kept him out",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "chop",
+   "component": "Chart",
+   "narration": "The morning chops sideways, and the eleven o'clock cut-off arrives. No trade today.",
+   "onScreen": [
+    {
+     "text": "No trade is a result",
+     "at": "No trade today"
+    }
+   ],
+   "props": {
+    "data": "orF",
+    "view": [
+     0,
+     21
+    ],
+    "reveal": [
+     {
+      "count": 7,
+      "at": 0
+     },
+     {
+      "count": 19,
+      "at": 0.2,
+      "until": "cut-off arrives"
+     }
+    ],
+    "layers": [
+     {
+      "type": "openingRange",
+      "bars": 3,
+      "at": -1,
+      "highText": "ORH",
+      "lowText": "ORL"
+     },
+     {
+      "type": "highlight",
+      "candles": [
+       18,
+       21
+      ],
+      "text": "After 11:00: no new trades",
+      "at": "eleven o'clock"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "chops sideways",
+      "presentL"
+     ],
+     [
+      "No trade today",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "No trade today",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 1.0
+  },
+  {
+   "id": "invalid",
+   "component": "Board",
+   "narration": "Other no-trade situations: entering before the range is complete, entering on a candle that hasn't closed, chasing a move you missed, or major news due in the next few minutes.",
+   "onScreen": [
+    {
+     "text": "Invalid setups",
+     "at": "no-trade situations"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "clock",
+      "title": "Entering before 9:45",
+      "x": 0.27,
+      "y": 0.25,
+      "vx": 0.27,
+      "vy": 0.2,
+      "w": 0.42,
+      "vw": 0.47,
+      "at": "before the range",
+      "text": "The range is not complete",
+      "tone": "copper"
+     },
+     {
+      "kind": "card",
+      "icon": "candle",
+      "title": "A forming candle",
+      "x": 0.73,
+      "y": 0.25,
+      "vx": 0.73,
+      "vy": 0.2,
+      "w": 0.42,
+      "vw": 0.47,
+      "at": "hasn't closed",
+      "text": "It hasn't closed yet",
+      "tone": "copper"
+     },
+     {
+      "kind": "card",
+      "icon": "warn",
+      "title": "Chasing the move",
+      "x": 0.27,
+      "y": 0.68,
+      "vx": 0.27,
+      "vy": 0.52,
+      "w": 0.42,
+      "vw": 0.47,
+      "at": "chasing a move",
+      "text": "Far from the planned entry",
+      "tone": "copper"
+     },
+     {
+      "kind": "card",
+      "icon": "news",
+      "title": "Major news in minutes",
+      "x": 0.73,
+      "y": 0.68,
+      "vx": 0.73,
+      "vy": 0.52,
+      "w": 0.42,
+      "vw": 0.47,
+      "at": "major news",
+      "text": "A big release is due",
+      "tone": "copper"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "before the range",
+      "presentL"
+     ],
+     [
+      "major news",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "major news",
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "try",
+   "component": "Demo",
+   "narration": "Practise spotting premature entries in this module.",
+   "onScreen": [
+    {
+     "text": "Try it: **Premature or rules met?**",
+     "at": "Practise"
+    }
+   ],
+   "props": {
+    "frames": [
+     {
+      "src": "captures/c2-early-a.png",
+      "w": 920,
+      "h": 1174,
+      "vw": 558,
+      "vh": 1261
+     },
+     {
+      "src": "captures/c2-early-b.png",
+      "w": 920,
+      "h": 1200,
+      "vw": 558,
+      "vh": 1288,
+      "at": {
+       "plus": 0.35,
+       "at": 1.3
+      }
+     },
+     {
+      "src": "captures/c2-early-c.png",
+      "w": 920,
+      "h": 1226,
+      "vw": 558,
+      "vh": 1314,
+      "at": {
+       "plus": 0.35,
+       "at": 3.0
+      }
+     }
+    ],
+    "cursor": [
+     {
+      "x": 668,
+      "y": 318,
+      "vx": 403,
+      "vy": 290,
+      "at": 1.3
+     },
+     {
+      "x": 668,
+      "y": 468,
+      "vx": 403,
+      "vy": 465,
+      "at": 3.0
+     }
+    ],
+    "title": "Prosperity Market Academy · interactive activity",
+    "start": 0,
+    "vstart": 0
+   },
+   "hold": 2.6
+  },
+  {
+   "id": "missed",
+   "component": "Board",
+   "narration": "A missed trade costs nothing. A chased trade often does.",
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "shield",
+      "title": "A missed trade",
+      "x": 0.27,
+      "y": 0.42,
+      "vx": 0.5,
+      "vy": 0.27,
+      "w": 0.4,
+      "vw": 0.85,
+      "at": "A missed trade",
+      "value": "Costs nothing",
+      "tone": "emerald"
+     },
+     {
+      "kind": "card",
+      "icon": "warn",
+      "title": "A chased trade",
+      "x": 0.73,
+      "y": 0.42,
+      "vx": 0.5,
+      "vy": 0.63,
+      "w": 0.4,
+      "vw": 0.85,
+      "at": "A chased trade",
+      "value": "Often costs",
+      "tone": "copper"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "A missed trade",
+      "presentL"
+     ],
+     [
+      "A chased trade",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "A missed trade",
+      "smile"
+     ],
+     [
+      "A chased trade",
+      "concerned"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   },
+   "hold": 1.2
+  }
+ ],
+ "scriptChanges": [
+  "Scene 2 now says \"The nine fifty candle closes just above the high\" instead of \"At nine fifty, a candle closes…\": a candle is named by the time it starts (Phase 1 fix).",
+  "Dev, as in the script, is played by a silent supporting figure; the production inventory listed Nikki for this video. Charlie narrates."
+ ],
+ "dataLabel": "Synthetic: made-up prices",
+ "datasets": {
+  "orA": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "candles": [
+    [
+     5000,
+     5004.5,
+     4998,
+     5003,
+     5200
+    ],
+    [
+     5003,
+     5006,
+     5001.5,
+     5002.25,
+     3800
+    ],
+    [
+     5002.25,
+     5003.75,
+     4999.5,
+     5001,
+     3500
+    ],
+    [
+     5001,
+     5004,
+     5000.25,
+     5003.5,
+     2600
+    ],
+    [
+     5003.5,
+     5006.75,
+     5002.75,
+     5005.25,
+     2900
+    ],
+    [
+     5005.25,
+     5009.5,
+     5005,
+     5009,
+     5600
+    ],
+    [
+     5009,
+     5010.25,
+     5007.5,
+     5008,
+     3100
+    ],
+    [
+     5008,
+     5008.5,
+     5006.25,
+     5006.75,
+     2400
+    ],
+    [
+     5006.75,
+     5009.75,
+     5006.5,
+     5009.5,
+     3300
+    ],
+    [
+     5009.5,
+     5012,
+     5009,
+     5011.5,
+     2700
+    ],
+    [
+     5011.5,
+     5013.25,
+     5010.75,
+     5012.75,
+     2500
+    ],
+    [
+     5012.75,
+     5014,
+     5011.5,
+     5013.5,
+     2300
+    ],
+    [
+     5013.5,
+     5017,
+     5013,
+     5016.25,
+     3000
+    ],
+    [
+     5016.25,
+     5016.75,
+     5014.5,
+     5015,
+     2200
+    ],
+    [
+     5015,
+     5016,
+     5013.75,
+     5014.25,
+     2000
+    ],
+    [
+     5014.25,
+     5015.5,
+     5013.5,
+     5015,
+     1900
+    ],
+    [
+     5015,
+     5016.25,
+     5014.25,
+     5015.75,
+     2100
+    ],
+    [
+     5015.75,
+     5016.5,
+     5014.75,
+     5015.25,
+     1800
+    ],
+    [
+     5015.25,
+     5015.75,
+     5014,
+     5014.5,
+     1700
+    ]
+   ]
+  },
+  "orL": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "candles": [
+    [
+     5003.0,
+     5006.5,
+     5001.0,
+     5005.75,
+     5400
+    ],
+    [
+     5005.75,
+     5008.0,
+     5004.5,
+     5006.25,
+     3900
+    ],
+    [
+     5006.25,
+     5007.0,
+     5003.25,
+     5004.0,
+     3400
+    ],
+    [
+     5004.0,
+     5006.75,
+     5003.5,
+     5006.5,
+     2800
+    ],
+    [
+     5006.5,
+     5007.75,
+     5005.75,
+     5007.25,
+     3000
+    ],
+    [
+     5007.25,
+     5009.75,
+     5007.0,
+     5009.25,
+     5800
+    ],
+    [
+     5009.25,
+     5010.25,
+     5008.5,
+     5008.75,
+     3200
+    ],
+    [
+     5008.75,
+     5009.0,
+     5006.25,
+     5008.5,
+     2500
+    ],
+    [
+     5008.5,
+     5009.75,
+     5008.25,
+     5009.5,
+     3400
+    ],
+    [
+     5009.5,
+     5011.5,
+     5009.0,
+     5011.0,
+     2900
+    ],
+    [
+     5011.0,
+     5012.75,
+     5010.25,
+     5012.25,
+     2600
+    ],
+    [
+     5012.25,
+     5013.0,
+     5011.0,
+     5011.5,
+     2400
+    ],
+    [
+     5011.5,
+     5014.25,
+     5011.25,
+     5014.0,
+     3100
+    ],
+    [
+     5014.0,
+     5015.5,
+     5013.25,
+     5015.0,
+     2300
+    ],
+    [
+     5015.0,
+     5017.0,
+     5014.5,
+     5016.75,
+     2100
+    ],
+    [
+     5016.75,
+     5017.25,
+     5015.5,
+     5016.0,
+     2000
+    ]
+   ]
+  },
+  "orL2": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "candles": [
+    [
+     5003.0,
+     5006.5,
+     5001.0,
+     5005.75
+    ],
+    [
+     5005.75,
+     5008.0,
+     5004.5,
+     5006.25
+    ],
+    [
+     5006.25,
+     5007.0,
+     5003.25,
+     5004.0
+    ],
+    [
+     5004.0,
+     5006.75,
+     5003.5,
+     5006.5
+    ],
+    [
+     5006.5,
+     5007.75,
+     5005.75,
+     5007.25
+    ],
+    [
+     5007.25,
+     5009.75,
+     5007.0,
+     5009.25
+    ],
+    [
+     5009.25,
+     5010.25,
+     5008.5,
+     5008.75
+    ],
+    [
+     5008.75,
+     5009.0,
+     5006.25,
+     5008.5
+    ],
+    [
+     5008.5,
+     5009.75,
+     5008.25,
+     5009.5
+    ],
+    [
+     5009.5,
+     5010.5,
+     5008.0,
+     5008.25
+    ],
+    [
+     5008.25,
+     5008.75,
+     5006.75,
+     5007.0
+    ],
+    [
+     5007.0,
+     5007.5,
+     5005.25,
+     5005.5
+    ],
+    [
+     5005.5,
+     5006.5,
+     5004.0,
+     5004.75
+    ],
+    [
+     5004.75,
+     5005.5,
+     5003.5,
+     5005.0
+    ],
+    [
+     5005.0,
+     5006.0,
+     5004.25,
+     5005.5
+    ],
+    [
+     5005.5,
+     5006.25,
+     5004.75,
+     5005.75
+    ]
+   ]
+  },
+  "orS": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "candles": [
+    [
+     5018.0,
+     5021.0,
+     5016.5,
+     5017.25
+    ],
+    [
+     5017.25,
+     5019.5,
+     5014.0,
+     5015.0
+    ],
+    [
+     5015.0,
+     5018.25,
+     5014.75,
+     5017.5
+    ],
+    [
+     5017.5,
+     5018.0,
+     5014.5,
+     5015.25
+    ],
+    [
+     5015.25,
+     5015.75,
+     5012.25,
+     5012.75
+    ],
+    [
+     5012.75,
+     5013.5,
+     5011.5,
+     5012.25
+    ],
+    [
+     5012.25,
+     5014.75,
+     5012.0,
+     5013.5
+    ],
+    [
+     5013.5,
+     5013.75,
+     5011.75,
+     5012.0
+    ],
+    [
+     5012.0,
+     5012.5,
+     5010.0,
+     5010.5
+    ],
+    [
+     5010.5,
+     5011.25,
+     5008.75,
+     5009.0
+    ],
+    [
+     5009.0,
+     5010.0,
+     5007.75,
+     5008.25
+    ],
+    [
+     5008.25,
+     5008.5,
+     5005.5,
+     5006.25
+    ],
+    [
+     5006.25,
+     5007.5,
+     5005.75,
+     5007.0
+    ]
+   ]
+  },
+  "orF": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "candles": [
+    [
+     5003.0,
+     5006.5,
+     5001.0,
+     5005.75
+    ],
+    [
+     5005.75,
+     5008.0,
+     5004.5,
+     5006.25
+    ],
+    [
+     5006.25,
+     5007.0,
+     5003.25,
+     5004.0
+    ],
+    [
+     5004.0,
+     5006.75,
+     5003.5,
+     5006.5
+    ],
+    [
+     5006.5,
+     5009.0,
+     5005.75,
+     5008.75
+    ],
+    [
+     5008.75,
+     5009.25,
+     5006.25,
+     5006.5
+    ],
+    [
+     5006.5,
+     5007.0,
+     5004.25,
+     5004.75
+    ],
+    [
+     5004.75,
+     5005.25,
+     5003.0,
+     5003.5
+    ],
+    [
+     5003.5,
+     5005.5,
+     5003.25,
+     5005.0
+    ],
+    [
+     5005.0,
+     5006.75,
+     5004.5,
+     5006.25
+    ],
+    [
+     5006.25,
+     5007.25,
+     5005.0,
+     5005.5
+    ],
+    [
+     5005.5,
+     5006.0,
+     5003.5,
+     5004.0
+    ],
+    [
+     5004.0,
+     5005.75,
+     5003.75,
+     5005.25
+    ],
+    [
+     5005.25,
+     5006.5,
+     5004.75,
+     5006.0
+    ],
+    [
+     5006.0,
+     5006.75,
+     5004.5,
+     5004.75
+    ],
+    [
+     5004.75,
+     5005.25,
+     5003.25,
+     5003.75
+    ],
+    [
+     5003.75,
+     5005.5,
+     5003.5,
+     5005.0
+    ],
+    [
+     5005.0,
+     5006.25,
+     5004.5,
+     5005.75
+    ],
+    [
+     5005.75,
+     5006.5,
+     5004.75,
+     5005.25
+    ],
+    [
+     5005.25,
+     5006.0,
+     5004.5,
+     5005.5
+    ],
+    [
+     5005.5,
+     5006.25,
+     5004.75,
+     5005.0
+    ],
+    [
+     5005.0,
+     5005.75,
+     5004.25,
+     5004.5
+    ]
+   ]
+  },
+  "orC": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "candles": [
+    [
+     5003.0,
+     5006.5,
+     5001.0,
+     5005.75
+    ],
+    [
+     5005.75,
+     5008.0,
+     5004.5,
+     5006.25
+    ],
+    [
+     5006.25,
+     5007.0,
+     5003.25,
+     5004.0
+    ],
+    [
+     5004.0,
+     5006.75,
+     5003.5,
+     5006.5
+    ],
+    [
+     5006.5,
+     5009.0,
+     5005.75,
+     5008.5
+    ],
+    [
+     5008.5,
+     5008.75,
+     5005.5,
+     5006.0
+    ],
+    [
+     5006.0,
+     5006.5,
+     5002.25,
+     5003.0
+    ],
+    [
+     5003.0,
+     5003.25,
+     4999.75,
+     5000.5
+    ],
+    [
+     5000.5,
+     5003.5,
+     5000.25,
+     5003.0
+    ],
+    [
+     5003.0,
+     5005.25,
+     5002.5,
+     5004.75
+    ],
+    [
+     5004.75,
+     5006.0,
+     5003.75,
+     5004.25
+    ],
+    [
+     5004.25,
+     5004.75,
+     5002.0,
+     5002.5
+    ],
+    [
+     5002.5,
+     5004.5,
+     5002.25,
+     5004.0
+    ],
+    [
+     5004.0,
+     5005.5,
+     5003.25,
+     5005.0
+    ]
+   ]
+  },
+  "orN": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "candles": [
+    [
+     5050.0,
+     5051.75,
+     5049.25,
+     5051.0
+    ],
+    [
+     5051.0,
+     5052.25,
+     5050.5,
+     5050.75
+    ],
+    [
+     5050.75,
+     5051.5,
+     5049.75,
+     5051.25
+    ],
+    [
+     5051.25,
+     5052.0,
+     5050.5,
+     5051.75
+    ],
+    [
+     5051.75,
+     5053.5,
+     5051.5,
+     5053.25
+    ],
+    [
+     5053.25,
+     5054.0,
+     5052.5,
+     5053.5
+    ],
+    [
+     5053.5,
+     5054.25,
+     5052.75,
+     5053.0
+    ],
+    [
+     5053.0,
+     5053.75,
+     5052.25,
+     5053.5
+    ],
+    [
+     5053.5,
+     5055.0,
+     5053.25,
+     5054.75
+    ],
+    [
+     5054.75,
+     5055.5,
+     5054.0,
+     5055.25
+    ]
+   ]
+  },
+  "orW": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 5,
+   "candles": [
+    [
+     5100.0,
+     5106.5,
+     5098.5,
+     5105.75
+    ],
+    [
+     5105.75,
+     5108.25,
+     5099.0,
+     5100.5
+    ],
+    [
+     5100.5,
+     5102.0,
+     5096.25,
+     5097.0
+    ],
+    [
+     5097.0,
+     5101.5,
+     5096.75,
+     5100.75
+    ],
+    [
+     5100.75,
+     5104.0,
+     5099.5,
+     5103.25
+    ],
+    [
+     5103.25,
+     5105.5,
+     5101.75,
+     5102.0
+    ],
+    [
+     5102.0,
+     5103.25,
+     5099.25,
+     5099.75
+    ],
+    [
+     5099.75,
+     5102.5,
+     5099.0,
+     5101.75
+    ],
+    [
+     5101.75,
+     5104.75,
+     5101.0,
+     5104.25
+    ],
+    [
+     5104.25,
+     5106.0,
+     5103.0,
+     5103.5
+    ]
+   ]
+  },
+  "h1up": {
+   "kind": "swings",
+   "seed": 11,
+   "start": "9:30",
+   "minutesPerCandle": 60,
+   "pivots": [
+    [
+     0,
+     5000
+    ],
+    [
+     5,
+     5014
+    ],
+    [
+     9,
+     5006
+    ],
+    [
+     15,
+     5024
+    ],
+    [
+     19,
+     5015
+    ],
+    [
+     25,
+     5036
+    ],
+    [
+     29,
+     5027
+    ],
+    [
+     35,
+     5048
+    ]
+   ],
+   "swingThreshold": 5
+  },
+  "h1down": {
+   "kind": "swings",
+   "seed": 5,
+   "start": "9:30",
+   "minutesPerCandle": 60,
+   "pivots": [
+    [
+     0,
+     5050
+    ],
+    [
+     5,
+     5036
+    ],
+    [
+     9,
+     5044
+    ],
+    [
+     15,
+     5026
+    ],
+    [
+     19,
+     5035
+    ],
+    [
+     25,
+     5014
+    ],
+    [
+     29,
+     5023
+    ],
+    [
+     35,
+     5002
+    ]
+   ],
+   "swingThreshold": 5
+  }
+ }
+}

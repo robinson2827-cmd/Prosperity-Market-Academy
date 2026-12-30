@@ -53,7 +53,7 @@ if (planFile) {
       const page = await browser.newPage({ viewport: view.vp, deviceScaleFactor: 2, reducedMotion: 'reduce' });
       await page.goto(`http://127.0.0.1:${port}/${plan.route}`);
       await page.waitForTimeout(700);
-      await page.addStyleTag({ content: '.toast,.burst{display:none!important}' });
+      await page.addStyleTag({ content: '.toast,.burst{display:none!important} header{position:static!important}' });
       if (plan.open) { await page.click(plan.open); await page.waitForTimeout(800); }
       let last = null;
       for (const st of plan.steps) {

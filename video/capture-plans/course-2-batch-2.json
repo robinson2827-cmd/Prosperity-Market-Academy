@@ -1,0 +1,52 @@
+[
+ {"route": "#trader-5", "open": "text=Find the opening range candles", "steps": [
+  {"shot": "c2-orf-a", "marks": {"chart": "article.panel .ofw"}},
+  {"click": "article.panel .ofb[data-i=\"0\"]", "id": "c0"},
+  {"shot": "c2-orf-b"},
+  {"click": "article.panel .ofb[data-i=\"1\"]", "id": "c1"},
+  {"shot": "c2-orf-c"},
+  {"click": "article.panel .ofb[data-i=\"2\"]", "id": "c2"},
+  {"shot": "c2-orf-d"},
+  {"click": "#ofc", "id": "check"},
+  {"shot": "c2-orf-e"}]},
+ {"route": "#trader-5", "open": "text=Draw the ORH and ORL", "steps": [
+  {"shot": "c2-ord-a"},
+  {"set": "#odh", "value": "5006", "id": "orh"},
+  {"shot": "c2-ord-b"},
+  {"set": "#odl", "value": "4998", "id": "orl"},
+  {"shot": "c2-ord-c"}]},
+ {"route": "#trader-5", "open": "text=Valid or invalid breakout?", "steps": [
+  {"shot": "c2-orv-a"},
+  {"click": "article.panel button:has-text(\"Invalid: range not complete\") >> nth=0", "id": "q1"},
+  {"shot": "c2-orv-b"},
+  {"click": "article.panel button:has-text(\"Invalid: only the wick broke\") >> nth=1", "id": "q2"},
+  {"shot": "c2-orv-c"}]},
+ {"route": "#trader-6", "open": "text=Premature or rules met?", "steps": [
+  {"shot": "c2-early-a"},
+  {"click": "article.panel button:has-text(\"Premature or off-plan\") >> nth=0", "id": "q1"},
+  {"shot": "c2-early-b"},
+  {"click": "article.panel button:has-text(\"Premature or off-plan\") >> nth=1", "id": "q2"},
+  {"shot": "c2-early-c"}]},
+ {"route": "#trader-7", "open": "text=Toggle the indicators", "steps": [
+  {"shot": "c2-tog-a", "marks": {"chart": "article.panel svg"}},
+  {"click": "article.panel button:has-text(\"Volume\") >> nth=0", "id": "volume"},
+  {"shot": "c2-tog-b", "marks": {"chart": "article.panel svg"}},
+  {"click": "article.panel button:has-text(\"Above both\")", "id": "above"},
+  {"shot": "c2-tog-c"}]},
+ {"route": "#trader-7", "open": "text=Build your confluence checklist", "steps": [
+  {"shot": "c2-cfb-a"},
+  {"click": "article.panel label:has-text(\"Breakout volume\") input", "id": "i1"},
+  {"shot": "c2-cfb-b"},
+  {"click": "article.panel label:has-text(\"right side of VWAP\") input", "id": "i2"},
+  {"shot": "c2-cfb-c"},
+  {"click": "article.panel label:has-text(\"higher-timeframe trend\") input", "id": "i3"},
+  {"shot": "c2-cfb-d"},
+  {"click": "article.panel button:has-text(\"All of them\")", "id": "all"},
+  {"shot": "c2-cfb-e"}]},
+ {"route": "#trader-7", "open": "text=Is there room to the target?", "steps": [
+  {"shot": "c2-trap-a", "marks": {"day1": "article.panel svg >> nth=0"}},
+  {"click": "article.panel button:has-text(\"Trapped\") >> nth=0", "id": "trap1"},
+  {"shot": "c2-trap-b"},
+  {"click": "article.panel button:has-text(\"Room\") >> nth=1", "id": "room2"},
+  {"shot": "c2-trap-c"}]}
+]

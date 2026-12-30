@@ -26,7 +26,7 @@ export type ChartProps = {
 
 type Geo = {
   a: Analysis; box: Box; v0: number; v1: number; slot: number; bw: number;
-  x: (i: number) => number; y: (p: number) => number; s: number; plot: Box;
+  x: (i: number) => number; y: (p: number) => number; s: number; plot: Box; vertical?: boolean;
 };
 
 const PER_CANDLE = 0.085, FORMING = 1.3;
@@ -62,16 +62,18 @@ export const Chart: React.FC<ChartProps & { box: Box }> = ({ data, view, reveal,
   const a = analyze(data, cfg.datasets ?? {});
   const v0 = view?.[0] ?? 0, v1 = Math.min(view?.[1] ?? a.candles.length - 1, a.candles.length - 1);
   const win = a.candles.slice(v0, v1 + 1);
-  const extra = layers.flatMap(l => (l.type === 'risk' ? riskPrices(l) : []));
+  const extra = layers.flatMap(l => (l.type === 'risk' ? riskPrices(l) : l.type === 'indicator' ? indicatorSeries(a.candles, l).slice(v0, v1 + 1) : []));
   let lo = Math.min(...win.map(c => c.l), ...extra), hi = Math.max(...win.map(c => c.h), ...extra);
   const pad = (hi - lo) * (compact ? 0.22 : 0.16);
-  lo -= pad; hi += pad;
+  // Volume bars sit in the bottom of the plot, so leave them room below the candles.
+  const volRoom = layers.some(l => l.type === 'volume') ? (hi - lo) * 0.3 : 0;
+  lo -= pad + volRoom; hi += pad;
   const s = layout.s * (compact ? 0.82 : 1);
   const axisW = compact ? 0 : 118 * s;
   const plot = { x: box.x + 28 * s, y: box.y + 26 * s, w: box.w - axisW - 40 * s, h: box.h - (timeAxis ? 70 : 34) * s };
   const slot = plot.w / (v1 - v0 + 1);
   const g: Geo = {
-    a, box, v0, v1, slot, bw: Math.max(3, slot * 0.6), s, plot,
+    a, box, v0, v1, slot, bw: Math.max(3, slot * 0.6), s, plot, vertical: layout.vertical,
     x: i => plot.x + (i - v0 + 0.5) * slot,
     y: p => plot.y + ((hi - p) / (hi - lo)) * plot.h,
   };
@@ -102,7 +104,7 @@ export const Chart: React.FC<ChartProps & { box: Box }> = ({ data, view, reveal,
         </text>
       ))}
       <g clipPath={`url(#clip-${data}-${box.x}-${box.y})`}>
-        {layers.filter(l => ['zones', 'openingRange', 'risk', 'highlight'].includes(l.type)).map((l, k) => <Layer key={k} l={l} g={g} shown={shown} t={t} cue={cue} back />)}
+        {layers.filter(l => ['zones', 'openingRange', 'risk', 'highlight', 'volume'].includes(l.type)).map((l, k) => <Layer key={k} l={l} g={g} shown={shown} t={t} cue={cue} back />)}
         {a.candles.map((c, i) => {
           if (i < v0 || i > v1 || i > shown) return null;
           if (i === shown) {
@@ -158,6 +160,24 @@ function Note({ x, y, text, s, op = 1, colour = C.cream, anchor = 'middle', size
   );
 }
 
+/** An indicator line, one value per candle. VWAP is cumulative (typical price × volume) ÷ volume,
+ *  optionally carrying a session that began earlier (`prior`: [average price, volume]); EMA and SMA
+ *  average the closes over `period` candles. */
+function indicatorSeries(c: Candle[], l: any): number[] {
+  const out: number[] = [];
+  if (l.kind === 'vwap') {
+    let pv = l.prior ? l.prior[0] * l.prior[1] : 0, vol = l.prior ? l.prior[1] : 0;
+    for (const k of c) { pv += ((k.h + k.l + k.c) / 3) * k.v; vol += k.v; out.push(pv / vol); }
+  } else if (l.kind === 'ema') {
+    const a = 2 / ((l.period ?? 9) + 1);
+    c.forEach((k, i) => out.push(i === 0 ? (l.seed ?? k.c) : a * k.c + (1 - a) * out[i - 1]));
+  } else {
+    const n = l.period ?? 10;
+    c.forEach((_, i) => { const w = c.slice(Math.max(0, i - n + 1), i + 1); out.push(w.reduce((s, k) => s + k.c, 0) / w.length); });
+  }
+  return out;
+}
+
 function riskPrices(l: any): number[] {
   const side: Side = l.side ?? 'long';
   return [l.entry, l.stop, ...(l.targets ?? [2]).map((r: number) => targetAt(side, l.entry, l.stop, r))];
@@ -174,6 +194,8 @@ const Layer: React.FC<LayerProps> = p => {
   if (l.type === 'risk') return <RiskLayer {...p} />;
   if (l.type === 'highlight' && back) return <HighlightLayer {...p} />;
   if (l.type === 'marker' && !back) return <MarkerLayer {...p} />;
+  if (l.type === 'indicator' && !back) return <IndicatorLayer {...p} />;
+  if (l.type === 'volume' && back) return <VolumeLayer {...p} />;
   return null;
 };
 
@@ -390,6 +412,8 @@ const OpeningRangeLayer: React.FC<LayerProps> = ({ l, g, t, cue, shown, back }) 
   const or = openingRange(a.candles, l.bars);
   const t0 = cue(l.at);
   if (t < t0 || shown < l.bars) return null;
+  // `lowAt` draws the low line on its own cue (default: with the high).
+  const tl = l.lowAt !== undefined ? cue(l.lowAt) : t0, kl = clamp01((t - tl) / 0.8);
   const x0 = g.x(0) - g.slot / 2, x1 = g.x(l.bars - 1) + g.slot / 2;
   const yH = g.y(or.high), yL = g.y(or.low);
   const k = clamp01((t - t0) / 0.8);
@@ -398,9 +422,9 @@ const OpeningRangeLayer: React.FC<LayerProps> = ({ l, g, t, cue, shown, back }) 
   return (
     <g>
       <line x1={x1} x2={x1 + (g.plot.x + g.plot.w - x1) * k} y1={yH} y2={yH} stroke={C.gold} strokeWidth={2.5 * s} strokeDasharray={`${12 * s} ${9 * s}`} />
-      <line x1={x1} x2={x1 + (g.plot.x + g.plot.w - x1) * k} y1={yL} y2={yL} stroke={C.gold} strokeWidth={2.5 * s} strokeDasharray={`${12 * s} ${9 * s}`} />
-      <Note x={x1 + 12 * s} y={yH - 38 * s} anchor="start" s={s} colour={C.gold} op={appear(t, t0 + 0.4)} text={`Opening range high ${fmtPrice(or.high)}`} />
-      <Note x={x1 + 12 * s} y={yL + 38 * s} anchor="start" s={s} colour={C.gold} op={appear(t, t0 + 0.4)} text={`Opening range low ${fmtPrice(or.low)}`} />
+      {t >= tl && <line x1={x1} x2={x1 + (g.plot.x + g.plot.w - x1) * kl} y1={yL} y2={yL} stroke={C.gold} strokeWidth={2.5 * s} strokeDasharray={`${12 * s} ${9 * s}`} />}
+      {l.labels !== false && <Note x={x1 + 12 * s} y={yH - 38 * s} anchor="start" s={s} colour={C.gold} op={appear(t, t0 + 0.4)} text={`${l.highText ?? 'Opening range high'} ${fmtPrice(or.high)}`} />}
+      {t >= tl && l.labels !== false && <Note x={x1 + 12 * s} y={yL + 38 * s} anchor="start" s={s} colour={C.gold} op={appear(t, tl + 0.4)} text={`${l.lowText ?? 'Opening range low'} ${fmtPrice(or.low)}`} />}
       {bo && <g>
         <circle cx={g.x(bo.i)} cy={g.y(a.candles[bo.i].c)} r={18 * s * pop(t, cue(l.breakoutAt))} fill="none" stroke={C.cream} strokeWidth={3 * s} />
         <Note x={g.x(bo.i)} y={g.y(a.candles[bo.i].c) + (bo.dir === 'up' ? -70 : 70) * s} s={s} op={appear(t, cue(l.breakoutAt) + 0.2)}
@@ -447,28 +471,74 @@ const RiskLayer: React.FC<LayerProps> = ({ l, g, t, cue, back }) => {
   const x0 = g.x(l.from ?? g.v0) - g.slot / 2, x1 = g.plot.x + g.plot.w;
   const k = clamp01((t - t0) / 0.7);
   const w = (x1 - x0) * k;
+  // `targets: []` draws only the entry and the stop.
   const targets: number[] = l.targets ?? [2];
-  const far = targetAt(side, l.entry, l.stop, Math.max(...targets));
+  const far = targets.length ? targetAt(side, l.entry, l.stop, Math.max(...targets)) : l.entry;
+  // `stopAt` and `targetsAt` add the stop and the targets on their own cues (default: all at once).
+  const ts = l.stopAt !== undefined ? cue(l.stopAt) : t0, tt = l.targetsAt !== undefined ? cue(l.targetsAt) : t0;
+  const ws = (x1 - x0) * clamp01((t - ts) / 0.7), wt = (x1 - x0) * clamp01((t - tt) / 0.7);
   if (back) return (
     <g>
-      <rect x={x0} y={Math.min(g.y(l.entry), g.y(l.stop))} width={w} height={Math.abs(g.y(l.entry) - g.y(l.stop))} fill={C.copperSoft} />
-      <rect x={x0} y={Math.min(g.y(l.entry), g.y(far))} width={w} height={Math.abs(g.y(l.entry) - g.y(far))} fill={C.emeraldSoft} />
+      {t >= ts && <rect x={x0} y={Math.min(g.y(l.entry), g.y(l.stop))} width={ws} height={Math.abs(g.y(l.entry) - g.y(l.stop))} fill={C.copperSoft} />}
+      {t >= tt && targets.length > 0 && <rect x={x0} y={Math.min(g.y(l.entry), g.y(far))} width={wt} height={Math.abs(g.y(l.entry) - g.y(far))} fill={C.emeraldSoft} />}
     </g>
   );
   const size = l.contract ? positionSize(l.contract as ContractId, l.riskDollars, l.entry, l.stop) : null;
-  const line = (p: number, col: string, label: string, dash?: boolean) => (
+  const line = (p: number, col: string, label: string, dash?: boolean, from = t0, ww = w) => t < from ? null : (
     <g key={label}>
-      <line x1={x0} x2={x0 + w} y1={g.y(p)} y2={g.y(p)} stroke={col} strokeWidth={3 * s} strokeDasharray={dash ? `${12 * s} ${8 * s}` : undefined} />
-      <Note x={x1 - 8 * s} y={g.y(p) - 30 * s} anchor="end" s={s} colour={col} op={appear(t, t0 + 0.4)} text={label} size={24} />
+      <line x1={x0} x2={x0 + ww} y1={g.y(p)} y2={g.y(p)} stroke={col} strokeWidth={3 * s} strokeDasharray={dash ? `${12 * s} ${8 * s}` : undefined} />
+      <Note x={x1 - 8 * s} y={g.y(p) - 30 * s} anchor="end" s={s} colour={col} op={appear(t, from + 0.4)} text={label} size={24} />
     </g>
   );
   return (
     <g>
-      {line(l.entry, C.cream, `Entry ${fmtPrice(l.entry)}`)}
-      {line(l.stop, C.copper, `Stop ${fmtPrice(l.stop)} (−1R)`)}
-      {targets.map(r => line(targetAt(side, l.entry, l.stop, r), C.emeraldBright, `${r}R ${fmtPrice(targetAt(side, l.entry, l.stop, r))}`, true))}
-      {size && <Note x={x0 + 16 * s} y={g.plot.y + 40 * s} anchor="start" s={s} colour={C.gold} op={appear(t, t0 + 0.8)}
+      {line(l.entry, C.cream, `${l.entryText ?? 'Entry'} ${fmtPrice(l.entry)}`)}
+      {line(l.stop, C.copper, `Stop ${fmtPrice(l.stop)} (−1R)`, false, ts, ws)}
+      {targets.map(r => line(targetAt(side, l.entry, l.stop, r), C.emeraldBright, `${r}R target ${fmtPrice(targetAt(side, l.entry, l.stop, r))}`, true, tt, wt))}
+      {size && t >= Math.max(ts, tt) && <Note x={x0 + 16 * s} y={g.plot.y + 40 * s} anchor="start" s={s} colour={C.gold} op={appear(t, Math.max(ts, tt) + 0.8)}
         text={`$${l.riskDollars} risk ÷ $${size.perContract} a ${l.contract} contract = ${size.contracts} contracts`} />}
+    </g>
+  );
+};
+
+/** An indicator line (VWAP, EMA or SMA) over the candles shown, labelled at its right end. */
+const IndicatorLayer: React.FC<LayerProps> = ({ l, g, t, cue, shown }) => {
+  const t0 = cue(l.at);
+  if (t < t0) return null;
+  const a = appear(t, t0, 0.5) * (l.until !== undefined ? 1 - appear(t, cue(l.until), 0.5) : 1);
+  if (a <= 0) return null;
+  const ser = indicatorSeries(g.a.candles, l);
+  const last = Math.min(shown, g.a.candles.length) - 1;
+  const idx = Array.from({ length: Math.max(0, last - g.v0 + 1) }, (_, k) => g.v0 + k);
+  if (idx.length < 2) return null;
+  const col = l.colour ?? (l.kind === 'vwap' ? C.gold : C.muted);
+  const end = idx[idx.length - 1];
+  return (
+    <g opacity={a}>
+      <polyline points={idx.map(i => `${g.x(i)},${g.y(ser[i])}`).join(' ')} fill="none" stroke={col} strokeWidth={3 * g.s} strokeDasharray={l.dashed ? `${10 * g.s} ${7 * g.s}` : undefined} strokeLinejoin="round" />
+      {l.label && <Note x={g.x(end) + 14 * g.s} y={g.y(ser[end]) + (l.labelBelow ? 34 : -34) * g.s} anchor="end" s={g.s} colour={col} text={l.label} size={22} />}
+    </g>
+  );
+};
+
+/** Volume bars along the bottom of the plot. `focus` highlights one candle's bar with a note. */
+const VolumeLayer: React.FC<LayerProps> = ({ l, g, t, cue, shown }) => {
+  const t0 = cue(l.at);
+  if (t < t0) return null;
+  const cs = g.a.candles, max = Math.max(...cs.slice(g.v0, g.v1 + 1).map(c => c.v));
+  const H = g.plot.h * 0.2, base = g.plot.y + g.plot.h;
+  const fa = l.focus ? cue(l.focus.at) : Infinity;
+  const bars = [];
+  for (let i = g.v0; i <= Math.min(g.v1, shown - 1); i++) {
+    const h = (cs[i].v / max) * H * clamp01((t - t0) / 0.6), on = l.focus && i === l.focus.i && t >= fa;
+    bars.push(<rect key={i} x={g.x(i) - g.bw / 2} y={base - h} width={g.bw} height={h} fill={on ? C.gold : C.muted} opacity={on ? 0.95 : 0.4} rx={2} />);
+  }
+  const f = l.focus && t >= fa && l.focus.i < shown ? l.focus : null;
+  return (
+    <g opacity={appear(t, t0, 0.4)}>
+      <text x={g.plot.x + 8 * g.s} y={base - H - 10 * g.s} fill={C.faint} fontFamily={sans} fontSize={20 * g.s}>{l.label ?? 'Volume'}</text>
+      {bars}
+      {f && <Note x={g.x(f.i)} y={base - H - 46 * g.s} s={g.s} colour={C.gold} op={appear(t, fa + 0.2)} text={f.text ?? 'Higher volume'} />}
     </g>
   );
 };
@@ -492,6 +562,10 @@ const MarkerLayer: React.FC<LayerProps> = ({ l, g, t, cue, shown }) => {
   const c = g.a.candles[l.i];
   const above = l.side !== 'below';
   const y = above ? g.y(c.h) - 70 * g.s : g.y(c.l) + 70 * g.s;
-  return <Note x={g.x(l.i)} y={y} text={l.text} s={g.s} op={appear(t, t0)} colour={l.colour ?? C.cream} />;
+  // `vtext` is a shorter label for vertical video, where candles sit closer together.
+  const text = l.vtext !== undefined && g.vertical ? l.vtext : l.text;
+  // `anchor: 'start'` puts the note's left edge at the candle, for candles near the left edge.
+  const x = l.anchor === 'start' ? g.x(l.i) - g.bw / 2 : l.anchor === 'end' ? g.x(l.i) + g.bw / 2 : g.x(l.i);
+  return <Note x={x} y={y} anchor={l.anchor ?? 'middle'} text={text} s={g.s} op={appear(t, t0)} colour={l.colour ?? C.cream} />;
 };
 

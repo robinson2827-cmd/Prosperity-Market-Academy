@@ -23,7 +23,8 @@ export type SwingSpec = {
   /** Replace individual candles after generation: { "31": { "l": 5008, "c": 5014 } }. */
   overrides?: Record<string, Partial<Candle>>;
 };
-export type ExplicitSpec = { kind: 'candles'; candles: [number, number, number, number][]; tick?: number };
+/** Explicit candles: [open, high, low, close] or [open, high, low, close, volume]. */
+export type ExplicitSpec = { kind: 'candles'; candles: ([number, number, number, number] | [number, number, number, number, number])[]; tick?: number };
 export type AggregateSpec = { kind: 'aggregate'; of: DatasetSpec | string; n: number };
 export type DatasetSpec = SwingSpec | ExplicitSpec | AggregateSpec;
 
@@ -160,7 +161,7 @@ export function buildDataset(spec: DatasetSpec, all: Record<string, DatasetSpec 
   }
   const candles = spec.kind === 'swings'
     ? fromSwings(spec)
-    : spec.candles.map(([o, h, l, c]) => ({ o, h, l, c, v: 1000 }));
+    : spec.candles.map(([o, h, l, c, v]) => ({ o, h, l, c, v: v ?? 1000 }));
   return { candles, tick: spec.tick ?? 0.25, minutesPerCandle: m.minutesPerCandle ?? 5, startMinutes: parseClock(m.start) };
 }
 
