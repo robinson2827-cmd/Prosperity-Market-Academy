@@ -1,0 +1,542 @@
+{
+  "analyst-1-v1": {
+    "bunny_id": "6af30c46-a1e9-4e42-8e34-7d420655bbc7",
+    "config": "analyst-1-v1",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:29:56.277Z",
+    "seconds": 79,
+    "height": 1080
+  },
+  "analyst-10-v1": {
+    "bunny_id": "5541d5b1-a2a8-4eda-9c63-7dc6bbfdaf7d",
+    "config": "analyst-10-v1",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:30:01.694Z",
+    "seconds": 84,
+    "height": 1080
+  },
+  "analyst-11-v1": {
+    "bunny_id": "44a62d24-691b-4f17-9ace-13f4786165d8",
+    "config": "analyst-11-v1",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:30:04.615Z",
+    "seconds": 96,
+    "height": 1080
+  },
+  "analyst-2-v1": {
+    "bunny_id": "74ac0dc4-e239-4685-8fca-ce7af99d2163",
+    "config": "analyst-2-v1",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:30:07.357Z",
+    "seconds": 65,
+    "height": 1080
+  },
+  "analyst-3-v1": {
+    "bunny_id": "49e17939-98bc-4a34-852b-310181231594",
+    "config": "analyst-3-v1",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:30:10.562Z",
+    "seconds": 72,
+    "height": 1080
+  },
+  "analyst-4-v1": {
+    "bunny_id": "1169052b-564e-49ec-9906-ebe8e458e6ca",
+    "config": "pilot-supply-demand",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:33:42.977Z",
+    "seconds": 76,
+    "height": 1080
+  },
+  "analyst-4-v2": {
+    "bunny_id": "26db9f75-5ba3-413e-b5c2-4c25ba97a155",
+    "config": "analyst-4-v2",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:30:13.271Z",
+    "seconds": 53,
+    "height": 1080
+  },
+  "analyst-5-v1": {
+    "bunny_id": "c408a7fa-9b0f-460b-8c8a-0ee05a46b838",
+    "config": "analyst-5-v1",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:30:18.832Z",
+    "seconds": 73,
+    "height": 1080
+  },
+  "analyst-6-v1": {
+    "bunny_id": "a1e6f942-3169-41c4-8ef9-881a06998533",
+    "config": "analyst-6-v1",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:30:27.270Z",
+    "seconds": 80,
+    "height": 1080
+  },
+  "analyst-7-v1": {
+    "bunny_id": "33ce3a42-489a-4247-bf4f-616c7dc4eef0",
+    "config": "analyst-7-v1",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:30:30.026Z",
+    "seconds": 64,
+    "height": 1080
+  },
+  "analyst-7-v2": {
+    "bunny_id": "95ae54c6-9ef8-48a5-88d4-075a7ecf7e54",
+    "config": "analyst-7-v2",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:30:32.687Z",
+    "seconds": 69,
+    "height": 1080
+  },
+  "analyst-8-v1": {
+    "bunny_id": "103279dd-c288-4a15-abf5-7b26fd38eea1",
+    "config": "analyst-8-v1",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:30:35.293Z",
+    "seconds": 89,
+    "height": 1080
+  },
+  "analyst-8-v2": {
+    "bunny_id": "ab4f7399-f87b-4771-8fdb-fe5531bc887a",
+    "config": "analyst-8-v2",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:30:42.992Z",
+    "seconds": 55,
+    "height": 1080
+  },
+  "analyst-9-v1": {
+    "bunny_id": "4bd55f7b-dba8-4c46-b36f-3ca789e81cde",
+    "config": "analyst-9-v1",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:30:45.903Z",
+    "seconds": 80,
+    "height": 1080
+  },
+  "investor-1-v1": {
+    "bunny_id": "26e372f6-ab04-44e0-b498-d12cde07f96c",
+    "config": "investor-1-v1",
+    "uploaded": true,
+    "at": "2026-12-30T22:28:21.173Z",
+    "ready": true,
+    "seconds": 77,
+    "height": 1080
+  },
+  "investor-1-v2": {
+    "bunny_id": "3967f756-4376-426c-9b82-df63d50a069f",
+    "config": "pilot-compounding",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:33:16.347Z",
+    "seconds": 89,
+    "height": 1080
+  },
+  "investor-10-v1": {
+    "bunny_id": "b18bf90a-83c5-4cf3-b1b8-6b2e92bcdc5d",
+    "config": "investor-10-v1",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:30:48.747Z",
+    "seconds": 57,
+    "height": 1080
+  },
+  "investor-10-v2": {
+    "bunny_id": "158ceb7e-450c-4ab4-bdf6-e3d650853953",
+    "config": "investor-10-v2",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:30:52.634Z",
+    "seconds": 63,
+    "height": 1080
+  },
+  "investor-11-v1": {
+    "bunny_id": "0b3e77e4-7ecf-4ec5-82fe-9dba47c886e5",
+    "config": "investor-11-v1",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:30:55.479Z",
+    "seconds": 77,
+    "height": 1080
+  },
+  "investor-11-v2": {
+    "bunny_id": "b3080ec0-b2f1-482d-9b3e-656268eefead",
+    "config": "investor-11-v2",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:30:58.520Z",
+    "seconds": 72,
+    "height": 1080
+  },
+  "investor-2-v1": {
+    "bunny_id": "171d6616-2363-45dc-b868-decc4d563c2a",
+    "config": "investor-2-v1",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:31:01.618Z",
+    "seconds": 68,
+    "height": 1080
+  },
+  "investor-2-v2": {
+    "bunny_id": "59af88ee-8b6e-42ac-9637-bb9616acbff3",
+    "config": "investor-2-v2",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:31:05.684Z",
+    "seconds": 52,
+    "height": 1080
+  },
+  "investor-3-v1": {
+    "bunny_id": "9133a64e-a8ae-4ddf-ae05-0a69e14d225b",
+    "config": "investor-3-v1",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:31:09.735Z",
+    "seconds": 70,
+    "height": 1080
+  },
+  "investor-3-v2": {
+    "bunny_id": "d722ee18-3c3c-4e1b-9f2f-540263188a93",
+    "config": "investor-3-v2",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:31:12.733Z",
+    "seconds": 75,
+    "height": 1080
+  },
+  "investor-3-v3": {
+    "bunny_id": "5bdc9a7d-688d-48f8-aa27-26447218eb2e",
+    "config": "investor-3-v3",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:31:15.622Z",
+    "seconds": 83,
+    "height": 1080
+  },
+  "investor-4-v1": {
+    "bunny_id": "f2355b9c-2091-4330-b9e3-c6f95166e547",
+    "config": "investor-4-v1",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:31:18.323Z",
+    "seconds": 61,
+    "height": 1080
+  },
+  "investor-4-v2": {
+    "bunny_id": "cb9669e6-74f5-478a-b823-3fec3631f1be",
+    "config": "investor-4-v2",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:31:21.454Z",
+    "seconds": 67,
+    "height": 1080
+  },
+  "investor-5-v1": {
+    "bunny_id": "e36d685e-85d7-422a-ba77-9eb37dde9791",
+    "config": "investor-5-v1",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:32:40.343Z",
+    "seconds": 74,
+    "height": 1080
+  },
+  "investor-5-v2": {
+    "bunny_id": "490e14b9-1641-445b-a54f-994c57cce47c",
+    "config": "investor-5-v2",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:32:43.028Z",
+    "seconds": 60,
+    "height": 1080
+  },
+  "investor-6-v1": {
+    "bunny_id": "82359547-1222-4014-8196-8f1135131078",
+    "config": "investor-6-v1",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:32:46.051Z",
+    "seconds": 67,
+    "height": 1080
+  },
+  "investor-6-v2": {
+    "bunny_id": "8050a3b4-68f0-4bf8-88b3-2fedeef21cc5",
+    "config": "investor-6-v2",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:32:53.676Z",
+    "seconds": 73,
+    "height": 1080
+  },
+  "investor-7-v1": {
+    "bunny_id": "d25b1add-b4f0-4b92-9ec2-15dbf8d15336",
+    "config": "investor-7-v1",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:32:57.352Z",
+    "seconds": 54,
+    "height": 1080
+  },
+  "investor-7-v2": {
+    "bunny_id": "ef2bfe96-c057-4de4-b7d5-ef4ed4222235",
+    "config": "investor-7-v2",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:33:01.333Z",
+    "seconds": 49,
+    "height": 1080
+  },
+  "investor-8-v1": {
+    "bunny_id": "abd41ba8-8611-43e4-aa7a-e674f998b8d9",
+    "config": "investor-8-v1",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:33:03.941Z",
+    "seconds": 54,
+    "height": 1080
+  },
+  "investor-8-v2": {
+    "bunny_id": "830db111-647a-41ae-81a4-49015c05e35c",
+    "config": "investor-8-v2",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:33:06.569Z",
+    "seconds": 62,
+    "height": 1080
+  },
+  "investor-9-v1": {
+    "bunny_id": "e504ea5f-8354-4eb5-891a-de1ceb6238bd",
+    "config": "investor-9-v1",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:33:09.387Z",
+    "seconds": 70,
+    "height": 1080
+  },
+  "investor-9-v2": {
+    "bunny_id": "70d22cd6-d903-4bad-8561-88b280a19f60",
+    "config": "investor-9-v2",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:33:13.605Z",
+    "seconds": 67,
+    "height": 1080
+  },
+  "trader-1-v1": {
+    "bunny_id": "f473d1de-0a5e-4dea-b4c6-8a5f4e4f5f60",
+    "config": "trader-1-v1",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:33:46.066Z",
+    "seconds": 74,
+    "height": 1080
+  },
+  "trader-1-v2": {
+    "bunny_id": "90179904-7938-4f16-87a2-3fd7f3448004",
+    "config": "trader-1-v2",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:33:50.891Z",
+    "seconds": 75,
+    "height": 1080
+  },
+  "trader-10-v1": {
+    "bunny_id": "04413df5-9302-4d49-bf56-eca70cc8516e",
+    "config": "trader-10-v1",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:33:55.350Z",
+    "seconds": 75,
+    "height": 1080
+  },
+  "trader-10-v2": {
+    "bunny_id": "4434f644-1caa-42e9-a741-dfbc04b1e327",
+    "config": "trader-10-v2",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:34:00.877Z",
+    "seconds": 72,
+    "height": 1080
+  },
+  "trader-11-v1": {
+    "bunny_id": "bc826f5a-ed62-429c-a016-239d42db4a0f",
+    "config": "trader-11-v1",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:34:04.119Z",
+    "seconds": 76,
+    "height": 1080
+  },
+  "trader-11-v2": {
+    "bunny_id": "cdcf4188-f4c7-4bf0-8862-fb1db82d4d90",
+    "config": "trader-11-v2",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:34:07.065Z",
+    "seconds": 102,
+    "height": 1080
+  },
+  "trader-2-v1": {
+    "bunny_id": "820b950e-f7f1-4f1f-8fe3-10565b7277f4",
+    "config": "trader-2-v1",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:34:10.315Z",
+    "seconds": 82,
+    "height": 1080
+  },
+  "trader-2-v2": {
+    "bunny_id": "4fe33476-45dc-4975-8906-c26233342c2a",
+    "config": "trader-2-v2",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:34:13.251Z",
+    "seconds": 77,
+    "height": 1080
+  },
+  "trader-3-v1": {
+    "bunny_id": "5d01556a-dbe0-48c0-988a-7243714711e8",
+    "config": "trader-3-v1",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:34:16.053Z",
+    "seconds": 59,
+    "height": 1080
+  },
+  "trader-3-v2": {
+    "bunny_id": "cf718cbb-4a93-49e5-a442-f89beb7eca09",
+    "config": "trader-3-v2",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:34:18.970Z",
+    "seconds": 59,
+    "height": 1080
+  },
+  "trader-4-v1": {
+    "bunny_id": "92da55fd-b0b3-4fb7-83f7-6fae8c7768a1",
+    "config": "pilot-market-structure",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:33:40.302Z",
+    "seconds": 134,
+    "height": 1080
+  },
+  "trader-4-v2": {
+    "bunny_id": "efd52b0f-0aeb-46b8-9ba1-ba619d90bfe8",
+    "config": "trader-4-v2",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:34:23.201Z",
+    "seconds": 56,
+    "height": 1080
+  },
+  "trader-5-v1": {
+    "bunny_id": "dec8ac47-43e1-4b78-b419-5b6a4ed7561e",
+    "config": "trader-5-v1",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:34:25.856Z",
+    "seconds": 66,
+    "height": 1080
+  },
+  "trader-5-v2": {
+    "bunny_id": "91c06526-4d08-4e68-a1b9-2b65bd438693",
+    "config": "trader-5-v2",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:34:28.834Z",
+    "seconds": 62,
+    "height": 1080
+  },
+  "trader-6-v1": {
+    "bunny_id": "e1b94636-d4e7-4ef0-a5ba-2fe6a65dc10c",
+    "config": "trader-6-v1",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:34:33.032Z",
+    "seconds": 96,
+    "height": 1080
+  },
+  "trader-6-v2": {
+    "bunny_id": "7d8ad2a7-be3c-4d67-83ec-fde288528f90",
+    "config": "trader-6-v2",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:34:35.878Z",
+    "seconds": 72,
+    "height": 1080
+  },
+  "trader-6-v3": {
+    "bunny_id": "b23dd5f3-728a-4755-bae9-5378c830432b",
+    "config": "trader-6-v3",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:34:40.103Z",
+    "seconds": 65,
+    "height": 1080
+  },
+  "trader-7-v1": {
+    "bunny_id": "6d424e76-b6ce-4931-9bff-d42e7fa71670",
+    "config": "trader-7-v1",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:34:43.382Z",
+    "seconds": 69,
+    "height": 1080
+  },
+  "trader-7-v2": {
+    "bunny_id": "ba9171f2-2186-43f4-82d4-9953552ce878",
+    "config": "trader-7-v2",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:34:46.596Z",
+    "seconds": 64,
+    "height": 1080
+  },
+  "trader-8-v1": {
+    "bunny_id": "d741be3c-599f-4b5a-942b-64505caf9841",
+    "config": "trader-8-v1",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:34:55.546Z",
+    "seconds": 86,
+    "height": 1080
+  },
+  "trader-8-v2": {
+    "bunny_id": "dc656442-a838-436e-9b1e-2f7f8bc7b322",
+    "config": "trader-8-v2",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:34:58.603Z",
+    "seconds": 94,
+    "height": 1080
+  },
+  "trader-9-v1": {
+    "bunny_id": "dc7e0c26-80ca-409e-93aa-ae0a156afdc6",
+    "config": "trader-9-v1",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:35:02.231Z",
+    "seconds": 77,
+    "height": 1080
+  },
+  "trader-9-v2": {
+    "bunny_id": "918fc7f3-3c91-4663-b774-fba2abb86f7e",
+    "config": "trader-9-v2",
+    "uploaded": true,
+    "ready": true,
+    "at": "2026-12-30T22:35:05.067Z",
+    "seconds": 76,
+    "height": 1080
+  }
+}
