@@ -1,0 +1,685 @@
+{
+ "key": "analyst-8-v2",
+ "title": "Complete setups, part 2: the short",
+ "course": "Course 3 · The Market Analyst",
+ "module": "Module 8 · Advanced supply and demand entry model",
+ "embedAs": "analyst-8-v2",
+ "style": "explainer",
+ "status": "draft",
+ "voice": {
+  "engine": "kokoro",
+  "id": "am_puck",
+  "speed": 0.93,
+  "character": "charlie"
+ },
+ "scenes": [
+  {
+   "id": "s9",
+   "component": "Chart",
+   "narration": "The short mirrors every step. The four-hour trend is down. Price rises into supply and sweeps the equal highs, reaching twenty-three fifty.",
+   "onScreen": [
+    {
+     "text": "Synthetic · AOI 5,118–5,124",
+     "at": "The short mirrors"
+    }
+   ],
+   "props": {
+    "data": "s3",
+    "reveal": [
+     {
+      "count": 11,
+      "at": 0
+     },
+     {
+      "count": 15,
+      "at": "Price rises into supply",
+      "until": "reaching twenty-three fifty"
+     }
+    ],
+    "layers": [
+     {
+      "type": "levels",
+      "levels": [
+       {
+        "price": 5121,
+        "band": 6,
+        "role": "resistance",
+        "label": "Supply zone (AOI) 5,118–5,124",
+        "at": -1
+       }
+      ]
+     },
+     {
+      "type": "sweep",
+      "side": "above",
+      "level": 5121,
+      "at": -1,
+      "text": "Equal highs 5,121.00",
+      "sweepAt": "reaching twenty-three fifty",
+      "sweepText": "Sweep to 5,123.50"
+     },
+     {
+      "type": "marker",
+      "i": 4,
+      "text": "4H trend: down",
+      "at": "trend is down",
+      "side": "below",
+      "colour": "#D9734E",
+      "anchor": "start"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "trend is down",
+      "presentL"
+     ],
+     [
+      "sweeps the equal highs",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "sweeps the equal highs",
+      "curious"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 1.0
+  },
+  {
+   "id": "s10",
+   "component": "Chart",
+   "narration": "The three-minute chart closes below its last higher low, price retests the small supply zone, and a confirmation candle closes at fifteen and a quarter. The stop goes one tick above the sweep high: eight and a half points of risk.",
+   "onScreen": [
+    {
+     "text": "Entry 5,115.25 · Stop 5,123.75",
+     "at": "closes below its last higher low"
+    }
+   ],
+   "props": {
+    "data": "s3",
+    "reveal": [
+     {
+      "count": 15,
+      "at": 0
+     },
+     {
+      "count": 18,
+      "at": "closes below its last higher low",
+      "until": "retests the small supply zone"
+     },
+     {
+      "count": 22,
+      "at": "retests the small supply zone",
+      "until": "fifteen and a quarter"
+     }
+    ],
+    "layers": [
+     {
+      "type": "levels",
+      "levels": [
+       {
+        "price": 5116,
+        "role": "support",
+        "label": "Last higher low 5,116.00",
+        "at": -1,
+        "colour": "#F5F0E6"
+       }
+      ]
+     },
+     {
+      "type": "zones",
+      "zones": [
+       {
+        "base": [
+         15,
+         16
+        ],
+        "at": "retests the small supply zone",
+        "label": "LTF supply 5,119.50–5,121.25"
+       }
+      ]
+     },
+     {
+      "type": "marker",
+      "i": 17,
+      "text": "CHoCH ✓",
+      "at": "closes below its last higher low",
+      "side": "below",
+      "colour": "#D9734E"
+     },
+     {
+      "type": "risk",
+      "side": "short",
+      "entry": 5115.25,
+      "stop": 5123.75,
+      "from": 21,
+      "at": "fifteen and a quarter",
+      "entryText": "Entry",
+      "targets": [],
+      "stopAt": "one tick above"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "small supply zone",
+      "presentL"
+     ],
+     [
+      "eight and a half",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "eight and a half",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 1.2
+  },
+  {
+   "id": "s11",
+   "component": "Chart",
+   "narration": "That's forty-two fifty per contract, so two contracts. The target is the previous session's low, about two point one R away.",
+   "onScreen": [
+    {
+     "text": "2 contracts · Target 5,097.50",
+     "at": "two contracts"
+    }
+   ],
+   "props": {
+    "data": "s3",
+    "layers": [
+     {
+      "type": "zones",
+      "zones": [
+       {
+        "base": [
+         15,
+         16
+        ],
+        "at": -1,
+        "label": "LTF supply 5,119.50–5,121.25"
+       }
+      ]
+     },
+     {
+      "type": "risk",
+      "side": "short",
+      "entry": 5115.25,
+      "stop": 5123.75,
+      "from": 21,
+      "at": -1,
+      "entryText": "Entry",
+      "targets": [
+       {
+        "price": 5097.5,
+        "text": "Previous session low 5,097.50: 2.1R ✓"
+       }
+      ],
+      "contract": "MES",
+      "riskDollars": 100,
+      "targetsAt": "previous session's low"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "two contracts",
+      "presentL"
+     ],
+     [
+      "previous session's low",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "two contracts",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 1.4
+  },
+  {
+   "id": "s12",
+   "component": "Split",
+   "narration": "Will either reach its target? Nobody knows. The model gives a consistent process with a defined risk, not a promise.",
+   "onScreen": [
+    {
+     "text": "Process, not promises",
+     "at": "Nobody knows"
+    }
+   ],
+   "props": {
+    "panels": [
+     {
+      "title": "Long",
+      "subtitle": "Entry 5,047.50 · stop 5,041.25",
+      "data": "l3",
+      "at": 0.2,
+      "layers": [
+       {
+        "type": "risk",
+        "side": "long",
+        "entry": 5047.5,
+        "stop": 5041.25,
+        "from": 21,
+        "at": -1,
+        "entryText": "Entry",
+        "targets": [
+         {
+          "price": 5062,
+          "text": "? 5,062.00"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "title": "Short",
+      "subtitle": "Entry 5,115.25 · stop 5,123.75",
+      "data": "s3",
+      "at": 0.5,
+      "layers": [
+       {
+        "type": "risk",
+        "side": "short",
+        "entry": 5115.25,
+        "stop": 5123.75,
+        "from": 21,
+        "at": -1,
+        "entryText": "Entry",
+        "targets": [
+         {
+          "price": 5097.5,
+          "text": "? 5,097.50"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "Nobody knows",
+      "presentL"
+     ],
+     [
+      "not a promise",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "Nobody knows",
+      "thinking"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 1.6
+  }
+ ],
+ "scriptChanges": [
+  "Split from the script's Complete long and short setups, as you approved: this part is the short (scenes 9–12). Every word is the script's.",
+  "It is listed as a second Module 8 video, analyst-8-v2, so both parts have their own place in the lesson."
+ ],
+ "dataLabel": "Synthetic: made-up prices",
+ "datasets": {
+  "l3": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "10:00",
+   "minutesPerCandle": 3,
+   "candles": [
+    [
+     5056.0,
+     5056.5,
+     5053.5,
+     5054.0
+    ],
+    [
+     5054.0,
+     5054.75,
+     5051.25,
+     5051.75
+    ],
+    [
+     5051.75,
+     5053.0,
+     5050.5,
+     5052.5
+    ],
+    [
+     5052.5,
+     5053.0,
+     5049.0,
+     5049.5
+    ],
+    [
+     5049.5,
+     5050.0,
+     5046.75,
+     5047.25
+    ],
+    [
+     5047.25,
+     5048.0,
+     5045.25,
+     5045.75
+    ],
+    [
+     5045.75,
+     5046.5,
+     5044.0,
+     5045.0
+    ],
+    [
+     5045.0,
+     5048.0,
+     5044.75,
+     5047.75
+    ],
+    [
+     5047.75,
+     5048.5,
+     5046.5,
+     5046.75
+    ],
+    [
+     5046.75,
+     5047.0,
+     5045.0,
+     5045.25
+    ],
+    [
+     5045.25,
+     5046.0,
+     5044.25,
+     5045.75
+    ],
+    [
+     5045.75,
+     5046.75,
+     5045.5,
+     5046.5
+    ],
+    [
+     5046.5,
+     5047.0,
+     5045.25,
+     5045.5
+    ],
+    [
+     5045.5,
+     5045.75,
+     5044.25,
+     5044.5
+    ],
+    [
+     5044.5,
+     5045.0,
+     5041.5,
+     5045.0
+    ],
+    [
+     5045.0,
+     5046.5,
+     5044.75,
+     5046.25
+    ],
+    [
+     5046.25,
+     5046.75,
+     5045.25,
+     5045.75
+    ],
+    [
+     5045.75,
+     5049.75,
+     5045.5,
+     5049.5
+    ],
+    [
+     5049.5,
+     5051.0,
+     5049.0,
+     5050.5
+    ],
+    [
+     5050.5,
+     5050.75,
+     5047.5,
+     5048.0
+    ],
+    [
+     5048.0,
+     5048.25,
+     5045.5,
+     5046.0
+    ],
+    [
+     5046.0,
+     5047.75,
+     5045.75,
+     5047.5
+    ]
+   ]
+  },
+  "s3": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "10:00",
+   "minutesPerCandle": 3,
+   "candles": [
+    [
+     5108.0,
+     5110.25,
+     5107.5,
+     5110.0
+    ],
+    [
+     5110.0,
+     5112.5,
+     5109.5,
+     5112.0
+    ],
+    [
+     5112.0,
+     5113.0,
+     5110.75,
+     5111.5
+    ],
+    [
+     5111.5,
+     5114.75,
+     5111.0,
+     5114.5
+    ],
+    [
+     5114.5,
+     5117.0,
+     5114.0,
+     5116.5
+    ],
+    [
+     5116.5,
+     5119.25,
+     5116.0,
+     5118.75
+    ],
+    [
+     5118.75,
+     5121.0,
+     5118.0,
+     5119.25
+    ],
+    [
+     5119.25,
+     5119.75,
+     5116.25,
+     5116.75
+    ],
+    [
+     5116.75,
+     5117.5,
+     5115.0,
+     5117.25
+    ],
+    [
+     5117.25,
+     5120.0,
+     5117.0,
+     5119.5
+    ],
+    [
+     5119.5,
+     5121.0,
+     5118.75,
+     5119.0
+    ],
+    [
+     5119.0,
+     5119.5,
+     5116.5,
+     5117.0
+    ],
+    [
+     5117.0,
+     5117.5,
+     5116.0,
+     5117.25
+    ],
+    [
+     5117.25,
+     5120.25,
+     5117.0,
+     5120.0
+    ],
+    [
+     5120.0,
+     5123.5,
+     5119.75,
+     5120.5
+    ],
+    [
+     5120.5,
+     5121.25,
+     5119.0,
+     5119.5
+    ],
+    [
+     5119.5,
+     5120.75,
+     5119.0,
+     5120.0
+    ],
+    [
+     5120.0,
+     5120.25,
+     5114.75,
+     5115.25
+    ],
+    [
+     5115.25,
+     5116.0,
+     5112.5,
+     5113.0
+    ],
+    [
+     5113.0,
+     5117.5,
+     5112.75,
+     5117.0
+    ],
+    [
+     5117.0,
+     5120.0,
+     5116.75,
+     5119.5
+    ],
+    [
+     5119.5,
+     5119.75,
+     5115.0,
+     5115.25
+    ]
+   ]
+  }
+ }
+}

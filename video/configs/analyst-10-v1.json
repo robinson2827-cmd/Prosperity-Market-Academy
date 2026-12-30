@@ -1,0 +1,759 @@
+{
+ "key": "analyst-10-v1",
+ "title": "How management rules change outcomes",
+ "course": "Course 3 · The Market Analyst",
+ "module": "Module 10 · Advanced trade management",
+ "embedAs": "analyst-10-v1",
+ "style": "explainer",
+ "status": "draft",
+ "voice": {
+  "engine": "kokoro",
+  "id": "am_puck",
+  "speed": 0.93,
+  "character": "charlie"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "component": "Chart",
+   "narration": "Same entry, same stop, same prices. Only the management rule changes. Watch what happens.",
+   "onScreen": [
+    {
+     "text": "Synthetic · identical prices",
+     "at": "same prices"
+    }
+   ],
+   "props": {
+    "data": "p",
+    "reveal": [
+     {
+      "count": "all",
+      "at": 0.3,
+      "until": "same prices"
+     }
+    ],
+    "layers": [
+     {
+      "type": "risk",
+      "side": "long",
+      "entry": 5000,
+      "stop": 4995,
+      "from": 0,
+      "at": -1,
+      "targets": []
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "same prices",
+      "presentL"
+     ],
+     [
+      "Watch what happens",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "Watch what happens",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 0.6
+  },
+  {
+   "id": "s2",
+   "component": "Split",
+   "narration": "A fixed two R target is reached here. A fixed three R target is reached too, but only after price falls all the way back to the entry first.",
+   "onScreen": [
+    {
+     "text": "Fixed targets",
+     "at": "fixed two R"
+    }
+   ],
+   "props": {
+    "panels": [
+     {
+      "title": "Fixed 2R target",
+      "subtitle": "Result +2R",
+      "data": "p",
+      "at": "fixed two R",
+      "layers": [
+       {
+        "type": "risk",
+        "side": "long",
+        "entry": 5000,
+        "stop": 4995,
+        "from": 0,
+        "at": -1,
+        "targets": [
+         2
+        ]
+       },
+       {
+        "type": "marker",
+        "i": 4,
+        "text": "+2R",
+        "at": "is reached here",
+        "side": "above",
+        "colour": "#2BB88A"
+       }
+      ]
+     },
+     {
+      "title": "Fixed 3R target",
+      "subtitle": "Result +3R, after the dip",
+      "data": "p",
+      "at": "A fixed three R",
+      "layers": [
+       {
+        "type": "risk",
+        "side": "long",
+        "entry": 5000,
+        "stop": 4995,
+        "from": 0,
+        "at": -1,
+        "targets": [
+         3
+        ]
+       },
+       {
+        "type": "marker",
+        "i": 7,
+        "text": "Back to entry",
+        "at": "falls all the way back",
+        "side": "below",
+        "colour": "#D9734E",
+        "vtext": "Dip"
+       },
+       {
+        "type": "marker",
+        "i": 12,
+        "text": "+3R",
+        "at": "reached too",
+        "side": "above",
+        "colour": "#2BB88A",
+        "anchor": "end"
+       }
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "reached too",
+      "presentL"
+     ],
+     [
+      "to the entry first",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "reached too",
+      "curious"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 1.2
+  },
+  {
+   "id": "s3",
+   "component": "Chart",
+   "narration": "Taking half off at one R and leaving half for three R averages two R, not three. Partials smooth results: fewer full losses, but smaller full wins.",
+   "onScreen": [
+    {
+     "text": "Half at 1R + half at 3R = 2R",
+     "at": "Taking half off"
+    }
+   ],
+   "props": {
+    "data": "p",
+    "layers": [
+     {
+      "type": "risk",
+      "side": "long",
+      "entry": 5000,
+      "stop": 4995,
+      "from": 0,
+      "at": -1,
+      "targets": [
+       1,
+       3
+      ]
+     },
+     {
+      "type": "marker",
+      "i": 2,
+      "text": "Half off: +1R",
+      "at": "Taking half off",
+      "side": "above",
+      "colour": "#D4AF37",
+      "vtext": "½ at +1R"
+     },
+     {
+      "type": "marker",
+      "i": 12,
+      "text": "Half at +3R: average +2R",
+      "at": "averages two R",
+      "side": "above",
+      "colour": "#2BB88A",
+      "anchor": "end",
+      "vtext": "½ at +3R"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "averages two R",
+      "presentL"
+     ],
+     [
+      "smaller full wins",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "averages two R",
+      "smile"
+     ],
+     [
+      "smaller full wins",
+      "thinking"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 1.0
+  },
+  {
+   "id": "s4",
+   "component": "Chart",
+   "narration": "Moving the stop to break-even protects against a full loss, but a dip can stop you out at zero before price reaches the target.",
+   "onScreen": [
+    {
+     "text": "Break-even has a cost",
+     "at": "break-even"
+    }
+   ],
+   "props": {
+    "data": "p",
+    "layers": [
+     {
+      "type": "risk",
+      "side": "long",
+      "entry": 5000,
+      "stop": 4995,
+      "from": 0,
+      "at": -1,
+      "targets": [
+       3
+      ]
+     },
+     {
+      "type": "levels",
+      "levels": [
+       {
+        "price": 5000,
+        "role": "support",
+        "label": "",
+        "at": "Moving the stop",
+        "colour": "#D9734E"
+       }
+      ]
+     },
+     {
+      "type": "marker",
+      "i": 2,
+      "text": "Stop to break-even at +1R",
+      "at": "Moving the stop",
+      "side": "above",
+      "colour": "#D4AF37",
+      "vtext": "Stop → 5,000"
+     },
+     {
+      "type": "marker",
+      "i": 7,
+      "text": "Stopped at 0R",
+      "at": "stop you out at zero",
+      "side": "below",
+      "colour": "#D9734E",
+      "vtext": "0R"
+     },
+     {
+      "type": "marker",
+      "i": 12,
+      "text": "Target reached without you",
+      "at": "before price reaches the target",
+      "side": "above",
+      "colour": "#2BB88A",
+      "anchor": "end",
+      "vtext": "Target, without you"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "protects against a full loss",
+      "presentL"
+     ],
+     [
+      "stop you out at zero",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "stop you out at zero",
+      "thinking"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 1.2
+  },
+  {
+   "id": "s5",
+   "component": "Chart",
+   "narration": "A trailing stop follows price. It lets strong trends run, but gives back part of every move before it exits, and in choppy prices it exits early.",
+   "onScreen": [
+    {
+     "text": "Trailing stops",
+     "at": "A trailing stop"
+    }
+   ],
+   "props": {
+    "data": "p",
+    "layers": [
+     {
+      "type": "risk",
+      "side": "long",
+      "entry": 5000,
+      "stop": 4995,
+      "from": 0,
+      "at": -1,
+      "targets": []
+     },
+     {
+      "type": "levels",
+      "levels": [
+       {
+        "price": 5005,
+        "role": "support",
+        "label": "Trailing stop: 1R below the high",
+        "at": "follows price",
+        "colour": "#D4AF37"
+       }
+      ]
+     },
+     {
+      "type": "marker",
+      "i": 4,
+      "text": "High 5,010",
+      "at": "follows price",
+      "side": "above",
+      "colour": "#2BB88A"
+     },
+     {
+      "type": "marker",
+      "i": 6,
+      "text": "Exit +1R: gave back half",
+      "at": "gives back part",
+      "side": "below",
+      "colour": "#D9734E",
+      "vtext": "Exit +1R"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "strong trends run",
+      "presentL"
+     ],
+     [
+      "it exits early",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "strong trends run",
+      "smile"
+     ],
+     [
+      "it exits early",
+      "thinking"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 1.0
+  },
+  {
+   "id": "s6",
+   "component": "Demo",
+   "narration": "Across many paths, no method wins every time. Each one trades some outcomes for others. What matters is that the rule is written before the trade and tested.",
+   "onScreen": [
+    {
+     "text": "No method wins every time",
+     "at": "Across many paths"
+    }
+   ],
+   "props": {
+    "frames": [
+     {
+      "src": "captures/c5-cmp-a.png",
+      "w": 920,
+      "h": 883,
+      "vw": 558,
+      "vh": 965
+     },
+     {
+      "src": "captures/c5-cmp-b.png",
+      "w": 920,
+      "h": 1230,
+      "vw": 558,
+      "vh": 1183,
+      "at": {
+       "plus": 0.5,
+       "at": "Across many paths"
+      }
+     },
+     {
+      "src": "captures/c5-cmp-c.png",
+      "w": 920,
+      "h": 1230,
+      "vw": 558,
+      "vh": 1183,
+      "at": "no method wins"
+     },
+     {
+      "src": "captures/c5-cmp-d.png",
+      "w": 920,
+      "h": 1726,
+      "vw": 558,
+      "vh": 1859,
+      "at": "trades some outcomes"
+     },
+     {
+      "src": "captures/c5-cmp-e.png",
+      "w": 920,
+      "h": 1752,
+      "vw": 558,
+      "vh": 1886,
+      "at": "written before the trade"
+     }
+    ],
+    "cursor": [
+     {
+      "x": 292,
+      "y": 443,
+      "vx": 279,
+      "vy": 415,
+      "at": "Across many paths"
+     },
+     {
+      "x": 292,
+      "y": 443,
+      "vx": 279,
+      "vy": 415,
+      "at": {
+       "plus": -0.4,
+       "at": "no method wins"
+      }
+     },
+     {
+      "x": 292,
+      "y": 443,
+      "vx": 279,
+      "vy": 415,
+      "at": {
+       "plus": -0.4,
+       "at": "trades some outcomes"
+      }
+     },
+     {
+      "x": 252,
+      "y": 1192,
+      "vx": 155,
+      "vy": 1157,
+      "at": {
+       "plus": -0.3,
+       "at": "written before the trade"
+      }
+     }
+    ],
+    "title": "Prosperity Market Academy · interactive activity",
+    "start": 0,
+    "vstart": 0,
+    "highlights": [
+     {
+      "text": "Totals across three paths",
+      "at": {
+       "plus": 0.3,
+       "at": "trades some outcomes"
+      },
+      "until": "written before the trade",
+      "x": 21,
+      "y": 800,
+      "w": 878,
+      "h": 264,
+      "vx": 8,
+      "vy": 720,
+      "vw": 543,
+      "vh": 310
+     }
+    ]
+   },
+   "hold": 2.6
+  },
+  {
+   "id": "s7",
+   "component": "Demo",
+   "narration": "One more trap: MES and MNQ often move together. Being long both at once, each at full risk, is close to one position at double the risk.",
+   "onScreen": [
+    {
+     "text": "Count combined exposure",
+     "at": "One more trap"
+    }
+   ],
+   "props": {
+    "frames": [
+     {
+      "src": "captures/c5-ex-a.png",
+      "w": 920,
+      "h": 1025,
+      "vw": 558,
+      "vh": 1138
+     },
+     {
+      "src": "captures/c5-ex-b.png",
+      "w": 920,
+      "h": 1051,
+      "vw": 558,
+      "vh": 1164,
+      "at": {
+       "plus": 0.6,
+       "at": "Being long both"
+      }
+     },
+     {
+      "src": "captures/c5-ex-c.png",
+      "w": 920,
+      "h": 1077,
+      "vw": 558,
+      "vh": 1190,
+      "at": "close to one position"
+     }
+    ],
+    "cursor": [
+     {
+      "x": 668,
+      "y": 343,
+      "vx": 403,
+      "vy": 389,
+      "at": "Being long both"
+     },
+     {
+      "x": 252,
+      "y": 492,
+      "vx": 155,
+      "vy": 539,
+      "at": {
+       "plus": 0.6,
+       "at": "close to one position"
+      }
+     }
+    ],
+    "title": "Prosperity Market Academy · interactive activity",
+    "start": 0,
+    "vstart": 0
+   },
+   "hold": 2.4
+  }
+ ],
+ "scriptChanges": [
+  "Scene 2, approved Phase 1 fix: the script said the 3R target is never reached, which contradicted scenes 3 and 4. All five panels now use one price path (up to +2R, back to the entry, then up to +3R), and scene 2 says: \"A fixed two R target is reached here. A fixed three R target is reached too, but only after price falls all the way back to the entry first.\" The results are fixed 2R +2R, fixed 3R +3R, half and half +2R, break-even 0R and trailing +1R, checked in code with the site's own management rules."
+ ],
+ "dataLabel": "Synthetic: made-up prices",
+ "datasets": {
+  "p": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "10:00",
+   "minutesPerCandle": 15,
+   "candles": [
+    [
+     5000.0,
+     5002.25,
+     4999.25,
+     5001.75
+    ],
+    [
+     5001.75,
+     5004.5,
+     5001.25,
+     5004.0
+    ],
+    [
+     5004.0,
+     5006.25,
+     5003.5,
+     5005.75
+    ],
+    [
+     5005.75,
+     5008.0,
+     5005.0,
+     5007.5
+    ],
+    [
+     5007.5,
+     5010.0,
+     5007.0,
+     5009.25
+    ],
+    [
+     5009.25,
+     5009.75,
+     5006.0,
+     5006.5
+    ],
+    [
+     5006.5,
+     5007.0,
+     5003.0,
+     5003.5
+    ],
+    [
+     5003.5,
+     5004.0,
+     5000.0,
+     5001.0
+    ],
+    [
+     5001.0,
+     5004.5,
+     5000.5,
+     5004.0
+    ],
+    [
+     5004.0,
+     5008.0,
+     5003.5,
+     5007.5
+    ],
+    [
+     5007.5,
+     5011.0,
+     5007.0,
+     5010.5
+    ],
+    [
+     5010.5,
+     5013.5,
+     5010.0,
+     5013.0
+    ],
+    [
+     5013.0,
+     5015.5,
+     5012.5,
+     5015.0
+    ],
+    [
+     5015.0,
+     5016.0,
+     5013.5,
+     5014.0
+    ]
+   ]
+  }
+ }
+}

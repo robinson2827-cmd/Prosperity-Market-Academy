@@ -134,11 +134,12 @@ The 11 storytelling videos are all in Course 1, apart from `trader-1-v1`, `trade
 | `zones` | Supply and demand zones from their base candles, named by formation (RBR, DBR, RBD, DBD); `label: ''` hides the name |
 | `openingRange` | Opening-range box, extended edges, and the first close outside it. `lowAt` draws the low edge on its own cue; `highText`/`lowText` rename the labels (e.g. ORH, ORL) |
 | `sweep` | Equal highs or lows, where stops cluster, and the wick that sweeps them |
-| `risk` | Entry, stop, R-multiple targets and an optional position size (`contract`, `riskDollars`). `stopAt` and `targetsAt` add the stop and targets on later cues |
+| `risk` | Entry, stop, targets (R multiples, or `{ price, text }` for a target at a level) and an optional position size (`contract`, `riskDollars`). `stopAt` and `targetsAt` add the stop and targets on later cues |
 | `highlight` | A shaded window over some candles, with a note |
 | `marker` | A note pointing at one candle |
 | `indicator` | A line over the candles: `kind` `vwap` (volume-weighted; `prior: [price, volume]` carries a session that began earlier), `ema` or `sma` with a `period`; `label`, `colour`, `until` |
-| `volume` | Volume bars along the bottom of the chart; `focus: {i, at, text}` highlights one candle's bar |
+| `volume` | Volume bars along the bottom of the chart; `focus: {i, at, text}` highlights one candle's bar; `until` fades them out |
+| `profile` | A volume profile beside the candles, built like the academy's activities (each candle's volume spread over its range, 1-point bins, a 70% value area). `from`/`to` choose the candles, `build` grows it as candles appear, `pocAt` lights the POC, `vaAt` shades the value area and draws VAH, POC and VAL, `nodes: [{price, text, at, tone}]` label prices, `width` sets its share of the plot |
 
 Explicit candles can carry a volume as a fifth number: `[open, high, low, close, volume]`.
 

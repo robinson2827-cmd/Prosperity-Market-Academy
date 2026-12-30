@@ -1,0 +1,592 @@
+[
+ {
+  "route": "#analyst-7",
+  "open": "text=Construct a volume profile",
+  "steps": [
+   {
+    "shot": "c5-vb-a",
+    "marks": {
+     "chart": "#vbc"
+    }
+   },
+   {
+    "click": "#vb1",
+    "id": "one"
+   },
+   {
+    "click": "#vb1",
+    "id": "two"
+   },
+   {
+    "click": "#vb1",
+    "id": "three"
+   },
+   {
+    "shot": "c5-vb-b",
+    "marks": {
+     "chart": "#vbc",
+     "read": "#vbr"
+    }
+   },
+   {
+    "click": "#vb5",
+    "id": "five"
+   },
+   {
+    "shot": "c5-vb-c",
+    "marks": {
+     "chart": "#vbc"
+    }
+   },
+   {
+    "click": "#vb5",
+    "id": "ten"
+   },
+   {
+    "shot": "c5-vb-d",
+    "marks": {
+     "chart": "#vbc"
+    }
+   },
+   {
+    "click": "#vba",
+    "id": "all"
+   },
+   {
+    "shot": "c5-vb-e",
+    "marks": {
+     "chart": "#vbc",
+     "read": "#vbr"
+    }
+   },
+   {
+    "click": "article.panel button:has-text(\"Near \") >> nth=0",
+    "id": "poc"
+   },
+   {
+    "shot": "c5-vb-f"
+   }
+  ]
+ },
+ {
+  "route": "#analyst-7",
+  "open": "text=Choose the profile range",
+  "steps": [
+   {
+    "shot": "c5-vr-a",
+    "marks": {
+     "chart": "#vrc"
+    }
+   },
+   {
+    "set": "#vrs",
+    "value": "1",
+    "id": "s1"
+   },
+   {
+    "set": "#vre",
+    "value": "28",
+    "id": "e1"
+   },
+   {
+    "shot": "c5-vr-b",
+    "marks": {
+     "chart": "#vrc",
+     "read": "#vrr"
+    }
+   },
+   {
+    "set": "#vrs",
+    "value": "18",
+    "id": "s2"
+   },
+   {
+    "set": "#vre",
+    "value": "26",
+    "id": "e2"
+   },
+   {
+    "shot": "c5-vr-c",
+    "marks": {
+     "chart": "#vrc",
+     "read": "#vrr"
+    }
+   },
+   {
+    "click": "article.panel button:has-text(\"The rally profile only counts\") >> nth=0",
+    "id": "q1"
+   },
+   {
+    "shot": "c5-vr-d"
+   }
+  ]
+ },
+ {
+  "route": "#analyst-7",
+  "open": "text=Value-area reactions",
+  "steps": [
+   {
+    "shot": "c5-re-a"
+   },
+   {
+    "click": "article.panel button:has-text(\"Acceptance: look for continuation\") >> nth=0",
+    "id": "q1"
+   },
+   {
+    "shot": "c5-re-b"
+   },
+   {
+    "click": "article.panel button:has-text(\"Rejection: look for rotation\") >> nth=1",
+    "id": "q2"
+   },
+   {
+    "shot": "c5-re-c"
+   },
+   {
+    "click": "article.panel button:has-text(\"Not enough information yet\") >> nth=2",
+    "id": "q3"
+   },
+   {
+    "shot": "c5-re-d"
+   }
+  ]
+ },
+ {
+  "route": "#analyst-9",
+  "open": "text=Personal confluence matrix",
+  "steps": [
+   {
+    "shot": "c5-cm-a"
+   },
+   {
+    "click": "#cmc",
+    "id": "save"
+   },
+   {
+    "shot": "c5-cm-b"
+   },
+   {
+    "click": "article.panel button.opt:text-is(\"Trade\") >> nth=0",
+    "id": "s1"
+   },
+   {
+    "click": "article.panel button.opt:text-is(\"Skip\") >> nth=1",
+    "id": "s2"
+   },
+   {
+    "shot": "c5-cm-c"
+   },
+   {
+    "click": "article.panel button.opt:text-is(\"Skip\") >> nth=2",
+    "id": "s3"
+   },
+   {
+    "shot": "c5-cm-d"
+   }
+  ]
+ },
+ {
+  "route": "#analyst-9",
+  "open": "text=Setup-quality rubric",
+  "steps": [
+   {
+    "shot": "c5-ru-a"
+   },
+   {
+    "select": "#cf00",
+    "value": "2",
+    "id": "s00"
+   },
+   {
+    "select": "#cf01",
+    "value": "2",
+    "id": "s01"
+   },
+   {
+    "select": "#cf02",
+    "value": "2",
+    "id": "s02"
+   },
+   {
+    "select": "#cf03",
+    "value": "2",
+    "id": "s03"
+   },
+   {
+    "select": "#cf04",
+    "value": "2",
+    "id": "s04"
+   },
+   {
+    "shot": "c5-ru-b"
+   },
+   {
+    "select": "#cf10",
+    "value": "1",
+    "id": "s10"
+   },
+   {
+    "select": "#cf11",
+    "value": "1",
+    "id": "s11"
+   },
+   {
+    "select": "#cf12",
+    "value": "1",
+    "id": "s12"
+   },
+   {
+    "select": "#cf13",
+    "value": "1",
+    "id": "s13"
+   },
+   {
+    "select": "#cf14",
+    "value": "1",
+    "id": "s14"
+   },
+   {
+    "shot": "c5-ru-c"
+   },
+   {
+    "select": "#cf20",
+    "value": "0",
+    "id": "s20"
+   },
+   {
+    "select": "#cf21",
+    "value": "1",
+    "id": "s21"
+   },
+   {
+    "select": "#cf22",
+    "value": "0",
+    "id": "s22"
+   },
+   {
+    "select": "#cf23",
+    "value": "2",
+    "id": "s23"
+   },
+   {
+    "select": "#cf24",
+    "value": "0",
+    "id": "s24"
+   },
+   {
+    "shot": "c5-ru-d"
+   },
+   {
+    "click": "#cfc",
+    "id": "chk"
+   },
+   {
+    "shot": "c5-ru-e",
+    "marks": {
+     "why": "#cfw"
+    }
+   },
+   {
+    "click": "article.panel button.opt:text-is(\"C\") >> nth=0",
+    "id": "grade"
+   },
+   {
+    "shot": "c5-ru-f"
+   }
+  ]
+ },
+ {
+  "route": "#analyst-10",
+  "open": "text=Compare methods on identical prices",
+  "steps": [
+   {
+    "shot": "c5-cmp-a"
+   },
+   {
+    "select": "#mcp",
+    "value": "trend",
+    "id": "p0"
+   },
+   {
+    "click": "#mca",
+    "id": "all0"
+   },
+   {
+    "shot": "c5-cmp-b",
+    "marks": {
+     "chart": "#mcc",
+     "table": "#mct"
+    }
+   },
+   {
+    "select": "#mcp",
+    "value": "chop",
+    "id": "p1"
+   },
+   {
+    "click": "#mca",
+    "id": "all1"
+   },
+   {
+    "shot": "c5-cmp-c",
+    "marks": {
+     "chart": "#mcc",
+     "table": "#mct"
+    }
+   },
+   {
+    "select": "#mcp",
+    "value": "reversal",
+    "id": "p2"
+   },
+   {
+    "click": "#mca",
+    "id": "all2"
+   },
+   {
+    "shot": "c5-cmp-d",
+    "marks": {
+     "chart": "#mcc",
+     "table": "#mct"
+    }
+   },
+   {
+    "click": "article.panel button.opt:text-is(\"No\") >> nth=0",
+    "id": "q1"
+   },
+   {
+    "shot": "c5-cmp-e"
+   }
+  ]
+ },
+ {
+  "route": "#analyst-10",
+  "open": "text=Spot excess combined exposure",
+  "steps": [
+   {
+    "shot": "c5-ex-a"
+   },
+   {
+    "click": "article.panel button.opt:text-is(\"Excess exposure\") >> nth=0",
+    "id": "q1"
+   },
+   {
+    "shot": "c5-ex-b"
+   },
+   {
+    "click": "article.panel button.opt:text-is(\"Within the limits\") >> nth=1",
+    "id": "q2"
+   },
+   {
+    "shot": "c5-ex-c"
+   }
+  ]
+ },
+ {
+  "route": "#analyst-11",
+  "open": "text=Trading-system flowchart",
+  "steps": [
+   {
+    "shot": "c5-fl-a"
+   },
+   {
+    "click": "button[aria-label=\"Move up: Is it one of my sessions, with no high-impact news within 15 minutes?\"]",
+    "id": "m0"
+   },
+   {
+    "click": "button[aria-label=\"Move up: Is it one of my sessions, with no high-impact news within 15 minutes?\"]",
+    "id": "m1"
+   },
+   {
+    "click": "button[aria-label=\"Move up: Is it one of my sessions, with no high-impact news within 15 minutes?\"]",
+    "id": "m2"
+   },
+   {
+    "click": "button[aria-label=\"Move up: Is it one of my sessions, with no high-impact news within 15 minutes?\"]",
+    "id": "m3"
+   },
+   {
+    "shot": "c5-fl-b"
+   },
+   {
+    "click": "button[aria-label=\"Move up: Am I under my daily loss limit and maximum number of trades?\"]",
+    "id": "m4"
+   },
+   {
+    "click": "button[aria-label=\"Move up: Am I under my daily loss limit and maximum number of trades?\"]",
+    "id": "m5"
+   },
+   {
+    "click": "button[aria-label=\"Move up: Am I under my daily loss limit and maximum number of trades?\"]",
+    "id": "m6"
+   },
+   {
+    "click": "button[aria-label=\"Move up: Am I under my daily loss limit and maximum number of trades?\"]",
+    "id": "m7"
+   },
+   {
+    "click": "button[aria-label=\"Move up: Do the required confluences pass, with at least 2R of room?\"]",
+    "id": "m8"
+   },
+   {
+    "shot": "c5-fl-c"
+   },
+   {
+    "click": "#osc",
+    "id": "chk"
+   },
+   {
+    "shot": "c5-fl-d"
+   },
+   {
+    "click": "article.panel button.opt:text-is(\"Stops at check 2\") >> nth=0",
+    "id": "t1"
+   },
+   {
+    "click": "article.panel button.opt:text-is(\"Stops at check 4\") >> nth=1",
+    "id": "t2"
+   },
+   {
+    "shot": "c5-fl-e"
+   },
+   {
+    "click": "article.panel button.opt:text-is(\"Stops at check 6\") >> nth=2",
+    "id": "t3"
+   },
+   {
+    "click": "article.panel button.opt:text-is(\"Passes every check: trade\") >> nth=3",
+    "id": "t4"
+   },
+   {
+    "shot": "c5-fl-f"
+   }
+  ]
+ },
+ {
+  "route": "#analyst-11",
+  "open": "text=Session-specific rules",
+  "steps": [
+   {
+    "shot": "c5-ss-a"
+   },
+   {
+    "select": "#ss_asia",
+    "value": "watch",
+    "id": "asia"
+   },
+   {
+    "select": "#ss_lon",
+    "value": "watch",
+    "id": "lon"
+   },
+   {
+    "select": "#ss_nyo",
+    "value": "full",
+    "id": "nyo"
+   },
+   {
+    "select": "#ss_nym",
+    "value": "half",
+    "id": "nym"
+   },
+   {
+    "select": "#ss_nyc",
+    "value": "no",
+    "id": "nyc"
+   },
+   {
+    "shot": "c5-ss-b"
+   },
+   {
+    "click": "#ssc",
+    "id": "save"
+   },
+   {
+    "shot": "c5-ss-c"
+   },
+   {
+    "click": "article.panel button.opt:text-is(\"Trade, full size\") >> nth=0",
+    "id": "q1"
+   },
+   {
+    "click": "article.panel button.opt:text-is(\"Trade, half size\") >> nth=1",
+    "id": "q2"
+   },
+   {
+    "shot": "c5-ss-d"
+   }
+  ]
+ },
+ {
+  "route": "#analyst-11",
+  "open": "text=Test one variable at a time",
+  "steps": [
+   {
+    "shot": "c5-va-a"
+   },
+   {
+    "click": "article.panel button.opt:text-is(\"A fair test of one variable\") >> nth=0",
+    "id": "q1"
+   },
+   {
+    "shot": "c5-va-b"
+   },
+   {
+    "click": "article.panel button.opt:text-is(\"Changes more than one thing\") >> nth=1",
+    "id": "q2"
+   },
+   {
+    "shot": "c5-va-c"
+   }
+  ]
+ },
+ {
+  "route": "#analyst-11",
+  "open": "text=Strategy evaluation report",
+  "steps": [
+   {
+    "shot": "c5-rp-a"
+   },
+   {
+    "fill": "#nq0",
+    "value": "37.5",
+    "id": "n0"
+   },
+   {
+    "fill": "#nq1",
+    "value": "0.25",
+    "id": "n1"
+   },
+   {
+    "shot": "c5-rp-b"
+   },
+   {
+    "fill": "#nq2",
+    "value": "1.5",
+    "id": "n2"
+   },
+   {
+    "fill": "#nq3",
+    "value": "6",
+    "id": "n3"
+   },
+   {
+    "shot": "c5-rp-c"
+   },
+   {
+    "click": "#nqc",
+    "id": "chk"
+   },
+   {
+    "shot": "c5-rp-d"
+   },
+   {
+    "click": "article.panel button:has-text(\"No: wins are twice the size\") >> nth=0",
+    "id": "q1"
+   },
+   {
+    "shot": "c5-rp-e"
+   }
+  ]
+ }
+]

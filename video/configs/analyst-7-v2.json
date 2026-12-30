@@ -1,0 +1,947 @@
+{
+ "key": "analyst-7-v2",
+ "title": "Value-area boundaries",
+ "course": "Course 3 · The Market Analyst",
+ "module": "Module 7 · Volume profile and market sessions",
+ "embedAs": "analyst-7-v2",
+ "style": "explainer",
+ "status": "draft",
+ "voice": {
+  "engine": "kokoro",
+  "id": "am_puck",
+  "speed": 0.93,
+  "character": "charlie"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "component": "Chart",
+   "narration": "Here's a completed profile for one session.",
+   "props": {
+    "data": "liq",
+    "layers": [
+     {
+      "type": "profile",
+      "at": "completed profile"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "completed profile",
+      "presentL"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "completed profile",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "s2",
+   "component": "Chart",
+   "narration": "The single price with the most volume is the point of control, or P-O-C. It's where the market spent the most effort.",
+   "onScreen": [
+    {
+     "text": "**POC:** most volume",
+     "at": "point of control"
+    }
+   ],
+   "props": {
+    "data": "liq",
+    "layers": [
+     {
+      "type": "profile",
+      "at": -1,
+      "pocAt": "The single price"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "point of control",
+      "presentL"
+     ],
+     [
+      "the most effort",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "point of control",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "s3",
+   "component": "Chart",
+   "narration": "The band around the POC holding about seventy percent of the volume is the value area. Its top is the value area high, V-A-H, and its bottom is the value area low, V-A-L.",
+   "onScreen": [
+    {
+     "text": "**Value area:** about 70% · **VAH** · **VAL**",
+     "at": "the value area"
+    }
+   ],
+   "props": {
+    "data": "liq",
+    "layers": [
+     {
+      "type": "profile",
+      "at": -1,
+      "pocAt": -1,
+      "vaAt": "seventy percent"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "seventy percent",
+      "presentL"
+     ],
+     [
+      "value area high",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "value area high",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 1.0
+  },
+  {
+   "id": "s4",
+   "component": "Chart",
+   "narration": "The next day, if price opens above the value area and stays there, the market is accepting higher prices.",
+   "onScreen": [
+    {
+     "text": "Acceptance",
+     "at": "The next day"
+    }
+   ],
+   "props": {
+    "data": "acc",
+    "reveal": [
+     {
+      "count": 2,
+      "at": 0
+     },
+     {
+      "count": "all",
+      "at": "stays there",
+      "until": "accepting higher prices"
+     }
+    ],
+    "layers": [
+     {
+      "type": "levels",
+      "levels": [
+       {
+        "price": 5059,
+        "role": "resistance",
+        "label": "Yesterday's VAH 5,059.00",
+        "at": -1
+       }
+      ]
+     },
+     {
+      "type": "marker",
+      "i": 9,
+      "text": "Acceptance above value",
+      "at": "accepting higher prices",
+      "side": "above",
+      "colour": "#2BB88A",
+      "anchor": "end",
+      "vtext": "Accepted"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "opens above the value area",
+      "presentL"
+     ],
+     [
+      "accepting higher prices",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "accepting higher prices",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 1.0
+  },
+  {
+   "id": "s5",
+   "component": "Chart",
+   "narration": "If price pokes outside and quickly closes back inside, it's rejecting those prices, and often moves back towards the POC.",
+   "onScreen": [
+    {
+     "text": "Rejection",
+     "at": "pokes outside"
+    }
+   ],
+   "props": {
+    "data": "rej",
+    "reveal": [
+     {
+      "count": 2,
+      "at": 0
+     },
+     {
+      "count": 3,
+      "at": "pokes outside",
+      "until": "closes back inside"
+     },
+     {
+      "count": "all",
+      "at": "moves back towards",
+      "until": "the POC"
+     }
+    ],
+    "layers": [
+     {
+      "type": "levels",
+      "levels": [
+       {
+        "price": 5059,
+        "role": "resistance",
+        "label": "Yesterday's VAH 5,059.00",
+        "at": -1
+       },
+       {
+        "price": 5045.5,
+        "role": "support",
+        "label": "Yesterday's POC 5,045.50",
+        "at": -1,
+        "colour": "#D4AF37"
+       }
+      ]
+     },
+     {
+      "type": "marker",
+      "i": 2,
+      "text": "Rejected, back into value",
+      "at": "rejecting those prices",
+      "side": "above",
+      "colour": "#D9734E",
+      "vtext": "Rejected"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "pokes outside",
+      "presentL"
+     ],
+     [
+      "rejecting those prices",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "pokes outside",
+      "curious"
+     ],
+     [
+      "rejecting those prices",
+      "thinking"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 1.2
+  },
+  {
+   "id": "s6",
+   "component": "Chart",
+   "narration": "On their own, these are just places where a lot happened. When a VAH or VAL lines up with a key level or a zone, it adds evidence.",
+   "onScreen": [
+    {
+     "text": "Strongest with confluence",
+     "at": "adds evidence"
+    }
+   ],
+   "props": {
+    "data": "cfl",
+    "layers": [
+     {
+      "type": "levels",
+      "levels": [
+       {
+        "price": 5041,
+        "band": 1.5,
+        "role": "support",
+        "label": "4H key level",
+        "at": "a key level",
+        "colour": "#D4AF37"
+       }
+      ]
+     },
+     {
+      "type": "levels",
+      "levels": [
+       {
+        "price": 5041,
+        "role": "support",
+        "label": "Yesterday's VAL 5,041.00",
+        "at": -1
+       }
+      ]
+     },
+     {
+      "type": "marker",
+      "i": 4,
+      "text": "Confluence: VAL on a 4H key level",
+      "at": "adds evidence",
+      "side": "below",
+      "colour": "#D4AF37",
+      "vtext": "Confluence"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "just places",
+      "presentL"
+     ],
+     [
+      "adds evidence",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "just places",
+      "thinking"
+     ],
+     [
+      "adds evidence",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 1.0
+  },
+  {
+   "id": "s7",
+   "component": "Demo",
+   "narration": "Practise classifying these reactions in this module.",
+   "onScreen": [
+    {
+     "text": "Try it",
+     "at": "Practise classifying"
+    }
+   ],
+   "props": {
+    "frames": [
+     {
+      "src": "captures/c5-re-a.png",
+      "w": 920,
+      "h": 1124,
+      "vw": 558,
+      "vh": 1405
+     },
+     {
+      "src": "captures/c5-re-b.png",
+      "w": 920,
+      "h": 1150,
+      "vw": 558,
+      "vh": 1431,
+      "at": {
+       "plus": 0.6,
+       "at": "Practise classifying"
+      }
+     },
+     {
+      "src": "captures/c5-re-c.png",
+      "w": 920,
+      "h": 1177,
+      "vw": 558,
+      "vh": 1458,
+      "at": {
+       "plus": 0.2,
+       "at": "these reactions"
+      }
+     },
+     {
+      "src": "captures/c5-re-d.png",
+      "w": 920,
+      "h": 1203,
+      "vw": 558,
+      "vh": 1484,
+      "at": {
+       "plus": 0.3,
+       "at": "in this module"
+      }
+     }
+    ],
+    "cursor": [
+     {
+      "x": 183,
+      "y": 330,
+      "vx": 114,
+      "vy": 352,
+      "at": "Practise classifying"
+     },
+     {
+      "x": 460,
+      "y": 505,
+      "vx": 279,
+      "vy": 601,
+      "at": "these reactions"
+     },
+     {
+      "x": 737,
+      "y": 680,
+      "vx": 444,
+      "vy": 825,
+      "at": "in this module"
+     }
+    ],
+    "title": "Prosperity Market Academy · interactive activity",
+    "start": 0,
+    "vstart": 0
+   },
+   "hold": 2.6
+  }
+ ],
+ "dataLabel": "Synthetic: made-up prices",
+ "datasets": {
+  "liq": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 15,
+   "candles": [
+    [
+     5050.0,
+     5053.0,
+     5048.5,
+     5052.5,
+     1509.0
+    ],
+    [
+     5052.5,
+     5058.0,
+     5052.0,
+     5057.25,
+     1804.0
+    ],
+    [
+     5057.25,
+     5062.0,
+     5056.0,
+     5059.5,
+     1873.0
+    ],
+    [
+     5059.5,
+     5060.25,
+     5054.0,
+     5055.0,
+     1898.0
+    ],
+    [
+     5055.0,
+     5056.0,
+     5049.5,
+     5050.25,
+     1722.0
+    ],
+    [
+     5050.25,
+     5051.0,
+     5045.0,
+     5046.0,
+     1813.0
+    ],
+    [
+     5046.0,
+     5047.0,
+     5040.0,
+     5042.75,
+     1890.0
+    ],
+    [
+     5042.75,
+     5049.0,
+     5042.25,
+     5048.5,
+     1861.0
+    ],
+    [
+     5048.5,
+     5055.5,
+     5048.0,
+     5055.0,
+     1983.0
+    ],
+    [
+     5055.0,
+     5061.0,
+     5054.5,
+     5060.25,
+     1708.0
+    ],
+    [
+     5060.25,
+     5062.25,
+     5057.5,
+     5058.0,
+     1474.0
+    ],
+    [
+     5058.0,
+     5058.75,
+     5052.0,
+     5052.75,
+     1859.0
+    ],
+    [
+     5052.75,
+     5053.5,
+     5046.5,
+     5047.25,
+     1886.0
+    ],
+    [
+     5047.25,
+     5048.0,
+     5040.25,
+     5041.5,
+     1804.0
+    ],
+    [
+     5041.5,
+     5046.5,
+     5041.0,
+     5045.75,
+     1617.0
+    ],
+    [
+     5045.75,
+     5050.0,
+     5044.75,
+     5046.5,
+     1551.0
+    ],
+    [
+     5046.5,
+     5047.0,
+     5042.0,
+     5042.75,
+     1592.0
+    ],
+    [
+     5042.75,
+     5043.5,
+     5037.5,
+     5041.5,
+     3416.0
+    ],
+    [
+     5041.5,
+     5046.0,
+     5041.0,
+     5045.5,
+     1736.0
+    ],
+    [
+     5045.5,
+     5051.5,
+     5045.0,
+     5051.0,
+     2927.0
+    ],
+    [
+     5051.0,
+     5052.0,
+     5047.5,
+     5049.0,
+     1510.0
+    ],
+    [
+     5049.0,
+     5056.0,
+     5048.5,
+     5055.5,
+     1977.0
+    ],
+    [
+     5055.5,
+     5061.5,
+     5055.0,
+     5061.0,
+     1810.0
+    ],
+    [
+     5061.0,
+     5064.5,
+     5060.0,
+     5063.75,
+     1410.0
+    ],
+    [
+     5063.75,
+     5067.0,
+     5062.5,
+     5066.25,
+     1658.0
+    ],
+    [
+     5066.25,
+     5070.5,
+     5065.5,
+     5069.75,
+     1503.0
+    ],
+    [
+     5069.75,
+     5070.25,
+     5065.0,
+     5066.0,
+     1493.0
+    ],
+    [
+     5066.0,
+     5068.0,
+     5063.5,
+     5064.0,
+     1541.0
+    ]
+   ]
+  },
+  "acc": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 15,
+   "candles": [
+    [
+     5061.5,
+     5064.0,
+     5060.75,
+     5063.25
+    ],
+    [
+     5063.25,
+     5064.75,
+     5061.5,
+     5062.0
+    ],
+    [
+     5062.0,
+     5063.5,
+     5060.25,
+     5063.0
+    ],
+    [
+     5063.0,
+     5066.0,
+     5062.5,
+     5065.5
+    ],
+    [
+     5065.5,
+     5066.25,
+     5063.0,
+     5063.75
+    ],
+    [
+     5063.75,
+     5065.0,
+     5062.0,
+     5064.5
+    ],
+    [
+     5064.5,
+     5067.75,
+     5064.0,
+     5067.25
+    ],
+    [
+     5067.25,
+     5068.5,
+     5065.5,
+     5066.0
+    ],
+    [
+     5066.0,
+     5067.0,
+     5064.25,
+     5066.75
+    ],
+    [
+     5066.75,
+     5070.25,
+     5066.25,
+     5069.75
+    ],
+    [
+     5069.75,
+     5071.0,
+     5068.0,
+     5068.5
+    ],
+    [
+     5068.5,
+     5072.5,
+     5068.0,
+     5072.0
+    ]
+   ]
+  },
+  "rej": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 15,
+   "candles": [
+    [
+     5055.0,
+     5056.75,
+     5054.25,
+     5056.25
+    ],
+    [
+     5056.25,
+     5058.5,
+     5055.75,
+     5058.0
+    ],
+    [
+     5058.0,
+     5063.25,
+     5057.5,
+     5057.75
+    ],
+    [
+     5057.75,
+     5058.25,
+     5054.5,
+     5055.0
+    ],
+    [
+     5055.0,
+     5055.75,
+     5052.0,
+     5052.5
+    ],
+    [
+     5052.5,
+     5054.0,
+     5050.5,
+     5051.0
+    ],
+    [
+     5051.0,
+     5051.75,
+     5048.25,
+     5048.75
+    ],
+    [
+     5048.75,
+     5050.0,
+     5046.5,
+     5047.25
+    ],
+    [
+     5047.25,
+     5048.5,
+     5045.0,
+     5046.0
+    ],
+    [
+     5046.0,
+     5047.25,
+     5044.75,
+     5046.5
+    ]
+   ]
+  },
+  "cfl": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 15,
+   "candles": [
+    [
+     5052.0,
+     5052.5,
+     5049.0,
+     5049.5
+    ],
+    [
+     5049.5,
+     5050.0,
+     5046.25,
+     5046.75
+    ],
+    [
+     5046.75,
+     5047.5,
+     5044.0,
+     5044.5
+    ],
+    [
+     5044.5,
+     5045.0,
+     5041.75,
+     5042.25
+    ],
+    [
+     5042.25,
+     5042.75,
+     5040.25,
+     5041.5
+    ],
+    [
+     5041.5,
+     5044.5,
+     5041.25,
+     5044.0
+    ],
+    [
+     5044.0,
+     5047.25,
+     5043.5,
+     5046.75
+    ],
+    [
+     5046.75,
+     5049.5,
+     5046.25,
+     5049.0
+    ],
+    [
+     5049.0,
+     5050.25,
+     5047.5,
+     5049.75
+    ],
+    [
+     5049.75,
+     5053.0,
+     5049.25,
+     5052.5
+    ]
+   ]
+  }
+ }
+}

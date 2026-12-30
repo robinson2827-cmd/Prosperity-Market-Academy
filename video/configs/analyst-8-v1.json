@@ -1,0 +1,1039 @@
+{
+ "key": "analyst-8-v1",
+ "title": "Complete setups, part 1: the long",
+ "course": "Course 3 · The Market Analyst",
+ "module": "Module 8 · Advanced supply and demand entry model",
+ "embedAs": "analyst-8-v1",
+ "style": "explainer",
+ "status": "draft",
+ "voice": {
+  "engine": "kokoro",
+  "id": "am_puck",
+  "speed": 0.93,
+  "character": "charlie"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "component": "Board",
+   "narration": "Here's the whole model. Each step must be seen, in order. Skipping steps turns the model into guesswork.",
+   "onScreen": [
+    {
+     "text": "The full sequence",
+     "at": "Here's the whole model"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "steps",
+      "vertical": true,
+      "x": 0.36,
+      "y": 0.5,
+      "vx": 0.5,
+      "vy": 0.5,
+      "vw": 0.9,
+      "steps": [
+       {
+        "icon": "check",
+        "text": "4H bias",
+        "at": {
+         "plus": 0.0,
+         "at": "Here's the whole model"
+        }
+       },
+       {
+        "icon": "check",
+        "text": "Area of interest",
+        "at": {
+         "plus": 0.25,
+         "at": "Here's the whole model"
+        }
+       },
+       {
+        "icon": "check",
+        "text": "Arrival",
+        "at": {
+         "plus": 0.5,
+         "at": "Here's the whole model"
+        }
+       },
+       {
+        "icon": "check",
+        "text": "Sweep",
+        "at": {
+         "plus": 0.75,
+         "at": "Here's the whole model"
+        }
+       },
+       {
+        "icon": "check",
+        "text": "CHoCH",
+        "at": {
+         "plus": 1.0,
+         "at": "Here's the whole model"
+        }
+       },
+       {
+        "icon": "check",
+        "text": "LTF zone",
+        "at": {
+         "plus": 1.25,
+         "at": "Here's the whole model"
+        }
+       },
+       {
+        "icon": "check",
+        "text": "Retest",
+        "at": {
+         "plus": 1.5,
+         "at": "Here's the whole model"
+        }
+       },
+       {
+        "icon": "check",
+        "text": "Confirmation",
+        "at": {
+         "plus": 1.75,
+         "at": "Here's the whole model"
+        }
+       },
+       {
+        "icon": "check",
+        "text": "Entry, stop, target",
+        "at": {
+         "plus": 2.0,
+         "at": "Here's the whole model"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "in order",
+      "presentL"
+     ],
+     [
+      "guesswork",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "guesswork",
+      "thinking"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   },
+   "hold": 1.0
+  },
+  {
+   "id": "s2",
+   "component": "Chart",
+   "narration": "First, a long. The four-hour trend is up, and our area of interest is a four-hour demand zone, from five thousand forty to forty-six.",
+   "onScreen": [
+    {
+     "text": "Synthetic · AOI 5,040–5,046",
+     "at": "First, a long"
+    }
+   ],
+   "props": {
+    "data": "h4",
+    "layers": [
+     {
+      "type": "structure",
+      "zigzag": 0,
+      "zigzagOpacity": 0.3,
+      "dots": {
+       "H": 0,
+       "L": 0
+      },
+      "labels": {
+       "from": 0
+      },
+      "trend": "trend is up"
+     },
+     {
+      "type": "levels",
+      "levels": [
+       {
+        "price": 5043,
+        "band": 6,
+        "role": "support",
+        "label": "4H demand zone (AOI) 5,040–5,046",
+        "at": "area of interest"
+       }
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "trend is up",
+      "presentL"
+     ],
+     [
+      "area of interest",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "trend is up",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "s3",
+   "component": "Chart",
+   "narration": "Price arrives and sweeps the equal lows at five thousand forty-four, dipping to forty-one fifty.",
+   "onScreen": [
+    {
+     "text": "Sweep ✓",
+     "at": "Price arrives"
+    }
+   ],
+   "props": {
+    "data": "l3",
+    "reveal": [
+     {
+      "count": 11,
+      "at": 0
+     },
+     {
+      "count": 15,
+      "at": "sweeps the equal lows",
+      "until": "dipping to"
+     }
+    ],
+    "layers": [
+     {
+      "type": "levels",
+      "levels": [
+       {
+        "price": 5043,
+        "band": 6,
+        "role": "support",
+        "label": "4H demand zone (AOI) 5,040–5,046",
+        "at": -1
+       }
+      ]
+     },
+     {
+      "type": "sweep",
+      "side": "below",
+      "level": 5044,
+      "at": -1,
+      "text": "Equal lows 5,044.00",
+      "sweepAt": "dipping to",
+      "sweepText": "Sweep to 5,041.50"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "sweeps the equal lows",
+      "presentL"
+     ],
+     [
+      "dipping to",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "sweeps the equal lows",
+      "curious"
+     ],
+     [
+      "dipping to",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 1.0
+  },
+  {
+   "id": "s4",
+   "component": "Chart",
+   "narration": "On the three-minute chart, price closes above its last lower high at forty-seven. That's the change of character.",
+   "onScreen": [
+    {
+     "text": "CHoCH ✓",
+     "at": "three-minute chart"
+    }
+   ],
+   "props": {
+    "data": "l3",
+    "reveal": [
+     {
+      "count": 15,
+      "at": 0
+     },
+     {
+      "count": 18,
+      "at": "closes above",
+      "until": "at forty-seven"
+     }
+    ],
+    "layers": [
+     {
+      "type": "levels",
+      "levels": [
+       {
+        "price": 5043,
+        "band": 6,
+        "role": "support",
+        "label": "4H demand zone (AOI) 5,040–5,046",
+        "at": -1
+       },
+       {
+        "price": 5047,
+        "role": "resistance",
+        "label": "Last lower high 5,047.00",
+        "at": "last lower high",
+        "colour": "#F5F0E6"
+       }
+      ]
+     },
+     {
+      "type": "marker",
+      "i": 17,
+      "text": "CHoCH ✓",
+      "at": "change of character",
+      "side": "above",
+      "colour": "#2BB88A"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "closes above",
+      "presentL"
+     ],
+     [
+      "change of character",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "change of character",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 1.0
+  },
+  {
+   "id": "s5",
+   "component": "Chart",
+   "narration": "The small base that move started from is the lower-timeframe demand zone.",
+   "onScreen": [
+    {
+     "text": "LTF zone ✓",
+     "at": "The small base"
+    }
+   ],
+   "props": {
+    "data": "l3",
+    "reveal": [
+     {
+      "count": 19,
+      "at": 0
+     }
+    ],
+    "layers": [
+     {
+      "type": "levels",
+      "levels": [
+       {
+        "price": 5047,
+        "role": "resistance",
+        "label": "Last lower high 5,047.00",
+        "at": -1,
+        "colour": "#F5F0E6"
+       }
+      ]
+     },
+     {
+      "type": "zones",
+      "zones": [
+       {
+        "base": [
+         15,
+         16
+        ],
+        "at": "The small base",
+        "label": "LTF demand 5,044.75–5,046.25"
+       }
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "lower-timeframe demand zone",
+      "presentL"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "lower-timeframe demand zone",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 1.4
+  },
+  {
+   "id": "s6",
+   "component": "Chart",
+   "narration": "Price pulls back into that zone, then a candle closes up and away from it. That's the confirmation. Entry is at the close: forty-seven fifty.",
+   "onScreen": [
+    {
+     "text": "Retest and confirmation · Entry 5,047.50",
+     "at": "pulls back"
+    }
+   ],
+   "props": {
+    "data": "l3",
+    "reveal": [
+     {
+      "count": 19,
+      "at": 0
+     },
+     {
+      "count": 21,
+      "at": "pulls back",
+      "until": "into that zone"
+     },
+     {
+      "count": 22,
+      "at": "closes up and away"
+     }
+    ],
+    "layers": [
+     {
+      "type": "zones",
+      "zones": [
+       {
+        "base": [
+         15,
+         16
+        ],
+        "at": -1,
+        "label": "LTF demand 5,044.75–5,046.25"
+       }
+      ]
+     },
+     {
+      "type": "marker",
+      "i": 21,
+      "text": "Confirmation: entry 5,047.50",
+      "at": "Entry is at the close",
+      "side": "above",
+      "colour": "#D4AF37",
+      "anchor": "end",
+      "vtext": "Entry 5,047.50"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "closes up and away",
+      "presentL"
+     ],
+     [
+      "Entry is at the close",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "closes up and away",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 1.0
+  },
+  {
+   "id": "s7",
+   "component": "Chart",
+   "narration": "The stop goes one tick beyond the sweep low: forty-one and a quarter. That's six and a quarter points of risk: thirty-one twenty-five per micro contract. With a hundred-dollar limit, that's three contracts.",
+   "onScreen": [
+    {
+     "text": "Stop 5,041.25 · 3 contracts",
+     "at": "one tick beyond"
+    }
+   ],
+   "props": {
+    "data": "l3",
+    "layers": [
+     {
+      "type": "zones",
+      "zones": [
+       {
+        "base": [
+         15,
+         16
+        ],
+        "at": -1,
+        "label": "LTF demand 5,044.75–5,046.25"
+       }
+      ]
+     },
+     {
+      "type": "risk",
+      "side": "long",
+      "entry": 5047.5,
+      "stop": 5041.25,
+      "from": 21,
+      "at": "The stop goes",
+      "entryText": "Entry",
+      "targets": [],
+      "stopAt": "one tick beyond",
+      "contract": "MES",
+      "riskDollars": 100
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "six and a quarter",
+      "presentL"
+     ],
+     [
+      "three contracts",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "three contracts",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 1.4
+  },
+  {
+   "id": "s8",
+   "component": "Chart",
+   "narration": "The target is the next significant level, a one-hour swing high at sixty-two. That's fourteen and a half points away, about two point three R, so there's enough room. Less than two R, and we'd skip it.",
+   "onScreen": [
+    {
+     "text": "Room to the target ✓",
+     "at": "next significant level"
+    }
+   ],
+   "props": {
+    "data": "l3",
+    "layers": [
+     {
+      "type": "risk",
+      "side": "long",
+      "entry": 5047.5,
+      "stop": 5041.25,
+      "from": 21,
+      "at": -1,
+      "entryText": "Entry",
+      "targets": [
+       {
+        "price": 5062,
+        "text": "1H swing high 5,062.00: 2.3R ✓ (at least 2R needed)"
+       }
+      ],
+      "targetsAt": "a one-hour swing high"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "enough room",
+      "presentL"
+     ],
+     [
+      "we'd skip it",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "enough room",
+      "smile"
+     ],
+     [
+      "we'd skip it",
+      "thinking"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 1.4
+  }
+ ],
+ "scriptChanges": [
+  "Split from the script's Complete long and short setups, as you approved: this part is the long (scenes 1–8). Every word is the script's.",
+  "The site's own Build long and short trades activity uses different prices, so this video draws its own charts from the script's numbers, and no recording is shown."
+ ],
+ "dataLabel": "Synthetic: made-up prices",
+ "datasets": {
+  "h4": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "0:00",
+   "minutesPerCandle": 240,
+   "candles": [
+    [
+     4995.0,
+     5000.25,
+     4994.5,
+     5000.0
+    ],
+    [
+     5000.0,
+     5006.0,
+     4998.75,
+     5005.75
+    ],
+    [
+     5005.75,
+     5011.25,
+     5005.25,
+     5011.0
+    ],
+    [
+     5011.0,
+     5016.75,
+     5009.75,
+     5016.5
+    ],
+    [
+     5016.5,
+     5025.25,
+     5015.75,
+     5025.0
+    ],
+    [
+     5025.0,
+     5026.5,
+     5016.5,
+     5017.25
+    ],
+    [
+     5017.25,
+     5020.25,
+     5016.0,
+     5019.0
+    ],
+    [
+     5019.0,
+     5021.0,
+     5016.25,
+     5017.0
+    ],
+    [
+     5017.0,
+     5021.75,
+     5015.5,
+     5021.5
+    ],
+    [
+     5021.5,
+     5026.75,
+     5020.75,
+     5026.5
+    ],
+    [
+     5026.5,
+     5031.75,
+     5025.75,
+     5031.5
+    ],
+    [
+     5031.5,
+     5037.75,
+     5030.75,
+     5037.5
+    ],
+    [
+     5037.5,
+     5043.25,
+     5036.75,
+     5043.0
+    ],
+    [
+     5043.0,
+     5044.5,
+     5041.0,
+     5043.25
+    ],
+    [
+     5043.25,
+     5045.0,
+     5042.25,
+     5043.75
+    ],
+    [
+     5043.75,
+     5046.25,
+     5043.0,
+     5044.25
+    ],
+    [
+     5044.25,
+     5051.75,
+     5043.0,
+     5051.5
+    ],
+    [
+     5051.5,
+     5058.75,
+     5050.75,
+     5058.5
+    ],
+    [
+     5058.5,
+     5066.0,
+     5057.25,
+     5065.75
+    ],
+    [
+     5065.75,
+     5072.0,
+     5064.5,
+     5071.75
+    ],
+    [
+     5071.75,
+     5078.0,
+     5071.25,
+     5077.75
+    ],
+    [
+     5077.75,
+     5084.5,
+     5077.0,
+     5084.25
+    ],
+    [
+     5084.25,
+     5085.5,
+     5069.75,
+     5071.25
+    ],
+    [
+     5071.25,
+     5077.25,
+     5069.25,
+     5075.25
+    ],
+    [
+     5075.25,
+     5077.0,
+     5057.5,
+     5058.5
+    ],
+    [
+     5058.5,
+     5060.5,
+     5057.0,
+     5059.0
+    ],
+    [
+     5059.0,
+     5059.75,
+     5043.0,
+     5044.0
+    ],
+    [
+     5044.0,
+     5051.25,
+     5042.5,
+     5049.25
+    ]
+   ],
+   "swingThreshold": 9
+  },
+  "l3": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "10:00",
+   "minutesPerCandle": 3,
+   "candles": [
+    [
+     5056.0,
+     5056.5,
+     5053.5,
+     5054.0
+    ],
+    [
+     5054.0,
+     5054.75,
+     5051.25,
+     5051.75
+    ],
+    [
+     5051.75,
+     5053.0,
+     5050.5,
+     5052.5
+    ],
+    [
+     5052.5,
+     5053.0,
+     5049.0,
+     5049.5
+    ],
+    [
+     5049.5,
+     5050.0,
+     5046.75,
+     5047.25
+    ],
+    [
+     5047.25,
+     5048.0,
+     5045.25,
+     5045.75
+    ],
+    [
+     5045.75,
+     5046.5,
+     5044.0,
+     5045.0
+    ],
+    [
+     5045.0,
+     5048.0,
+     5044.75,
+     5047.75
+    ],
+    [
+     5047.75,
+     5048.5,
+     5046.5,
+     5046.75
+    ],
+    [
+     5046.75,
+     5047.0,
+     5045.0,
+     5045.25
+    ],
+    [
+     5045.25,
+     5046.0,
+     5044.25,
+     5045.75
+    ],
+    [
+     5045.75,
+     5046.75,
+     5045.5,
+     5046.5
+    ],
+    [
+     5046.5,
+     5047.0,
+     5045.25,
+     5045.5
+    ],
+    [
+     5045.5,
+     5045.75,
+     5044.25,
+     5044.5
+    ],
+    [
+     5044.5,
+     5045.0,
+     5041.5,
+     5045.0
+    ],
+    [
+     5045.0,
+     5046.5,
+     5044.75,
+     5046.25
+    ],
+    [
+     5046.25,
+     5046.75,
+     5045.25,
+     5045.75
+    ],
+    [
+     5045.75,
+     5049.75,
+     5045.5,
+     5049.5
+    ],
+    [
+     5049.5,
+     5051.0,
+     5049.0,
+     5050.5
+    ],
+    [
+     5050.5,
+     5050.75,
+     5047.5,
+     5048.0
+    ],
+    [
+     5048.0,
+     5048.25,
+     5045.5,
+     5046.0
+    ],
+    [
+     5046.0,
+     5047.75,
+     5045.75,
+     5047.5
+    ]
+   ]
+  }
+ }
+}

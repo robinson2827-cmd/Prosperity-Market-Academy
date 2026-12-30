@@ -3,9 +3,9 @@ import { estimateTiming, resolveCue, normalizeConfig, type VideoConfig } from '.
 import { analyze } from '../data/analyze.ts';
 
 export const SCENE_COMPONENTS = ['CharacterScene', 'Imbalance', 'TwoSavers', 'RealReturns', 'Chart', 'Split', 'Bullets', 'TitleCard', 'CandleAnatomy', 'CompoundGrowth', 'PortfolioAllocation', 'PositionSize', 'Screenshot', 'Board', 'TugOfWar', 'CandleBuild', 'CandleMerge', 'CycleWave', 'MarketLine', 'Demo'] as const;
-export const LAYER_TYPES = ['structure', 'levels', 'zones', 'openingRange', 'sweep', 'risk', 'highlight', 'marker', 'indicator', 'volume'] as const;
+export const LAYER_TYPES = ['structure', 'levels', 'zones', 'openingRange', 'sweep', 'risk', 'highlight', 'marker', 'indicator', 'volume', 'profile'] as const;
 /** Property names whose values are cues (a time in seconds, or a phrase from the narration). */
-const CUE_KEYS = new Set(['at', 'until', 'from', 'to', 'zigzag', 'trend', 'steps', 'dimAt', 'undimAt', 'pulseAt', 'strike', 'scaleAt', 'fadeAt', 'recordAt', 'wobbleAt', 'wobbleUntil', 'surgeAt', 'totalsAt', 'dipAt', 'bodyAt', 'wicksAt', 'typeAt', 'downAt', 'mergeAt', 'open', 'high', 'low', 'close', 'relabel', 'draw', 'futureAt', 'closedAt', 'lowAt', 'stopAt', 'targetsAt', 'breakoutAt']);
+const CUE_KEYS = new Set(['at', 'until', 'from', 'to', 'zigzag', 'trend', 'steps', 'dimAt', 'undimAt', 'pulseAt', 'strike', 'scaleAt', 'fadeAt', 'recordAt', 'wobbleAt', 'wobbleUntil', 'surgeAt', 'totalsAt', 'dipAt', 'bodyAt', 'wicksAt', 'typeAt', 'downAt', 'mergeAt', 'open', 'high', 'low', 'close', 'relabel', 'draw', 'futureAt', 'closedAt', 'lowAt', 'stopAt', 'targetsAt', 'breakoutAt', 'pocAt', 'vaAt']);
 /** Property names whose values are lists of [cue, ...values]. */
 const TRACK_KEYS = new Set(['moves', 'changes', 'prices', 'teams', 'steps', 'path', 'reveal', 'focus', 'captions', 'textSteps', 'titleSteps']);
 

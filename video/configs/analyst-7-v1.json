@@ -1,0 +1,696 @@
+{
+ "key": "analyst-7-v1",
+ "title": "How volume profile forms",
+ "course": "Course 3 · The Market Analyst",
+ "module": "Module 7 · Volume profile and market sessions",
+ "embedAs": "analyst-7-v1",
+ "style": "explainer",
+ "status": "draft",
+ "voice": {
+  "engine": "kokoro",
+  "id": "am_puck",
+  "speed": 0.93,
+  "character": "charlie"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "component": "Chart",
+   "narration": "Ordinary volume bars show how much traded in each period of time.",
+   "props": {
+    "data": "liq",
+    "reveal": [
+     {
+      "count": "all",
+      "at": 0.2,
+      "until": "Ordinary volume bars"
+     }
+    ],
+    "layers": [
+     {
+      "type": "volume",
+      "at": "volume bars"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "each period of time",
+      "presentL"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   }
+  },
+  {
+   "id": "s2",
+   "component": "Chart",
+   "narration": "A volume profile turns that sideways. It shows how much traded at each price.",
+   "onScreen": [
+    {
+     "text": "**Volume profile:** volume by price",
+     "at": "turns that sideways"
+    }
+   ],
+   "props": {
+    "data": "liq",
+    "layers": [
+     {
+      "type": "volume",
+      "at": -1,
+      "until": "turns that sideways"
+     },
+     {
+      "type": "profile",
+      "at": "turns that sideways"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "turns that sideways",
+      "presentL"
+     ],
+     [
+      "at each price",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "turns that sideways",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 1.0
+  },
+  {
+   "id": "s3",
+   "component": "Demo",
+   "narration": "In this academy, each candle's volume is spread evenly across its high-to-low range. Real platforms use the actual trades at each price, so they're more detailed, but the ideas are the same.",
+   "onScreen": [
+    {
+     "text": "Built from synthetic candles",
+     "at": "spread evenly"
+    }
+   ],
+   "props": {
+    "frames": [
+     {
+      "src": "captures/c5-vb-a.png",
+      "w": 920,
+      "h": 914,
+      "vw": 558,
+      "vh": 807
+     },
+     {
+      "src": "captures/c5-vb-b.png",
+      "w": 920,
+      "h": 921,
+      "vw": 558,
+      "vh": 814,
+      "at": {
+       "plus": 0.9,
+       "at": "In this academy"
+      }
+     },
+     {
+      "src": "captures/c5-vb-c.png",
+      "w": 920,
+      "h": 921,
+      "vw": 558,
+      "vh": 814,
+      "at": "spread evenly"
+     },
+     {
+      "src": "captures/c5-vb-d.png",
+      "w": 920,
+      "h": 921,
+      "vw": 558,
+      "vh": 814,
+      "at": "Real platforms"
+     },
+     {
+      "src": "captures/c5-vb-e.png",
+      "w": 920,
+      "h": 1068,
+      "vw": 558,
+      "vh": 986,
+      "at": "more detailed"
+     }
+    ],
+    "cursor": [
+     {
+      "x": 113,
+      "y": 667,
+      "vx": 99,
+      "vy": 519,
+      "at": "In this academy"
+     },
+     {
+      "x": 262,
+      "y": 667,
+      "vx": 249,
+      "vy": 519,
+      "at": {
+       "plus": 1.6,
+       "at": "In this academy"
+      }
+     },
+     {
+      "x": 262,
+      "y": 667,
+      "vx": 249,
+      "vy": 519,
+      "at": {
+       "plus": 0.9,
+       "at": "spread evenly"
+      }
+     },
+     {
+      "x": 397,
+      "y": 667,
+      "vx": 384,
+      "vy": 519,
+      "at": {
+       "plus": 0.8,
+       "at": "Real platforms"
+      }
+     }
+    ],
+    "title": "Prosperity Market Academy · interactive activity",
+    "start": 0,
+    "vstart": 0,
+    "highlights": [
+     {
+      "text": "Each candle adds its volume across its range",
+      "at": {
+       "plus": 0.4,
+       "at": "more detailed"
+      },
+      "x": 21,
+      "y": 233,
+      "w": 878,
+      "h": 424,
+      "vx": 8,
+      "vy": 242,
+      "vw": 543,
+      "vh": 267
+     }
+    ]
+   },
+   "hold": 2.0
+  },
+  {
+   "id": "s4",
+   "component": "Chart",
+   "narration": "Long bars mark prices where a lot of trading happened. Short bars mark prices the market passed through quickly.",
+   "onScreen": [
+    {
+     "text": "**HVN** · **LVN**",
+     "at": "Long bars"
+    }
+   ],
+   "props": {
+    "data": "liq",
+    "layers": [
+     {
+      "type": "profile",
+      "at": -1,
+      "nodes": [
+       {
+        "price": 5045.5,
+        "text": "High-volume node: the market spent time here",
+        "at": "Long bars",
+        "tone": "gold"
+       },
+       {
+        "price": 5062.5,
+        "text": "Low-volume node: the market moved through quickly",
+        "at": "Short bars",
+        "tone": "copper"
+       }
+      ]
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "Long bars",
+      "presentL"
+     ],
+     [
+      "Short bars",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "Long bars",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 1.2
+  },
+  {
+   "id": "s5",
+   "component": "Demo",
+   "narration": "A fixed range volume profile measures only the candles you choose. A profile of this morning answers a different question from a profile of the whole week.",
+   "onScreen": [
+    {
+     "text": "Choosing the range is part of the analysis",
+     "at": "fixed range"
+    }
+   ],
+   "props": {
+    "frames": [
+     {
+      "src": "captures/c5-vr-a.png",
+      "w": 920,
+      "h": 932,
+      "vw": 558,
+      "vh": 840
+     },
+     {
+      "src": "captures/c5-vr-b.png",
+      "w": 920,
+      "h": 954,
+      "vw": 558,
+      "vh": 862,
+      "at": {
+       "plus": 0.1,
+       "at": "the candles you choose"
+      }
+     },
+     {
+      "src": "captures/c5-vr-c.png",
+      "w": 920,
+      "h": 1242,
+      "vw": 558,
+      "vh": 1249,
+      "at": "A profile of this morning"
+     },
+     {
+      "src": "captures/c5-vr-d.png",
+      "w": 920,
+      "h": 1268,
+      "vw": 558,
+      "vh": 1275,
+      "at": "a different question"
+     }
+    ],
+    "cursor": [
+     {
+      "x": 546,
+      "y": 366,
+      "vx": 538,
+      "vy": 363,
+      "at": "measures only"
+     },
+     {
+      "x": 356,
+      "y": 311,
+      "vx": 346,
+      "vy": 307,
+      "at": {
+       "plus": 0.8,
+       "at": "the candles you choose"
+      }
+     },
+     {
+      "x": 183,
+      "y": 886,
+      "vx": 114,
+      "vy": 857,
+      "at": {
+       "plus": 0.2,
+       "at": "a different question"
+      }
+     }
+    ],
+    "title": "Prosperity Market Academy · interactive activity",
+    "start": 0,
+    "vstart": 0,
+    "highlights": [
+     {
+      "text": "The rally only: POC 5,049.50",
+      "at": {
+       "plus": 1.0,
+       "at": "A profile of this morning"
+      },
+      "x": 554,
+      "y": 236,
+      "w": 345,
+      "h": 75,
+      "vx": 8,
+      "vy": 394,
+      "vw": 543,
+      "vh": 68
+     }
+    ]
+   },
+   "hold": 2.4
+  },
+  {
+   "id": "s6",
+   "component": "Chart",
+   "narration": "The market often slows down around high-volume prices, and moves quickly through low-volume ones.",
+   "onScreen": [
+    {
+     "text": "Tendencies, not rules",
+     "at": "often slows down"
+    }
+   ],
+   "props": {
+    "data": "liq",
+    "layers": [
+     {
+      "type": "profile",
+      "at": -1
+     },
+     {
+      "type": "highlight",
+      "candles": [
+       11,
+       16
+      ],
+      "text": "Slows and chops near the HVN",
+      "at": "slows down"
+     },
+     {
+      "type": "highlight",
+      "candles": [
+       21,
+       25
+      ],
+      "text": "Moves quickly through the LVN",
+      "at": "moves quickly"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "slows down",
+      "presentL"
+     ],
+     [
+      "moves quickly",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "slows down",
+      "curious"
+     ],
+     [
+      "moves quickly",
+      "thinking"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ],
+    "style": "bubble"
+   },
+   "hold": 1.2
+  }
+ ],
+ "scriptChanges": [
+  "Scene 5's recording compares the whole session with the rally alone, which is what the site's Choose the profile range activity asks for, rather than a morning and a whole week. The narration is unchanged."
+ ],
+ "dataLabel": "Synthetic: made-up prices",
+ "datasets": {
+  "liq": {
+   "kind": "candles",
+   "tick": 0.25,
+   "start": "9:30",
+   "minutesPerCandle": 15,
+   "candles": [
+    [
+     5050.0,
+     5053.0,
+     5048.5,
+     5052.5,
+     1509.0
+    ],
+    [
+     5052.5,
+     5058.0,
+     5052.0,
+     5057.25,
+     1804.0
+    ],
+    [
+     5057.25,
+     5062.0,
+     5056.0,
+     5059.5,
+     1873.0
+    ],
+    [
+     5059.5,
+     5060.25,
+     5054.0,
+     5055.0,
+     1898.0
+    ],
+    [
+     5055.0,
+     5056.0,
+     5049.5,
+     5050.25,
+     1722.0
+    ],
+    [
+     5050.25,
+     5051.0,
+     5045.0,
+     5046.0,
+     1813.0
+    ],
+    [
+     5046.0,
+     5047.0,
+     5040.0,
+     5042.75,
+     1890.0
+    ],
+    [
+     5042.75,
+     5049.0,
+     5042.25,
+     5048.5,
+     1861.0
+    ],
+    [
+     5048.5,
+     5055.5,
+     5048.0,
+     5055.0,
+     1983.0
+    ],
+    [
+     5055.0,
+     5061.0,
+     5054.5,
+     5060.25,
+     1708.0
+    ],
+    [
+     5060.25,
+     5062.25,
+     5057.5,
+     5058.0,
+     1474.0
+    ],
+    [
+     5058.0,
+     5058.75,
+     5052.0,
+     5052.75,
+     1859.0
+    ],
+    [
+     5052.75,
+     5053.5,
+     5046.5,
+     5047.25,
+     1886.0
+    ],
+    [
+     5047.25,
+     5048.0,
+     5040.25,
+     5041.5,
+     1804.0
+    ],
+    [
+     5041.5,
+     5046.5,
+     5041.0,
+     5045.75,
+     1617.0
+    ],
+    [
+     5045.75,
+     5050.0,
+     5044.75,
+     5046.5,
+     1551.0
+    ],
+    [
+     5046.5,
+     5047.0,
+     5042.0,
+     5042.75,
+     1592.0
+    ],
+    [
+     5042.75,
+     5043.5,
+     5037.5,
+     5041.5,
+     3416.0
+    ],
+    [
+     5041.5,
+     5046.0,
+     5041.0,
+     5045.5,
+     1736.0
+    ],
+    [
+     5045.5,
+     5051.5,
+     5045.0,
+     5051.0,
+     2927.0
+    ],
+    [
+     5051.0,
+     5052.0,
+     5047.5,
+     5049.0,
+     1510.0
+    ],
+    [
+     5049.0,
+     5056.0,
+     5048.5,
+     5055.5,
+     1977.0
+    ],
+    [
+     5055.5,
+     5061.5,
+     5055.0,
+     5061.0,
+     1810.0
+    ],
+    [
+     5061.0,
+     5064.5,
+     5060.0,
+     5063.75,
+     1410.0
+    ],
+    [
+     5063.75,
+     5067.0,
+     5062.5,
+     5066.25,
+     1658.0
+    ],
+    [
+     5066.25,
+     5070.5,
+     5065.5,
+     5069.75,
+     1503.0
+    ],
+    [
+     5069.75,
+     5070.25,
+     5065.0,
+     5066.0,
+     1493.0
+    ],
+    [
+     5066.0,
+     5068.0,
+     5063.5,
+     5064.0,
+     1541.0
+    ]
+   ]
+  }
+ }
+}

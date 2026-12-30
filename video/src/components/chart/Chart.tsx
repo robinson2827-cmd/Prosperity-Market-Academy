@@ -6,6 +6,7 @@ import { C, sans } from '../../brand/theme.ts';
 import { analyze, type Analysis } from '../../data/analyze.ts';
 import { intrabar, clockLabel, type Candle } from '../../data/candles.ts';
 import { wickThroughs, openingRange, equalSwings, sweeps, zoneFromBase, type Pivot } from '../../data/structure.ts';
+import { volumeProfile } from '../../data/profile.ts';
 import { checkStop, targetAt, positionSize, type ContractId, type Side } from '../../data/risk.ts';
 import { appear, pop, pulse, clamp01, fmtPrice } from '../../engine/anim.ts';
 import { useCue, useScene, useT, type Box } from '../../engine/context.tsx';
@@ -71,7 +72,10 @@ export const Chart: React.FC<ChartProps & { box: Box }> = ({ data, view, reveal,
   const s = layout.s * (compact ? 0.82 : 1);
   const axisW = compact ? 0 : 118 * s;
   const plot = { x: box.x + 28 * s, y: box.y + 26 * s, w: box.w - axisW - 40 * s, h: box.h - (timeAxis ? 70 : 34) * s };
-  const slot = plot.w / (v1 - v0 + 1);
+  // A volume profile takes the right-hand part of the plot; the candles share the rest.
+  const prof = layers.find(l => l.type === 'profile');
+  const profW = prof ? plot.w * (prof.width ?? 0.24) : 0;
+  const slot = (plot.w - profW) / (v1 - v0 + 1);
   const g: Geo = {
     a, box, v0, v1, slot, bw: Math.max(3, slot * 0.6), s, plot, vertical: layout.vertical,
     x: i => plot.x + (i - v0 + 0.5) * slot,
@@ -104,7 +108,7 @@ export const Chart: React.FC<ChartProps & { box: Box }> = ({ data, view, reveal,
         </text>
       ))}
       <g clipPath={`url(#clip-${data}-${box.x}-${box.y})`}>
-        {layers.filter(l => ['zones', 'openingRange', 'risk', 'highlight', 'volume'].includes(l.type)).map((l, k) => <Layer key={k} l={l} g={g} shown={shown} t={t} cue={cue} back />)}
+        {layers.filter(l => ['zones', 'openingRange', 'risk', 'highlight', 'volume', 'profile'].includes(l.type)).map((l, k) => <Layer key={k} l={l} g={g} shown={shown} t={t} cue={cue} back />)}
         {a.candles.map((c, i) => {
           if (i < v0 || i > v1 || i > shown) return null;
           if (i === shown) {
@@ -178,9 +182,18 @@ function indicatorSeries(c: Candle[], l: any): number[] {
   return out;
 }
 
+/** A risk target is an R multiple, or `{ price, text }` for a target at a level (a swing high, a session low). */
+type RiskTarget = number | { price: number; text?: string };
+function targetPrice(l: any, r: RiskTarget): number {
+  return typeof r === 'number' ? targetAt(l.side ?? 'long', l.entry, l.stop, r) : r.price;
+}
+function targetLabel(l: any, r: RiskTarget): string {
+  if (typeof r === 'number') return `${r}R target ${fmtPrice(targetPrice(l, r))}`;
+  const R = Math.abs(r.price - l.entry) / Math.abs(l.entry - l.stop);
+  return r.text ?? `Target ${fmtPrice(r.price)} (${R.toFixed(1)}R)`;
+}
 function riskPrices(l: any): number[] {
-  const side: Side = l.side ?? 'long';
-  return [l.entry, l.stop, ...(l.targets ?? [2]).map((r: number) => targetAt(side, l.entry, l.stop, r))];
+  return [l.entry, l.stop, ...(l.targets ?? [2]).map((r: RiskTarget) => targetPrice(l, r))];
 }
 
 type LayerProps = { l: any; g: Geo; shown: number; t: number; cue: ReturnType<typeof useCue>; back?: boolean };
@@ -196,6 +209,7 @@ const Layer: React.FC<LayerProps> = p => {
   if (l.type === 'marker' && !back) return <MarkerLayer {...p} />;
   if (l.type === 'indicator' && !back) return <IndicatorLayer {...p} />;
   if (l.type === 'volume' && back) return <VolumeLayer {...p} />;
+  if (l.type === 'profile' && back) return <ProfileLayer {...p} />;
   return null;
 };
 
@@ -476,8 +490,9 @@ const RiskLayer: React.FC<LayerProps> = ({ l, g, t, cue, back }) => {
   const k = clamp01((t - t0) / 0.7);
   const w = (x1 - x0) * k;
   // `targets: []` draws only the entry and the stop.
-  const targets: number[] = l.targets ?? [2];
-  const far = targets.length ? targetAt(side, l.entry, l.stop, Math.max(...targets)) : l.entry;
+  const targets: RiskTarget[] = l.targets ?? [2];
+  const dist = (r: RiskTarget) => Math.abs(targetPrice(l, r) - l.entry);
+  const far = targets.length ? targetPrice(l, targets.reduce((a, b) => (dist(b) > dist(a) ? b : a))) : l.entry;
   // `stopAt` and `targetsAt` add the stop and the targets on their own cues (default: all at once).
   const ts = l.stopAt !== undefined ? cue(l.stopAt) : t0, tt = l.targetsAt !== undefined ? cue(l.targetsAt) : t0;
   const ws = (x1 - x0) * clamp01((t - ts) / 0.7), wt = (x1 - x0) * clamp01((t - tt) / 0.7);
@@ -498,7 +513,7 @@ const RiskLayer: React.FC<LayerProps> = ({ l, g, t, cue, back }) => {
     <g>
       {line(l.entry, C.cream, `${l.entryText ?? 'Entry'} ${fmtPrice(l.entry)}`)}
       {line(l.stop, C.copper, `Stop ${fmtPrice(l.stop)} (−1R)`, false, ts, ws)}
-      {targets.map(r => line(targetAt(side, l.entry, l.stop, r), C.emeraldBright, `${r}R target ${fmtPrice(targetAt(side, l.entry, l.stop, r))}`, true, tt, wt))}
+      {targets.map(r => line(targetPrice(l, r), C.emeraldBright, targetLabel(l, r), true, tt, wt))}
       {size && t >= Math.max(ts, tt) && <Note x={x0 + 16 * s} y={g.plot.y + 40 * s} anchor="start" s={s} colour={C.gold} op={appear(t, Math.max(ts, tt) + 0.8)}
         text={`$${l.riskDollars} risk ÷ $${size.perContract} a ${l.contract} contract = ${size.contracts} contracts`} />}
     </g>
@@ -538,11 +553,51 @@ const VolumeLayer: React.FC<LayerProps> = ({ l, g, t, cue, shown }) => {
     bars.push(<rect key={i} x={g.x(i) - g.bw / 2} y={base - h} width={g.bw} height={h} fill={on ? C.gold : C.muted} opacity={on ? 0.95 : 0.4} rx={2} />);
   }
   const f = l.focus && t >= fa && l.focus.i < shown ? l.focus : null;
+  // `until` fades the bars out (for example, as they turn into a volume profile).
+  const op = appear(t, t0, 0.4) * (l.until !== undefined ? 1 - appear(t, cue(l.until), 0.6) : 1);
+  if (op <= 0) return null;
   return (
-    <g opacity={appear(t, t0, 0.4)}>
+    <g opacity={op}>
       <text x={g.plot.x + 8 * g.s} y={base - H - 10 * g.s} fill={C.faint} fontFamily={sans} fontSize={20 * g.s}>{l.label ?? 'Volume'}</text>
       {bars}
       {f && <Note x={g.x(f.i)} y={base - H - 46 * g.s} s={g.s} colour={C.gold} op={appear(t, fa + 0.2)} text={f.text ?? 'Higher volume'} />}
+    </g>
+  );
+};
+
+/**
+ * Volume by price beside the candles (data/profile.ts). `from`/`to` pick the candles it measures;
+ * `build` grows it with the candles shown. `pocAt` lights the point of control, `vaAt` shades the
+ * value area and draws VAH, POC and VAL across the chart; `nodes` label prices by the bars.
+ */
+const ProfileLayer: React.FC<LayerProps> = ({ l, g, t, cue, shown }) => {
+  const t0 = cue(l.at);
+  if (t < t0) return null;
+  const from = l.from ?? 0, to = Math.min(l.to ?? g.a.candles.length - 1, l.build ? shown - 1 : Infinity);
+  if (to < from) return null;
+  const P = volumeProfile(g.a.candles.slice(from, to + 1), l.bin ?? 1);
+  const { s } = g, W = g.plot.w * (l.width ?? 0.24), x0 = g.plot.x + g.plot.w - W + 14 * s, bw = W - 24 * s;
+  const mx = Math.max(...P.bins.map(b => b.v)) || 1, grow = clamp01((t - t0) / 0.8);
+  const pa = l.pocAt !== undefined ? cue(l.pocAt) : Infinity, va = l.vaAt !== undefined ? cue(l.vaAt) : Infinity;
+  const bin = l.bin ?? 1;
+  return (
+    <g>
+      {t >= va && <rect x={g.plot.x} y={g.y(P.vah)} width={g.plot.w} height={g.y(P.val) - g.y(P.vah)} fill={C.emeraldSoft} opacity={appear(t, va, 0.6) * 0.55} />}
+      {P.bins.map((b, i) => {
+        const y1 = g.y(b.p + bin), y2 = g.y(b.p), poc = i === P.pocBin && t >= pa, inVA = t >= va && b.p >= P.val && b.p < P.vah;
+        return <rect key={i} x={x0} y={y1 + 1} width={(b.v / mx) * bw * grow} height={Math.max(1, y2 - y1 - 2)} rx={2}
+          fill={poc ? C.gold : inVA ? C.emeraldBright : C.muted} opacity={poc ? 1 : inVA ? 0.75 : 0.5} />;
+      })}
+      {t >= va && ([[P.vah, 'VAH'], [P.poc, 'POC'], [P.val, 'VAL']] as [number, string][]).map(([p, name], k) => (
+        <g key={name} opacity={appear(t, va + 0.3 + k * 0.25)}>
+          <line x1={g.plot.x} x2={x0 - 8 * s} y1={g.y(p)} y2={g.y(p)} stroke={name === 'POC' ? C.gold : C.emeraldBright} strokeWidth={2.5 * s} strokeDasharray={`${10 * s} ${8 * s}`} />
+          <Note x={x0 - 16 * s} y={g.y(p) + (name === 'VAL' ? 30 : -30) * s} anchor="end" s={s} colour={name === 'POC' ? C.gold : C.emeraldBright} op={1} text={`${name} ${fmtPrice(p)}`} size={22} />
+        </g>
+      ))}
+      {t >= pa && t < va && <Note x={x0 - 16 * s} y={g.y(P.poc)} anchor="end" s={s} colour={C.gold} op={appear(t, pa + 0.2)} text={l.pocText ?? `POC ${fmtPrice(P.poc)}: most volume`} />}
+      {(l.nodes ?? []).map((n: any, k: number) => t >= cue(n.at) && (
+        <Note key={k} x={x0 - 16 * s} y={g.y(n.price)} anchor="end" s={s} colour={n.tone === 'copper' ? C.copper : n.tone === 'gold' ? C.gold : C.cream} op={appear(t, cue(n.at))} text={n.text} />
+      ))}
     </g>
   );
 };

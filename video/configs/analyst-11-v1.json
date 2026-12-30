@@ -1,0 +1,720 @@
+{
+ "key": "analyst-11-v1",
+ "title": "Turning knowledge into a system",
+ "course": "Course 3 · The Market Analyst",
+ "module": "Module 11 · Building a personalised trading system",
+ "embedAs": "analyst-11-v1",
+ "style": "explainer",
+ "status": "draft",
+ "voice": {
+  "engine": "kokoro",
+  "id": "am_puck",
+  "speed": 0.93,
+  "character": "charlie"
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "component": "Board",
+   "narration": "A trading system is a written set of rules that decides, ahead of time, what you trade, when, how and how much.",
+   "onScreen": [
+    {
+     "text": "Written, in advance",
+     "at": "written set of rules"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "chip",
+      "icon": "layers",
+      "text": "Structure",
+      "x": 0.14,
+      "y": 0.25,
+      "vx": 0.2,
+      "vy": 0.16,
+      "at": 0.2,
+      "dimAt": "decides, ahead of time"
+     },
+     {
+      "kind": "chip",
+      "icon": "chart",
+      "text": "Timeframes",
+      "x": 0.30000000000000004,
+      "y": 0.25,
+      "vx": 0.5,
+      "vy": 0.16,
+      "at": 0.38,
+      "dimAt": "decides, ahead of time"
+     },
+     {
+      "kind": "chip",
+      "icon": "flag",
+      "text": "Levels",
+      "x": 0.46,
+      "y": 0.25,
+      "vx": 0.8,
+      "vy": 0.16,
+      "at": 0.56,
+      "dimAt": "decides, ahead of time"
+     },
+     {
+      "kind": "chip",
+      "icon": "box",
+      "text": "Zones",
+      "x": 0.14,
+      "y": 0.42000000000000004,
+      "vx": 0.2,
+      "vy": 0.24,
+      "at": 0.74,
+      "dimAt": "decides, ahead of time"
+     },
+     {
+      "kind": "chip",
+      "icon": "pulse",
+      "text": "Liquidity",
+      "x": 0.30000000000000004,
+      "y": 0.42000000000000004,
+      "vx": 0.5,
+      "vy": 0.24,
+      "at": 0.9199999999999999,
+      "dimAt": "decides, ahead of time"
+     },
+     {
+      "kind": "chip",
+      "icon": "basket",
+      "text": "Volume profile",
+      "x": 0.46,
+      "y": 0.42000000000000004,
+      "vx": 0.8,
+      "vy": 0.24,
+      "at": 1.0999999999999999,
+      "dimAt": "decides, ahead of time"
+     },
+     {
+      "kind": "chip",
+      "icon": "check",
+      "text": "Entry model",
+      "x": 0.14,
+      "y": 0.5900000000000001,
+      "vx": 0.2,
+      "vy": 0.32,
+      "at": 1.28,
+      "dimAt": "decides, ahead of time"
+     },
+     {
+      "kind": "chip",
+      "icon": "scale",
+      "text": "Confluence",
+      "x": 0.30000000000000004,
+      "y": 0.5900000000000001,
+      "vx": 0.5,
+      "vy": 0.32,
+      "at": 1.46,
+      "dimAt": "decides, ahead of time"
+     },
+     {
+      "kind": "chip",
+      "icon": "shield",
+      "text": "Management",
+      "x": 0.46,
+      "y": 0.5900000000000001,
+      "vx": 0.8,
+      "vy": 0.32,
+      "at": 1.64,
+      "dimAt": "decides, ahead of time"
+     },
+     {
+      "kind": "card",
+      "icon": "doc",
+      "title": "My trading system",
+      "x": 0.66,
+      "y": 0.42,
+      "vx": 0.5,
+      "vy": 0.6,
+      "w": 0.34,
+      "vw": 0.8,
+      "at": "decides, ahead of time",
+      "value": "What · when · how · how much",
+      "tone": "gold"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "written set of rules",
+      "presentL"
+     ],
+     [
+      "how much",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "how much",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   },
+   "hold": 1.0
+  },
+  {
+   "id": "s2",
+   "component": "Demo",
+   "narration": "It starts with conditions: the market states where your setup worked when tested. Few setups work equally well in trends and ranges, so the flowchart decides which playbook, if any, applies.",
+   "onScreen": [
+    {
+     "text": "Conditions first",
+     "at": "It starts with conditions"
+    }
+   ],
+   "props": {
+    "frames": [
+     {
+      "src": "captures/c5-fl-a.png",
+      "w": 920,
+      "h": 1097,
+      "vw": 558,
+      "vh": 1185
+     },
+     {
+      "src": "captures/c5-fl-c.png",
+      "w": 920,
+      "h": 1097,
+      "vw": 558,
+      "vh": 1185,
+      "at": {
+       "plus": 0.8,
+       "at": "It starts with conditions"
+      }
+     },
+     {
+      "src": "captures/c5-fl-d.png",
+      "w": 920,
+      "h": 2125,
+      "vw": 558,
+      "vh": 2637,
+      "at": "Few setups"
+     },
+     {
+      "src": "captures/c5-fl-f.png",
+      "w": 920,
+      "h": 2259,
+      "vw": 558,
+      "vh": 2794,
+      "at": "which playbook"
+     }
+    ],
+    "cursor": [
+     {
+      "x": 91,
+      "y": 690,
+      "vx": 77,
+      "vy": 712,
+      "at": "It starts with conditions"
+     },
+     {
+      "x": 91,
+      "y": 787,
+      "vx": 77,
+      "vy": 833,
+      "at": {
+       "plus": 0.5,
+       "at": "It starts with conditions"
+      }
+     },
+     {
+      "x": 99,
+      "y": 950,
+      "vx": 86,
+      "vy": 997,
+      "at": {
+       "plus": 0.2,
+       "at": "when tested"
+      }
+     },
+     {
+      "x": 128,
+      "y": 1747,
+      "vx": 444,
+      "vy": 2054,
+      "at": "which playbook"
+     }
+    ],
+    "title": "Prosperity Market Academy · interactive activity",
+    "start": 0,
+    "vstart": 0
+   },
+   "hold": 2.6
+  },
+  {
+   "id": "s3",
+   "component": "Board",
+   "narration": "Choose a small number of instruments and learn them well.",
+   "onScreen": [
+    {
+     "text": "Few instruments",
+     "at": "small number of instruments"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "chart",
+      "title": "MES",
+      "x": 0.3,
+      "y": 0.42,
+      "vx": 0.5,
+      "vy": 0.3,
+      "w": 0.3,
+      "vw": 0.75,
+      "at": "small number of instruments",
+      "value": "Micro E-mini S&P 500"
+     },
+     {
+      "kind": "card",
+      "icon": "chart",
+      "title": "MNQ",
+      "x": 0.7,
+      "y": 0.42,
+      "vx": 0.5,
+      "vy": 0.62,
+      "w": 0.3,
+      "vw": 0.75,
+      "at": "learn them well",
+      "value": "Treated as one position with MES",
+      "tone": "gold"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "learn them well",
+      "presentL"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "learn them well",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   },
+   "hold": 1.6
+  },
+  {
+   "id": "s4",
+   "component": "Demo",
+   "narration": "Choose your sessions too. For each one, the system says whether you trade, trade smaller, only watch, or don't trade at all.",
+   "onScreen": [
+    {
+     "text": "Rules by session",
+     "at": "Choose your sessions"
+    }
+   ],
+   "props": {
+    "frames": [
+     {
+      "src": "captures/c5-ss-a.png",
+      "w": 920,
+      "h": 695,
+      "vw": 558,
+      "vh": 756
+     },
+     {
+      "src": "captures/c5-ss-b.png",
+      "w": 920,
+      "h": 695,
+      "vw": 558,
+      "vh": 756,
+      "at": {
+       "plus": 0.8,
+       "at": "Choose your sessions"
+      }
+     },
+     {
+      "src": "captures/c5-ss-c.png",
+      "w": 920,
+      "h": 1305,
+      "vw": 558,
+      "vh": 1667,
+      "at": "trade smaller"
+     },
+     {
+      "src": "captures/c5-ss-d.png",
+      "w": 920,
+      "h": 1358,
+      "vw": 558,
+      "vh": 1719,
+      "at": "don't trade at all"
+     }
+    ],
+    "cursor": [
+     {
+      "x": 655,
+      "y": 400,
+      "vx": 436,
+      "vy": 408,
+      "at": "Choose your sessions"
+     },
+     {
+      "x": 127,
+      "y": 548,
+      "vx": 114,
+      "vy": 568,
+      "at": "whether you trade"
+     },
+     {
+      "x": 356,
+      "y": 859,
+      "vx": 279,
+      "vy": 984,
+      "at": {
+       "plus": 0.2,
+       "at": "only watch"
+      }
+     }
+    ],
+    "title": "Prosperity Market Academy · interactive activity",
+    "start": 0,
+    "vstart": 0
+   },
+   "hold": 2.4
+  },
+  {
+   "id": "s5",
+   "component": "Demo",
+   "narration": "When you improve the system, change one thing at a time and test it on enough trades. Change three things at once, and you can't tell which one mattered.",
+   "onScreen": [
+    {
+     "text": "One variable at a time",
+     "at": "change one thing"
+    }
+   ],
+   "props": {
+    "frames": [
+     {
+      "src": "captures/c5-va-a.png",
+      "w": 920,
+      "h": 1124,
+      "vw": 558,
+      "vh": 1355
+     },
+     {
+      "src": "captures/c5-va-b.png",
+      "w": 920,
+      "h": 1150,
+      "vw": 558,
+      "vh": 1382,
+      "at": {
+       "plus": 0.4,
+       "at": "change one thing"
+      }
+     },
+     {
+      "src": "captures/c5-va-c.png",
+      "w": 920,
+      "h": 1176,
+      "vw": 558,
+      "vh": 1408,
+      "at": "Change three things"
+     }
+    ],
+    "cursor": [
+     {
+      "x": 252,
+      "y": 293,
+      "vx": 155,
+      "vy": 302,
+      "at": "change one thing"
+     },
+     {
+      "x": 668,
+      "y": 443,
+      "vx": 403,
+      "vy": 502,
+      "at": "Change three things"
+     }
+    ],
+    "title": "Prosperity Market Academy · interactive activity",
+    "start": 0,
+    "vstart": 0
+   },
+   "hold": 2.4
+  },
+  {
+   "id": "s6",
+   "component": "Demo",
+   "narration": "Then judge the results honestly: enough trades, after costs, including the worst drawdown, and how often you actually followed the rules.",
+   "onScreen": [
+    {
+     "text": "Honest evaluation",
+     "at": "judge the results honestly"
+    }
+   ],
+   "props": {
+    "frames": [
+     {
+      "src": "captures/c5-rp-a.png",
+      "w": 920,
+      "h": 1386,
+      "vw": 558,
+      "vh": 1262
+     },
+     {
+      "src": "captures/c5-rp-b.png",
+      "w": 920,
+      "h": 1386,
+      "vw": 558,
+      "vh": 1262,
+      "at": {
+       "plus": 0.4,
+       "at": "judge the results honestly"
+      }
+     },
+     {
+      "src": "captures/c5-rp-c.png",
+      "w": 920,
+      "h": 1386,
+      "vw": 558,
+      "vh": 1262,
+      "at": "after costs"
+     },
+     {
+      "src": "captures/c5-rp-d.png",
+      "w": 920,
+      "h": 2077,
+      "vw": 558,
+      "vh": 2126,
+      "at": "the worst drawdown"
+     },
+     {
+      "src": "captures/c5-rp-e.png",
+      "w": 920,
+      "h": 2103,
+      "vw": 558,
+      "vh": 2152,
+      "at": "followed the rules"
+     }
+    ],
+    "cursor": [
+     {
+      "x": 293,
+      "y": 969,
+      "vx": 279,
+      "vy": 859,
+      "at": "judge the results honestly"
+     },
+     {
+      "x": 293,
+      "y": 1082,
+      "vx": 279,
+      "vy": 1029,
+      "at": "enough trades"
+     },
+     {
+      "x": 109,
+      "y": 1239,
+      "vx": 96,
+      "vy": 1129,
+      "at": {
+       "plus": 0.3,
+       "at": "after costs"
+      }
+     },
+     {
+      "x": 252,
+      "y": 1481,
+      "vx": 155,
+      "vy": 1382,
+      "at": "followed the rules"
+     }
+    ],
+    "title": "Prosperity Market Academy · interactive activity",
+    "start": 0,
+    "vstart": 0
+   },
+   "hold": 2.6
+  },
+  {
+   "id": "s7",
+   "component": "Board",
+   "narration": "Your system becomes the advanced playbook in the capstone. And before any real money, the bonus course's readiness plan asks whether you're truly ready, and what would make you wait.",
+   "onScreen": [
+    {
+     "text": "Next: the capstone",
+     "at": "advanced playbook"
+    }
+   ],
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "doc",
+      "title": "Capstone: your advanced playbook",
+      "x": 0.3,
+      "y": 0.42,
+      "vx": 0.5,
+      "vy": 0.3,
+      "w": 0.34,
+      "vw": 0.8,
+      "at": "advanced playbook"
+     },
+     {
+      "kind": "card",
+      "icon": "check",
+      "title": "Bonus course: the readiness plan",
+      "x": 0.7,
+      "y": 0.42,
+      "vx": 0.5,
+      "vy": 0.62,
+      "w": 0.34,
+      "vw": 0.8,
+      "at": "readiness plan",
+      "tone": "gold",
+      "value": "Am I truly ready?"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "readiness plan",
+      "presentL"
+     ],
+     [
+      "make you wait",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "make you wait",
+      "thinking"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   },
+   "hold": 1.0
+  },
+  {
+   "id": "s8",
+   "component": "Board",
+   "narration": "Every part of this course is simulated, and no system guarantees profit. A good system makes your decisions consistent, which is all a system can do.",
+   "props": {
+    "items": [
+     {
+      "kind": "card",
+      "icon": "shield",
+      "title": "Simulation only. No system guarantees profit.",
+      "x": 0.5,
+      "y": 0.4,
+      "vx": 0.5,
+      "vy": 0.36,
+      "w": 0.6,
+      "vw": 0.9,
+      "at": "is simulated"
+     },
+     {
+      "kind": "chip",
+      "icon": "check",
+      "text": "Consistent decisions: all a system can do",
+      "x": 0.5,
+      "y": 0.72,
+      "vx": 0.5,
+      "vy": 0.64,
+      "at": "makes your decisions consistent",
+      "tone": "gold"
+     }
+    ]
+   },
+   "host": {
+    "who": "charlie",
+    "poses": [
+     [
+      0,
+      "explainL"
+     ],
+     [
+      "no system guarantees profit",
+      "presentL"
+     ],
+     [
+      "all a system can do",
+      "openPalms"
+     ]
+    ],
+    "expressions": [
+     [
+      0,
+      "neutral"
+     ],
+     [
+      "no system guarantees profit",
+      "thinking"
+     ],
+     [
+      "all a system can do",
+      "smile"
+     ]
+    ],
+    "turns": [
+     [
+      0,
+      -0.3
+     ]
+    ]
+   },
+   "hold": 1.6
+  }
+ ],
+ "dataLabel": "Synthetic: made-up prices"
+}

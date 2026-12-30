@@ -13,6 +13,7 @@ import { aggregate, fromSwings, intrabar } from './candles.ts';
 import { growth, realReturn, purchasingPower, checkAllocation } from './finance.ts';
 import { CONTRACTS, tickValue, positionSize, targetAt, rMultiple, expectancy } from './risk.ts';
 import { validateConfig } from '../engine/validate.ts';
+import { volumeProfile } from './profile.ts';
 
 const dir = path.resolve(import.meta.dirname, '../../configs');
 const configs = fs.readdirSync(dir).filter(f => f.endsWith('.json')).map(f => ({ f, cfg: JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) }));
@@ -160,4 +161,16 @@ test('two savers: ten early years beat thirty later ones at 7%', async () => {
   assert.equal(a.paid, 24000);
   assert.equal(b.paid, 72000);
   assert.ok(a.value > b.value, `${a.value} should beat ${b.value}`);
+});
+
+test('volume profile matches the academy activities (Module 7 session: POC 5,045.50, value area 5,041 to 5,059)', () => {
+  // The synthetic session and volumes the site's "Construct a volume profile" activity uses.
+  const S: [number, number, number, number, number][] = [[5050, 5053, 5048.5, 5052.5, 1509], [5052.5, 5058, 5052, 5057.25, 1804], [5057.25, 5062, 5056, 5059.5, 1873], [5059.5, 5060.25, 5054, 5055, 1898], [5055, 5056, 5049.5, 5050.25, 1722], [5050.25, 5051, 5045, 5046, 1813], [5046, 5047, 5040, 5042.75, 1890], [5042.75, 5049, 5042.25, 5048.5, 1861], [5048.5, 5055.5, 5048, 5055, 1983], [5055, 5061, 5054.5, 5060.25, 1708], [5060.25, 5062.25, 5057.5, 5058, 1474], [5058, 5058.75, 5052, 5052.75, 1859], [5052.75, 5053.5, 5046.5, 5047.25, 1886], [5047.25, 5048, 5040.25, 5041.5, 1804], [5041.5, 5046.5, 5041, 5045.75, 1617], [5045.75, 5050, 5044.75, 5046.5, 1551], [5046.5, 5047, 5042, 5042.75, 1592], [5042.75, 5043.5, 5037.5, 5041.5, 3416], [5041.5, 5046, 5041, 5045.5, 1736], [5045.5, 5051.5, 5045, 5051, 2927], [5051, 5052, 5047.5, 5049, 1510], [5049, 5056, 5048.5, 5055.5, 1977], [5055.5, 5061.5, 5055, 5061, 1810], [5061, 5064.5, 5060, 5063.75, 1410], [5063.75, 5067, 5062.5, 5066.25, 1658], [5066.25, 5070.5, 5065.5, 5069.75, 1503], [5069.75, 5070.25, 5065, 5066, 1493], [5066, 5068, 5063.5, 5064, 1541]];
+  const cs = S.map(([o, h, l, c, v]) => ({ o, h, l, c, v }));
+  const P = volumeProfile(cs);
+  assert.deepEqual([P.poc, P.val, P.vah], [5045.5, 5041, 5059]);
+  const R = volumeProfile(cs.slice(17, 26)); // the rally only, as in "Choose the profile range"
+  assert.deepEqual([R.poc, R.val, R.vah], [5049.5, 5037, 5059]);
+  const inVA = P.bins.filter(b => b.p >= P.val && b.p < P.vah).reduce((a, b) => a + b.v, 0);
+  assert.ok(inVA / P.tot >= 0.7 && inVA / P.tot < 0.8);
 });
