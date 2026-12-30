@@ -37,7 +37,7 @@ function streak(){const d=new Set(S.days);let o=d.has(today())?0:-1,n=0;while(d.
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 
 /* ---------- module structure and progress ---------- */
-const vkey=(m,k)=>`${m.id}-v${k+1}`,vidsOk=m=>m.vids.map((v,k)=>[v,vkey(m,k)]).filter(([,id])=>typeof VIDEOS!=='undefined'&&VIDEOS[id]&&(VIDEOS[id].yt||VIDEOS[id].src&&VIDEOS[id].vtt));
+const vkey=(m,k)=>`${m.id}-v${k+1}`,vidsOk=m=>m.vids.map((v,k)=>[v,vkey(m,k)]).filter(([,id])=>typeof VIDEOS!=='undefined'&&VIDEOS[id]&&(VIDEOS[id].yt||VIDEOS[id].bunny||VIDEOS[id].src&&VIDEOS[id].vtt));
 const left=m=>m.lessons.length-m.covL.length+m.acts.length-m.covA.length+m.vids.length-vidsOk(m).length;
 const isBuilt=m=>m.built.lessons.length+m.built.labs.length+m.built.ex.length>0;
 const mqs=m=>m.built.lessons.flatMap(id=>LESSONS[id].quiz.map((q,qi)=>({...q,lid:id,qi})));
@@ -50,6 +50,7 @@ function steps(m){
  if(b.lessons.length)s.push({k:'mastery',t:'Mastery check',s:'Show it · 80% to pass'});
  if(isBuilt(m))s.push({k:'reflect',t:'Reflect',s:'Explain your thinking'});
  s.forEach(x=>{if(['lesson','lab','ex'].includes(x.k)){x.lock=!ACCESS.has(x.k,x.id);if(x.lock)x.s+=ACCESS.isFree(m,x.k,x.id)?' · free with an account':' · locked'}});
+ s.forEach(x=>{if(x.k==='video'&&VIDEOS[x.id].bunny&&!ACCESS.canWatch(m,x.id)){x.lock=true;x.s+=ACCESS.isFree(m,'video',x.id)?' · free with an account':' · locked'}});
  const mi=s.find(x=>x.k==='mastery');if(mi&&b.lessons.some(id=>!ACCESS.has('lesson',id))){mi.lock=true;mi.s+=' · locked'}
  const rf=s.find(x=>x.k==='reflect');if(rf&&s.every(x=>!['lesson','lab','ex'].includes(x.k)||x.lock)){rf.lock=true;rf.s+=' · locked'}
  s.push({k:'summary',t:isBuilt(m)?'Summary and vocabulary':'What this module will cover',s:isBuilt(m)?'Review and what comes next':'Planned lessons and activities'});
@@ -171,7 +172,7 @@ function stepBody(m,st,i,all){
    <aside class="so"><b>So what</b>${l.so}</aside>
    <h3>Check your understanding</h3><p class="k">Pass with 2 of 3 for 100 XP. A perfect score adds 50. Tap any underlined word for its meaning.</p>${quizHTML('L:'+st.id,l.quiz)}`}
  if(st.k==='video'){const v=VIDEOS[st.id];
-  return `<p class="k">Watch it · animated video</p><h2>${esc(st.t)}</h2>${v.yt?`<iframe class="vid" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.yt)}?rel=0" title="${esc(st.t)}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`:`<video class="vid" controls preload="metadata" src="${esc(v.src)}"><track kind="captions" srclang="en" label="English" src="${esc(v.vtt)}" default></video>`}${v.tr?`<p><a href="${esc(v.tr)}">Read the transcript</a></p>`:''}<p class="note">Videos explain ideas; any charts in them are labelled as synthetic or historical, and nothing in them is a prediction or financial advice.</p>`}
+  return `<p class="k">Watch it · animated video</p><h2>${esc(st.t)}</h2>${v.bunny?`<div class="vid vidwait" id="vidroot" role="status">Loading the video…</div><div id="vidtr"></div>`:v.yt?`<iframe class="vid" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.yt)}?rel=0" title="${esc(st.t)}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`:`<video class="vid" controls preload="metadata" src="${esc(v.src)}"><track kind="captions" srclang="en" label="English" src="${esc(v.vtt)}" default></video>`}${v.tr?`<p><a href="${esc(v.tr)}">Read the transcript</a></p>`:''}<p class="note">Videos explain ideas; any charts in them are labelled as synthetic or historical, and nothing in them is a prediction or financial advice.</p>`}
  if(st.k==='lab'){const l=LABINFO[st.id];
   return `<p class="k">Build it · interactive lab</p><h2>${l.t}</h2><p>${l.brief}</p><div class="challenge${S.labs[st.id]?' done':''}" id="chal"><b>Challenge</b><span>${l.goal}</span><span class="state">${S.labs[st.id]?'Complete':'+150 XP'}</span></div><div id="labroot"></div>`}
  if(st.k==='ex'){const e=EXINFO[st.id];
@@ -280,6 +281,7 @@ function render(){
  if(m){const all=steps(m),st=all[Math.min(S.sel[m.id]??0,all.length-1)];
   if(st.lock){}
   else if(st.k==='lab')LABS[st.id]($('#labroot'),()=>labDone(m,st.id));
+  else if(st.k==='video'&&VIDEOS[st.id].bunny)mountVideo(st.id)
   else if(st.k==='ex'){if(MD||EXINFO[st.id].il)EX[st.id]($('#exroot'),()=>exDone(m,st.id));else $('#exroot').textContent='Market data did not load: the file market-data.js is missing or could not be read. It must sit next to index.html with exactly that name.'}
   else if(st.k==='reflect')bindNote(m)}
  if(r==='dictionary')bindDict();
@@ -287,6 +289,15 @@ function render(){
  requestAnimationFrame(()=>requestAnimationFrame(()=>{$$('[data-w]').forEach(e=>e.style.width=e.dataset.w+'%');$$('[data-off]').forEach(e=>e.style.strokeDashoffset=e.dataset.off)}));
  chrome();
 }
+// A hosted course video: the server checks access and returns a signed link that expires, plus the
+// transcript. Nothing here decides access; a refused request shows the server's message.
+function mountVideo(id){const root=$('#vidroot');
+ if(!ACCESS.sb){root.textContent='This preview copy has no account service, so course videos play only on the live site.';return}
+ ACCESS.video(id).then(r=>{if($('#vidroot')!==root)return;
+  if(!/^https:\/\/(player|iframe)\.mediadelivery\.net\/embed\//.test(r.url||''))throw new Error('The video link was not valid.');
+  root.outerHTML=`<iframe class="vid" src="${esc(r.url)}" title="${esc(r.title||'Course video')}" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`;
+  if(r.transcript)$('#vidtr').innerHTML=`<details class="vidtr"><summary>Read the transcript</summary>${r.transcript.split(/\n{2,}/).map(p=>`<p>${esc(p).replace(/\n/g,'<br>')}</p>`).join('')}</details>`},
+ e=>{if($('#vidroot')!==root)return;root.setAttribute('role','alert');root.textContent=`${e.message} Reload the page to try again.`})}
 function markStep(){const b=$('.steps button[aria-current]');if(b){b.classList.add('ok');b.querySelector('.dot').textContent='\u2713'}}
 function finish(m,kind,xp,why){const ch=$('#chal');if(ch){ch.classList.add('done');ch.querySelector('.state').textContent='Complete'}markStep();burst();award(xp,why);if(modProg(m)===1)toast(`Module complete: <b>${m.t}</b>`)}
 function exDone(m,id){if(S.ex[id])return;S.ex[id]=true;finish(m,'ex',100,EXINFO[id].t+' complete')}

@@ -363,6 +363,8 @@ footer .verse{font-family:var(--serif);font-style:italic;color:var(--gold);font-
 @media(max-width:520px){.pvb{width:22px;height:22px;margin:-11px 0 0 -11px}}
 .wsl{list-style:none;padding:0;margin:6px 0}.wsl li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0}.cklist{list-style:none;padding:0}.cklist li{margin:6px 0}
 .vid{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#101010;margin:10px 0}
+.vidwait{display:grid;place-items:center;color:#cfcfcf;padding:16px;text-align:center}
+.vidtr{margin:8px 0 14px}.vidtr summary{cursor:pointer;font-weight:600}.vidtr p{margin:.6em 0}
 /* ---------- accounts, plans and locked steps ---------- */
 .testmode{background:#fff3c4;color:#3b2f00;border:2px dashed #b08900;border-radius:10px;padding:10px 14px;margin:0 0 18px}
 .paywall{border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;margin-top:12px}.paywall .lk{font-size:30px}.paywall p{max-width:560px;margin:10px auto}

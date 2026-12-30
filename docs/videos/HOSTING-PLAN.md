@@ -34,27 +34,31 @@ Only you can do this step. It costs money, so it is your decision. Bunny has a $
 
 ### 2. Access checks (me, no account needed)
 
-1. A migration lets `free_items` and `can_read_item` cover `video` as a kind. A new `videos` table maps each video key to its module and its Bunny video id. The ids are not secret.
+**Built and tested on 30 Dec 2026.**
+
+1. A migration lets `free_items` cover `video` as a kind. A new `videos` table maps each video key to its module, its Bunny video id and its transcript. Only admins and the server can read it, so paid transcripts stay protected. A server-only check, `can_watch`, applies the rules above.
 2. A new Supabase edge function, `video-access`:
    - checks who is signed in;
-   - checks `can_read_item` for that video;
+   - checks `can_watch` for that video;
    - returns a Bunny embed link that expires after a few hours.
 
    The token key stays in Supabase's secrets. The website never sees it, and the check never relies on the browser, as the payments rules require.
 3. The lesson page asks `video-access` for the link. A locked video shows the same paywall as a locked lesson. Captions and the transcript come with every video.
 4. Tests:
-   - SQL tests that paid videos stay locked without the course, and free ones open when signed in;
-   - function tests for expired and forged links;
-   - a browser test of the lesson page.
+   - 16 SQL checks: paid videos stay locked without the course or while a payment plan is paused, free ones open when signed in, and learners cannot read the table or call the check;
+   - 6 function test steps, including that each link matches Bunny's signing formula and expires in four hours;
+   - 6 browser checks of the lesson page, with a stand-in for the Bunny player.
+
+   Bunny itself refuses expired, altered and wrong-site links. That can only be checked once the account exists, so it is on the manual list in `docs/payments/TESTING.md`.
 
 ### 3. Upload (me, once the account exists)
 
 1. You save the library API key with the session's secure credential form, or in the environment's settings. This session's network also has to allow Bunny's upload host. You approve that change; I never see the key.
-2. A script, `video/scripts/upload-bunny.mjs`:
+2. A script, `video/scripts/upload-bunny.mjs` (built, and tested against a stand-in for Bunny's upload API):
    - uploads each landscape master and its captions;
    - writes the Bunny ids into the repository;
    - skips anything already uploaded, so it can be run again safely.
-3. You run `supabase secrets set` with the token key and deploy `video-access`, following `docs/payments/SETUP.md`, which will get a video section.
+3. You run `supabase secrets set` with the token key and deploy `video-access`, following `docs/payments/SETUP.md`, Step 8.
 4. I check a free video and a locked one with test accounts. Payments stay in Stripe test mode throughout.
 
 ### 4. Vertical shorts (later, your choice)

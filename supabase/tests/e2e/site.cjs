@@ -58,6 +58,34 @@ const rest = (path, init = {}) => fetch('http://127.0.0.1:54321/rest/v1/' + path
   ok(sneak === 0, 'free account: direct database read of paid content returns nothing');
   const tamper = await p.evaluate(async () => { const r = await ACCESS.sb.from('entitlements').insert({ user_id: ACCESS.user().id, scope: 'all', source: 'admin' }); return !!r.error; });
   ok(tamper, 'free account: cannot grant itself access');
+
+  // 3b. hosted course videos. Two test Bunny ids go into the database, and the site is served a
+  // videos.js that lists both as hosted; the Bunny player is replaced by a stand-in page.
+  const VIDS = { 'investor-1-v2': 'e2e-free-guid', 'trader-6-v1': 'e2e-paid-guid' };
+  for (const [id, b] of Object.entries(VIDS)) await rest(`videos?id=eq.${id}`, { method: 'PATCH', body: JSON.stringify({ bunny_id: b }) });
+  const hostVideos = async q => {
+    await q.route('**/js/content/videos.js', async r => { const res = await r.fetch(); const b = await res.text();
+      r.fulfill({ response: res, body: b.replace('const VIDEOS={', `const VIDEOS={${Object.keys(VIDS).map(k => `'${k}':{bunny:true},`).join('')}`) }); });
+    await q.route('https://player.mediadelivery.net/**', r => r.fulfill({ status: 200, contentType: 'text/html', body: '<p>Bunny player (test stand-in)</p>' }));
+  };
+  const openVideo = async (q, mod, title) => { await q.goto(SITE + '/#' + mod); await q.waitForSelector('.steps');
+    await q.locator('.steps button', { hasText: title }).click(); };
+  await hostVideos(p); await p.reload();
+  await openVideo(p, 'investor-1', 'How compounding works');
+  const frame = await p.waitForSelector('iframe.vid', { timeout: 8000 }).then(e => e.getAttribute('src'), () => '');
+  ok(/^https:\/\/player\.mediadelivery\.net\/embed\/777\/e2e-free-guid\?token=[0-9a-f]{64}&expires=\d+$/.test(frame), 'free account: free video plays from a signed, expiring link');
+  await p.click('.vidtr summary');
+  ok((await text(p)).length > 1500 && await p.isVisible('.vidtr p'), 'free account: the video transcript opens');
+  await shot(p, '02b-video');
+  await openVideo(p, 'trader-6', 'complete long ORB setup');
+  ok((await text(p)).includes('part of the full') && !(await p.$('iframe.vid')), 'free account: paid video locked, no player');
+  const sneakVid = await p.evaluate(async () => { const r = await ACCESS.fn('video-access', { video: 'trader-6-v1' }).then(() => 'opened', e => e.message);
+    const t = (await ACCESS.sb.from('videos').select('bunny_id,transcript')).data; return [r, t.length]; });
+  ok(sneakVid[0] !== 'opened' && sneakVid[1] === 0, 'free account: asking the server directly for a paid video is refused');
+  const out = await newPage(); await hostVideos(out);
+  await openVideo(out, 'investor-1', 'How compounding works');
+  ok((await text(out)).includes('is free. Create a free student account'), 'signed out: free video asks for a free account');
+  await out.context().close();
   await p.evaluate(() => { localStorage.setItem('ticker-academy-v1', JSON.stringify({ xp: 99999, paid: true, courses: ['trader'] })); });
   await p.reload(); await p.waitForSelector('.steps'); await p.locator('.steps button').nth(1).click();
   ok((await text(p)).includes('part of the full'), 'free account: editing local storage unlocks nothing');
@@ -90,6 +118,8 @@ const rest = (path, init = {}) => fetch('http://127.0.0.1:54321/rest/v1/' + path
   ok(!(await p.locator('.steps').innerText()).includes('locked'), 'after payment: Strategic Trader module open');
   await p.locator('.steps button').nth(1).click();
   ok((await text(p)).includes('Check your understanding'), 'after payment: paid lesson opens');
+  await openVideo(p, 'trader-6', 'complete long ORB setup');
+  ok(/\/embed\/777\/e2e-paid-guid\?/.test(await p.waitForSelector('iframe.vid', { timeout: 8000 }).then(e => e.getAttribute('src'), () => '')), 'after payment: the course video plays');
   await p.goto(SITE + '/#analyst-4'); await p.waitForSelector('.steps');
   ok((await p.locator('.steps').innerText()).includes('locked'), 'after payment: other courses still locked');
   await p.goto(SITE + '/#pricing'); await p.waitForSelector('.plans');
@@ -146,6 +176,7 @@ const rest = (path, init = {}) => fetch('http://127.0.0.1:54321/rest/v1/' + path
   ok((await a.locator('#main').innerText()).includes('refund'), 'audit log records the refund request');
   await shot(a, '06-admin-log');
 
+  for (const id of Object.keys(VIDS)) await rest(`videos?id=eq.${id}`, { method: 'PATCH', body: JSON.stringify({ bunny_id: null }) });
   ok(errors.length === 0, 'no script errors' + (errors.length ? ': ' + errors.slice(0, 5).join(' | ') : ''));
   await browser.close();
   console.log(`\n${pass} passed, ${fail} failed`);

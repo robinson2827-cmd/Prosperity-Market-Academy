@@ -1,4 +1,4 @@
-// Local test harness: serves the four payment functions at /functions/v1/<name> on port 8787,
+// Local test harness: serves the payment functions and video-access at /functions/v1/<name> on port 8787,
 // with the fake Stripe from fake_stripe.ts. For browser tests only. It adds one test-only route,
 // /dev/pay?order=<id>, that plays the part of Stripe: it sends a signed "payment completed"
 // webhook for that order. The real functions have no such route.
@@ -9,7 +9,8 @@ import { startFakeStripe } from './fake_stripe.ts';
 const SERVICE = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1kZW1vIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImV4cCI6MTk4MzgxMjk5Nn0.EGIM96RAZx35lJzdJsyH-qQwv8Hdp7fsn3W0YpN81IU';
 const WHSEC = 'whsec_local_test_secret';
 Object.entries({ SUPABASE_URL: 'http://127.0.0.1:54321', SUPABASE_SERVICE_ROLE_KEY: SERVICE, STRIPE_SECRET_KEY: 'sk_test_local',
-  STRIPE_MOCK_HOST: 'localhost', STRIPE_MOCK_PORT: '12200', STRIPE_WEBHOOK_SECRET: WHSEC, SITE_URL: Deno.env.get('SITE') ?? 'http://localhost:8080' })
+  STRIPE_MOCK_HOST: 'localhost', STRIPE_MOCK_PORT: '12200', STRIPE_WEBHOOK_SECRET: WHSEC, SITE_URL: Deno.env.get('SITE') ?? 'http://localhost:8080',
+  BUNNY_LIBRARY_ID: '777', BUNNY_TOKEN_KEY: 'local-test-token-key' })
   .forEach(([k, v]) => Deno.env.set(k, v));
 
 startFakeStripe(12200);
@@ -18,6 +19,7 @@ const fns: Record<string, (r: Request) => Promise<Response>> = {
   'stripe-webhook': (await import('../../functions/stripe-webhook/handler.ts')).handler,
   'billing-portal': (await import('../../functions/billing-portal/handler.ts')).handler,
   'admin-billing': (await import('../../functions/admin-billing/handler.ts')).handler,
+  'video-access': (await import('../../functions/video-access/handler.ts')).handler,
 };
 const db = createClient('http://127.0.0.1:54321', SERVICE, { auth: { persistSession: false } });
 const signer = new Stripe('sk_test_local'), crypto = Stripe.createSubtleCryptoProvider();

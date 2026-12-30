@@ -120,6 +120,9 @@ const ACCESS = (() => {
     location.assign(r.url);
     return r;
   };
+  // What to SHOW as open for a hosted video; the video-access function makes the real check.
+  A.canWatch = (m, id) => local || !!(A.info.signed_in && (A.info.admin || A.isFree(m, 'video', id) || A.ownsCourse(m.c.id)));
+  A.video = id => A.fn('video-access', { video: id });
   A.portal = async () => { const r = await A.fn('billing-portal', {}); location.assign(r.url); };
   A.history = async () => {
     const [o, s, e] = await Promise.all([

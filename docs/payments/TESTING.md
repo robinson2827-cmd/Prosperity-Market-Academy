@@ -1,14 +1,15 @@
 # Testing payments and access
 
-Three automated suites, plus a manual test-mode checklist on your real Supabase and Stripe test accounts.
+Four automated suites, plus a manual test-mode checklist on your real Supabase and Stripe test accounts.
 
-## Automated suites (run by the developer; all passing on 27 Dec 2026)
+## Automated suites (run by the developer; all passing on 30 Dec 2026)
 
 | Suite | File | Checks | What it covers |
 | --- | --- | --- | --- |
-| Database rules | `supabase/tests/access_and_billing.sql` | 73 | Visitors and free accounts cannot read paid content; learners cannot grant themselves access, change prices or read others' orders; session, amount and currency checks; duplicate webhooks; upgrade credit; refunds; payment plans (pause, restore, finish, default); Practice Lab renewal and cancellation; disputes; admin powers and the audit log. |
+| Database rules | `supabase/tests/access_and_billing.sql` | 89 | Visitors and free accounts cannot read paid content; learners cannot grant themselves access, change prices or read others' orders; session, amount and currency checks; duplicate webhooks; upgrade credit; refunds; payment plans (pause, restore, finish, default); Practice Lab renewal and cancellation; disputes; admin powers and the audit log; who may watch each course video, and that learners cannot read video ids or transcripts. |
 | Payment functions | `supabase/tests/functions/flow_test.ts` | 14 steps | Sign-in and origin checks; server-side quotes (browser amounts ignored); codes; adult confirmation; Stripe Checkout parameters validated by Stripe's official mock server (stripe-mock); signed webhooks; bad signatures refused; duplicates ignored; wrong amounts not fulfilled; installment plan end to end, including both Stripe invoice formats; subscription with a first-payment discount; refunds admin-only and applied on Stripe's confirmation; course availability; live keys refused without approval. |
-| Browser | `supabase/tests/e2e/site.cjs` | 40 | The real website in Chromium: preview copy, signed-out locks, no paid content in the page, sign-up with the age question, free lessons, paid locks, direct database reads refused, local-storage tampering ignored, checkout with a code, access only after the signed webhook, purchase history, upgrade credit, admin page refused to non-admins, admin price change, new code, bundle grid, course availability, manual access grant, refund request, audit log, no script errors. |
+| Video access | `supabase/tests/functions/video_test.ts` | 6 steps | Sign-in, origin and key checks; a free video returns a link that matches Bunny's signing formula and expires in four hours; paid videos refused without the course and after a payment-plan pause; videos not yet uploaded; the database check cannot be called from the browser. |
+| Browser | `supabase/tests/e2e/site.cjs` | 46 | The real website in Chromium: preview copy, signed-out locks, no paid content in the page, sign-up with the age question, free lessons, paid locks, direct database reads refused, local-storage tampering ignored, checkout with a code, access only after the signed webhook, purchase history, upgrade credit, admin page refused to non-admins, admin price change, new code, bundle grid, course availability, manual access grant, refund request, audit log, course videos (free one plays with a signed link and transcript, paid one locked until bought, signed-out prompt), no script errors. |
 
 ### Running them locally
 
@@ -29,6 +30,9 @@ psql postgresql://postgres:postgres@127.0.0.1:54322/postgres -f supabase/tests/a
 ```
 ```bash
 deno test -A supabase/tests/functions/flow_test.ts
+```
+```bash
+deno test -A supabase/tests/functions/video_test.ts
 ```
 For the browser suite: serve `dist/site` on port 8080 with a `js/config.js` pointing at the local Supabase and
 `functionsUrl: 'http://127.0.0.1:8787/functions/v1'`, serve the source folder on 8081, start
@@ -93,6 +97,15 @@ Tick each item and note the date.
 - [ ] Switch a course off sale; it cannot be bought; owners keep it
 - [ ] Grant and remove access by hand; both appear in the audit log
 - [ ] A non-admin account opening admin.html sees "not an administrator" and can change nothing
+
+**Course videos** (after SETUP.md Step 8)
+- [ ] Signed out, a video step shows the lock and asks for a free account
+- [ ] Free account: a Module 1 video plays, with captions and the transcript
+- [ ] Free account: a paid course's video shows the paywall
+- [ ] After a test purchase, that course's videos play
+- [ ] Copy a video's link from the page and open it a day later: Bunny refuses it (the link expired)
+- [ ] Change one character of the link's `token`: Bunny refuses it
+- [ ] Embed the link on a page outside your allowed referrers: Bunny refuses it
 
 **Security spot checks**
 - [ ] View the public site's source: no lesson text beyond titles, no lab code (`js/content/lessons.js` is a short list of titles)

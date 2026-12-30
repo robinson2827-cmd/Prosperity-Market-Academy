@@ -44,6 +44,7 @@ it, which is why the site needs its own public repository.
 1. Create a project at supabase.com. Note the **Project URL** and the **anon / publishable key**
    (Project Settings → API). The anon key is meant to be public; the **service role / secret key is not** and must never go in the website.
 2. **SQL Editor**: open `supabase/migrations/20261227000000_payments_and_access.sql`, paste all of it, run it.
+   Then do the same with `supabase/migrations/20261231000000_videos.sql` (course videos).
 3. **SQL Editor**: paste and run `supabase/seed.sql` (courses, modules, products, placeholder prices, codes, free items).
 4. **Authentication → URL Configuration**: set **Site URL** to your public site address
    (for example `https://yourname.github.io/academy/`) and add the same address under **Redirect URLs**.
@@ -55,13 +56,13 @@ it, which is why the site needs its own public repository.
 
 Either way works.
 
-**Without installing anything (dashboard):** for each of `checkout`, `stripe-webhook`, `billing-portal`, `admin-billing`:
+**Without installing anything (dashboard):** for each of `checkout`, `stripe-webhook`, `billing-portal`, `admin-billing`, `video-access`:
 1. **Edge Functions → Deploy a new function → Via editor**.
 2. Name it exactly as above.
 3. Replace the editor's code with the matching file from `dist/functions/<name>/index.ts` and deploy.
 4. In the function's settings, turn **off** "Enforce JWT verification" (or "Verify JWT"). This is required for
    `stripe-webhook` (Stripe does not send a Supabase token; the function checks Stripe's signature instead).
-   The other three check the learner's or admin's sign-in themselves, so turn it off for them too.
+   The others check the learner's or admin's sign-in themselves, so turn it off for them too.
 
 **With the Supabase CLI** (on your computer, from the source folder):
 ```bash
@@ -73,7 +74,7 @@ npx supabase link --project-ref YOUR-PROJECT-REF
 ```bash
 npx supabase functions deploy
 ```
-`supabase/config.jsonc` already turns JWT verification off for the four functions.
+`supabase/config.jsonc` already turns JWT verification off for the five functions.
 
 ## Step 4. Stripe webhook
 
@@ -116,7 +117,7 @@ Supabase **Edge Functions → Secrets** (Manage secrets). Add:
 
 If you cannot run Node: `prosperity-academy-public-site.zip` is an already-built `dist/site` (put your two values into its
 `js/config.js` before uploading), and `prosperity-academy-setup-files.zip` holds `content-items.json` and the
-four function files. **Never upload the setup files to the public repository:** `content-items.json` is the paid content.
+function files. **Never upload the setup files to the public repository:** `content-items.json` is the paid content.
 
 ## Step 7. First administrator and content
 
@@ -130,6 +131,47 @@ four function files. **Never upload the setup files to the public repository:** 
 4. **Products & prices**: replace the placeholder prices with yours. **Discount codes**: review `FOUNDING25` and `WELCOME10`.
 
 Further admins can be made from **Users & access** in the admin page.
+
+## Step 8. Course videos (Bunny Stream)
+
+The 60 course videos play from Bunny Stream. Their Bunny ids and transcripts are kept in the database,
+and the `video-access` function gives a viewing link that expires only to accounts allowed to watch:
+any signed-in account for the 7 videos in the free modules, otherwise the course that holds the video.
+Until a video is uploaded and listed in `js/content/videos.js`, the site shows it as "planned".
+
+1. **Bunny (you, it costs money).** Create an account at bunny.net, then **Stream → Add video library**.
+   In the library's **Security** page:
+   - turn on **Embed view token authentication**;
+   - under **Allowed referrers**, add your site's domain (for example `yourname.github.io`).
+
+   Keep the library's **API key** (API page; it uploads videos) and the **Token authentication key**
+   (Security page; it signs viewing links) private. They are different keys. Never put either in a file
+   in the repository or in a chat.
+2. **Function secrets.** Supabase **Edge Functions → Secrets**, add:
+
+   | Name | Value |
+   | --- | --- |
+   | `BUNNY_LIBRARY_ID` | the library's id (a number, shown on its API page) |
+   | `BUNNY_TOKEN_KEY` | the library's **Token authentication key** |
+   | `VIDEO_LINK_HOURS` | optional: how long a viewing link lasts, 0.25 to 24 hours (default 4) |
+
+   Then deploy `video-access` as in Step 3, if you have not already.
+3. **Upload.** On a computer that has the rendered videos (`video/out/`), in the `video` folder:
+   ```bash
+   BUNNY_LIBRARY_ID=123456 BUNNY_API_KEY=your-library-api-key node scripts/upload-bunny.mjs --all
+   ```
+   It uploads each landscape video with its English captions, records the Bunny ids in
+   `video/hosted.json` (not secret), skips anything already uploaded, and lists the uploaded videos
+   in `js/content/videos.js`. Add `--dry-run` first to see what it will do.
+4. **Database and site.** If your project was set up before the videos migration existed, run
+   `supabase/migrations/20261231000000_videos.sql` in the **SQL Editor** first. In the source folder run
+   `npm run build`, then run the new `supabase/seed.sql` in the **SQL Editor**. It stores the Bunny ids and
+   keeps the prices, codes and settings you changed in the admin page. It does put back the starting free
+   items, so if you made one of them paid in the admin page, make it paid again. Upload `dist/site` to the
+   public repository as in Step 6.
+5. **Check.** Signed in with a free account, a video in **The Investor's Foundation → Module 1** plays and
+   a video in **Strategic Trader → Module 6** shows the paywall. Also try one of the links from a site that
+   is not on your allowed referrers list: Bunny should refuse it.
 
 ## What the admin page changes without code
 
