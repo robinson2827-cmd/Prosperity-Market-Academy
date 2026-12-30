@@ -59,6 +59,9 @@ async function bunny(method, p, body, type = 'application/json') {
   }
 }
 
+// Pass 1: create and upload. Pass 2: once Bunny has finished processing a video, add its captions
+// and confirm they are listed. Bunny answers "OK" to captions sent while a video is still
+// processing but does not keep them, so captions wait for the finished status.
 let done = 0, skipped = 0;
 for (const [id, cfg] of todo) {
   const dir = path.join(ROOT, 'out', cfg.key), mp4 = path.join(dir, `${cfg.key}.mp4`), vtt = path.join(dir, `${cfg.key}.vtt`);
@@ -72,16 +75,42 @@ for (const [id, cfg] of todo) {
     hosted[id] = { bunny_id: v.guid, config: cfg.key, uploaded: false };
     save();
   }
-  const guid = hosted[id].bunny_id;
   process.stdout.write(`${id}: uploading ${(fs.statSync(mp4).size / 1e6).toFixed(1)} MB… `);
-  await bunny('PUT', `/videos/${guid}`, fs.readFileSync(mp4), 'application/octet-stream');
-  await bunny('POST', `/videos/${guid}/captions/en`, { srclang: 'en', label: 'English', captionsFile: fs.readFileSync(vtt).toString('base64') });
-  hosted[id] = { ...hosted[id], uploaded: true, at: new Date().toISOString() };
+  await bunny('PUT', `/videos/${hosted[id].bunny_id}`, fs.readFileSync(mp4), 'application/octet-stream');
+  hosted[id] = { ...hosted[id], uploaded: true, ready: false, at: new Date().toISOString() };
   save();
   done++;
   console.log('done');
 }
 if (dry) process.exit(0);
+
+const STATUS = { 0: 'created', 1: 'uploaded', 2: 'processing', 3: 'transcoding', 4: 'finished', 5: 'error', 6: 'upload failed' };
+const sleep = ms => new Promise(res => setTimeout(res, ms));
+let ready = 0, failed = [];
+for (const [id, cfg] of todo) {
+  const h = hosted[id];
+  if (!h?.uploaded) continue;
+  if (h.ready) { ready++; continue; }
+  const vtt = path.join(ROOT, 'out', cfg.key, `${cfg.key}.vtt`);
+  let v, tries = 0;
+  for (;;) {
+    v = await bunny('GET', `/videos/${h.bunny_id}`);
+    if (v.status === 4 || v.status === 5 || v.status === 6 || ++tries > 90) break; // up to 15 minutes
+    await sleep(10000);
+  }
+  if (v.status !== 4) { failed.push(`${id} (${STATUS[v.status] || v.status})`); console.warn(`${id}: Bunny status is "${STATUS[v.status] || v.status}"; not listed on the site.`); continue; }
+  for (let attempt = 1; attempt <= 3 && !(v.captions || []).some(c => c.srclang === 'en'); attempt++) {
+    await bunny('POST', `/videos/${h.bunny_id}/captions/en`, { srclang: 'en', label: 'English', captionsFile: fs.readFileSync(vtt).toString('base64') });
+    await sleep(3000);
+    v = await bunny('GET', `/videos/${h.bunny_id}`);
+  }
+  if (!(v.captions || []).some(c => c.srclang === 'en')) { failed.push(`${id} (captions)`); console.warn(`${id}: captions were not kept; not listed on the site.`); continue; }
+  hosted[id] = { ...h, ready: true, seconds: v.length, height: v.height };
+  save();
+  ready++;
+  console.log(`${id}: ready (${v.length} s, ${v.height}p, English captions)`);
+}
+
 
 // ---------------------------------------------------------------- list uploaded videos on the site
 const vjs = path.join(SITE, 'js/content/videos.js');
@@ -89,7 +118,7 @@ const src = fs.readFileSync(vjs, 'utf8');
 const m = src.match(/const VIDEOS=\{([\s\S]*?)\n\};/);
 if (!m) throw new Error('Could not find the VIDEOS list in js/content/videos.js');
 const kept = m[1].split('\n').filter(l => l.trim() && !/\{bunny:true\}/.test(l));
-const ours = Object.entries(hosted).filter(([, h]) => h.uploaded).map(([id]) => `  '${id}': {bunny:true},`).filter(l => !kept.some(k => k.includes(l.split(':')[0].trim())));
+const ours = Object.entries(hosted).filter(([, h]) => h.ready).map(([id]) => `  '${id}': {bunny:true},`).filter(l => !kept.some(k => k.includes(l.split(':')[0].trim())));
 fs.writeFileSync(vjs, src.replace(m[0], `const VIDEOS={\n${[...kept, ...ours].join('\n')}\n};`));
-console.log(`\nUploaded ${done}, already there ${skipped}. ${ours.length} hosted videos are listed in js/content/videos.js.`);
+console.log(`\nUploaded ${done}, already there ${skipped}, ready ${ready}${failed.length ? `, NOT ready: ${failed.join(', ')}` : ''}. ${ours.length} hosted videos are listed in js/content/videos.js.`);
 console.log('Next: node scripts/build-site.mjs, then run supabase/seed.sql again so the database has the Bunny ids.');
